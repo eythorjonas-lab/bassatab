@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-5FNgTCz8wpMz0ssvMhRmruIRFcKhOhDTI5+GkmdiJpU=' 'sha256-+dbqKSfJEBtA+33J6mzS95ev6P4Vpy4tazyv0L83xrw=' 'sha256-hBum8ldWbme15HjSUOGfyoZ5Y/e8Ub8W3h0EkYCh+v8=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1mWaxU1TkLNGgU8EV1tO9NE8wTV2Lp0dyusHqGPGhSQ=' 'sha256-AGWjs+Xw4x5eZ6UC9L3UAMZ9ro9AgIdDbmpWUOp0ATQ=' 'sha256-hBum8ldWbme15HjSUOGfyoZ5Y/e8Ub8W3h0EkYCh+v8=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -290,7 +290,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "a758a6a";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "3f48aed";</script>
 </head>
 <body>
 <div id="app">
@@ -408,6 +408,7 @@ E|------------|-1--1-1-3---|"></textarea>
   <div class="sheetp" role="dialog" aria-label="Stillingar">
     <h3>Stillingar</h3>
     <label class="row" for="optBass"><span>Bassahljóð<small>Spilar nóturnar í tabinu þegar þú ýtir á play. Í iPhone þarf hljóðrofinn á hliðinni að vera á.</small></span><input type="checkbox" id="optBass" class="sw"></label>
+    <label class="row" for="underSel" id="underRow" hidden><span>Undirspil<small id="underNote">Alvöru hljóð lagsins spilast með tabinu</small></span><select id="underSel" class="vsel"><option value="bass">Bassinn úr laginu</option><option value="mix">Allt lagið</option><option value="nobass">Lagið án bassa</option><option value="none">Ekkert, bara tabið</option></select></label>
     <label class="row" for="voiceSel"><span>Hljóðfæri<small id="voiceNote">Hljóðið sem spilar tabið</small></span><select id="voiceSel" class="vsel"><option value="fingur">Rafbassi, fingur</option><option value="nogl">Rafbassi, nögl</option><option value="kontra">Kontrabassi</option><option value="synth">Hljóðgervill</option></select></label>
     <label class="row" for="chordSel" id="chordRow"><span>Hljómar<small>Ýttu á hljóm í laginu til að heyra hann</small></span><select id="chordSel" class="vsel"><option value="gitar">Gítar</option><option value="piano">Píanó</option></select></label>
     <label class="row" for="bassVol"><span>Styrkur bassans</span><input type="range" id="bassVol" min="0" max="100" step="5" value="80"></label>
@@ -493,7 +494,8 @@ let chR = 0.6;
 const S = {
   songs: [], song: null, parsed: [], mode: 'follow', staves: [], els: [], bars: [], total: 0,
   pos: 0, pre: 0, playing: false, last: 0, loop: null, lastClick: null, ac: null,
-  cur: -1, curBar: -1, lock: null, taps: [], fontPx: 16, editing: null, delArm: false
+  cur: -1, curBar: -1, lock: null, taps: [], fontPx: 16, editing: null, delArm: false,
+  au: null, auKinds: [], auStart: 0, apos: 0, pendAudio: null
 };
 
 /* ---------- storage ---------- */
@@ -513,10 +515,18 @@ function cleanSong(o){
     speed: num(o.speed, 0.25, 2, 1), click: !!o.click, countIn: o.countIn !== false, labels: !!o.labels, compact: !!o.compact,
     fav: !!o.fav, bass: o.bass !== false, folder: str(o.folder, 40), pending: !!o.pending, fetchError: str(o.fetchError, 300),
     example: !!o.example, synced: !!o.synced,
+    beats: cleanBeats(o.beats), under: ['bass', 'mix', 'nobass', 'none'].includes(o.under) ? o.under : 'bass',
     created: num(o.created, 0, 9e15, Date.now()), updated: num(o.updated, 0, 9e15, Date.now())
   };
 }
 function persist(){ try { localStorage.setItem(KEY, JSON.stringify(S.songs)); } catch(e){} }
+/* Slagatímar (sek) frá Bassaeyranu: hvar hvert slag tabsins er í upptökunni. Aðeins vaxandi tölur. */
+function cleanBeats(v){
+  if (!Array.isArray(v) || v.length < 5 || v.length > 8000) return [];
+  const out = [];
+  for (const x of v){ const n = Number(x); if (!Number.isFinite(n) || n < 0 || n > 7200 || (out.length && n <= out[out.length - 1])) return []; out.push(Math.round(n * 1000) / 1000); }
+  return out;
+}
 /* Real bass sounds (FluidR3 GM soundfont, MIT): one recorded note every 3 semitones, loaded when first needed */
 const VOICE_FILES = { fingur: 'sounds/bassi-fingur.json', nogl: 'sounds/bassi-nogl.json', kontra: 'sounds/kontrabassi.json' };
 const SOUND_FILES = Object.assign({ gitar: 'sounds/gitar.json', piano: 'sounds/piano.json' }, VOICE_FILES);
@@ -534,7 +544,7 @@ function applyLook(){
 applyLook();
 function savePrefs(){ try { localStorage.setItem('bassatab.prefs', JSON.stringify(PREFS)); } catch(e){} }
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
-function newSong(o){ return Object.assign({ id: uid(), title: '', artist: '', url: '', raw: '', bpm: 80, bpb: 4, font: null, mode: 'follow', speed: 1, click: false, countIn: true, created: Date.now(), updated: Date.now() }, o); }
+function newSong(o){ return Object.assign({ id: uid(), title: '', artist: '', url: '', raw: '', bpm: 80, bpb: 4, font: null, mode: 'follow', speed: 1, click: false, countIn: true, beats: [], under: 'bass', created: Date.now(), updated: Date.now() }, o); }
 
 /* ---------- example (original line, written for this app) ---------- */
 function sampleRaw(){
@@ -1118,6 +1128,58 @@ function setPlayingUI(){
   $('icPlay').hidden = S.playing; $('icPause').hidden = !S.playing;
   $('bPlay').setAttribute('aria-label', S.playing ? 'Gera hlé' : 'Spila');
 }
+/* ---------- undirspil: alvöru hljóð lagsins (bassinn, lagið eða lagið án bassa) ----------
+   Hljóðið er sótt einu sinni frá Bassaeyranu og geymt í símanum (IndexedDB). Bendillinn fylgir hljóðinu. */
+const UNDER_NAMES = { bass: 'bassinn', mix: 'lagið', nobass: 'lagið án bassa' };
+const AUD = (() => {
+  let dbp = null;
+  const open = () => dbp || (dbp = new Promise((res, rej) => {
+    try { const r = indexedDB.open('bassatab-audio', 1); r.onupgradeneeded = () => r.result.createObjectStore('clips'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }
+    catch(e){ rej(e); }
+  }));
+  const run = (mode, fn) => open().then(db => new Promise((res, rej) => {
+    const t = db.transaction('clips', mode), q = fn(t.objectStore('clips'));
+    t.oncomplete = () => res(q && 'result' in q ? q.result : undefined); t.onerror = t.onabort = () => rej(t.error);
+  }));
+  return {
+    put: (id, kind, blob) => run('readwrite', st => st.put(blob, id + ':' + kind)),
+    get: (id, kind) => run('readonly', st => st.get(id + ':' + kind)).then(b => b instanceof Blob ? b : null).catch(() => null),
+    kinds: id => run('readonly', st => st.getAllKeys(IDBKeyRange.bound(id + ':', id + ':~'))).then(ks => (ks || []).map(k => String(k).split(':')[1])).catch(() => []),
+    del: id => run('readwrite', st => { ['bass', 'mix', 'nobass'].forEach(k => st.delete(id + ':' + k)); }).catch(() => {})
+  };
+})();
+function dropSongAudio(id){ AUD.del(id); }
+function beatToTime(b){
+  const B = S.song.beats, n = B.length;
+  if (b <= 0) return B[0] + b * (B[1] - B[0]);
+  if (b >= n - 1) return B[n - 1] + (b - n + 1) * (B[n - 1] - B[n - 2]);
+  const i = Math.floor(b); return B[i] + (b - i) * (B[i + 1] - B[i]);
+}
+function timeToBeat(t){
+  const B = S.song.beats, n = B.length;
+  if (t <= B[0]) return (t - B[0]) / (B[1] - B[0]);
+  if (t >= B[n - 1]) return n - 1 + (t - B[n - 1]) / (B[n - 1] - B[n - 2]);
+  let lo = 0, hi = n - 1; while (hi - lo > 1){ const m = (lo + hi) >> 1; if (B[m] <= t) lo = m; else hi = m; }
+  return lo + (t - B[lo]) / Math.max(1e-6, B[hi] - B[lo]);
+}
+function unloadUnder(){ if (S.au){ try { S.au.el.pause(); S.au.el.removeAttribute('src'); S.au.el.load(); } catch(e){} URL.revokeObjectURL(S.au.url); S.au = null; } }
+async function loadUnder(){
+  const s = S.song; unloadUnder();
+  if (!s || s.under === 'none' || (s.beats || []).length < 5 || !S.auKinds.includes(s.under)) return;
+  const blob = await AUD.get(s.id, s.under);
+  if (S.song !== s || !blob || S.au) return;
+  const el = new Audio(); el.preload = 'auto'; el.preservesPitch = true; el.webkitPreservesPitch = true;
+  const url = URL.createObjectURL(blob); el.src = url;
+  el.addEventListener('ended', () => { if (S.au && S.au.el === el && S.playing){ pause(); } });
+  S.au = { el, url };
+}
+async function refreshUnder(){
+  const s = S.song; if (!s) return;
+  S.auKinds = (s.beats || []).length >= 5 ? await AUD.kinds(s.id) : [];
+  if (S.song !== s) return;
+  await loadUnder(); syncPlayerUI();
+}
+function auActive(){ return !!(S.au && S.song && S.song.under !== 'none' && (S.song.beats || []).length >= 5); }
 function play(){
   if (!S.bars.length){
     if (!S.chordSheet) return;
@@ -1129,12 +1191,21 @@ function play(){
   ensureAudio();
   if (S.pos >= S.total) S.pos = 0;
   S.playing = true; S.pre = S.song.countIn ? -S.song.bpb : 0; S.lastClick = null; S.last = performance.now();
+  if (auActive()){
+    // Hljóðið byrjar takti á undan (innslátturinn heyrist úr laginu sjálfu) og ræður síðan bendlinum
+    const el = S.au.el; S.auStart = S.pos; S.apos = S.pos;
+    el.playbackRate = Math.max(0.5, S.song.speed); el.volume = Math.max(0, Math.min(1, PREFS.bassVol));
+    try { el.currentTime = Math.max(0, beatToTime(S.pos + S.pre)); } catch(e){}
+    el.play().catch(() => { fetchMsgP('Náði ekki að spila hljóðið. Spila tabið í staðinn.'); unloadUnder(); });
+  }
   S.cur = -1; draw(true);
   setPlayingUI(); hideHint();
   requestAnimationFrame(tick);
 }
+function fetchMsgP(t){ const n = $('underNote'); if (n) n.textContent = t; }
 function pause(){
   S.playing = false; S.pre = 0; $('countBadge').hidden = true; setPlayingUI(); stopAllVoices();
+  if (S.au) try { S.au.el.pause(); } catch(e){}
 }
 function scrollTick(ts){
   if (!S.playing) return;
@@ -1147,8 +1218,36 @@ function scrollTick(ts){
   if (st.scrollTop + st.clientHeight >= st.scrollHeight - 1){ pause(); return; }
   requestAnimationFrame(scrollTick);
 }
+function tickAudio(){
+  const el = S.au.el, bpb = S.song.bpb;
+  if (Math.abs(S.pos - S.apos) > 1e-6){                          // the user moved the cursor while playing
+    try { el.currentTime = Math.max(0, beatToTime(S.pos)); } catch(e){}
+    S.auStart = S.pos; S.pre = 0; $('countBadge').hidden = true;
+  }
+  const rate = Math.max(0.5, S.song.speed); if (Math.abs(el.playbackRate - rate) > 1e-3) el.playbackRate = rate;
+  const v = Math.max(0, Math.min(1, PREFS.bassVol)); if (Math.abs(el.volume - v) > 1e-3) el.volume = v;
+  const b = timeToBeat(el.currentTime);
+  if (S.pre < 0 && b < S.auStart - 1e-3){
+    S.pre = b - S.auStart;
+    const k = Math.floor(S.pre + 1e-9), key = 'p' + k;
+    if (S.lastClick !== key && k >= -bpb){ S.lastClick = key; beep(k === -bpb); const bd = $('countBadge'); bd.hidden = false; bd.textContent = k + bpb + 1; }
+  } else {
+    if (S.pre < 0){ S.pre = 0; S.lastClick = null; $('countBadge').hidden = true; }
+    S.pos = Math.max(S.pos, Math.min(b, S.total));
+    if (S.loop != null && S.staves[S.loop]){
+      const st = S.staves[S.loop], a = st.b0 * bpb, z = (st.b1 + 1) * bpb;
+      if (S.pos >= z || S.pos < a){ S.pos = a; try { el.currentTime = Math.max(0, beatToTime(a)); } catch(e){} S.lastClick = null; }
+    }
+    if (S.pos >= S.total){ S.pos = S.total; S.apos = S.pos; draw(); pause(); return false; }
+    const bb = Math.floor(S.pos + 1e-9);
+    if (S.song.click && S.lastClick !== bb){ S.lastClick = bb; beep(bb % bpb === 0); }
+  }
+  S.apos = S.pos;
+  return true;
+}
 function tick(ts){
   if (!S.playing) return;
+  if (auActive()){ S.last = ts; if (tickAudio()){ draw(true); requestAnimationFrame(tick); } return; }
   const dt = Math.min(0.1, Math.max(0, (ts - S.last) / 1000)); S.last = ts;
   const bpb = S.song.bpb, db = dt * S.song.bpm / 60 * S.song.speed;
   let from = S.pos, wrapped = false;
@@ -1291,6 +1390,8 @@ function syncPlayerUI(){
   $('pFav').setAttribute('aria-pressed', !!s.fav); $('pFav').setAttribute('aria-label', s.fav ? 'Taka úr uppáhalds' : 'Setja í uppáhalds');
   $('optBass').checked = s.bass !== false; $('bassVol').value = Math.round(PREFS.bassVol * 100); $('voiceSel').value = PREFS.voice; voiceNote(); $('chordSel').value = PREFS.chordVoice;
   $('chordRow').hidden = !$('sheet').querySelector('.c');
+  const hasU = (S.auKinds || []).length > 0; $('underRow').hidden = !hasU;
+  if (hasU){ $('underSel').value = s.under; $('underNote').textContent = s.under === 'none' ? 'Hljóðið úr laginu er tilbúið, veldu hvað spilast með tabinu' : 'Spilast með tabinu í stað tabhljóðsins. Styrkur bassans stillir hljóðstyrkinn.'; }
   $('sFollow').setAttribute('aria-pressed', S.mode === 'follow'); $('sFit').setAttribute('aria-pressed', S.mode === 'fit');
   $('pMode').setAttribute('aria-pressed', S.mode === 'fit');
   S.els.forEach((el, i) => el.classList.toggle('loop', i === S.loop));
@@ -1343,7 +1444,7 @@ function renderLib(){
 function toggleFav(s){ s.fav = !s.fav; s.updated = Date.now(); persist(); pushSong(s); }
 function openPlayer(song){
   S.song = song; S.tuning = tuningOf(song.raw); S.parsed = prepare(song); S.mode = song.mode || 'follow';
-  S.pos = 0; S.loop = null; S.cur = -1;
+  S.pos = 0; S.loop = null; S.cur = -1; S.auKinds = []; unloadUnder(); refreshUnder();
   $('pTitle').textContent = song.title || 'Án titils'; $('pArtist').textContent = song.artist || '';
   show('vPlay'); $('stage').scrollTop = 0;
   render(); syncPlayerUI(); wake(true);
@@ -1417,10 +1518,15 @@ function saveEditor(){
   let folder = $('fFolder').value;
   if (folder === '__new'){ folder = $('fFolderNew').value.trim().slice(0, 40); if (folder && !FMETA.folders.includes(folder)){ FMETA.folders.push(folder); saveFolders(); } }
   data.folder = folder || '';
+  const pa = S.pendAudio && S.pendAudio.url === data.url ? S.pendAudio : null;
+  if (pa){ data.beats = pa.beats; data.under = 'bass'; S.pendAudio = null; }
   let song = S.editing;
   if (song){ Object.assign(song, data); delete song.example; }
   else { song = newSong(data); S.songs.push(song); }
   persist(); pushSong(song); renderLib(); openPlayer(song);
+  if (pa) Promise.all(Object.entries(pa.blobs).map(([k, b]) => AUD.put(song.id, k, b)))
+    .then(() => { if (S.song === song) refreshUnder(); })
+    .catch(() => { fetchMsgP('Ekki pláss til að geyma hljóðið í símanum.'); });
 }
 
 /* ---------- fetch a tab from a link (Claude desktop app's browser) ---------- */
@@ -1500,9 +1606,9 @@ let fetchSeq = 0;
 /* Bassaeyrað (Mac mini): YouTube-hlekkur -> hljóð -> bassinn einangraður -> nótur -> bassatab */
 const EYRA_API = TAB_API.replace(/\/tab$/, '/eyra');
 function isYouTube(u){ return /^https?:\/\/(www\.|m\.|music\.)?(youtube\.com\/(watch\?|shorts\/)|youtu\.be\/)\S+$/i.test(String(u).trim()); }
-async function eyraFetch(url, my){
+async function eyraFetch(url, my, key){
   const opts = { credentials: 'omit', referrerPolicy: 'no-referrer' };
-  const start = await fetch(EYRA_API + '?yt=' + encodeURIComponent(url), opts).then(r => r.json()).catch(() => null);
+  const start = await fetch(EYRA_API + '?yt=' + encodeURIComponent(url) + '&k=' + key, opts).then(r => r.json()).catch(() => null);
   if (!start || !start.ok || !/^[A-Za-z0-9_-]{11}$/.test(String(start.job))) throw { code: 'reader', msg: (start && start.error) || 'Bassaeyrað svaraði ekki.' };
   const t0 = Date.now();
   for (;;){
@@ -1510,7 +1616,7 @@ async function eyraFetch(url, my){
     if (my !== fetchSeq) return null;
     const st = await fetch(EYRA_API + '/status?job=' + start.job, opts).then(r => r.json()).catch(() => null);
     if (!st) continue;
-    if (st.done){ if (!st.ok) throw { code: 'reader', msg: st.error || 'Bassaeyrað náði ekki laginu.' }; return st; }
+    if (st.done){ if (!st.ok) throw { code: 'reader', msg: st.error || 'Bassaeyrað náði ekki laginu.' }; st.job = start.job; return st; }
     const sec = Math.round((Date.now() - t0) / 1000);
     fetchMsg('Bassaeyrað hlustar á lagið: ' + String(st.msg || '') + (st.pct ? ' (' + Math.round(+st.pct || 0) + '%)' : '') + ' · ' + sec + ' sek. Þetta tekur 2–5 mínútur.');
     if (Date.now() - t0 > 30 * 60000) throw { code: 'reader', msg: 'Bassaeyrað tók of langan tíma.' };
@@ -1523,13 +1629,33 @@ async function fetchFromUrl(){
     const my = ++fetchSeq, btn = $('fetchBtn'); btn.disabled = true; btn.textContent = 'Hlusta…';
     fetchMsg('Sendi lagið til Bassaeyrans…');
     try {
-      const j = await eyraFetch(url, my);
+      const key = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
+      S.pendAudio = null;
+      const j = await eyraFetch(url, my, key);
+      let gotAudio = false;
+      if (j && my === fetchSeq && j.audio === true && cleanBeats(j.beats).length){
+        // Sækja alvöru hljóðið (bassinn, lagið án bassa, allt lagið) til að spila undir tabinu
+        const blobs = {}, opts = { credentials: 'omit', referrerPolicy: 'no-referrer' };
+        try {
+          for (const kind of ['bass', 'nobass', 'mix']){
+            fetchMsg('Sæki hljóðið úr laginu (' + UNDER_NAMES[kind] + ')…');
+            const r = await fetch(EYRA_API + '/audio?job=' + encodeURIComponent(j.job) + '&k=' + key + '&s=' + kind, opts);
+            if (!r.ok) throw 0;
+            const b = await r.blob();
+            if (b.size < 2000 || b.size > 80e6) throw 0;
+            blobs[kind] = new Blob([b], { type: 'audio/mp4' });
+            if (my !== fetchSeq) return;
+          }
+          S.pendAudio = { url, beats: cleanBeats(j.beats), blobs }; gotAudio = true;
+        } catch(e){ S.pendAudio = null; }
+      }
       if (j && my === fetchSeq){
         fillFromReader({ title: j.title, artist: j.artist, type: 'Bass Tabs', tab: String(j.tab || '') }, url);
         if (j.title) $('fTitle').value = String(j.title).slice(0, 120);
         if (j.artist) $('fArtist').value = String(j.artist).slice(0, 120);
         if (j.tempo >= 30 && j.tempo <= 300){ $('fBpm').value = Math.round(j.tempo); }
-        fetchMsg('Bassaeyrað skrifaði tabið' + (j.title ? ': ' + j.title : '') + '. Þetta er vélræn umritun, svo skoðaðu það og ýttu á „Vista og spila“.', 'ok');
+        fetchMsg('Bassaeyrað skrifaði tabið' + (j.title ? ': ' + j.title : '') + '. Þetta er vélræn umritun, svo skoðaðu það og ýttu á „Vista og spila“.'
+          + (gotAudio ? ' Bassinn úr laginu spilast með tabinu (veldu í Stillingum: bassinn, lagið eða lagið án bassa).' : ''), 'ok');
       }
     } catch(e){ if (my === fetchSeq) fetchMsg((e && e.msg) || 'Bassaeyrað náði ekki laginu.', 'err'); }
     finally { if (my === fetchSeq){ btn.disabled = false; btn.textContent = 'Sækja tab'; } }
@@ -1797,7 +1923,7 @@ $('q').oninput = renderLib;
 $('list').onclick = e => {
   if (S.swipedAt && Date.now() - S.swipedAt < 400) return;
   const sd = e.target.closest('[data-swdel]');
-  if (sd){ const id = sd.dataset.swdel; removeRemote(id); S.songs = S.songs.filter(x => x.id !== id); persist(); renderLib(); return; }
+  if (sd){ const id = sd.dataset.swdel; removeRemote(id); dropSongAudio(id); S.songs = S.songs.filter(x => x.id !== id); persist(); renderLib(); return; }
   const open = e.target.closest('.rowin.open');
   if (open){ S.closeSwipes(); return; }
   if ($('list').querySelector('.rowin.open')){ S.closeSwipes(); return; }
@@ -1833,6 +1959,12 @@ function setVoice(v){
   voiceNote();
 }
 $('voiceSel').onchange = () => setVoice($('voiceSel').value);
+$('underSel').onchange = async () => {
+  const s = S.song; if (!s) return;
+  const was = S.playing; pause();
+  s.under = $('underSel').value; saveSong(); await loadUnder(); syncPlayerUI();
+  if (was && S.song === s) play();
+};
 $('chordSel').onchange = () => { PREFS.chordVoice = $('chordSel').value === 'piano' ? 'piano' : 'gitar'; savePrefs(); ensureAudio(); loadVoice(PREFS.chordVoice); };
 $('gVoiceSel').onchange = () => setVoice($('gVoiceSel').value);
 $('bassVol').oninput = () => { PREFS.bassVol = +$('bassVol').value / 100; savePrefs(); };
@@ -1953,7 +2085,7 @@ document.addEventListener('paste', e => { if ($('vEdit').hidden) return; const i
 $('fUrl').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); fetchFromUrl(); } });
 $('eDel').onclick = () => {
   if (!S.delArm){ S.delArm = true; $('eDel').textContent = 'Ýttu aftur til að eyða'; return; }
-  removeRemote(S.editing.id);
+  removeRemote(S.editing.id); dropSongAudio(S.editing.id);
   S.songs = S.songs.filter(s => s !== S.editing); persist(); S.editing = null; renderLib(); show('vLib');
 };
 let urlT;
