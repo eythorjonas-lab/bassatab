@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-JSb5dmgL0ee3dfGrv/m0WW/LzT2SjwM2RomFOnyOGWY=' 'sha256-TmUtA3fSHK8V+g/QKHbpO2QLbqBPxy4vES53/y7ZyrM=' 'sha256-hBum8ldWbme15HjSUOGfyoZ5Y/e8Ub8W3h0EkYCh+v8=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-5FNgTCz8wpMz0ssvMhRmruIRFcKhOhDTI5+GkmdiJpU=' 'sha256-+dbqKSfJEBtA+33J6mzS95ev6P4Vpy4tazyv0L83xrw=' 'sha256-hBum8ldWbme15HjSUOGfyoZ5Y/e8Ub8W3h0EkYCh+v8=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -290,7 +290,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "6dce4a8";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "a758a6a";</script>
 </head>
 <body>
 <div id="app">
@@ -1045,7 +1045,11 @@ function buildEvents(){
       while ((m = re.exec(l.text))){
         if (m.index < le) continue;
         const tok = m[0];
-        const parts = tok.length > 1 && +tok > 24 ? tok.split('').map((d, j) => [m.index + j, +d]) : [[m.index, +tok]];
+        // "444" = þrjár nótur á 4. bandi; "121212" = þrjár á 12. bandi
+        const pairs = tok.length % 2 === 0 && tok.match(/../g).every(p => +p >= 10 && +p <= 24);
+        const parts = tok.length > 1 && +tok > 24
+          ? (pairs ? tok.match(/../g).map((p, j) => [m.index + 2 * j, +p]) : tok.split('').map((d, j) => [m.index + j, +d]))
+          : [[m.index, +tok]];
         for (const [col, fret] of parts){
           const bi = st.bars.findIndex(b => col >= b.x0 - 0.01 && col < b.x1);
           if (bi < 0) continue;
