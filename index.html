@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BQiuoqoxB8QaPWvQvfIVBGqJb379Bb/Mvvwh8Bf6vl4=' 'sha256-OD7ouiZZF2UsWRVHtSzYZEpmIfSRCmdDldi9UmN7uqs=' 'sha256-hBum8ldWbme15HjSUOGfyoZ5Y/e8Ub8W3h0EkYCh+v8=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-gn+yxLhsqyCqHWGZoghR8fZI1WbViar2BUpJpVzx47Q=' 'sha256-KU7SbNZbVen6TWG8QXQpPVy8IbqkK83kql5Aed+TCrA=' 'sha256-hBum8ldWbme15HjSUOGfyoZ5Y/e8Ub8W3h0EkYCh+v8=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -217,6 +217,11 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .play svg{width:26px;height:26px}
 .tgroup{display:flex;align-items:center;gap:4px}
 #countBadge{position:fixed;left:50%;top:calc(40% + env(safe-area-inset-top,0px));transform:translate(-50%,-50%);font:800 96px/1 var(--ui);color:var(--accent);pointer-events:none;text-shadow:0 4px 30px rgba(0,0,0,.4)}
+.octbar{flex:none;padding:8px var(--gy) 8px var(--gx);background:var(--panel);border-top:1px solid var(--line)}
+.octbar .msg{margin:0 0 6px;min-height:0;line-height:1.3}
+.octbar .acts{display:flex;gap:6px}
+.octbar .btn{height:36px;padding:0 10px;flex:1 1 auto;justify-content:center;min-width:0}
+.octbar .btn.sm{flex:0 0 40px;padding:0}
 .hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font-size:12px;color:var(--muted);background:var(--panel);border:1px solid var(--line);padding:6px 12px;border-radius:999px;white-space:nowrap;pointer-events:none;transition:opacity .4s}
 
 /* Sheet dialogs */
@@ -276,7 +281,8 @@ button{cursor:pointer;background:none;border:0;padding:0}
 @media (max-width:700px), (max-height:500px){
   #vPlay>header{order:0}
   #vPlay>footer{order:1;border-top:0;border-bottom:1px solid var(--line);padding-bottom:10px}
-  #vPlay>#stage{order:2}
+  #vPlay>#octBar{order:2;border-top:0;border-bottom:1px solid var(--line)}
+  #vPlay>#stage{order:3}
   .sheetbg{align-items:flex-start;padding-top:max(8px, env(safe-area-inset-top,0px))}
   .sheetp{border-radius:0 0 18px 18px;border-top:0;border-bottom:1px solid var(--line);max-height:80%;padding-top:14px}
   .hint{bottom:auto;top:150px}
@@ -290,7 +296,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "1cf4f71";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "f05f80f";</script>
 </head>
 <body>
 <div id="app">
@@ -385,6 +391,10 @@ E|------------|-1--1-1-3---|"></textarea>
     </header>
     <main id="stage" class="follow"><div id="sheet" class="sheet follow"></div></main>
     <div class="hint" id="hint">Ýttu á takt til að byrja þar</div>
+    <div class="octbar" id="octBar" hidden>
+      <p class="msg" id="octMsg" aria-live="polite"></p>
+      <div class="acts"><button class="btn" id="octDn">▼ Niður</button><button class="btn" id="octUp">▲ Upp</button><button class="btn sm" id="octUndo" aria-label="Afturkalla" title="Afturkalla">↶</button><button class="btn primary" id="octDone">Lokið</button></div>
+    </div>
     <footer class="bar bottom">
       <div class="prog" id="prog"></div>
       <div class="tgroup">
@@ -419,6 +429,7 @@ E|------------|-1--1-1-3---|"></textarea>
     <label class="row" for="optLabels"><span>Strengjaheiti<small>Setja G D A E fremst á hverja línu</small></span><input type="checkbox" id="optLabels" class="sw"></label>
     <label class="row" for="optCompact"><span>Bara tab og kaflaheiti<small>Felur höfund, netföng og annan aukatexta</small></span><input type="checkbox" id="optCompact" class="sw"></label>
     <label class="row" for="spd"><span>Æfingahraði <small id="spdOut">100% af tempói lagsins</small></span><input type="range" id="spd" min="40" max="150" step="5" value="100"></label>
+    <div class="row"><span>Laga áttund<small>Ef nótur í takti eru áttund of hátt eða lágt: veldu taktinn og færðu hann upp eða niður</small></span><button class="btn" id="octOpen">Laga</button></div>
     <div class="row"><span>Slög á milli |<small>Oftast 4. Breyttu ef bendillinn fer of hratt eða hægt yfir takt.</small></span><div class="stepper"><button id="bpbDn" aria-label="Færri slög">−</button><b id="bpbVal">4</b><button id="bpbUp" aria-label="Fleiri slög">+</button></div></div>
     <label class="row" for="optClick"><span>Metrónóm<small>Smellur á hverju slagi</small></span><input type="checkbox" id="optClick" class="sw"></label>
     <label class="row" for="optCount"><span>Talning inn<small>Einn taktur áður en byrjar</small></span><input type="checkbox" id="optCount" class="sw"></label>
@@ -496,7 +507,7 @@ const S = {
   songs: [], song: null, parsed: [], mode: 'follow', staves: [], els: [], bars: [], total: 0,
   pos: 0, pre: 0, playing: false, last: 0, loop: null, lastClick: null, ac: null,
   cur: -1, curBar: -1, lock: null, taps: [], fontPx: 16, editing: null, delArm: false,
-  au: null, auKinds: [], auStart: 0, apos: 0, pendAudio: null, pendEyra: null
+  au: null, auKinds: [], auStart: 0, apos: 0, pendAudio: null, pendEyra: null, octUndo: []
 };
 
 /* ---------- storage ---------- */
@@ -727,7 +738,7 @@ function parse(raw){
   return out;
 }
 function parseChunks(raw){
-  const lines = clean(raw).split('\n').map(text => ({ text, kind: classify(text) }));
+  const lines = clean(raw).split('\n').map((text, idx) => ({ text, kind: classify(text), idx }));
   const chunks = []; let cur = [];
   for (const l of lines){ if (l.kind === 'blank'){ if (cur.length) chunks.push(cur); cur = []; } else cur.push(l); }
   if (cur.length) chunks.push(cur);
@@ -742,15 +753,15 @@ function parseChunks(raw){
             const it = items[items.length-1];
             const k = it.kind === 'chord' ? 'chord' : isAnnot(it.text) ? 'annot' : null;
             if (!k) break;
-            items.pop(); st.unshift({ text: it.text, kind: k });
+            items.pop(); st.unshift({ text: it.text, kind: k, idx: it.idx });
           }
-          for (let k = i; k < j; k++) st.push({ text: ls[k].text, kind: 'tab' });
-          if (j < ls.length && ls[j].kind === 'count'){ st.push({ text: ls[j].text, kind: 'count' }); j++; }
+          for (let k = i; k < j; k++) st.push({ text: ls[k].text, kind: 'tab', idx: ls[k].idx });
+          if (j < ls.length && ls[j].kind === 'count'){ st.push({ text: ls[j].text, kind: 'count', idx: ls[j].idx }); j++; }
           items.push(makeStave(st)); i = j; continue;
         }
-        items.push({ type: 'line', text: ls[i].text, kind: isRule(ls[i].text) ? 'rule' : 'text' }); i++; continue;
+        items.push({ type: 'line', text: ls[i].text, kind: isRule(ls[i].text) ? 'rule' : 'text', idx: ls[i].idx }); i++; continue;
       }
-      items.push({ type: 'line', text: ls[i].text, kind: ls[i].kind }); i++;
+      items.push({ type: 'line', text: ls[i].text, kind: ls[i].kind, idx: ls[i].idx }); i++;
     }
     return items;
   });
@@ -945,7 +956,7 @@ function draw(follow = true){
     el.classList.add('on'); S.cur = b.si;
     if (follow) followTo(el);
   }
-  if (bi !== S.curBar){ el._hl.style.left = b.x0 + 'ch'; el._hl.style.width = (b.x1 - b.x0) + 'ch'; S.curBar = bi; }
+  if (bi !== S.curBar){ el._hl.style.left = b.x0 + 'ch'; el._hl.style.width = (b.x1 - b.x0) + 'ch'; S.curBar = bi; if (!$('octBar').hidden) octSync(); }
   const x = b.x0 + (b.x1 - b.x0) * frac;
   el._cur.style.transform = 'translateX(' + x + 'ch)';
   if (S.mode === 'follow'){
@@ -1251,6 +1262,103 @@ function alignBeats(ev, total, nt){
   return { beats: cleanBeats(beats), q: best.pairs.length / n, exact: best.ex / n, anchors: A.length, sh: best.sh };
 }
 /* Lag með nótum úr upptökunni: ef tabinu (eða slögum í takti) var breytt eru slagatímarnir reiknaðir upp á nýtt */
+/* Áttund: færa allar nótur í einum takti upp eða niður um áttund. Hver nóta fer á þann streng þar sem
+   bandið er næst því sem hún var á (eins og bassaleikari myndi spila hana), svo höndin helst á sama stað. */
+const OCT_MAXF = 24, OCT_TAIL = /[hpbrs\/\\~^]/;
+function shiftBarOctave(raw, gb, dir){
+  const lines = clean(raw).split('\n');
+  let b0 = 0, st = null, bi = -1;
+  parse(raw).forEach(items => items.forEach(it => {
+    if (it.type !== 'stave' || st) return;
+    if (gb < b0 + it.bars.length){ st = it; bi = gb - b0; } else b0 += it.bars.length;
+  }));
+  if (!st) return { err: 'Fann ekki taktinn.' };
+  const mid = stringMidis(st, tuningOf(raw));
+  const tl = st.lines.filter(l => l.kind === 'tab');
+  if (!mid || tl.some(l => l.idx == null)) return { err: 'Þekki ekki strengina í þessari línu.' };
+  const rows = tl.map(l => lines[l.idx].split(''));
+  const bar = st.bars[bi], notes = [];
+  tl.forEach((l, s) => {
+    const le = l.text.match(LABEL_RE)[0].length, re = /\d+/g; let m;
+    while ((m = re.exec(l.text))){
+      if (m.index < le) continue;
+      const tok = m[0];
+      const pairs = tok.length % 2 === 0 && tok.match(/../g).every(p => +p >= 10 && +p <= 24);
+      const parts = tok.length > 1 && +tok > 24
+        ? (pairs ? tok.match(/../g).map((p, j) => [m.index + 2 * j, +p, 2]) : tok.split('').map((d, j) => [m.index + j, +d, 1]))
+        : [[m.index, +tok, tok.length]];
+      parts.forEach(([col, fret, w], j) => {
+        if (col < bar.x0 || col >= bar.x1) return;
+        let tail = '';
+        if (j === parts.length - 1) for (let c = col + w; c < l.text.length && OCT_TAIL.test(l.text[c]); c++) tail += l.text[c];
+        notes.push({ s, col, fret, w, tail, midi: mid[s] + fret });
+      });
+    }
+  });
+  if (!notes.length) return { err: 'Engar nótur í þessum takti.' };
+  // Ein handstaða fyrir allan taktinn (bönd P..P+4, opnir strengir passa alls staðar), svo nótur
+  // fari ekki fram og til baka um hálsinn. Tvær nótur í sama dálki mega ekki lenda á sama streng.
+  const optsOf = n => mid.map((o, s) => ({ s, f: n.midi + 12 * dir - o })).filter(o => o.f >= 0 && o.f <= OCT_MAXF);
+  const cost = (n, o, P) => 10 * (o.f === 0 ? 0 : o.f < P ? P - o.f : Math.max(0, o.f - P - 4)) + 0.1 * Math.abs(o.f - n.fret) + (o.s !== n.s ? 0.05 : 0);
+  let P = 0, bestC = Infinity;
+  for (let q = 0; q <= OCT_MAXF - 4; q++){
+    const c = notes.reduce((t, n) => t + Math.min(Infinity, ...optsOf(n).map(o => cost(n, o, q))), 0);
+    if (c < bestC){ bestC = c; P = q; }
+  }
+  const cols = [...new Set(notes.map(n => n.col))].sort((a, b) => b - a), plan = [];
+  for (const c of cols){
+    const used = new Set();
+    for (const n of notes.filter(n => n.col === c)){
+      const opts = optsOf(n).filter(o => !used.has(o.s)).sort((a, b) => cost(n, a, P) - cost(n, b, P));
+      if (!opts.length) return { err: dir > 0 ? 'Ekki hægt: nóta færi of hátt upp á hálsinn.' : 'Ekki hægt: nóta yrði lægri en lægsti strengurinn.' };
+      used.add(opts[0].s); plan.push({ n, s: opts[0].s, str: String(opts[0].f) + (opts[0].s === n.s || !n.tail ? n.tail : n.tail.replace(/[\/\\]/g, '')) });
+    }
+  }
+  plan.forEach(({ n }) => { for (let k = 0; k < n.w + n.tail.length; k++) rows[n.s][n.col + k] = '-'; });
+  const others = st.lines.filter(l => l.kind !== 'tab' && l.idx != null);
+  for (const c of cols){                       // frá hægri til vinstri: innskot hliðra ekki því sem er eftir
+    const here = plan.filter(p => p.n.col === c);
+    // pláss fyrir lengri tölu, og aldrei tvær tölur fastar saman (12 og 14 yrðu „1214“)
+    const blocked = () => here.some(p => { const r = rows[p.s], L = p.str.length;
+      for (let k = 1; k < L; k++) if ((r[c + k] ?? '-') !== '-') return true;
+      return /\d/.test(p.str[L - 1]) && /\d/.test(r[c + L] ?? ''); });
+    for (let g = 0; g < 4 && blocked(); g++){
+      for (const r of rows) if (r.length > c + 1) r.splice(c + 1, 0, '-');
+      for (const l of others) if (lines[l.idx].length > c + 1) lines[l.idx] = lines[l.idx].slice(0, c + 1) + ' ' + lines[l.idx].slice(c + 1);
+    }
+    for (const p of here){
+      const r = rows[p.s];
+      while (r.length < c + p.str.length) r.push('-');
+      for (let k = 0; k < p.str.length; k++) r[c + k] = p.str[k];
+    }
+  }
+  tl.forEach((l, s) => { lines[l.idx] = rows[s].join(''); });
+  return { raw: lines.join('\n'), n: notes.length };
+}
+function octBarNo(){ return Math.max(0, Math.min(S.bars.length - 1, Math.floor(S.pos / S.song.bpb))); }
+function octSync(msg){
+  if (!S.song) return;
+  $('octMsg').textContent = msg || (S.bars.length ? 'Taktur ' + (octBarNo() + 1) + ' valinn. Ýttu á annan takt til að velja hann.' : 'Ekkert tab til að laga.');
+  $('octUndo').disabled = !S.octUndo.length;
+}
+function setSongRaw(raw){
+  const s = S.song, valid = !!s.alh && s.alh === textHash(s.raw + '|' + s.bpb);
+  s.raw = raw;
+  if (valid) s.alh = textHash(raw + '|' + s.bpb);      // sömu taktar og slög: tímasetning undirspilsins helst rétt
+  S.tuning = tuningOf(raw); S.parsed = prepare(s); saveSong(); render();
+}
+function octMove(dir){
+  if (!S.song || !S.bars.length) return;
+  const gb = octBarNo(), r = shiftBarOctave(S.song.raw, gb, dir);
+  if (r.err){ octSync(r.err); return; }
+  S.octUndo.push(S.song.raw); setSongRaw(r.raw);
+  octSync('Taktur ' + (gb + 1) + ' færður ' + (dir > 0 ? 'upp' : 'niður') + ' um áttund.');
+}
+function octShow(on){
+  $('octBar').hidden = !on; S.octUndo = on ? [] : S.octUndo;
+  if (on){ $('setBg').hidden = true; clearTimeout(S.hintT); $('hint').hidden = true; }
+  render(); if (on) octSync();
+}
 function realignSong(song){
   if (!song.al || song.al.length < 8) return;
   const h = textHash(song.raw + '|' + song.bpb);
@@ -1543,7 +1651,7 @@ function openPlayer(song){
   S.song = song; S.tuning = tuningOf(song.raw); S.parsed = prepare(song); S.mode = song.mode || 'follow';
   S.pos = 0; S.loop = null; S.cur = -1; S.auKinds = []; unloadUnder(); refreshUnder();
   $('pTitle').textContent = song.title || 'Án titils'; $('pArtist').textContent = song.artist || '';
-  show('vPlay'); $('stage').scrollTop = 0;
+  show('vPlay'); $('stage').scrollTop = 0; $('octBar').hidden = true;
   render(); realignSong(song); syncPlayerUI(); wake(true);
   const h = $('hint'); h.style.opacity = 1; h.hidden = false; clearTimeout(S.hintT); S.hintT = setTimeout(hideHint, 4000);
 }
@@ -2291,6 +2399,11 @@ holdRepeat($('bpmDn'), () => { setBpm(S.song.bpm - 1); syncPlayerUI(); });
 holdRepeat($('bpmUp'), () => { setBpm(S.song.bpm + 1); syncPlayerUI(); });
 const openSet = () => { syncPlayerUI(); $('setBg').hidden = false; };
 $('bSet').onclick = openSet;
+$('octOpen').onclick = () => octShow(true);
+$('octDone').onclick = () => octShow(false);
+$('octUp').onclick = () => octMove(1);
+$('octDn').onclick = () => octMove(-1);
+$('octUndo').onclick = () => { const p = S.octUndo.pop(); if (p != null){ setSongRaw(p); octSync('Afturkallað.'); } };
 $('bpmV').onclick = () => {
   const steps = [1, 0.75, 0.5], i = steps.findIndex(x => Math.abs(x - S.song.speed) < 0.01);
   S.song.speed = steps[(i + 1) % steps.length]; saveSong(); syncPlayerUI();
