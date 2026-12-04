@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-gn+yxLhsqyCqHWGZoghR8fZI1WbViar2BUpJpVzx47Q=' 'sha256-KU7SbNZbVen6TWG8QXQpPVy8IbqkK83kql5Aed+TCrA=' 'sha256-hBum8ldWbme15HjSUOGfyoZ5Y/e8Ub8W3h0EkYCh+v8=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-TGeF/QnEvMd4P7xcSDr5W/ryZUMJuXj/ZiS3FxCigJQ=' 'sha256-gJngAngRrmRWzDEet1dPq9FTbd5oNivvdhSGu98zLD8=' 'sha256-hBum8ldWbme15HjSUOGfyoZ5Y/e8Ub8W3h0EkYCh+v8=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -222,6 +222,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .octbar .acts{display:flex;gap:6px}
 .octbar .btn{height:36px;padding:0 10px;flex:1 1 auto;justify-content:center;min-width:0}
 .octbar .btn.sm{flex:0 0 40px;padding:0}
+.hint.note{white-space:normal;text-align:center;width:max-content;max-width:calc(100% - 32px);border-radius:12px;color:var(--fg)}
 .hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font-size:12px;color:var(--muted);background:var(--panel);border:1px solid var(--line);padding:6px 12px;border-radius:999px;white-space:nowrap;pointer-events:none;transition:opacity .4s}
 
 /* Sheet dialogs */
@@ -296,7 +297,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "f05f80f";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "56357f4";</script>
 </head>
 <body>
 <div id="app">
@@ -351,6 +352,7 @@ html.vv{height:var(--vvh)}
         <div class="field full"><label for="fUrl">Hlekkur á tabið</label>
           <div class="urlrow"><input id="fUrl" type="url" inputmode="url" placeholder="Hlekkur á tab-síðu eða YouTube" autocomplete="off"><button class="btn primary" id="fetchBtn" type="button">Sækja tab</button></div>
           <div class="fetchmsg" id="fetchMsg" role="status"></div>
+          <div class="fetchmsg" id="eyraSt" role="status" hidden style="margin-top:6px"></div>
           <button type="button" class="btn" id="eyraAlt" hidden style="margin-top:8px">Nota frekar tab Bassaeyrans</button>
         </div>
         <div class="field full" id="urlNote" hidden><a id="urlOpen" href="#" target="_blank" rel="noopener noreferrer">Opna síðuna ↗</a></div>
@@ -507,7 +509,7 @@ const S = {
   songs: [], song: null, parsed: [], mode: 'follow', staves: [], els: [], bars: [], total: 0,
   pos: 0, pre: 0, playing: false, last: 0, loop: null, lastClick: null, ac: null,
   cur: -1, curBar: -1, lock: null, taps: [], fontPx: 16, editing: null, delArm: false,
-  au: null, auKinds: [], auStart: 0, apos: 0, pendAudio: null, pendEyra: null, octUndo: []
+  au: null, auKinds: [], auStart: 0, apos: 0, pendAudio: null, pendEyra: null, octUndo: [], eyraCtx: null
 };
 
 /* ---------- storage ---------- */
@@ -1652,7 +1654,7 @@ function openPlayer(song){
   S.pos = 0; S.loop = null; S.cur = -1; S.auKinds = []; unloadUnder(); refreshUnder();
   $('pTitle').textContent = song.title || 'Án titils'; $('pArtist').textContent = song.artist || '';
   show('vPlay'); $('stage').scrollTop = 0; $('octBar').hidden = true;
-  render(); realignSong(song); syncPlayerUI(); wake(true);
+  render(); realignSong(song); syncPlayerUI(); wake(true); eyraResume(song);
   const h = $('hint'); h.style.opacity = 1; h.hidden = false; clearTimeout(S.hintT); S.hintT = setTimeout(hideHint, 4000);
 }
 function hideHint(){ $('hint').style.opacity = 0; }
@@ -1685,7 +1687,8 @@ function updateSum(){
   el.textContent = 'Fann ' + st + ' tab-línu' + (st === 1 ? '' : 'r') + ' · ' + bars + ' takta · ' + ch + ' hljómalínu' + (ch === 1 ? '' : 'r') + (secs ? ' · ' + secs + ' kaflaheiti' : '');
 }
 function openEditor(song){
-  $('eyraAlt').hidden = true;
+  $('eyraAlt').hidden = true; eyraSt('');
+  if (S.eyraCtx && S.eyraCtx.songId == null) S.eyraCtx = null;      // óvistað: hætta að bíða eftir Bassaeyranu
   S.editing = song || null; S.delArm = false;
   $('eHead').textContent = song ? 'Breyta tabi' : 'Nýtt tab';
   $('fTitle').value = song ? song.title : ''; $('fArtist').value = song ? song.artist : '';
@@ -1734,7 +1737,15 @@ function saveEditor(){
   let song = S.editing;
   if (song){ Object.assign(song, data); delete song.example; }
   else { song = newSong(data); S.songs.push(song); }
+  const cx = S.eyraCtx;
+  if (!pa && cx && cx.url === data.url && cx.songId == null && !cx.done){
+    // Bassaeyrað er enn að hlusta: lagið vistast strax og samstilling og hljóð bætast við þegar það klárar
+    cx.songId = song.id; if (cx.filled != null && song.raw !== cx.filled) cx.filled = null;
+    if (cx.job) eyraPendSet(song.id, { job: cx.job, key: cx.key, t: Date.now(), filled: cx.filled, cands: cx.cands.map(c => ({ x: c.x, raw: c.raw })) });
+    eyraRunning.add(song.id); eyraSt('');
+  }
   persist(); pushSong(song); renderLib(); openPlayer(song);
+  if (cx && cx.songId === song.id) playerNote('Bassaeyrað hlustar á lagið í bakgrunni. Eftir 2–5 mínútur fylgir bendillinn laginu og hljóðið úr því bætist við.');
   if (pa) Promise.all(Object.entries(pa.blobs).map(([k, b]) => AUD.put(song.id, k, b)))
     .then(() => { if (S.song === song) refreshUnder(); })
     .catch(() => { fetchMsgP('Ekki pláss til að geyma hljóðið í símanum.'); });
@@ -1817,46 +1828,180 @@ let fetchSeq = 0;
 /* Bassaeyrað (Mac mini): YouTube-hlekkur -> hljóð -> bassinn einangraður -> nótur -> bassatab */
 const EYRA_API = TAB_API.replace(/\/tab$/, '/eyra');
 function isYouTube(u){ return /^https?:\/\/(www\.|m\.|music\.)?(youtube\.com\/(watch\?|shorts\/)|youtu\.be\/)\S+$/i.test(String(u).trim()); }
-async function eyraFetch(url, my, key){
-  const opts = { credentials: 'omit', referrerPolicy: 'no-referrer' };
-  const start = await fetch(EYRA_API + '?yt=' + encodeURIComponent(url) + '&k=' + key, opts).then(r => r.json()).catch(() => null);
-  if (!start || !start.ok || !/^[A-Za-z0-9_-]{11}$/.test(String(start.job))) throw { code: 'reader', msg: (start && start.error) || 'Bassaeyrað svaraði ekki.' };
+const EOPTS = { credentials: 'omit', referrerPolicy: 'no-referrer' };
+/* Bíður eftir Bassaeyranu (2–5 mín). live() segir hvort enn eigi að bíða; prog(texti) sýnir framvinduna. */
+async function eyraWait(job, live, prog){
   const t0 = Date.now();
   for (;;){
     await new Promise(r => setTimeout(r, 3000));
-    if (my !== fetchSeq) return null;
-    const st = await fetch(EYRA_API + '/status?job=' + start.job, opts).then(r => r.json()).catch(() => null);
+    if (!live()) return null;
+    const st = await fetch(EYRA_API + '/status?job=' + encodeURIComponent(job), EOPTS).then(r => r.json()).catch(() => null);
     if (!st) continue;
-    if (st.done){ if (!st.ok) throw { code: 'reader', msg: st.error || 'Bassaeyrað náði ekki laginu.' }; st.job = start.job; return st; }
-    const sec = Math.round((Date.now() - t0) / 1000);
-    fetchMsg('Bassaeyrað hlustar á lagið: ' + String(st.msg || '') + (st.pct ? ' (' + Math.round(+st.pct || 0) + '%)' : '') + ' · ' + sec + ' sek. Þetta tekur 2–5 mínútur.');
+    if (st.done){ if (!st.ok) throw { code: 'reader', msg: st.error || 'Bassaeyrað náði ekki laginu.' }; st.job = job; return st; }
+    prog('Bassaeyrað hlustar á lagið í bakgrunni: ' + String(st.msg || '') + (st.pct ? ' (' + Math.round(+st.pct || 0) + '%)' : '') + ' · ' + Math.round((Date.now() - t0) / 1000) + ' sek.');
     if (Date.now() - t0 > 30 * 60000) throw { code: 'reader', msg: 'Bassaeyrað tók of langan tíma.' };
   }
 }
-
-/* Leitar að bassatabi eftir fólk (Ultimate Guitar o.fl.) með heiti lagsins, sækir 3 bestu útgáfurnar
-   og velur þá sem passar best við nóturnar sem heyrðust. Engin útgáfa sem passar illa er notuð. */
-async function findHumanTab(j, nt, my){
-  const opts = { credentials: 'omit', referrerPolicy: 'no-referrer' };
-  const norm = x => String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
-  const want = norm(j.title); if (want.length < 2) return null;
-  fetchMsg('Leita að bassatabi skrifuðu af fólki…');
-  const q = (String(j.artist || '') + ' ' + String(j.title || '')).trim().slice(0, 120);
-  const s = await fetch(SEARCH_API + '?kind=bass&q=' + encodeURIComponent(q), opts).then(r => r.json()).catch(() => null);
-  if (!s || !s.ok || s.fallback || !Array.isArray(s.results)) return null;
-  const list = s.results.filter(x => x && x.type === 'Bass Tabs' && /^https:\/\/(tabs\.ultimate-guitar\.com\/tab\/|www\.bigbasstabs\.com\/)/.test(String(x.url))
-    && (t => t && (t.includes(want) || want.includes(t)))(norm(x.title)))
-    .sort((a, b) => (+b.votes || 0) * (+b.rating || 0) - (+a.votes || 0) * (+a.rating || 0)).slice(0, 3);
-  let best = null;
-  for (let i = 0; i < list.length; i++){
-    if (my !== fetchSeq) return null;
-    fetchMsg('Ber saman tab eftir fólk við upptökuna (' + (i + 1) + ' af ' + list.length + ')…');
-    let t; try { t = await readerFetch(list[i].url); } catch(e){ continue; }
-    const raw = clean(String(t.tab || '')); if (!raw.trim()) continue;
-    const e = tabEventsOf(raw, 4), a = alignBeats(e.ev, e.total, nt);
-    if (a && a.beats.length && (!best || a.q > best.a.q)) best = { x: list[i], raw, a };
+async function eyraAudio(job, key){
+  const blobs = {};
+  for (const kind of ['bass', 'nobass', 'mix']){
+    const r = await fetch(EYRA_API + '/audio?job=' + encodeURIComponent(job) + '&k=' + key + '&s=' + kind, EOPTS);
+    if (!r.ok) throw 0;
+    const b = await r.blob();
+    if (b.size < 2000 || b.size > 80e6) throw 0;
+    blobs[kind] = new Blob([b], { type: 'audio/mp4' });
   }
-  return best && best.a.q >= 0.7 && best.a.exact >= 0.4 ? best : null;     // rangt lag nær um 0,6 / 0,5
+  return blobs;
+}
+
+/* Tab eftir fólk á sekúndum: leitar með heiti lagsins og sækir 3 bestu bassatabin (eftir einkunn og fjölda atkvæða) samtímis. */
+const normTitle = x => String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
+async function humanTabs(meta){
+  const want = normTitle(meta.title); if (want.length < 2) return [];
+  const q = (String(meta.artist || '') + ' ' + String(meta.title || '')).trim().slice(0, 120);
+  const s = await fetch(SEARCH_API + '?kind=bass&q=' + encodeURIComponent(q), EOPTS).then(r => r.json()).catch(() => null);
+  if (!s || !s.ok || s.fallback || !Array.isArray(s.results)) return [];
+  const list = s.results.filter(x => x && x.type === 'Bass Tabs' && /^https:\/\/(tabs\.ultimate-guitar\.com\/tab\/|www\.bigbasstabs\.com\/)/.test(String(x.url))
+    && (t => t && (t.includes(want) || want.includes(t)))(normTitle(x.title)))
+    .sort((a, b) => (+b.votes || 0) * (+b.rating || 0) - (+a.votes || 0) * (+a.rating || 0)).slice(0, 3);
+  const got = await Promise.allSettled(list.map(x => readerFetch(x.url)));
+  return got.map((g, i) => g.status === 'fulfilled' ? { x: list[i], raw: clean(String(g.value.tab || '')) } : null)
+    .filter(c => c && c.raw.trim() && tabEventsOf(c.raw, 4).ev.length >= 8);
+}
+/* Þegar Bassaeyrað hefur heyrt nóturnar: það tab sem passar best við upptökuna (rangt lag nær um 0,6 / 0,5) */
+function bestAligned(cands, nt){
+  let best = null;
+  for (const c of cands){ const e = tabEventsOf(c.raw, 4), a = alignBeats(e.ev, e.total, nt); if (a && a.beats.length && (!best || a.q > best.a.q)) best = { ...c, a }; }
+  return best && best.a.q >= 0.7 && best.a.exact >= 0.4 ? best : null;
+}
+function humanMsg(c, extra){
+  const x = c.x;
+  return 'Tabið er komið inn: „' + String(x.title || '') + '“ eftir ' + String(x.artist || '?') + ', bassatab skrifað af fólki'
+    + (x.votes ? ' (★ ' + (+x.rating || 0).toFixed(1) + ', ' + (+x.votes || 0) + ' atkv.)' : '') + '. ' + extra;
+}
+function eyraSt(t){ const el = $('eyraSt'); el.textContent = t || ''; el.hidden = !t; }
+
+/* Bassaeyrað sem er enn að vinna fyrir lag sem búið er að vista (lykillinn er bara geymdur í símanum, aldrei samstilltur) */
+const EYRA_LS = 'bassatab.eyra';
+function eyraPend(){ try { const v = JSON.parse(localStorage.getItem(EYRA_LS) || '{}'); return v && typeof v === 'object' ? v : {}; } catch(e){ return {}; } }
+function eyraPendSet(id, v){ const o = eyraPend(); if (v) o[id] = v; else delete o[id]; try { localStorage.setItem(EYRA_LS, JSON.stringify(o)); } catch(e){} }
+function playerNote(t){
+  const h = $('hint'); h.textContent = t; h.classList.add('note'); h.hidden = false; h.style.opacity = 1;
+  clearTimeout(S.hintT); S.hintT = setTimeout(() => { hideHint(); setTimeout(() => { h.classList.remove('note'); h.textContent = 'Ýttu á takt til að byrja þar'; }, 500); }, 9000);
+}
+/* Bassaeyrað búið eftir að lagið var vistað: nóturnar samstilla bendilinn, hljóðið fer í símann.
+   Ef tabið sem var sett inn sjálfkrafa passar illa við upptökuna (og þú hefur ekki breytt því) kemur betra tab í staðinn. */
+async function eyraAttach(song, p, j){
+  const nt = cleanNotes(j.nt); let blobs = null;
+  if (j.audio === true && cleanBeats(j.beats).length){ try { blobs = await eyraAudio(p.job, p.key); } catch(e){} }
+  let note = '';
+  if (nt.length){
+    const untouched = p.filled != null && song.raw === p.filled;
+    const t = tabEventsOf(song.raw, song.bpb), a = alignBeats(t.ev, t.total, nt);
+    if (untouched && song.bpb === 4 && !(a && a.q >= 0.7 && a.exact >= 0.4)){
+      const best = bestAligned(p.cands || [], nt);
+      if (best){ song.raw = best.raw; note = 'Skipti yfir í bassatab sem passar betur við lagið (' + Math.round(best.a.q * 100) + '% nótnanna heyrðust). '; }
+      else if (j.tab){ song.raw = clean(String(j.tab)); song.al = nt; song.beats = cleanBeats(j.beats); song.alh = textHash(song.raw + '|' + song.bpb); note = 'Tabið eftir fólk passaði illa við upptökuna, svo tab Bassaeyrans kom í staðinn. '; }
+    }
+    if (song.alh !== textHash(song.raw + '|' + song.bpb)){ song.al = nt; song.alh = ''; realignSong(song); }
+  }
+  if (blobs && (song.beats || []).length >= 5){
+    try { await Promise.all(Object.entries(blobs).map(([k, b]) => AUD.put(song.id, k, b))); song.under = song.under || 'bass'; note += 'Bendillinn fylgir nú laginu og hljóðið úr því er komið (Stillingar → Undirspil).'; }
+    catch(e){ note += 'Ekki pláss til að geyma hljóðið í símanum.'; }
+  } else if ((song.beats || []).length >= 5) note += 'Bendillinn fylgir nú laginu.';
+  song.updated = Date.now(); persist(); pushSong(song); eyraPendSet(song.id, null);
+  if (S.song === song){ S.tuning = tuningOf(song.raw); S.parsed = prepare(song); render(); syncPlayerUI(); refreshUnder(); if (note) playerNote('Bassaeyrað er búið. ' + note); }
+}
+const eyraRunning = new Set();
+function eyraResume(song){
+  const p = eyraPend()[song.id];
+  if (!p || eyraRunning.has(song.id)) return;
+  if (!/^[A-Za-z0-9_-]{11}$/.test(String(p.job)) || !/^[a-f0-9]{32}$/.test(String(p.key)) || Date.now() - (+p.t || 0) > 23 * 3600000){ eyraPendSet(song.id, null); return; }
+  eyraRunning.add(song.id);
+  eyraWait(p.job, () => S.songs.includes(song), () => {})
+    .then(j => j ? eyraAttach(song, p, j) : null)
+    .catch(e => { eyraPendSet(song.id, null); if (S.song === song) playerNote((e && e.msg) || 'Bassaeyrað náði ekki laginu.'); })
+    .finally(() => eyraRunning.delete(song.id));
+}
+
+async function fetchYouTube(url){
+  const my = ++fetchSeq, btn = $('fetchBtn'); btn.disabled = true; btn.textContent = 'Sæki…';
+  const live = () => my === fetchSeq && S.eyraCtx === ctx;
+  const key = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
+  const ctx = S.eyraCtx = { url, key, job: null, cands: [], filled: null, songId: null };
+  S.pendAudio = null; eyraSt('');
+  fetchMsg('Sæki heiti lagsins…');
+  // Bassaeyrað byrjar strax að hlusta (í bakgrunni), á meðan appið sækir tab eftir fólk
+  const started = fetch(EYRA_API + '?yt=' + encodeURIComponent(url) + '&k=' + key, EOPTS).then(r => r.json()).catch(() => null);
+  try {
+    const meta = await fetch(EYRA_API + '/meta?yt=' + encodeURIComponent(url), EOPTS).then(r => r.json()).catch(() => null);
+    if (!live()) return;
+    if (meta && meta.ok){
+      if (meta.title) $('fTitle').value = String(meta.title).slice(0, 120);
+      if (meta.artist) $('fArtist').value = String(meta.artist).slice(0, 120);
+      fetchMsg('Leita að bassatabi fyrir „' + String(meta.title || '') + '“…');
+      ctx.cands = await humanTabs(meta).catch(() => []);
+      if (!live()) return;
+    }
+    if (ctx.cands.length){
+      const c = ctx.cands[0];
+      fillFromReader({ title: meta.title, artist: meta.artist, type: 'Bass Tabs', tab: c.raw }, url);
+      if (meta.title) $('fTitle').value = String(meta.title).slice(0, 120);
+      ctx.filled = clean(c.raw);
+      fetchMsg(humanMsg(c, 'Ýttu á „Vista og spila“. Bassaeyrað hlustar á lagið á meðan og lætur bendilinn fylgja laginu eftir 2–5 mínútur.'), 'ok');
+    } else fetchMsg((meta && meta.ok ? 'Fann ekkert bassatab skrifað af fólki fyrir „' + String(meta.title || '') + '“. ' : '')
+      + 'Bassaeyrað hlustar á lagið og skrifar tabið eftir eyranu. Það tekur 2–5 mínútur.');
+  } finally { if (my === fetchSeq){ btn.disabled = false; btn.textContent = 'Sækja tab'; } }
+
+  try { await eyraBg(ctx, started, live); } finally { if (ctx.songId != null) eyraRunning.delete(ctx.songId); }
+}
+async function eyraBg(ctx, started, live){
+  const st = await started;
+  if (!live() && ctx.songId == null) return;
+  if (!st || !st.ok || !/^[A-Za-z0-9_-]{11}$/.test(String(st.job))){
+    const m = (st && st.error) || 'Bassaeyrað svaraði ekki.';
+    if (ctx.songId != null) return;
+    if (ctx.cands.length) eyraSt(m + ' Tabið virkar samt, en bendillinn fylgir ekki upptökunni.'); else fetchMsg(m, 'err');
+    return;
+  }
+  ctx.job = st.job;
+  const pend = () => eyraPendSet(ctx.songId, { job: ctx.job, key: ctx.key, t: Date.now(), filled: ctx.filled, cands: ctx.cands.map(c => ({ x: c.x, raw: c.raw })) });
+  if (ctx.songId != null) pend();
+  let j;
+  try { j = await eyraWait(ctx.job, () => S.eyraCtx === ctx || ctx.songId != null, t => { if (ctx.songId == null) eyraSt(t); }); }
+  catch(e){
+    if (ctx.songId != null){ eyraPendSet(ctx.songId, null); if (S.song && S.song.id === ctx.songId) playerNote((e && e.msg) || 'Bassaeyrað náði ekki laginu.'); return; }
+    if (live()){ eyraSt(''); fetchMsg((e && e.msg) || 'Bassaeyrað náði ekki laginu.', ctx.cands.length ? '' : 'err'); }
+    return;
+  }
+  if (!j) return;
+  if (ctx.songId == null){
+    if (!live()) return;
+    eyraSt('Sæki hljóðið úr laginu…');
+    let gotAudio = false, pa = null;
+    if (j.audio === true && cleanBeats(j.beats).length){ try { pa = { url: ctx.url, beats: cleanBeats(j.beats), blobs: await eyraAudio(ctx.job, ctx.key) }; gotAudio = true; } catch(e){} }
+    if (ctx.songId == null){
+      if (!live()) return;
+      eyraSt(''); ctx.done = true; S.pendAudio = pa;
+      const nt = cleanNotes(j.nt), eyraTab = String(j.tab || '');
+      const best = nt.length ? bestAligned(ctx.cands, nt) : null;
+      S.pendEyra = { url: ctx.url, title: j.title, artist: j.artist, tab: eyraTab, gotAudio };
+      const untouched = ctx.filled == null ? !$('fRaw').value.trim() : clean($('fRaw').value) === ctx.filled;
+      if (pa) Object.assign(pa, { nt, eyraTab: clean(eyraTab), human: !!best || !untouched });
+      if (!untouched){
+        eyraSt('Bassaeyrað er búið. Bendillinn fylgir laginu þegar þú vistar' + (gotAudio ? ', og hljóðið úr laginu fylgir með.' : '.'));
+      } else if (best){
+        if (clean(best.raw) !== ctx.filled){ fillFromReader({ title: j.title, artist: j.artist, type: 'Bass Tabs', tab: best.raw }, ctx.url); ctx.filled = clean(best.raw); }
+        fetchMsg(humanMsg(best, Math.round(best.a.q * 100) + '% nótnanna í því heyrðust í upptökunni' + (gotAudio ? ' og bendillinn fylgir laginu. Veldu undirspil í Stillingum.' : '.') + ' Ýttu á „Vista og spila“.'), 'ok');
+        $('eyraAlt').hidden = false;
+      } else useEyraTab();
+      if (j.tempo >= 30 && j.tempo <= 300) $('fBpm').value = Math.round(j.tempo);
+      return;
+    }
+  }
+  // lagið var vistað á meðan Bassaeyrað hlustaði: bæta samstillingu og hljóði við það
+  const song = S.songs.find(s => s.id === ctx.songId); if (!song) return;
+  pend(); await eyraAttach(song, eyraPend()[song.id], j);
 }
 function useEyraTab(){
   const e = S.pendEyra; if (!e) return;
@@ -1868,56 +2013,9 @@ function useEyraTab(){
 }
 async function fetchFromUrl(){
   const url = $('fUrl').value.trim();
-  $('eyraAlt').hidden = true; S.pendEyra = null;
-  if (STANDALONE && isYouTube(url)){
-    const my = ++fetchSeq, btn = $('fetchBtn'); btn.disabled = true; btn.textContent = 'Hlusta…';
-    fetchMsg('Sendi lagið til Bassaeyrans…');
-    try {
-      const key = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
-      S.pendAudio = null;
-      const j = await eyraFetch(url, my, key);
-      let gotAudio = false;
-      if (j && my === fetchSeq && j.audio === true && cleanBeats(j.beats).length){
-        // Sækja alvöru hljóðið (bassinn, lagið án bassa, allt lagið) til að spila undir tabinu
-        const blobs = {}, opts = { credentials: 'omit', referrerPolicy: 'no-referrer' };
-        try {
-          for (const kind of ['bass', 'nobass', 'mix']){
-            fetchMsg('Sæki hljóðið úr laginu (' + UNDER_NAMES[kind] + ')…');
-            const r = await fetch(EYRA_API + '/audio?job=' + encodeURIComponent(j.job) + '&k=' + key + '&s=' + kind, opts);
-            if (!r.ok) throw 0;
-            const b = await r.blob();
-            if (b.size < 2000 || b.size > 80e6) throw 0;
-            blobs[kind] = new Blob([b], { type: 'audio/mp4' });
-            if (my !== fetchSeq) return;
-          }
-          S.pendAudio = { url, beats: cleanBeats(j.beats), blobs }; gotAudio = true;
-        } catch(e){ S.pendAudio = null; }
-      }
-      // Fyrst er leitað að bassatabi skrifuðu af fólki og það borið saman við það sem heyrðist í upptökunni
-      const nt = j && my === fetchSeq ? cleanNotes(j.nt) : [];
-      let human = null;
-      if (nt.length && j.title){ try { human = await findHumanTab(j, nt, my); } catch(e){ human = null; } }
-      if (my !== fetchSeq) return;
-      if (j){
-        const eyraTab = String(j.tab || '');
-        if (S.pendAudio) Object.assign(S.pendAudio, { nt, eyraTab: clean(eyraTab), human: !!human });
-        S.pendEyra = { url, title: j.title, artist: j.artist, tab: eyraTab, gotAudio };
-        if (human){
-          fillFromReader({ title: j.title, artist: j.artist, type: 'Bass Tabs', tab: human.raw }, url);
-          const x = human.x, pct = Math.round(human.a.q * 100);
-          fetchMsg('Fann bassatab skrifað af fólki: „' + String(x.title || j.title || '') + '“' + (x.votes ? ' (★ ' + (+x.rating || 0).toFixed(1) + ', ' + (+x.votes || 0) + ' atkv.)' : '')
-            + '. ' + pct + '% nótnanna í því heyrðust í upptökunni'
-            + (gotAudio ? ', og bendillinn fylgir laginu. Veldu undirspil í Stillingum.' : '.') + ' Ýttu á „Vista og spila“.', 'ok');
-          $('eyraAlt').hidden = false;
-        } else useEyraTab();
-        if (j.title) $('fTitle').value = String(j.title).slice(0, 120);
-        if (j.artist) $('fArtist').value = String(j.artist).slice(0, 120);
-        if (j.tempo >= 30 && j.tempo <= 300){ $('fBpm').value = Math.round(j.tempo); }
-      }
-    } catch(e){ if (my === fetchSeq) fetchMsg((e && e.msg) || 'Bassaeyrað náði ekki laginu.', 'err'); }
-    finally { if (my === fetchSeq){ btn.disabled = false; btn.textContent = 'Sækja tab'; } }
-    return;
-  }
+  $('eyraAlt').hidden = true; S.pendEyra = null; eyraSt('');
+  if (S.eyraCtx && S.eyraCtx.songId == null) S.eyraCtx = null;
+  if (STANDALONE && isYouTube(url)){ fetchYouTube(url); return; }
   if (!/^https?:\/\/\S+$/i.test(url)){ fetchMsg('Límdu fyrst hlekk sem byrjar á https://', 'err'); $('fUrl').focus(); return; }
   const my = ++fetchSeq;
   const btn = $('fetchBtn'); btn.disabled = true; btn.textContent = 'Sæki…';
