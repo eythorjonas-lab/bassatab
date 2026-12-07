@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-pHA91RRqqoVsEyjDpihlasuUWdtKJ95/Z8Hn5zrhmKo=' 'sha256-AWx/3tCwMbB7/ZL/PXe+vvigprZqt6gzNliaq1iwZ8I=' 'sha256-WJjFmWd70QOuzEkGWglnIhVx0azWNsXDFgwkyJcCUZA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-iHSHVjOGbhBtX7lDH5pjSkcQaeVGitzFb2Eqi8BSlfA=' 'sha256-aMId9+vHinPvcEh8BZOTdiNgBusXSZSeatTU21PZ5xs=' 'sha256-WJjFmWd70QOuzEkGWglnIhVx0azWNsXDFgwkyJcCUZA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -305,7 +305,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "07f337c";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "dda70e9";</script>
 </head>
 <body>
 <div id="app">
@@ -2330,6 +2330,368 @@ async function ocrImages(files){
   } catch(e){ shotMsg('Ekki tókst að lesa myndina. Fyrsta skiptið þarf netsamband til að sækja myndalesarann.', 'err'); }
   finally { setShotBusy(false); $('shotFile').value = ''; }
 }
+/* ---------- Teiknað tab (línur, tölur og nótnaleggir) lesið af skjáskoti, allt í símanum ---------- */
+const G_SP = 16;                                   // hver lína af strengjum er sköluð svo 16 px séu á milli strengja
+function gGray(im){
+  const n = im.width * im.height, d = im.data, g = new Float32Array(n), h = new Uint32Array(256);
+  for (let i = 0, p = 0; i < n; i++, p += 4){ const v = 0.3 * d[p] + 0.59 * d[p + 1] + 0.11 * d[p + 2]; g[i] = v; h[v | 0]++; }
+  let bg = 0; for (let i = 1; i < 256; i++) if (h[i] > h[bg]) bg = i;
+  // „blek“: 0 = bakgrunnur, 1 = mesta mögulega andstæða (virkar líka á dökkum bakgrunni)
+  const dark = bg < 128, k = dark ? 255 - bg : bg;
+  for (let i = 0; i < n; i++) g[i] = Math.max(0, (dark ? g[i] - bg : bg - g[i]) / k);
+  return { w: im.width, h: im.height, g };
+}
+/* Láréttar línur: samfelldir bútar af bleki með litlum götum (tölur standa í línunni), sem liggja eins í nokkrum röðum */
+function gLines(I){
+  const { w, h, g } = I, minRun = Math.max(10, w / 130), gap = w / 7, open = [], out = [];
+  const close = l => { if (l.n <= Math.max(6, h / 150)) out.push({ y: l.m / l.s + 0.5, x0: l.x0, x1: l.x1 }); };
+  for (let y = 0; y <= h; y++){
+    const segs = []; let cur = null, run = 0, ink = 0;
+    if (y < h) for (let x = 0; x <= w; x++){
+      const v = x < w ? g[y * w + x] : 0;
+      if (v > 0.035){ run++; ink += Math.min(v, 0.6); continue; }
+      if (run >= minRun){
+        if (cur && x - run - cur.x1 <= gap){ cur.cov += run; cur.ink += ink; cur.x1 = x; } else segs.push(cur = { cov: run, ink, x0: x - run, x1: x });
+      }
+      run = 0; ink = 0;
+    }
+    const good = segs.filter(c => c.cov > Math.max(60, w * 0.08) && c.cov > (c.x1 - c.x0) * 0.25);
+    for (let k = open.length - 1; k >= 0; k--){
+      const l = open[k], i = good.findIndex(c => Math.min(c.x1, l.x1) - Math.max(c.x0, l.x0) > 0.7 * Math.max(c.x1 - c.x0, l.x1 - l.x0));
+      if (i < 0){ close(l); open.splice(k, 1); continue; }
+      const c = good.splice(i, 1)[0], q = c.ink / c.cov; l.s += q; l.m += q * y; l.n++; l.x0 = Math.min(l.x0, c.x0); l.x1 = Math.max(l.x1, c.x1);
+    }
+    for (const c of good){ const q = c.ink / c.cov; open.push({ s: q, m: q * y, n: 1, x0: c.x0, x1: c.x1 }); }
+  }
+  out.sort((a, b) => a.y - b.y || a.x0 - b.x0);
+  // sama línan í tveimur bútum (margar tölur í röð á milli)
+  for (let i = 0; i < out.length; i++) for (let j = i + 1; j < out.length && out[j].y - out[i].y < 1; j++){
+    const d = Math.max(out[i].x0, out[j].x0) - Math.min(out[i].x1, out[j].x1);
+    if (d > 0 && d < w * 0.25){ out[i].x0 = Math.min(out[i].x0, out[j].x0); out[i].x1 = Math.max(out[i].x1, out[j].x1); out.splice(j--, 1); }
+  }
+  return out;
+}
+/* Jafnt bil á milli lína = strengir. Skilar { top, sp, n, x0, x1 } */
+function gStaves(I){
+  const L = gLines(I), cand = [], used = new Set(), out = [];
+  for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++){
+    const sp = L[j].y - L[i].y; if (sp < 5) continue; if (sp > I.w / 12) break;
+    const tol = Math.max(sp * 6, (L[i].x1 - L[i].x0) * 0.35), same = b => Math.abs(L[i].x0 - b.x0) < tol && Math.abs(L[i].x1 - b.x1) < tol;
+    if (!same(L[j])) continue;
+    const g = [i, j];
+    for (let k = j + 1; k < L.length; k++){ const d = L[k].y - L[g[g.length - 1]].y; if (d > sp * 1.2) break; if (Math.abs(d - sp) < Math.max(0.9, sp * 0.12) && same(L[k])) g.push(k); }
+    if (g.length >= 4 && g.length <= 7) cand.push({ g, sp });
+  }
+  // þéttustu línurnar fyrst, svo bilið á milli tveggja raða sé aldrei tekið fyrir strengjabil
+  cand.sort((a, b) => Math.round(a.sp) - Math.round(b.sp) || b.g.length - a.g.length);
+  for (const c of cand){
+    if (c.g.some(k => used.has(k))) continue;
+    if (out.length && c.sp > out[0].sp * 1.5) break;
+    c.g.forEach(k => used.add(k)); const l = c.g.map(k => L[k]), n = l.length;
+    out.push({ top: l[0].y, sp: (l[n - 1].y - l[0].y) / (n - 1), n, x0: Math.min(...l.map(a => a.x0)), x1: Math.max(...l.map(a => a.x1)) });
+  }
+  return out.sort((a, b) => a.top - b.top);
+}
+/* Sker línuna út og skalar hana: strengur s er þá í y = G_TOP + s * G_SP */
+const G_TOP = 64;
+function gStrip(I, st){
+  const k = st.sp / G_SP, pad = 8, W = Math.ceil((st.x1 - st.x0) / k) + pad * 2, H = G_TOP + (st.n - 1) * G_SP + 84, g = new Float32Array(W * H);
+  const at = (x, y) => x < 0 || y < 0 || x >= I.w || y >= I.h ? 0 : I.g[y * I.w + x];
+  const ns = Math.max(1, Math.round(k));                      // meðaltal þegar minnkað er, svo fínar línur tapist ekki
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){
+    let s = 0;
+    for (let a = 0; a < ns; a++) for (let b = 0; b < ns; b++){
+      const sx = st.x0 + (x - pad + (b + 0.5) / ns) * k - 0.5, sy = st.top + (y - G_TOP + (a + 0.5) / ns - 0.5) * k - 0.5;
+      const ix = Math.floor(sx), iy = Math.floor(sy), fx = sx - ix, fy = sy - iy;
+      s += (at(ix, iy) * (1 - fx) + at(ix + 1, iy) * fx) * (1 - fy) + (at(ix, iy + 1) * (1 - fx) + at(ix + 1, iy + 1) * fx) * fy;
+    }
+    g[y * W + x] = s / (ns * ns);
+  }
+  return { w: W, h: H, g, n: st.n };
+}
+/* Samfelldir blekblettir á svæði */
+function gBlobs(T, y0, y1, thr){
+  const { w, g } = T, seen = new Uint8Array(w * T.h), out = [];
+  for (let y = y0; y < y1; y++) for (let x = 0; x < w; x++){
+    if (seen[y * w + x] || g[y * w + x] < thr) continue;
+    const q = [y * w + x]; seen[q[0]] = 1; const b = { x0: x, x1: x, y0: y, y1: y, n: 0 };
+    while (q.length){
+      const p = q.pop(), px = p % w, py = (p / w) | 0; b.n++;
+      if (px < b.x0) b.x0 = px; if (px > b.x1) b.x1 = px; if (py < b.y0) b.y0 = py; if (py > b.y1) b.y1 = py;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++){
+        const nx = px + dx, ny = py + dy;
+        if (nx < 0 || nx >= w || ny < y0 || ny >= y1) continue;
+        const k = ny * w + nx; if (!seen[k] && g[k] >= thr){ seen[k] = 1; q.push(k); }
+      }
+    }
+    b.w = b.x1 - b.x0 + 1; b.h = b.y1 - b.y0 + 1; b.cx = (b.x0 + b.x1) / 2; b.cy = (b.y0 + b.y1) / 2; out.push(b);
+  }
+  return out;
+}
+/* Taktstrik: mjó lóðrétt lína í gegnum öll bilin á milli strengja sem nær hvorki upp né niður fyrir þá */
+function gBars(T){
+  const { w, g, n } = T, bot = G_TOP + (n - 1) * G_SP, v = new Float32Array(w), out = [];
+  for (let x = 0; x < w; x++){
+    let m = 1;
+    for (let s = 0; s < n - 1; s++) for (const d of [5, 8, 11]) m = Math.min(m, g[(G_TOP + s * G_SP + d) * w + x]);
+    v[x] = m;
+  }
+  for (let x = 0; x < w; x++) if (v[x] > 0.03){
+    let e = x; while (e + 1 < w && v[e + 1] > 0.03) e++;
+    let over = 0; for (let k = x; k <= e; k++) over = Math.max(over, Math.min(g[(G_TOP - 6) * w + k], g[(G_TOP - 5) * w + k]), Math.min(g[(bot + 6) * w + k], g[(bot + 5) * w + k]));
+    let top = 0; for (let k = x; k <= e; k++) top = Math.max(top, v[k]);
+    if (e - x < 14 && over < top * 0.5) out.push((x + e) / 2);
+    x = e;
+  }
+  return out;
+}
+/* Staðlar blett í 10 x 14 reiti til samanburðar við tölusniðin */
+function gGlyph(T, b){
+  const W = 10, H = 14, o = new Float32Array(W * H + 1); let s = 0, ss = 0;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){
+    const fx = b.x0 + (x + 0.5) / W * b.w - 0.5, fy = b.y0 + (y + 0.5) / H * b.h - 0.5, ix = Math.floor(fx), iy = Math.floor(fy), ax = fx - ix, ay = fy - iy;
+    const at = (X, Y) => X < 0 || Y < 0 || X >= T.w || Y >= T.h ? 0 : T.g[Y * T.w + X];
+    const v = (at(ix, iy) * (1 - ax) + at(ix + 1, iy) * ax) * (1 - ay) + (at(ix, iy + 1) * (1 - ax) + at(ix + 1, iy + 1) * ax) * ay;
+    o[y * W + x] = v; s += v;
+  }
+  s /= W * H; for (let i = 0; i < W * H; i++){ o[i] -= s; ss += o[i] * o[i]; }
+  ss = Math.sqrt(ss) || 1; for (let i = 0; i < W * H; i++) o[i] /= ss;
+  return o;
+}
+
+const gDot = (a, b) => { let s = 0; for (let i = 0; i < 140; i++) s += a[i] * b[i]; return s; };
+/* Besta talan fyrir blett: { d, q, m }. q = hve vel hún passar, m = munur á henni og næstbestu tölu. tpl = [{ d, r (breidd/hæð), v }] */
+function gOne(T, b, tpl){
+  const v = gGlyph(T, b), r = b.w / b.h, best = new Map();
+  for (const t of tpl){ const s = gDot(v, t.v) - Math.max(0, Math.abs(r - t.r) - 0.08) * 1.5; if (!(best.get(t.d) >= s)) best.set(t.d, s); }
+  const a = [...best].sort((x, y) => y[1] - x[1]);
+  return { d: a[0][0], q: a[0][1], m: a[0][1] - a[1][1] };
+}
+/* Þrengir að bleki innan x0..x1 */
+function gTrim(T, b, x0, x1, thr){
+  let o = null;
+  for (let y = b.y0; y <= b.y1; y++) for (let x = x0; x <= x1; x++) if (T.g[y * T.w + x] >= thr){ if (!o) o = { x0: x, x1: x, y0: y, y1: y }; o.x0 = Math.min(o.x0, x); o.x1 = Math.max(o.x1, x); o.y1 = y; }
+  if (o){ o.w = o.x1 - o.x0 + 1; o.h = o.y1 - o.y0 + 1; } return o;
+}
+/* Ein eða fleiri tölur í sama bletti (tölur sem snertast eru klofnar þar sem blekið er minnst) */
+function gDigit(T, b, tpl, thr = 0.4, deep = 0){
+  const one = gOne(T, b, tpl); if (b.w <= b.h * 0.86 || deep > 2) return one;
+  let cut = null;
+  for (let x = b.x0 + Math.round(b.w * 0.2); x <= b.x1 - Math.round(b.w * 0.2); x++){
+    const l = gTrim(T, b, b.x0, x, thr), r = gTrim(T, b, x + 1, b.x1, thr); if (!l || !r || l.w < 3 || r.w < 3 || l.h < b.h * 0.8 || r.h < b.h * 0.8) continue;
+    const p = gDigit(T, l, tpl, thr, deep + 1), q = gDigit(T, r, tpl, thr, deep + 1), s = Math.min(p.q, q.q); if (!cut || s > cut.q) cut = { d: p.d + q.d, q: s, m: Math.min(p.m, q.m) };
+  }
+  return cut && cut.q > one.q ? cut : one;
+}
+/* Tölur sem standa saman (t.d. 10) á svæði: skilar [{ x, text, q }] */
+function gNumbers(T, blobs, tpl, thr = 0.17){
+  const out = [];
+  for (const b of blobs.slice().sort((a, c) => a.x0 - c.x0)){
+    const k = gDigit(T, b, tpl, thr), l = out[out.length - 1];
+    if (l && b.x0 - l.x1 <= 5){ l.text += k.d; l.q = Math.min(l.q, k.q); l.x1 = b.x1; l.parts.push(b); }
+    else out.push({ x0: b.x0, x1: b.x1, text: k.d, q: k.q, parts: [b] });
+  }
+  return out;
+}
+/* Les eina línu: taktar með nótum, þögnum og lengdum sem sjást */
+function gRow(I, st, tpl){
+  const T = gStrip(I, st), { w, g, n } = T, bot = G_TOP + (n - 1) * G_SP;
+  // nótur og þagnir
+  const ev = [], add = (x, o) => { let e = ev.find(e => Math.abs(e.x - x) < 7); if (!e) ev.push(e = { x, notes: [], rest: false }); o(e); };
+  const all = gBlobs(T, G_TOP - 12, bot + 12, 0.4), dots = all.filter(b => b.w <= 6 && b.h <= 6), thin = gBlobs(T, G_TOP - 16, bot + 22, 0.25);
+  const big = thin.filter(b => b.h > 24 && b.w > 17);       // taktboði (4/4) og bendill síðunnar
+  const str = b => Math.round((b.cy - G_TOP) / G_SP), near = b => Math.abs(b.cy - G_TOP - str(b) * G_SP) < 5 && str(b) >= 0 && str(b) < n;
+  const isNum = b => near(b) && b.h >= 9 && b.h <= 21 && b.w >= 3 && b.w <= 24 && !big.some(k => b.cx > k.x0 - 5 && b.cx < k.x1 + 5);
+  for (let s = 0; s < n; s++){
+    const row = all.filter(b => isNum(b) && str(b) === s).sort((a, b) => a.x0 - b.x0);
+    while (row.length){
+      const grp = [row.shift()]; while (row.length && row[0].x0 - grp[grp.length - 1].x1 <= 8 && grp.length < 4) grp.push(row.shift());
+      // „(6)“: svigar eru daufari og hærri en talan. Með boga að sviganum er nótan bundin (ekki slegin aftur), annars draugnóta.
+      for (const end of [0, 1]) while (grp.length > 1){ const b = grp[end ? grp.length - 1 : 0]; if (b.w > 5 || gOne(T, b, tpl).q >= 0.5) break; if (end) grp.pop(); else grp.shift(); }
+      const mid = grp.length > 2 && grp[0].h > grp[1].h * 1.12 && grp[grp.length - 1].h > grp[1].h * 1.12 ? grp.slice(1, -1) : grp;
+      const par = side => thin.concat(all).find(p => p.h > mid[0].h * 1.12 && p.w <= 8 && Math.abs(p.cy - mid[0].cy) < 5 && (side < 0 ? mid[0].x0 - p.x1 > -2 && mid[0].x0 - p.x1 <= 7 : p.x0 - mid[mid.length - 1].x1 > -2 && p.x0 - mid[mid.length - 1].x1 <= 7));
+      const pl = par(-1), paren = !!(pl && par(1)), tie = paren && [1, -1].some(d => { let c = 0; for (let x = pl.x0 - 18; x < pl.x0 - 4; x++){ let v = 0; for (let y = 5; y <= 15; y++) v = Math.max(v, x < 0 ? 0 : g[Math.round(G_TOP + s * G_SP + d * y) * w + x]); if (v > 0.12) c++; } return c >= 10; });
+      const num = mid.map(b => gDigit(T, b, tpl)), x = (mid[0].x0 + mid[mid.length - 1].x1) / 2;
+      let q = Math.min(...num.map(k => k.q)), m = Math.min(...num.map(k => k.m)), fret = num.map(k => k.d).join('');
+      // Óskýr tala: reyna fleiri þröskulda. Svigar og línur sem snerta töluna hverfa við hærri, daufir jaðrar koma með við lægri.
+      if (q < 0.88) for (const thr of [0.3, 0.5, 0.6, 0.7]){
+        const y0 = G_TOP + s * G_SP - 11, nb = gBlobs(T, y0, y0 + 22, thr).filter(b => b.x0 >= mid[0].x0 - 3 && b.x1 <= mid[mid.length - 1].x1 + 3 && b.h >= 9 && b.w >= 3 && b.w <= 24).sort((a, b) => a.x0 - b.x0).map(b => gDigit(T, b, tpl, thr));
+        const c = nb.filter(k => k.q > 0.7), cq = Math.min(...c.map(k => k.q));
+        if (c.length && (c.length === nb.length || pl || par(1)) && cq > q + 0.02){ q = cq; m = Math.min(...c.map(k => k.m)); fret = c.map(k => k.d).join(''); }
+      }
+      if (m < 0.05) q = Math.min(q, 0.6);                   // tvær tölur koma jafnt til greina: merkja taktinn
+      if (q < 0.55) add(x, e => { e.rest = true; e.odd = true; });
+      else add(x, e => e.notes.push({ s, fret, q, tie, ghost: paren && !tie }));
+    }
+  }
+  for (const b of all) if (!isNum(b) && b.w >= 6 && b.w <= 16 && b.h >= 22 && b.h <= 42 && b.y0 > G_TOP - 6 && b.y1 < bot + 6 && !big.some(k => k !== b && b.cx > k.x0 - 5 && b.cx < k.x1 + 5)) add(b.cx, e => { e.rest = true; e.dur = 1; });
+  for (const b of all) if (b.w >= 9 && b.w <= 20 && b.h >= 4 && b.h <= 8 && b.n > b.w * b.h * 0.8 && b.y0 > G_TOP - 2 && b.y1 < bot + 2)     // heil- og hálfþögn: kubbur undir eða ofan á línu
+    add(b.cx, e => { e.rest = true; e.dur = Math.abs(((b.y0 - G_TOP) % G_SP + G_SP) % G_SP) < 5 ? 4 : 2; });
+  ev.sort((a, b) => a.x - b.x);
+  // leggir fyrir neðan
+  const S = gBlobs(T, bot + 11, Math.min(T.h, bot + 72), 0.05).filter(b => b.n > 5);
+  // allir leggir enda í sömu hæð; það sem endar annars staðar er hulið af öðru á skjánum eða er ekki leggur
+  const ends = S.filter(b => b.w <= 5 && b.h >= 10 && b.h <= 40).map(b => b.y1).sort((a, b) => a - b), end = ends[ends.length >> 1];
+  for (const e of ev){
+    if (e.rest && !e.notes.length){ if (e.dur && dots.some(d => d.x0 > e.x + 3 && d.x0 < e.x + 18)) e.dur *= 1.5; continue; }
+    const b = S.filter(b => b.h >= 10 && b.x0 - 5 <= e.x && b.x1 + 5 >= e.x && b.h <= 45).sort((a, c) => Math.abs(a.x0 + 1.5 - e.x) - Math.abs(c.x0 + 1.5 - e.x))[0];
+    if (!b) continue;
+    let dur = null;
+    if (Math.abs(b.y1 - end) > 4){ if (b.w <= 8 && b.y1 < end){ e.dur = end - b.y0 >= 20 ? 1 : 2; e.soft = true; } continue; }
+    if (b.w <= 5) dur = b.h >= 20 ? 1 : 2;
+    else {
+      // flagg eða bjálki: telja strikin rétt hjá leggnum
+      const cnt = x => { let c = 0, on = false; for (let y = b.y0; y <= b.y1; y++){ const v = x >= 0 && x < w && g[y * w + x] > 0.06; if (v && !on) c++; on = v; } return c; };
+      let sx = Math.round(e.x), best = -1; for (let x = sx - 6; x <= sx + 6; x++){ let c = 0; for (let y = b.y0; y <= b.y1; y++) c += g[y * w + x] > 0.05 ? 1 : 0; if (c > best){ best = c; sx = x; } }
+      const k = b.w <= 14 ? 1 : Math.max(cnt(sx - 6), cnt(sx + 6));
+      if (b.h >= 18 && k >= 1 && k <= 3) dur = [0, 0.5, 0.25, 0.125][k];
+    }
+    if (dur && S.some(d => d.w <= 9 && d.h <= 9 && d.x0 > e.x + 1 && d.x0 < e.x + 13 && d.y0 > b.y0 + b.h * 0.3)) dur *= 1.5;
+    if (dur) e.dur = dur;
+  }
+  // taktar
+  let B = gBars(T); if (!B.length || B[0] > 45) B.unshift(8); if (w - 8 - B[B.length - 1] > 30) B.push(w - 8);
+  const bars = [], ng = gBlobs(T, G_TOP - 32, G_TOP - 8, 0.17).filter(b => b.h >= 8 && b.h <= 17 && b.w >= 3 && b.w <= 40);
+  for (let i = 0; i + 1 < B.length; i++){
+    const e = ev.filter(e => e.x > B[i] && e.x < B[i + 1]);
+    if (B[i + 1] - B[i] < 30 && !e.length) continue;
+    const nb = gNumbers(T, ng.filter(b => b.x0 > B[i] - 8 && b.x0 < B[i] + 34), tpl)[0];
+    bars.push({ x0: B[i], x1: B[i + 1], ev: e, num: nb && nb.q > 0.5 && /^\d{1,3}$/.test(nb.text) ? +nb.text : null });
+  }
+  // taktnúmer línunnar: það sem flest númerin eru sammála um
+  const vote = new Map(); bars.forEach((b, i) => { if (b.num != null && b.num - i > 0) vote.set(b.num - i, (vote.get(b.num - i) || 0) + 1); });
+  const top = [...vote].sort((a, b) => b[1] - a[1])[0];
+  return { bars, vote, tempo: gTempo(T, tpl) };
+}
+/* „♩ = 164“ fyrir ofan línuna */
+function gTempo(T, tpl){
+  let best = null;
+  for (const thr of [0.1, 0.14, 0.17, 0.22, 0.28]){
+    const bl = gBlobs(T, 2, G_TOP - 24, thr), eq = bl.filter(b => b.h <= 5 && b.w >= 5 && b.w <= 16);
+    for (const a of eq){
+      if (!eq.some(b => b !== a && Math.abs(b.x0 - a.x0) <= 3 && b.y0 > a.y1 && b.y0 - a.y1 <= 7)) continue;
+      const d = gNumbers(T, bl.filter(b => b.x0 > a.x1 && b.x0 < a.x1 + 60 && b.h >= 9 && b.h <= 24 && b.w <= 45), tpl, thr)[0];
+      if (d && d.q > 0.6 && +d.text >= 30 && +d.text <= 320 && (!best || d.q > best.q)) best = { v: +d.text, q: d.q };
+    }
+  }
+  return best && best.v;
+}
+/* Lengdir í takti verða að ganga nákvæmlega upp. Það sem sést ræður; það sem vantar er reiknað út frá bilum. */
+const G_DUR = [32, 24, 16, 12, 8, 6, 4, 3, 2, 1];      // í 1/8 úr slagi
+function gSolve(bar, beats, unit){
+  const E = bar.ev, total = beats * 8; if (!E.length) return { ok: true, d: [] };
+  let dp = new Map([[0, { c: 0, d: [], ch: 0 }]]);
+  E.forEach((e, i) => {
+    const gap = i + 1 < E.length ? E[i + 1].x - e.x : (bar.x1 - e.x) / 0.85, nx = new Map(), seen = e.dur ? Math.round(e.dur * 8) : 0;
+    for (const [t, a] of dp) for (const d of G_DUR){
+      if (t + d > total) continue;
+      const err = Math.abs(Math.log(gap / (unit * Math.pow(d / 8, 0.55)))), bad = seen && seen !== d ? (e.soft ? 0.2 : 1) : 0;
+      const c = a.c + err * (seen ? 0.2 : 1) + bad * 3, o = nx.get(t + d);
+      if (!o || c < o.c) nx.set(t + d, { c, d: a.d.concat(d), ch: a.ch + (bad === 1 ? 1 : 0) });
+    }
+    dp = nx;
+  });
+  const r = dp.get(total); return r ? { ok: !r.ch, d: r.d, guess: E.length > 1 && E.some(e => !e.dur || e.soft) } : { ok: false, d: null };
+}
+/* Ein mynd -> raðir */
+function gRows(im, tpl){
+  const I = gGray(im);
+  const rows = gStaves(I).map(st => ({ n: st.n, ...gRow(I, st, tpl) })).filter(r => r.bars.length);
+  // Taktnúmerin: raðir á sömu mynd eru í beinu framhaldi, svo öll númer myndarinnar greiða atkvæði saman.
+  // Röð sem er greinilega á öðrum stað (lína vantar á milli) fær að ráða sér sjálf.
+  for (const n of new Set(rows.map(r => r.n))){
+    const g = rows.filter(r => r.n === n), all = new Map(); let c = 0;
+    for (const r of g){ r.c = c; for (const [f, k] of r.vote) all.set(f - c, (all.get(f - c) || 0) + k); c += r.bars.length; }
+    const top = [...all].sort((a, b) => b[1] - a[1])[0]; let off = top && top[1] >= 2 ? top[0] : null;
+    for (const r of g){
+      const own = [...r.vote].sort((a, b) => b[1] - a[1])[0], here = off == null ? 0 : r.vote.get(off + r.c) || 0;
+      if (own && ((own[1] >= 4 && own[1] > here * 2 && own[1] > r.bars.length * 0.4) || (!here && own[1] >= 2 && own[1] >= r.bars.length * 0.8))) off = own[0] - r.c;
+      r.first = off == null ? null : off + r.c;
+    }
+  }
+  return rows.map(r => ({ n: r.n, bars: r.bars, first: r.first, tempo: r.tempo }));
+}
+/* Raðir úr einni eða fleiri myndum -> taktar í réttri röð, hver taktur einu sinni */
+function gTab(all){
+  const rows = all.filter(r => r.n === 4), strings = Math.max(0, ...all.filter(r => r.n > 4 && r.bars.some(b => b.ev.some(e => e.notes.length && e.dur))).map(r => r.n));
+  const tempo = (rows.find(r => r.tempo) || {}).tempo || null;
+  if (!rows.some(r => r.bars.some(b => b.ev.some(e => e.notes.length)))) return { bars: [], strings, seen: 0 };
+  const ns = rows.flatMap(r => r.bars.flatMap(b => b.ev.filter(e => e.notes.length))), seen = ns.filter(e => e.dur).length / ns.length;
+  const w = []; rows.forEach(r => r.bars.forEach(b => b.ev.forEach((e, i) => { if (e.dur && e.notes.length && i + 1 < b.ev.length) w.push((b.ev[i + 1].x - e.x) / Math.pow(e.dur, 0.55)); })));
+  w.sort((a, b) => a - b); const unit = w.length ? w[w.length >> 1] : 68;
+  const sums = new Map(); rows.forEach(r => r.bars.forEach(b => { if (b.ev.length && b.ev.every(e => e.dur)){ const s = b.ev.reduce((a, e) => a + e.dur, 0); sums.set(s, (sums.get(s) || 0) + 1); } }));
+  const bs = [...sums].filter(s => Number.isInteger(s[0]) && s[0] >= 2 && s[0] <= 7).sort((a, b) => b[1] - a[1])[0], beats = bs ? bs[0] : 4;
+  const map = new Map(); let next = 1;
+  for (const r of rows){
+    const first = r.first != null ? r.first : next;
+    r.bars.forEach((b, i) => { const s = gSolve(b, beats, unit), o = { n: first + i, ev: b.ev, d: s.d, ok: s.ok, guess: s.guess, q: Math.min(1, ...b.ev.flatMap(e => e.notes.map(x => x.q))) }, p = map.get(o.n); if (!p || (!p.ok && o.ok) || (p.ok === o.ok && o.q > p.q + 0.02)) map.set(o.n, o); });
+    next = first + r.bars.length;
+  }
+  return { bars: [...map.values()].sort((a, b) => a.n - b.n), tempo, beats, strings, seen };
+}
+/* Taktarnir sem venjulegt texta-tab, 4 taktar í línu */
+function gText(R){
+  const beats = R.beats, at = b => { let t = 0; return b.ev.map((e, i) => { const p = t; t += b.d ? b.d[i] : 0; return p; }); };
+  const good = R.bars.filter(b => b.d);
+  const tok = n => n.ghost ? '(' + n.fret + ')' : n.fret;
+  const fits = c => good.every(b => { const p = at(b), last = {}; return b.ev.every((e, i) => e.notes.every(n => { if (n.tie) return true; const col = p[i] * c / 8, ok = Number.isInteger(col) && (last[n.s] == null || col > last[n.s]) && col + tok(n).length <= beats * c; last[n.s] = col + tok(n).length; return ok; })); });
+  const c = [4, 8, 16].find(fits) || 16, W = beats * c, out = [];
+  const lines = R.bars.map(b => {
+    const l = Array.from({ length: 4 }, () => Array(W).fill('-')), p = b.d ? at(b) : b.ev.map(e => 0);
+    if (b.d) b.ev.forEach((e, i) => e.notes.forEach(n => { if (!n.tie) [...tok(n)].forEach((ch, k) => { const x = Math.round(p[i] * c / 8) + k; if (x < W) l[n.s][x] = ch; }); }));
+    return l.map(a => a.join(''));
+  });
+  for (let i = 0; i < lines.length; i += 4) out.push(['G', 'D', 'A', 'E'].map((s, k) => s + '|' + lines.slice(i, i + 4).map(l => l[k]).join('|') + '|').join('\n'));
+  return (R.tempo ? 'Tempo: ' + R.tempo + ' BPM   ' + beats + '/4\n\n' : '') + out.join('\n\n');
+}
+/* Tölusnið: 10 x 14 reitir, meðaltal af raunverulegum tölum. Í vafra bætast við snið úr algengum leturgerðum. */
+const G_TPL = [["0",0.67,"NSZehhfZSNSbjnooojbSXhnnlmoohYcloiddkoldgnmeWWfmngholbTTcloiiokaSSbkojiokaSSbkojholbTTcloignmdWWemnhdmnhbcinmeZiomkknoiZTckopqpkcTNUbgjjgbUN"],["1",0.44,"TVYbehiigdXadhlnoolhcgjmprrqnigjmoqssqnjfhkmopqpniacegjmoomiVWZcgjmoliSUWaeilnliRSVZdilnliQSVZdilnliQSVZdilnliQSUZdilnliQSUYcgklkgQSTWaegige"],["2",0.62,"WbehiiheaWbimnooomibeklkjkmomhcgfbadinokXYXVVagmokSSSSWcjnmhOQSVahmnjcPRWbhmnkdXRWcimnkfXSWcjnolgaURckprpkeZWShottrnjgdZjpstrpoliedikkkjihfb"],["3",0.6,"YcgjkjgcXSeknoopokeXfjkklnpokbbddcekopldUVWZdkookcPRVahoqoiaNQUbioqoiaNPSXdkookeQRSUYekooiVWVVWbiopkdecaZdjopkhkkiiknpnhgloopppnibZehkkkifaV"],["4",0.71,"QQRTXcggbVQRTWdimleWQSVahnqogXSUZekprogYTWdhloqogYWagiklongYZehihimngYdhjiginohahllkklppkdjnnnmorrnggkllmossnhcfghjmqrmgWXYZcgmnibSSSTWbgidX"],["5",0.63,"TZfijjifbVYhorrpnkfYclqrolifbVfnqokgcYUQipsplheZUPjqsronkhbUfkmllmonjbXbbbbfkongSUTRSXfnpkUVTRRWempkZbaWVZgnoidhigfhknkdcjmnnonkeWVbfijigbWQ"],["6",0.68,"MRYdfgebWQQYhmnmljcUWfkljggeaTbknkdZYYWRfnpmhecaVQhqtromkgYRjstromlkdVkstoifikibjqqkcZeklfgooiaWbimhdlojcZdjlgYhnokhjlkcSckoomlkeWNTafhgdZTO"],["7",0.61,"hjklllmljgknopqstspkgjklnqttpkabcehnrqmgWXZcgmpnhbUWZejnnjdXUWbhmnkfZVVYekomhcXUWagnpleZVTXdjopjcXUTZflpohaWUTbgmpngZVTTbhmoleXUTTafijhbWUTT"],["8",0.65,"LTZdefdZSLSdkmnnmkdSXhljhhkliXakkfbbglkbXhljhhkmiXTenrsssofTUfnrtttogUYinnlmoojZclkfbbglmdgnjaTUbkoggnjaUVbkogclmiffjnlcWglnmmnlgWLSZdffdZSL"],["9",0.66,"RWbfgfcYTNXdknoomiZPeijjijmogTknidabktlXlnhcYZjtocknidZaktpffkkjghovqgagklklrwqgSWbcdgnvpeQSWXYbltobXbcccemtlXdijihimqiUXchkkjigZQSWdhihdWSN"]];
+let gTplCache = null;
+function gTpl(){
+  if (gTplCache) return gTplCache;
+  const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+  const out = G_TPL.map(([d, r, s]) => ({ d, r, v: Float32Array.from(s, c => A.indexOf(c) / 63 * 0.7 - 0.35) }));
+  if (typeof document !== 'undefined') for (const f of ['700 48px Helvetica, Arial, sans-serif', '700 48px -apple-system, system-ui, sans-serif', '400 48px Helvetica, Arial, sans-serif', '400 48px -apple-system, system-ui, sans-serif']){
+    const c = document.createElement('canvas'); c.width = c.height = 80; const x = c.getContext('2d', { willReadFrequently: true });
+    for (const d of '0123456789xX'){
+      x.fillStyle = '#fff'; x.fillRect(0, 0, 80, 80); x.fillStyle = '#000'; x.font = f; x.textBaseline = 'alphabetic'; x.fillText(d, 20, 60);
+      const p = x.getImageData(0, 0, 80, 80).data, T = { w: 80, h: 80, g: Float32Array.from({ length: 6400 }, (_, i) => 1 - p[i * 4] / 255) };
+      const b = gBlobs(T, 0, 80, 0.4).sort((a, b) => b.n - a.n)[0]; if (b) out.push({ d: d.toLowerCase(), r: b.w / b.h, v: gGlyph(T, b) });
+    }
+  }
+  return gTplCache = out;
+}
+/* Skjáskot af teiknuðu tabi (t.d. Songsterr) -> tab í reitinn. Skilar false ef þetta er ekki svona mynd. */
+let gPrev = null;                                   // raðirnar úr síðustu myndum, svo hægt sé að bæta fleiri skjáskotum við sama lag
+async function readDrawn(files){
+  const rows = [];
+  setShotBusy(true);
+  try {
+    for (let i = 0; i < files.length; i++){
+      shotMsg('Les tabið af mynd ' + (i + 1) + ' af ' + files.length + '…'); await new Promise(r => setTimeout(r, 20));
+      const bmp = await createImageBitmap(files[i]), k = Math.min(1, Math.sqrt(16e6 / (bmp.width * bmp.height)));
+      const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+      const x = c.getContext('2d', { willReadFrequently: true }); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(bmp, 0, 0, c.width, c.height);
+      rows.push(...gRows(x.getImageData(0, 0, c.width, c.height), gTpl()));
+      c.width = c.height = 0; if (bmp.close) bmp.close();
+    }
+  } catch(e){ return false; } finally { setShotBusy(false); }
+  const cur = clean($('fRaw').value), more = !!(gPrev && cur && cur === gPrev.text), all = more ? gPrev.rows.concat(rows) : rows, R = gTab(all);
+  if (!gTab(rows).bars.length || R.seen < 0.4){
+    const n = gTab(rows).strings; if (!n) return false;
+    shotMsg('Á myndinni eru ' + n + ' strengir. Lesarinn les 4 strengja bassatab: veldu bassann á síðunni og taktu nýtt skjáskot.', 'err'); return true;
+  }
+  const text = gText(R), ns = R.bars.map(b => b.n), gaps = [];
+  for (let i = 1; i < ns.length; i++) if (ns[i] > ns[i - 1] + 1) gaps.push(ns[i] === ns[i - 1] + 2 ? String(ns[i] - 1) : (ns[i - 1] + 1) + '–' + (ns[i] - 1));
+  const bad = R.bars.filter(b => !b.ok || b.guess || b.q < 0.65).map(b => b.n);
+  $('fRaw').value = !cur || more ? text : $('fRaw').value.trim() + '\n\n' + text;
+  $('fBpb').value = R.beats; $('fRaw').dispatchEvent(new Event('input')); updateSum();
+  gPrev = !cur || more ? { rows: all, text: clean(text) } : null;
+  shotMsg('Las takta ' + ns[0] + '–' + ns[ns.length - 1] + (R.tempo ? ', tempó ' + R.tempo + ' BPM' : '. Tempóið sést ekki á myndinni: skrifaðu það í reitinn') + '.'
+    + (gaps.length ? ' Það vantar takta ' + gaps.join(', ') + ': bættu við skjáskoti af þeim.' : '')
+    + (bad.length > R.bars.length * 0.15 ? ' Myndin er óskýr og ' + bad.length + ' taktar eru óvissir. Taktu skjáskot í fullri stærð (ekki minnkað eða sent í gegnum spjall).' : bad.length ? ' Berðu þessa takta saman við myndina: ' + bad.join(', ') + '.' : ' Lengdirnar ganga upp í öllum töktum.') + ' Skrifaðu heiti lagsins og ýttu á „Vista og spila“.', gaps.length || bad.length ? 'err' : 'ok');
+  return true;
+}
 async function importFiles(list){
   const files = [...(list || [])]; if (!files.length) return;
   const imgs = files.filter(isImg), docs = files.filter(f => !isImg(f));
@@ -2341,7 +2703,7 @@ async function importFiles(list){
     } catch(e){ bad.push(f.name); }
   }
   if (docs.length) shotMsg(got ? 'Tabið úr ' + (got === 1 ? 'skránni' : got + ' skrám') + ' er komið inn. Skoðaðu það og ýttu á „Vista og spila“.' + (bad.length ? ' Engin tab-lína fannst í: ' + bad.join(', ') : '') : 'Engin tab-lína fannst í skránni. Er þetta textaskrá eða PDF með texta (ekki mynd)?', got ? 'ok' : 'err');
-  if (imgs.length){
+  if (imgs.length && !(await readDrawn(imgs))){
     let sample = null;
     try { sample = window.claude && window.claude.use ? await window.claude.use('sample') : null; } catch(e){}
     if (sample) await readShots(imgs); else await ocrImages(imgs);
