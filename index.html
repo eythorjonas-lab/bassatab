@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-thYP+jWNV4p4xQGf/crslefHXnfIeZSBsJr+DMR2ZqY=' 'sha256-bW3gDrhyAdJ9h1IpXAaCIEaXemdYBLvBmeyFwMssZ2Q=' 'sha256-WJjFmWd70QOuzEkGWglnIhVx0azWNsXDFgwkyJcCUZA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-h16y18YQQ37+DL9dBlJ+YzWqLzxhzidpVDMLGtMM3nk=' 'sha256-JGJbDeQwnanW+LM2W1cFLWijqUj2AJvA7V+8QeTIwDs=' 'sha256-WJjFmWd70QOuzEkGWglnIhVx0azWNsXDFgwkyJcCUZA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -135,6 +135,12 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .sres .st b{font-size:15px;font-weight:600;color:var(--fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sres .st small{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sres .sr{flex:none;font-size:12px;color:var(--muted);text-align:right;white-space:nowrap}
+.smore{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.smore p{margin:0 0 8px;font-size:13px;line-height:1.4;color:var(--muted)}
+.smore p b{color:var(--fg)}
+.smore p + div{margin-bottom:10px}
+.smore div{display:flex;flex-wrap:wrap;gap:6px}
+.smore a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;background:var(--raise);color:var(--fg);font-weight:600;font-size:14px;text-decoration:none}
 .ways{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .way{display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);cursor:pointer;font-weight:600;text-align:left;line-height:1.2}
 .way:hover{border-color:var(--accent)}
@@ -298,7 +304,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "e49bd73";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "57d1ba5";</script>
 </head>
 <body>
 <div id="app">
@@ -335,6 +341,7 @@ html.vv{height:var(--vvh)}
           <div class="skinds" id="sKinds" role="group" aria-label="Tegund"><button type="button" data-kind="bass" aria-pressed="true">Bassi</button><button type="button" data-kind="guitar" aria-pressed="false">Gítar</button><button type="button" data-kind="chords" aria-pressed="false">Hljómar</button></div>
           <div class="fetchmsg" id="searchMsg" role="status"></div>
           <div class="sres" id="sRes"></div>
+          <div class="smore" id="sMore" hidden></div>
         </div>
         <div class="field full">
           <label>Eða settu það inn sjálfur</label>
@@ -1783,7 +1790,7 @@ function openEditor(song){
   $('fFolder').innerHTML = '<option value="">Engin mappa</option>' + allFolders().map(f => '<option value="' + esc(f) + '"' + (f === cur ? ' selected' : '') + '>' + esc(f) + '</option>').join('') + '<option value="__new">+ Ný mappa…</option>';
   $('fFolderNew').hidden = true; $('fFolderNew').value = '';
   updateUrlNote(); updateSum(); fetchMsg(''); shotMsg(''); $('urlNote').hidden = true;
-  searchSeq++; $('fSearch').value = ''; $('sRes').textContent = ''; searchMsg(''); $('searchBtn').disabled = false; $('sFind').hidden = !!song || !STANDALONE;
+  searchSeq++; $('fSearch').value = ''; $('sRes').textContent = ''; $('sMore').hidden = true; searchMsg(''); $('searchBtn').disabled = false; $('sFind').hidden = !!song || !STANDALONE;
   show('vEdit');
   if (!song) setTimeout(() => (STANDALONE ? $('fSearch') : $('fUrl')).focus(), 50);
 }
@@ -1864,12 +1871,26 @@ const SEARCH_API = TAB_API.replace(/\/tab$/, '/search');
 let searchKind = 'bass', searchSeq = 0;
 function searchMsg(t, cls){ const el = $('searchMsg'); el.textContent = t; el.className = 'fetchmsg' + (cls ? ' ' + cls : ''); }
 const KIND_IS = { 'Bass Tabs': 'Bassatab', 'Tabs': 'Gítartab', 'Chords': 'Hljómar', 'Ukulele Chords': 'Úkúlele' };
+/* Síður sem leyfa ekki sjálfvirka leit (t.d. Songsterr): appið opnar leitina að laginu þar og notandinn velur sjálfur */
+const KIND_Q = { bass: ' bass tab', guitar: ' guitar tab', chords: ' chords' };
+function showMore(q){
+  const e = encodeURIComponent, a = (name, url) => '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(name) + ' ↗</a>';
+  $('sMore').innerHTML = '<p><b>Leita á fleiri síðum.</b> Afritaðu tabið þar og ýttu á „Líma texta“ hér fyrir neðan.</p><div>'
+    + a('Songsterr', 'https://www.songsterr.com/?pattern=' + e(q))
+    + a('GuitareTab', 'https://www.guitaretab.com/fetch/?type=tab&query=' + e(q))
+    + a('LaCuerda', 'https://acordes.lacuerda.net/busca.php?exp=' + e(q))
+    + a('Cifra Club', 'https://www.cifraclub.com/?q=' + e(q))
+    + a('Google', 'https://www.google.com/search?q=' + e(q + (KIND_Q[searchKind] || ''))) + '</div>'
+    + (searchKind === 'bass' ? '<p><b>Er tabið hvergi til?</b> Finndu lagið á YouTube, afritaðu hlekkinn og límdu hann í leitina. Bassaeyrað skrifar þá bassatabið (2–5 mín).</p><div>'
+    + a('Finna á YouTube', 'https://www.youtube.com/results?search_query=' + e(q)) + '</div>' : '');
+  $('sMore').hidden = false;
+}
 async function searchTabs(){
   const q = $('fSearch').value.trim();
-  if (isYouTube(q)){ $('fUrl').value = q; $('fSearch').value = ''; searchMsg(''); updateUrlNote(); fetchFromUrl(); $('fetchMsg').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  if (isYouTube(q)){ $('sMore').hidden = true; $('fUrl').value = q; $('fSearch').value = ''; searchMsg(''); updateUrlNote(); fetchFromUrl(); $('fetchMsg').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
   if (q.length < 2){ searchMsg('Skrifaðu nafn lags eða flytjanda.', 'err'); $('fSearch').focus(); return; }
   const my = ++searchSeq; $('fSearch').blur();
-  $('searchBtn').disabled = true; $('sRes').textContent = ''; searchMsg('Leita…');
+  $('searchBtn').disabled = true; $('sRes').textContent = ''; searchMsg('Leita…'); showMore(q);
   try {
     const r = await fetch(SEARCH_API + '?kind=' + encodeURIComponent(searchKind) + '&q=' + encodeURIComponent(q), { credentials: 'omit', referrerPolicy: 'no-referrer' });
     const j = await r.json().catch(() => ({ ok: false, error: 'Leitin svaraði ekki rétt.' }));
@@ -1877,7 +1898,7 @@ async function searchTabs(){
     if (!j || !j.ok){ searchMsg((j && j.error) || 'Leitin tókst ekki.', 'err'); return; }
     const list = Array.isArray(j.results) ? j.results.filter(x => x && /^https:\/\/(tabs\.ultimate-guitar\.com\/tab\/|www\.bigbasstabs\.com\/)/.test(String(x.url))) : [];
     if (!list.length){ searchMsg('Ekkert fannst. Prófaðu annað orðalag eða aðra tegund.', 'err'); return; }
-    if (j.fallback === 'chords') searchMsg('Ekkert bassatab fannst af þessu lagi á tab-síðunum. Hér eru hljómar og gítartab lagsins í staðinn.', 'err');
+    if (j.fallback === 'chords') searchMsg('Ekkert bassatab fannst á Ultimate Guitar og BigBassTabs. Hér eru hljómar og gítartab, og neðar geturðu leitað á fleiri síðum.', 'err');
     else searchMsg(list.length + (list.length === 1 ? ' útgáfa fannst' : ' útgáfur fundust') + '. Ýttu á þá sem þú vilt.', 'ok');
     $('sRes').innerHTML = list.map((x, i) => '<button type="button" data-i="' + i + '"><span class="st"><b>' + esc(x.title || 'Án titils') + '</b><small>' + esc(x.artist || '') + ' · ' + esc(KIND_IS[x.type] || x.type || '') + (x.version ? ' · útg. ' + esc(+x.version || 0) : '') + (x.source ? ' · ' + esc(String(x.source)) : '') + '</small></span><span class="sr">' + (x.votes ? '★ ' + esc((+x.rating || 0).toFixed(1)) + '<br>' + esc(+x.votes || 0) : '') + '</span></button>').join('');
     $('sRes').querySelectorAll('button').forEach(b => b.onclick = () => {
@@ -1888,7 +1909,7 @@ async function searchTabs(){
       searchMsg('Sæki „' + (x.title || '') + '“…');
       fetchFromUrl().then(() => {
         $('sRes').querySelectorAll('button').forEach(o => { o.disabled = false; });
-        if ($('fetchMsg').classList.contains('ok')){ searchMsg('Komið inn: ' + (x.title || '') + '. Ýttu á „Vista og spila“.', 'ok'); $('sRes').textContent = ''; }
+        if ($('fetchMsg').classList.contains('ok')){ searchMsg('Komið inn: ' + (x.title || '') + '. Ýttu á „Vista og spila“.', 'ok'); $('sRes').textContent = ''; $('sMore').hidden = true; }
         else searchMsg($('fetchMsg').textContent || 'Ekki tókst að sækja þessa útgáfu. Prófaðu aðra.', 'err');
       });
     });
