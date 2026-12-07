@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Opf+kt4Lsi2VnS5S2hFPtK3A3mMCqGSOHt0rYanL/Pc=' 'sha256-cWb31NrdzKFp2x86CK6Amz0gnx6Ve9tDaF36P0R4EIk=' 'sha256-WJjFmWd70QOuzEkGWglnIhVx0azWNsXDFgwkyJcCUZA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-FSTVXqpO3vz2xjZEZcrGwxm8v+pBj0nDXKbIO0xd/Y8=' 'sha256-TNWzn02NxfcO7b9w/3wZ4YjobuIdUScSJrjCyEE8y2I=' 'sha256-WJjFmWd70QOuzEkGWglnIhVx0azWNsXDFgwkyJcCUZA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -131,6 +131,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .sres{display:flex;flex-direction:column;gap:6px;margin-top:6px;max-height:min(52vh,420px);overflow-y:auto;-webkit-overflow-scrolling:touch}
 .sres button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:10px;background:var(--raise);min-height:52px}
 .sres button:disabled{opacity:.55}
+.sres button[aria-current="true"]{box-shadow:inset 0 0 0 2px var(--accent)}
 .sres .st{min-width:0;display:flex;flex-direction:column;gap:2px}
 .sres .st b{font-size:15px;font-weight:600;color:var(--fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sres .st small{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -168,11 +169,12 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .seg{display:flex;background:var(--raise);border-radius:10px;padding:3px;flex:none}
 .seg button{height:34px;padding:0 11px;border-radius:8px;font-size:13px;font-weight:600;color:var(--muted)}
 .seg button[aria-pressed="true"]{background:var(--panel);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.25)}
-#stage{flex:1;min-height:0;overflow:auto;position:relative;-webkit-overflow-scrolling:touch}
+#pmid{flex:1;min-height:0;display:flex;flex-direction:column}
+#stage{flex:1;min-width:0;min-height:0;overflow:auto;position:relative;-webkit-overflow-scrolling:touch}
 #stage.follow{padding-block:18px;padding-left:var(--gx);padding-right:var(--gy)}
 #stage.fit{padding:12px max(12px, env(safe-area-inset-left, 0px)) 12px max(12px, env(safe-area-inset-right, 0px))}
-#stage{--s-bg:var(--bg);--s-fg:var(--fg);--s-dim:var(--dim);--s-muted:var(--muted);--s-chord:var(--chord);--s-hdr:var(--accent);--s-hl:var(--hl);--s-cur:var(--accent);background:var(--s-bg);color:var(--s-fg);touch-action:pan-x pan-y}
-#stage.paper{--s-bg:#ffffff;--s-fg:#101317;--s-dim:#3d434b;--s-muted:#4b535d;--s-chord:#1554a0;--s-hdr:#101317;--s-hl:rgba(240,165,30,.24);--s-cur:#e08600;color-scheme:light}
+#stage,.prevbox{--s-str:var(--dim);--s-bg:var(--bg);--s-fg:var(--fg);--s-dim:var(--dim);--s-muted:var(--muted);--s-chord:var(--chord);--s-hdr:var(--accent);--s-hl:var(--hl);--s-cur:var(--accent);background:var(--s-bg);color:var(--s-fg);touch-action:pan-x pan-y}
+#stage.paper,.prevbox.paper{--s-str:#a3abb4;--s-bg:#ffffff;--s-fg:#101317;--s-dim:#3d434b;--s-muted:#4b535d;--s-chord:#1554a0;--s-hdr:#101317;--s-hl:rgba(240,165,30,.24);--s-cur:#e08600;color-scheme:light}
 .dochead{font-family:var(--ui);margin:0 0 1.4em;padding-bottom:.9em;border-bottom:1px solid var(--s-dim);max-width:46rem}
 .dochead h2{font-size:1.7em;font-weight:500;margin:0;line-height:1.15;text-wrap:balance;color:var(--s-fg)}
 .dochead h2 b{font-weight:800}
@@ -183,7 +185,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .sheet.wide .dochead{font-size:18px;max-width:none}
 .sheet.wide .unit.g-small{margin-top:.9em}
 .sheet.follow::after{content:"";display:block;height:55vh}
-.sheet.fit{display:flex;gap:2.2em;justify-content:center;align-items:flex-start}
+.sheet.fit{display:flex;gap:2.2em;justify-content:safe center;align-items:flex-start}
 .col{flex:none;min-width:0}
 .sheet.follow .col{max-width:100%}
 .unit{max-width:100%}
@@ -202,6 +204,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .k-chord{color:var(--s-chord);font-weight:700}
 .k-chord .c{color:var(--s-chord)}
 .k-tab{color:var(--s-dim)}
+.k-tab .b{font-style:normal}
 .k-tab .n{color:var(--s-fg);font-weight:700}
 .k-tab .t{color:var(--s-muted)}
 .k-tab .lbl{color:var(--s-muted);font-weight:700}
@@ -217,7 +220,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .prog{position:absolute;left:0;top:-1px;height:2px;background:var(--accent);width:0}
 .bpm{display:flex;align-items:center;background:var(--raise);border-radius:12px;height:46px}
 .bpm button{width:40px;height:46px;font-size:22px;font-weight:500;color:var(--fg);touch-action:manipulation;user-select:none;-webkit-user-select:none}
-.bpm .v{min-width:56px;text-align:center;display:flex;flex-direction:column;line-height:1.05}
+.bpm .v{min-width:56px;text-align:center;display:flex;flex-direction:column;justify-content:center;line-height:1.05}
 .bpm .v b{font-family:var(--mono);font-size:19px;font-variant-numeric:tabular-nums}
 .bpm .v small{font-size:10px;letter-spacing:.08em;color:var(--muted);font-weight:600;white-space:nowrap}
 .bpm .v{min-width:66px!important;padding:0 2px}
@@ -235,6 +238,67 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .octbar .btn.sm{flex:0 0 40px;padding:0}
 .hint.note{white-space:normal;text-align:center;width:max-content;max-width:calc(100% - 32px);border-radius:12px;color:var(--fg)}
 .hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font-size:12px;color:var(--muted);background:var(--panel);border:1px solid var(--line);padding:6px 12px;border-radius:999px;white-space:nowrap;pointer-events:none;transition:opacity .4s}
+
+/* Teiknað tab: strengir sem línur, taktstrik þvert yfir, tölur á strengnum. Sömu dálkar og í textanum. */
+.drawn .k-tab .d{display:inline-block;vertical-align:top;height:1.32em;color:transparent;background:linear-gradient(var(--s-str),var(--s-str)) 0 50%/100% 1px no-repeat}
+.drawn .k-tab .b{font-style:normal;background:linear-gradient(var(--s-muted),var(--s-muted)) 50% 0/1.5px 100% no-repeat;display:inline-block;height:1.32em;vertical-align:top}
+.drawn .k-tab.t0 .b{background-size:1.5px 50%;background-position:50% 100%}
+.drawn .k-tab.t1 .b{background-size:1.5px 50%}
+.drawn .k-tab .b.r{color:var(--s-fg);font-weight:700;background:none}
+.drawn .k-tab .d .n,.drawn .k-tab .d .t{background:var(--s-bg);border-radius:.25em}
+.drawn .bno{position:absolute;pointer-events:none}
+.drawn .bno i{position:absolute;left:0;bottom:0;font:600 .62em/1 var(--ui);color:var(--s-muted)}
+.sheet.follow.drawn .unit{padding-top:.8em}
+.sheet.follow.drawn .ln + .stave{margin-top:.75em}
+.sheet.fit.drawn .bno{display:none}
+#prevV::after{display:none}
+
+/* Bassaeyrað: verk í vinnslu og í röð */
+.jobs{display:flex;flex-direction:column;gap:8px}
+#jobs:not(:empty){margin:0 0 14px}
+.job{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:10px 12px;display:flex;flex-direction:column;gap:7px}
+.job .jt{display:flex;align-items:baseline;gap:10px}
+.job .jt b{flex:1;min-width:0;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.job .jp{font:700 17px/1 var(--mono);font-variant-numeric:tabular-nums;color:var(--accent);flex:none}
+.job .jb{height:6px;border-radius:3px;background:var(--raise);overflow:hidden}
+.job .jb i{display:block;height:100%;width:0;background:var(--accent);border-radius:3px;transition:width .8s linear}
+.job .jm{font-size:13px;color:var(--muted);line-height:1.35;flex:1;min-width:0}
+.job.err .jm{color:var(--danger)}
+.job .jf{display:flex;align-items:center;gap:8px}
+.job .jf .btn{height:36px;padding:0 12px;font-size:13px;flex:none}
+#jobP{flex:none;background:var(--panel);border-bottom:1px solid var(--line)}
+#jobP .job{border:0;border-radius:0;padding:7px var(--gy) 8px var(--gx);gap:5px}
+#jobP .jt b{font-size:13px;font-weight:600}
+#jobP .jp{font-size:14px}
+
+/* Forskoðun á nýju tabi */
+.prevbox{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--s-bg);color:var(--s-fg)}
+.prevbox .ph{padding:12px 14px;border-bottom:1px solid var(--line);font-family:var(--ui)}
+.prevbox .ph b{display:block;font-size:17px;line-height:1.25;overflow-wrap:anywhere}
+.prevbox .ph small{color:var(--s-muted);font-size:13px}
+.prevbox .pv{padding:8px 14px 14px;overflow:hidden}
+.prevbox .pv .stave{cursor:default}
+.prevbox .pf{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line);flex-wrap:wrap}
+.prevbox .pf .btn{flex:1 1 auto;justify-content:center;background:var(--raise);color:var(--fg)}
+.prevbox .pf .btn.primary{background:var(--accent);color:var(--accent-ink)}
+
+/* Hljóðgjafi og myndband í spilaranum */
+.srcs{flex:none;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;background:var(--panel);border-bottom:1px solid var(--line);padding:5px var(--gy) 5px var(--gx)}
+.srcs::-webkit-scrollbar{display:none}
+.srcs button{flex:none;height:34px;padding:0 12px;border-radius:9px;font-size:13px;font-weight:600;color:var(--muted);background:var(--raise);white-space:nowrap}
+@media (max-width:420px){.srcs{gap:5px}.srcs button{padding:0 9px}.hasvid .dochead{display:none}}
+@media (max-width:360px){.srcs{gap:4px}.srcs button{padding:0 6px;font-size:12px}}
+.srcs button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+#vid{flex:none;background:#000;color:#fff;display:flex;flex-direction:column}
+#vidF{height:max(200px, min(56.25vw, 32vh))}
+#vidF iframe{display:block;width:100%;height:100%;border:0}
+#vidMsg{margin:0;padding:8px 14px;font-size:13px;line-height:1.4;background:var(--panel);color:var(--fg);border-bottom:1px solid var(--line)}
+#vidMsg button{color:var(--accent);font-weight:700;padding:6px 0;display:block}
+@media (min-width:900px), (orientation:landscape) and (max-height:500px){
+  #pmid{flex-direction:row-reverse}
+  #vid{width:clamp(300px,30vw,480px);background:var(--panel);border-left:1px solid var(--line);overflow:auto}
+  #vidF{flex:none;height:auto;aspect-ratio:16/9;min-height:200px;max-height:100%;background:#000}
+}
 
 /* Sheet dialogs */
 .sheetbg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
@@ -294,10 +358,12 @@ button{cursor:pointer;background:none;border:0;padding:0}
   #vPlay>header{order:0}
   #vPlay>footer{order:1;border-top:0;border-bottom:1px solid var(--line);padding-bottom:10px}
   #vPlay>#octBar{order:2;border-top:0;border-bottom:1px solid var(--line)}
-  #vPlay>#stage{order:3}
+  #vPlay>#srcs,#vPlay>#jobP{order:2}
+  #vPlay>#pmid{order:3}
   .sheetbg{align-items:flex-start;padding-top:max(8px, env(safe-area-inset-top,0px))}
   .sheetp{border-radius:0 0 18px 18px;border-top:0;border-bottom:1px solid var(--line);max-height:80%;padding-top:14px}
-  .hint{bottom:auto;top:150px}
+  .hint{bottom:auto;top:200px}
+  .hasvid .hint{top:auto;bottom:16px}
   .prog{top:auto;bottom:-1px}
 }
 html.vv{height:var(--vvh)}
@@ -308,7 +374,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "2381c6e";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "dd798eb";</script>
 </head>
 <body>
 <div id="app">
@@ -324,6 +390,7 @@ html.vv{height:var(--vvh)}
     </header>
     <div class="scroll"><div class="wrap">
       <input class="search" id="q" type="search" placeholder="Leita að lagi eða flytjanda" aria-label="Leita">
+      <div class="jobs" id="jobs" aria-label="Bassaeyrað"></div>
       <div class="chips" id="chips" role="group" aria-label="Möppur"></div>
       <div class="list" id="list"></div>
       <div class="folderact" id="folderAct" hidden></div>
@@ -361,13 +428,17 @@ html.vv{height:var(--vvh)}
           <p class="fetchmsg">Langt tab á vefsíðu? Taktu upp skjáinn og skrunaðu rólega frá fyrsta takti til þess síðasta, eða vistaðu alla síðuna sem PDF. Ein skrá dugar fyrir allt lagið.</p>
           <div class="fetchmsg" id="shotMsg" role="status"></div>
         </div>
+        <div class="field full jobs" id="jobsE"></div>
+        <div class="field full" id="prevF" hidden><label>Svona kemur tabið inn</label>
+          <div class="prevbox" id="prevBox"><div class="ph"><b id="prevT"></b><small id="prevS"></small></div><div class="pv"><div class="sheet drawn" id="prevV"></div></div>
+          <div class="pf"><button type="button" class="btn" id="prevAll">Sýna allt lagið</button><button type="button" class="btn" id="eyraAlt" hidden>Nota tab Bassaeyrans</button><button type="button" class="btn primary" id="prevSave">Vista og spila</button></div></div>
+        </div>
         <div class="field"><label for="fTitle">Heiti lags</label><input id="fTitle" autocomplete="off"></div>
         <div class="field"><label for="fArtist">Flytjandi</label><input id="fArtist" autocomplete="off"></div>
         <div class="field full"><label for="fUrl">Hlekkur á tabið</label>
           <div class="urlrow"><input id="fUrl" type="url" inputmode="url" placeholder="Hlekkur á tab-síðu eða YouTube" autocomplete="off"><button class="btn primary" id="fetchBtn" type="button">Sækja tab</button></div>
           <div class="fetchmsg" id="fetchMsg" role="status"></div>
           <div class="fetchmsg" id="eyraSt" role="status" hidden style="margin-top:6px"></div>
-          <button type="button" class="btn" id="eyraAlt" hidden style="margin-top:8px">Nota frekar tab Bassaeyrans</button>
         </div>
         <div class="field full" id="urlNote" hidden><a id="urlOpen" href="#" target="_blank" rel="noopener noreferrer">Opna síðuna ↗</a></div>
         <div class="field"><label for="fBpm">Tempó (BPM)</label><input id="fBpm" type="number" inputmode="numeric" min="20" max="320" value="80"></div>
@@ -406,7 +477,10 @@ E|------------|-1--1-1-3---|"></textarea>
       <button class="ib star" id="pFav" aria-pressed="false" aria-label="Uppáhalds"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></button>
       <button class="ib" id="pEdit" aria-label="Breyta tabi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button>
     </header>
-    <main id="stage" class="follow"><div id="sheet" class="sheet follow"></div></main>
+    <div class="srcs" id="srcs" role="group" aria-label="Hvað spilast með tabinu" hidden></div>
+    <div id="jobP" hidden></div>
+    <div id="pmid"><div id="vid" hidden><div id="vidF"></div><p id="vidMsg" role="status" hidden></p></div>
+    <main id="stage" class="follow"><div id="sheet" class="sheet follow"></div></main></div>
     <div class="hint" id="hint">Ýttu á takt til að byrja þar</div>
     <div class="octbar" id="octBar" hidden>
       <p class="msg" id="octMsg" aria-live="polite"></p>
@@ -436,13 +510,14 @@ E|------------|-1--1-1-3---|"></textarea>
   <div class="sheetp" role="dialog" aria-label="Stillingar">
     <h3>Stillingar</h3>
     <label class="row" for="optBass"><span>Bassahljóð<small>Spilar nóturnar í tabinu þegar þú ýtir á play. Í iPhone þarf hljóðrofinn á hliðinni að vera á.</small></span><input type="checkbox" id="optBass" class="sw"></label>
-    <label class="row" for="underSel" id="underRow" hidden><span>Undirspil<small id="underNote">Alvöru hljóð lagsins spilast með tabinu</small></span><select id="underSel" class="vsel"><option value="bass">Bassinn úr laginu</option><option value="mix">Allt lagið</option><option value="nobass">Lagið án bassa</option><option value="none">Ekkert, bara tabið</option></select></label>
+    <div class="row solo-only-row" id="vidRow"><span>Myndband af YouTube<small>Spilast með tabinu. Bassaeyrað hlustar á lagið svo bendillinn fylgi því.</small></span><button class="btn" id="vidPick">Velja</button></div>
     <label class="row" for="voiceSel"><span>Hljóðfæri<small id="voiceNote">Hljóðið sem spilar tabið</small></span><select id="voiceSel" class="vsel"><option value="fingur">Rafbassi, fingur</option><option value="nogl">Rafbassi, nögl</option><option value="kontra">Kontrabassi</option><option value="synth">Hljóðgervill</option></select></label>
     <label class="row" for="chordSel" id="chordRow"><span>Hljómar<small>Ýttu á hljóm í laginu til að heyra hann</small></span><select id="chordSel" class="vsel"><option value="gitar">Gítar</option><option value="piano">Píanó</option></select></label>
     <label class="row" for="bassVol"><span>Styrkur bassans</span><input type="range" id="bassVol" min="0" max="100" step="5" value="80"></label>
     <div class="row"><span>Tab á skjá<small>Fylgja: stórt letur sem fylgir spiluninni. Allt: allt lagið á einum skjá.</small></span><div class="segw" role="group" aria-label="Tab á skjá"><button id="sFollow">Fylgja</button><button id="sFit">Allt</button></div></div>
     <div class="row"><span>Útlit<small id="lookNote">Ljóst eins og pappír, eða dökkt allt appið</small></span><div class="segw" role="group" aria-label="Útlit"><button id="lkPaper">Ljóst</button><button id="lkDark">Dökkt</button></div></div>
     <div class="row"><span>Leturstærð<small id="fsNote">Klíptu með tveimur fingrum á skjánum til að stækka eða minnka</small></span><div class="stepper"><button id="fsDn" aria-label="Minna letur">A−</button><b id="fsVal">16</b><button id="fsUp" aria-label="Stærra letur">A+</button></div></div>
+    <label class="row" for="optDrawn"><span>Teiknað tab<small>Strengir sem línur, taktstrik og taktnúmer. Slökktu til að sjá tabið sem texta.</small></span><input type="checkbox" id="optDrawn" class="sw"></label>
     <label class="row" for="optLabels"><span>Strengjaheiti<small>Setja G D A E fremst á hverja línu</small></span><input type="checkbox" id="optLabels" class="sw"></label>
     <label class="row" for="optCompact"><span>Bara tab og kaflaheiti<small>Felur höfund, netföng og annan aukatexta</small></span><input type="checkbox" id="optCompact" class="sw"></label>
     <label class="row" for="spd"><span>Æfingahraði <small id="spdOut">100% af tempói lagsins</small></span><input type="range" id="spd" min="40" max="150" step="5" value="100"></label>
@@ -452,6 +527,17 @@ E|------------|-1--1-1-3---|"></textarea>
     <label class="row" for="optCount"><span>Talning inn<small>Einn taktur áður en byrjar</small></span><input type="checkbox" id="optCount" class="sw"></label>
     <div class="row"><span>Slá inn tempó<small>Bankaðu í takt, 4 sinnum eða oftar</small></span><button class="btn" id="tapBtn">Banka</button></div>
     <button class="btn primary wide" id="setClose" style="margin-top:10px">Loka</button>
+  </div>
+</div>
+
+<!-- YouTube-myndband fyrir lagið -->
+<div class="sheetbg" id="vidBg" hidden>
+  <div class="sheetp" role="dialog" aria-label="Myndband með laginu">
+    <h3>Myndband með laginu</h3>
+    <div class="urlrow"><input class="search" id="vidQ" type="search" enterkeyhint="search" placeholder="Lag og flytjandi, eða YouTube-hlekkur" autocomplete="off" style="margin:0"><button class="btn primary" id="vidGo" style="height:44px">Leita</button></div>
+    <p class="msg" id="vidSt" role="status" style="margin:8px 0 4px"></p>
+    <div class="sres" id="vidRes"></div>
+    <button class="btn wide" id="vidClose" style="margin-top:10px">Loka</button>
   </div>
 </div>
 
@@ -544,7 +630,7 @@ function cleanSong(o){
     speed: num(o.speed, 0.25, 2, 1), click: !!o.click, countIn: o.countIn !== false, labels: !!o.labels, compact: !!o.compact,
     fav: !!o.fav, bass: o.bass !== false, folder: str(o.folder, 40), pending: !!o.pending, fetchError: str(o.fetchError, 300),
     example: !!o.example, synced: !!o.synced,
-    beats: cleanBeats(o.beats), al: cleanNotes(o.al), alh: typeof o.alh === 'string' && /^[a-z0-9]{1,16}$/.test(o.alh) ? o.alh : '', under:['bass', 'mix', 'nobass', 'none'].includes(o.under) ? o.under : 'bass',
+    beats: cleanBeats(o.beats), al: cleanNotes(o.al), alh: typeof o.alh === 'string' && /^[a-z0-9]{1,16}$/.test(o.alh) ? o.alh : '', yt: typeof o.yt === 'string' && /^[A-Za-z0-9_-]{11}$/.test(o.yt) ? o.yt : '', under:['bass', 'mix', 'nobass', 'none', 'video'].includes(o.under) ? o.under : 'bass',
     created: num(o.created, 0, 9e15, Date.now()), updated: num(o.updated, 0, 9e15, Date.now())
   };
 }
@@ -572,7 +658,7 @@ function textHash(s){ let h = 5381; s = String(s); for (let i = 0; i < s.length;
 /* Real bass sounds (FluidR3 GM soundfont, MIT): one recorded note every 3 semitones, loaded when first needed */
 const VOICE_FILES = { fingur: 'sounds/bassi-fingur.json', nogl: 'sounds/bassi-nogl.json', kontra: 'sounds/kontrabassi.json' };
 const SOUND_FILES = Object.assign({ gitar: 'sounds/gitar.json', piano: 'sounds/piano.json' }, VOICE_FILES);
-const PREFS = (() => { try { const v = JSON.parse(localStorage.getItem('bassatab.prefs') || '{}'); return { look: v.look === 'dark' ? 'dark' : 'paper', bassVol: Number.isFinite(+v.bassVol) ? Math.min(1, Math.max(0, +v.bassVol)) : 0.8, voice: VOICE_FILES[v.voice] || v.voice === 'synth' ? v.voice : 'fingur', chordVoice: v.chordVoice === 'piano' ? 'piano' : 'gitar' }; } catch(e){ return { look: 'paper', bassVol: 0.8, voice: 'fingur', chordVoice: 'gitar' }; } })();
+const PREFS = (() => { try { const v = JSON.parse(localStorage.getItem('bassatab.prefs') || '{}'); return { look: v.look === 'dark' ? 'dark' : 'paper', drawn: v.drawn !== false, bassVol: Number.isFinite(+v.bassVol) ? Math.min(1, Math.max(0, +v.bassVol)) : 0.8, voice: VOICE_FILES[v.voice] || v.voice === 'synth' ? v.voice : 'fingur', chordVoice: v.chordVoice === 'piano' ? 'piano' : 'gitar' }; } catch(e){ return { look: 'paper', drawn: true, bassVol: 0.8, voice: 'fingur', chordVoice: 'gitar' }; } })();
 const STAR_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
 /* Folders: names are synced through one 'meta' document beside the songs */
 const FMETA = (() => { try { const v = JSON.parse(localStorage.getItem('bassatab.folders') || '{}'); return { folders: Array.isArray(v.folders) ? v.folders.filter(x => typeof x === 'string').map(x => x.slice(0, 40)) : [], updated: Number(v.updated) || 0 }; } catch(e){ return { folders: [], updated: 0 }; } })();
@@ -970,14 +1056,14 @@ function solveFit(chunks, aw, ah){
 
 /* ---------- rendering ---------- */
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+/* Teiknaða útlitið er aðeins CSS ofan á sama texta: sami dálkafjöldi, svo bendill, taktar og smellir breytast ekki */
 function tabHTML(t){
   const le = t.match(LABEL_RE)[0].length;
   let h = le ? '<span class="lbl">' + esc(t.slice(0, le)) + '</span>' : '';
-  t.slice(le).replace(/(\d+)|([^\d\-|:\s]+)|([-|:\s]+)/g, (m, n, tq, d) => {
-    h += n ? '<span class="n">' + n + '</span>' : tq ? '<span class="t">' + esc(tq) + '</span>' : esc(d);
-    return m;
-  });
-  return h;
+  const lp = t.lastIndexOf('|'), end = lp >= le && !t.slice(lp).includes('-') ? lp + 1 : Math.max(le, t.replace(/\s+[xX×(].*$/, '').trimEnd().length);      // „x4“ aftan við er ekki á strengnum
+  const part = x => x.replace(/(\d+)|([^\d\-|:\s]+)|([|:])|([-\s]+)/g, (m, n, tq, b, d) =>
+    n ? '<span class="n">' + n + '</span>' : tq ? '<span class="t">' + esc(tq) + '</span>' : b ? '<i class="b' + (b === ':' ? ' r' : '') + '">' + b + '</i>' : d);
+  return h + '<span class="d">' + part(t.slice(le, end)) + '</span>' + part(t.slice(end));
 }
 function chordHTML(t){ return t.split(/(\s+)/).map(k => CHORD_RE.test(k) ? '<span class="c">' + esc(k) + '</span>' : esc(k)).join(''); }
 function lineHTML(l){
@@ -990,12 +1076,14 @@ function lineHTML(l){
   }
   return esc(l.text) || '&#8203;';
 }
+let barNo = 0;
 function unitHTML(u){
   let h = '<div class="unit g-' + u.gap + '">';
   for (const it of u.items){
     if (it.type === 'stave'){
       const i = S.staves.push(it) - 1;
-      h += '<div class="stave" data-i="' + i + '">' + it.lines.map(l => '<div class="ln k-' + l.kind + '">' + lineHTML(l) + '</div>').join('');
+      h += '<div class="stave" data-i="' + i + '">' + it.lines.map((l, k) => '<div class="ln k-' + l.kind + (k === it.firstTab ? ' t0' : k === it.firstTab + it.nTab - 1 ? ' t1' : '') + '">' + lineHTML(l) + '</div>').join('');
+      it.bars.forEach(b => { barNo++; if (it.firstTab === 0) h += '<span class="bno" style="left:' + Math.max(it.labelEnd, b.x0 - 1) + 'ch;top:-.12em"><i>' + barNo + '</i></span>'; });
       const top = it.firstTab * LH, ht = it.nTab * LH;
       h += '<div class="barhl" style="top:' + top + 'em;height:' + ht + 'em"></div><div class="cur" style="top:' + (top - .15) + 'em;height:' + (ht + .3) + 'em"></div></div>';
     } else h += '<div class="ln k-' + it.kind + '">' + lineHTML(it) + '</div>';
@@ -1016,12 +1104,12 @@ function render(){
   const stage = $('stage'), sheet = $('sheet');
   const ratio = stage.scrollHeight > stage.clientHeight ? stage.scrollTop / stage.scrollHeight : 0;
   stage.className = sheet.className = S.mode === 'fit' ? 'fit' : 'follow';
-  sheet.classList.add('sheet');
+  sheet.classList.add('sheet'); sheet.classList.toggle('drawn', PREFS.drawn);
   if (PREFS.look === 'paper') stage.classList.add('paper');
   const cs = getComputedStyle(stage);
   const aw = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 2;
   const ah = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 2;
-  S.staves = [];
+  S.staves = []; barNo = 0;
   let html = '';
   if (S.mode === 'fit'){
     const r = solveFit(S.parsed, aw, ah);
@@ -1030,7 +1118,7 @@ function render(){
     html = r.cols.map((c, i) => '<div class="col" style="width:' + r.widths[i] + 'ch">' + c.map(unitHTML).join('') + '</div>').join('');
   } else {
     const s = S.song, wide = aw >= 700;
-    S.fontPx = s.font || (wide ? 22 : defFont());
+    S.fontPx = s.font || (wide ? (aw < 1000 ? 17 : 22) : defFont());
     let W = Math.max(16, Math.floor((aw + 2) / (chR * S.fontPx))), doc = S.parsed;
     if (wide){
       sheet.classList.add('wide'); doc = joinStaves(doc); W = wideW(doc, W);
@@ -1295,7 +1383,7 @@ async function wake(on){
   } catch(e){ S.lock = null; }
 }
 function setPlayingUI(){
-  $('icPlay').hidden = S.playing; $('icPause').hidden = !S.playing;
+  $('icPlay').toggleAttribute('hidden', S.playing); $('icPause').toggleAttribute('hidden', !S.playing);
   $('bPlay').setAttribute('aria-label', S.playing ? 'Gera hlé' : 'Spila');
 }
 /* ---------- undirspil: alvöru hljóð lagsins (bassinn, lagið eða lagið án bassa) ----------
@@ -1504,9 +1592,138 @@ function realignSong(song){
   song.beats = r && r.q >= 0.6 ? r.beats : [];
   song.alh = h; saveSong();
 }
-function unloadUnder(){ if (S.au){ try { S.au.el.pause(); S.au.el.removeAttribute('src'); S.au.el.load(); } catch(e){} URL.revokeObjectURL(S.au.url); S.au = null; } }
+/* ---------- YouTube-myndband með tabinu ----------
+   Venjulegur YouTube-spilari í iframe, stýrt með postMessage (ekkert ytra forrit keyrt í appinu).
+   ytOpen skilar hlut sem hegðar sér eins og <audio>, svo tickAudio lætur bendilinn fylgja tíma myndbandsins. */
+const YT_HOST = 'https://www.youtube-nocookie.com';
+function ytIdOf(u){ const m = String(u || '').match(/^https?:\/\/(?:(?:www\.|m\.|music\.)?youtube\.com\/(?:watch\?(?:\S*&)?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])/i); return m ? m[1] : ''; }
+const vidOf = s => s ? s.yt || ytIdOf(s.url) : '';
+function vidMsg(t, pick){
+  const el = $('vidMsg'); el.textContent = t || ''; el.hidden = !t;
+  if (t && pick){ const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Velja annað myndband'; b.onclick = openVidPick; el.appendChild(b); }
+}
+function ytOpen(vid){
+  const f = document.createElement('iframe'), now = () => performance.now();
+  f.title = 'YouTube-myndband'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+  f.referrerPolicy = 'strict-origin-when-cross-origin';               // YouTube krefst þess að vita á hvaða vef spilarinn er
+  f.src = YT_HOST + '/embed/' + vid + '?enablejsapi=1&playsinline=1&rel=0&origin=' + encodeURIComponent(location.origin);
+  const p = { vid, f, st: -1, t: 0, at: 0, r: 1, ready: false, dead: false, want: null, wantAt: 0, rate: 0, vol: -1 };
+  const post = o => { try { f.contentWindow.postMessage(JSON.stringify(Object.assign({ id: 1, channel: 'widget' }, o)), YT_HOST); } catch(e){} };
+  const cmd = (func, ...args) => post({ event: 'command', func, args });
+  const setState = n => {
+    const was = p.st; p.st = n;
+    if (n === 1 && was !== 1){ p.at = now(); clearTimeout(p.tapT); vidMsg(S.au && S.au.yt ? '' : vidWait()); ytFollow(p); }
+    else if (n === 2) setTimeout(() => { if (p.st === 2 && S.yt === p && S.playing && S.au && S.au.yt) pause(); }, 500);   // ýtt á pásu í myndbandinu
+    else if (n === 0 && S.playing && S.au && S.au.yt) pause();
+  };
+  const onMsg = e => {
+    if (e.source !== f.contentWindow || e.origin !== YT_HOST || typeof e.data !== 'string') return;
+    let d; try { d = JSON.parse(e.data); } catch(x){ return; }
+    if (!d || typeof d !== 'object') return;
+    if (!p.ready){ p.ready = true; clearInterval(p.hello); clearTimeout(p.slow); ['onError', 'onStateChange'].forEach(x => cmd('addEventListener', x)); if (!p.dead) vidMsg(S.au && S.au.yt ? '' : vidWait()); }
+    if (d.event === 'onError'){
+      const c = Number(d.info); p.dead = true; pause(); if (S.yt === p && S.au && S.au.yt) S.au = null;
+      vidMsg(c === 101 || c === 150 ? 'Eigandi þessa myndbands leyfir ekki að spila það utan YouTube.' : c === 100 ? 'Þetta myndband er ekki lengur til.' : 'YouTube gat ekki spilað myndbandið' + (Number.isFinite(c) ? ' (villa ' + c + ')' : '') + '.', true);
+      srcsRender(); return;
+    }
+    const i = d.info && typeof d.info === 'object' ? d.info : null;
+    if (d.event === 'onStateChange' && Number.isFinite(Number(d.info)) && d.info !== null && !i){ setState(Number(d.info)); return; }
+    if (!i) return;
+    if (typeof i.playbackRate === 'number' && i.playbackRate > 0) p.r = i.playbackRate;
+    if (typeof i.currentTime === 'number' && i.currentTime >= 0){
+      const dt = i.currentTime - p.want;
+      if (p.want != null && ((dt > -0.6 && dt < 1.6 && now() - p.wantAt > 120) || now() - p.wantAt > 4000)) p.want = null;
+      p.t = i.currentTime; p.at = now();
+    }
+    if (typeof i.playerState === 'number') setState(i.playerState);
+  };
+  addEventListener('message', onMsg);
+  p.hello = setInterval(() => post({ event: 'listening' }), 250);
+  p.slow = setTimeout(() => { if (!p.ready) vidMsg('Næ ekki í YouTube. Athugaðu netsambandið.'); }, 9000);
+  p.close = () => { removeEventListener('message', onMsg); clearInterval(p.hello); clearTimeout(p.slow); clearTimeout(p.tapT); f.remove(); };
+  p.el = {
+    get currentTime(){ return p.want != null ? p.want : p.t + (p.st === 1 ? Math.min(1.5, (now() - p.at) / 1000) * p.r : 0); },
+    set currentTime(v){ p.want = v; p.wantAt = now(); cmd('seekTo', v, true); },
+    get playbackRate(){ return p.rate; },
+    set playbackRate(v){ p.rate = v; cmd('setPlaybackRate', Math.max(0.25, Math.min(2, Math.round(v * 4) / 4))); },   // YouTube kann 25, 50, 75, 100%…
+    get volume(){ return p.vol; },
+    set volume(v){ p.vol = v; cmd('setVolume', Math.round(v * 100)); },
+    play(){
+      cmd('playVideo'); clearTimeout(p.tapT);
+      // iPhone leyfir ekki alltaf að síða setji myndband í gang: þá ýtir notandinn einu sinni á myndbandið sjálft
+      p.tapT = setTimeout(() => { if (S.yt === p && S.playing && p.st !== 1 && p.st !== 3){ pause(); p.want = null; vidMsg('Ýttu á ▶ í myndbandinu sjálfu. Tabið fer af stað með því.'); } }, 2500);
+      return Promise.resolve();
+    },
+    pause(){ clearTimeout(p.tapT); cmd('pauseVideo'); }
+  };
+  $('vidF').replaceChildren(f);
+  return p;
+}
+const vidWait = () => (S.song && (S.song.beats || []).length >= 5) ? '' : eyraPend()[S.song && S.song.id] ? 'Bendillinn fylgir myndbandinu um leið og Bassaeyrað er búið að hlusta.' : 'Bendillinn fylgir ekki þessu myndbandi ennþá. Veldu það aftur svo Bassaeyrað hlusti á það.';
+/* Myndbandið fór í gang (líka ef ýtt var á það sjálft): tabið fylgir */
+function ytFollow(p){
+  if (S.yt !== p || S.playing || !auActive() || !S.au.yt || !S.bars.length) return;
+  const b = timeToBeat(p.el.currentTime); if (b >= S.total) return;
+  ensureAudio(); S.playing = true; S.pre = 0; S.lastClick = null; S.last = performance.now();
+  S.pos = S.apos = S.auStart = Math.max(0, b); S.cur = -1; draw(true); setPlayingUI(); hideHint(); requestAnimationFrame(tick);
+}
+/* Hljóðgjafinn: tabið sjálft, hljóðið úr laginu eða myndbandið */
+function srcsRender(){
+  const s = S.song, box = $('srcs'); if (!s) return;
+  box.hidden = !STANDALONE || !S.bars.length; if (box.hidden) return;
+  const kinds = S.auKinds || [], vid = vidOf(s), cur = s.under === 'video' && vid ? 'video' : kinds.includes(s.under) ? s.under : 'none';
+  const b = (k, t) => '<button type="button" data-u="' + k + '" aria-pressed="' + (k === cur) + '">' + t + '</button>';
+  const h = b('none', 'Tabið') + (kinds.includes('bass') ? b('bass', 'Bassinn') : '') + (kinds.includes('mix') ? b('mix', 'Lagið') : '') + (kinds.includes('nobass') ? b('nobass', 'Án bassa') : '') + b('video', vid ? 'Myndband' : '+ Myndband');
+  if (box._h !== h){ box.innerHTML = h; box._h = h; }
+}
+async function setUnder(v){
+  const s = S.song; if (!s) return;
+  if (v === 'video' && !vidOf(s)){ openVidPick(); return; }
+  const was = S.playing; pause();
+  s.under = v; saveSong(); await loadUnder(); syncPlayerUI();
+  if (was && v !== 'video' && S.song === s) play();
+}
+/* Velja myndband fyrir lag sem er þegar í safninu (t.d. tab af netinu): Bassaeyrað hlustar á það og samstillir bendilinn */
+let vidSeq = 0;
+function openVidPick(){
+  const s = S.song; if (!s) return; pause(); $('setBg').hidden = true;
+  $('vidQ').value = ((s.artist || '') + ' ' + (s.title || '')).trim(); $('vidRes').textContent = ''; $('vidSt').textContent = ''; $('vidBg').hidden = false;
+  if ($('vidQ').value.length > 1) vidFind();
+}
+async function vidFind(){
+  const q = $('vidQ').value.trim(), my = ++vidSeq, id = ytIdOf(q), st = $('vidSt'); $('vidRes').textContent = '';
+  if (id){ vidUse(id, ''); return; }
+  if (q.length < 2){ st.textContent = 'Skrifaðu heiti lagsins eða límdu YouTube-hlekk.'; return; }
+  st.textContent = 'Leita á YouTube…';
+  const j = await fetch(EYRA_API + '/find?q=' + encodeURIComponent(q), EOPTS).then(r => r.json()).catch(() => null);
+  if (my !== vidSeq) return;
+  const list = j && j.ok && Array.isArray(j.results) ? j.results.filter(x => x && /^[A-Za-z0-9_-]{11}$/.test(String(x.id))) : [];
+  st.textContent = list.length ? 'Veldu upptökuna sem tabið er skrifað eftir.' : (j && j.error) || (j ? 'Ekkert fannst. Prófaðu annað orðalag.' : 'Næ ekki sambandi. Athugaðu netsambandið.');
+  $('vidRes').innerHTML = list.map((x, i) => '<button type="button" data-i="' + i + '"><span class="st"><b>' + esc(String(x.title || 'Án titils')) + '</b><small>' + esc(String(x.channel || 'YouTube')) + '</small></span><span class="sr">' + esc(minSek(x.dur)) + '</span></button>').join('');
+  $('vidRes').querySelectorAll('button').forEach(b => b.onclick = () => vidUse(String(list[+b.dataset.i].id)));
+}
+async function vidUse(id){
+  const s = S.song; if (!s) return;
+  vidSeq++; $('vidBg').hidden = true;
+  const same = vidOf(s) === id && (s.beats || []).length >= 5;
+  if (!same){ s.beats = []; s.al = []; s.alh = ''; AUD.del(s.id); S.auKinds = []; }       // tímasetningin á við aðra upptöku
+  s.yt = id; s.under = 'video'; unloadUnder(); saveSong();
+  if (!same) eyraListen(s, id);
+  await loadUnder(); syncPlayerUI();
+}
+function unloadUnder(){
+  if (S.yt){ S.yt.close(); S.yt = null; $('vid').hidden = true; $('vPlay').classList.remove('hasvid'); vidMsg(''); if (S.au && S.au.yt) S.au = null; }
+  if (S.au){ try { S.au.el.pause(); S.au.el.removeAttribute('src'); S.au.el.load(); } catch(e){} URL.revokeObjectURL(S.au.url); S.au = null; }
+}
 async function loadUnder(){
-  const s = S.song; unloadUnder();
+  const s = S.song, vid = STANDALONE && s && s.under === 'video' ? vidOf(s) : '';
+  if (vid){
+    if (!S.yt || S.yt.vid !== vid){ unloadUnder(); $('vid').hidden = false; $('vPlay').classList.add('hasvid'); S.yt = ytOpen(vid); }
+    S.au = !S.yt.dead && (s.beats || []).length >= 5 ? { el: S.yt.el, yt: true } : null;
+    if (!S.yt.dead) vidMsg(S.au ? '' : vidWait());
+    return;
+  }
+  unloadUnder();
   if (!s || s.under === 'none' || (s.beats || []).length < 5 || !S.auKinds.includes(s.under)) return;
   const blob = await AUD.get(s.id, s.under);
   if (S.song !== s || !blob || S.au) return;
@@ -1544,7 +1761,7 @@ function play(){
   setPlayingUI(); hideHint();
   requestAnimationFrame(tick);
 }
-function fetchMsgP(t){ const n = $('underNote'); if (n) n.textContent = t; }
+function fetchMsgP(t){ playerNote(t); }
 function pause(){
   S.playing = false; S.pre = 0; $('countBadge').hidden = true; setPlayingUI(); stopAllVoices();
   if (S.au) try { S.au.el.pause(); } catch(e){}
@@ -1561,7 +1778,7 @@ function scrollTick(ts){
   requestAnimationFrame(scrollTick);
 }
 function tickAudio(){
-  const el = S.au.el, bpb = S.song.bpb;
+  const el = S.au.el, bpb = S.song.bpb, yt = S.au.yt ? S.yt : null;
   if (Math.abs(S.pos - S.apos) > 1e-6){                          // the user moved the cursor while playing
     try { el.currentTime = Math.max(0, beatToTime(S.pos)); } catch(e){}
     S.auStart = S.pos; S.pre = 0; $('countBadge').hidden = true;
@@ -1575,6 +1792,7 @@ function tickAudio(){
     if (S.lastClick !== key && k >= -bpb){ S.lastClick = key; beep(k === -bpb); const bd = $('countBadge'); bd.hidden = false; bd.textContent = k + bpb + 1; }
   } else {
     if (S.pre < 0){ S.pre = 0; S.lastClick = null; $('countBadge').hidden = true; }
+    if (yt && yt.want == null && Math.abs(b - S.pos) > 2) S.pos = Math.max(0, Math.min(b, S.total));      // spólað í myndbandinu sjálfu
     S.pos = Math.max(S.pos, Math.min(b, S.total));
     if (S.loop != null && S.staves[S.loop]){
       const st = S.staves[S.loop], a = st.b0 * bpb, z = (st.b1 + 1) * bpb;
@@ -1732,8 +1950,7 @@ function syncPlayerUI(){
   $('pFav').setAttribute('aria-pressed', !!s.fav); $('pFav').setAttribute('aria-label', s.fav ? 'Taka úr uppáhalds' : 'Setja í uppáhalds');
   $('optBass').checked = s.bass !== false; $('bassVol').value = Math.round(PREFS.bassVol * 100); $('voiceSel').value = PREFS.voice; voiceNote(); $('chordSel').value = PREFS.chordVoice;
   $('chordRow').hidden = !$('sheet').querySelector('.c');
-  const hasU = (S.auKinds || []).length > 0; $('underRow').hidden = !hasU;
-  if (hasU){ $('underSel').value = s.under; $('underNote').textContent = s.under === 'none' ? 'Hljóðið úr laginu er tilbúið, veldu hvað spilast með tabinu' : 'Spilast með tabinu í stað tabhljóðsins. Styrkur bassans stillir hljóðstyrkinn.'; }
+  $('optDrawn').checked = PREFS.drawn; srcsRender(); jobsRender();
   $('sFollow').setAttribute('aria-pressed', S.mode === 'follow'); $('sFit').setAttribute('aria-pressed', S.mode === 'fit');
   $('pMode').setAttribute('aria-pressed', S.mode === 'fit');
   S.els.forEach((el, i) => el.classList.toggle('loop', i === S.loop));
@@ -1810,7 +2027,23 @@ function updateUrlNote(){
   const u = $('fUrl').value.trim(), ok = /^https?:\/\/\S+$/i.test(u);
   if (ok) $('urlOpen').href = u; else $('urlNote').hidden = true;
 }
+/* Forskoðun: nákvæmlega það sem spilarinn sýnir, áður en lagið er vistað */
+function prevRender(){
+  const raw = clean($('fRaw').value), doc = raw.trim() ? parse(raw) : [], has = doc.some(i => i.some(x => x.type === 'stave' || x.kind === 'chord'));
+  $('prevF').hidden = !has; if (!has) return;
+  const box = $('prevBox'), v = $('prevV'), px = 13; box.classList.toggle('paper', PREFS.look === 'paper');
+  v.className = 'sheet follow' + (PREFS.drawn ? ' drawn' : ''); v.style.fontSize = px + 'px';
+  const aw = Math.max(240, v.parentElement.clientWidth - 30), units = layout(doc, Math.max(16, Math.floor(aw / (chR * px))));
+  const bpm = parseInt($('fBpm').value, 10) || 80, bpb = parseInt($('fBpb').value, 10) || 4, t = tabEventsOf(raw, bpb), bars = t.total / bpb, sec = t.total * 60 / bpm;
+  $('prevT').textContent = ($('fTitle').value.trim() || 'Án titils') + ($('fArtist').value.trim() ? ' · ' + $('fArtist').value.trim() : '');
+  $('prevS').textContent = t.total ? bars + (bars % 10 === 1 && bars % 100 !== 11 ? ' taktur · ' : ' taktar · ') + t.ev.length + (t.ev.length % 10 === 1 && t.ev.length % 100 !== 11 ? ' nóta · ' : ' nótur · ') + bpm + ' BPM · um ' + minSek(sec) : 'Hljómar og texti';
+  const keep = S.staves, n = S.prevAll ? units.length : Math.min(units.length, 5); S.staves = []; barNo = 0;
+  v.innerHTML = units.slice(0, n).map(unitHTML).join(''); S.staves = keep;
+  $('prevAll').hidden = units.length <= 5; $('prevAll').textContent = S.prevAll ? 'Sýna minna' : 'Sýna allt lagið';
+}
+const minSek = d => { d = Math.round(+d || 0); return Math.floor(d / 60) + ':' + String(d % 60).padStart(2, '0'); };
 function updateSum(){
+  prevRender();
   const raw = $('fRaw').value; const el = $('sum');
   if (!raw.trim()){ el.textContent = ''; el.className = 'sum'; return; }
   let st = 0, bars = 0, ch = 0, secs = 0;
@@ -1825,7 +2058,7 @@ function updateSum(){
 function openEditor(song){
   $('eyraAlt').hidden = true; eyraSt('');
   if (S.eyraCtx && S.eyraCtx.songId == null) S.eyraCtx = null;      // óvistað: hætta að bíða eftir Bassaeyranu
-  S.editing = song || null; S.delArm = false;
+  S.editing = song || null; S.delArm = false; S.prevAll = false;
   $('eHead').textContent = song ? 'Breyta tabi' : 'Nýtt tab';
   $('fTitle').value = song ? song.title : ''; $('fArtist').value = song ? song.artist : '';
   $('fUrl').value = song ? (song.url || '') : ''; $('fBpm').value = song ? song.bpm : 80; $('fBpb').value = song ? song.bpb : 4;
@@ -1835,9 +2068,9 @@ function openEditor(song){
   const cur = song ? (song.folder || '') : (S.filter.startsWith('f:') ? S.filter.slice(2) : '');
   $('fFolder').innerHTML = '<option value="">Engin mappa</option>' + allFolders().map(f => '<option value="' + esc(f) + '"' + (f === cur ? ' selected' : '') + '>' + esc(f) + '</option>').join('') + '<option value="__new">+ Ný mappa…</option>';
   $('fFolderNew').hidden = true; $('fFolderNew').value = '';
-  updateUrlNote(); updateSum(); fetchMsg(''); shotMsg(''); $('urlNote').hidden = true;
+  updateUrlNote(); fetchMsg(''); shotMsg(''); $('urlNote').hidden = true;
   searchSeq++; $('fSearch').value = ''; $('sRes').textContent = ''; $('sMore').hidden = true; searchMsg(''); $('searchBtn').disabled = false; $('sFind').hidden = !!song || !STANDALONE;
-  show('vEdit');
+  show('vEdit'); updateSum(); jobsRender();
   if (!song) setTimeout(() => (STANDALONE ? $('fSearch') : $('fUrl')).focus(), 50);
 }
 function saveEditor(){
@@ -1880,10 +2113,9 @@ function saveEditor(){
     // Tempóið var hvorki slegið inn né gefið upp í tabinu: Bassaeyrað setur það rétta þegar það klárar
     cx.bpm0 = $('fBpm').dataset.touched || tempoOf(song.raw) ? null : song.bpm;
     if (cx.job) eyraPendSet(song.id, { job: cx.job, key: cx.key, t: Date.now(), filled: cx.filled, bpm0: cx.bpm0, cands: cx.cands.map(c => ({ x: c.x, raw: c.raw })) });
-    eyraRunning.add(song.id); eyraSt('');
-  }
+    eyraRunning.add(song.id); eyraSt(''); if (jobOf(cx.vid)) jobPut(cx.vid, { songId: song.id });
+  } else if (cx && cx.url === data.url && cx.done) jobDel(cx.vid);
   persist(); pushSong(song); renderLib(); openPlayer(song);
-  if (cx && cx.songId === song.id) playerNote('Bassaeyrað hlustar á lagið í bakgrunni. Eftir 2–5 mínútur fylgir bendillinn laginu og hljóðið úr því bætist við.');
   if (pa) Promise.all(Object.entries(pa.blobs).map(([k, b]) => AUD.put(song.id, k, b)))
     .then(() => { if (S.song === song) refreshUnder(); })
     .catch(() => { fetchMsgP('Ekki pláss til að geyma hljóðið í símanum.'); });
@@ -1910,7 +2142,8 @@ function titleFromPage(text){
   const b = t.match(/^(.+?)\s+(?:(?:bass|guitar)\s+)?(?:tabs?|chords|tab)?\s*by\s+(.+)$/i);
   return b ? { title: niceCase(b[1].replace(/\s+(bass|tabs?)$/i, '')), artist: b[2].trim() } : null;
 }
-function fetchMsg(t, cls){ const el = $('fetchMsg'); el.textContent = t; el.className = 'fetchmsg' + (cls ? ' ' + cls : ''); }
+let pvT; const prevSoon = () => { clearTimeout(pvT); pvT = setTimeout(prevRender, 60); };
+function fetchMsg(t, cls){ prevSoon(); const el = $('fetchMsg'); el.textContent = t; el.className = 'fetchmsg' + (cls ? ' ' + cls : ''); }
 /* Our own tab reader (tablesari/api/tab.js, runs on the user's Mac mini): link in → tab text out */
 const TAB_API = 'https://eythors-mac-mini.tail295d9f.ts.net/api/tab';   // tab-lesarinn á Mac mini (tablesari/server.mjs + Tailscale Funnel)
 const SEARCH_API = TAB_API.replace(/\/tab$/, '/search');
@@ -1921,7 +2154,7 @@ const KIND_IS = { 'Bass Tabs': 'Bassatab', 'Tabs': 'Gítartab', 'Chords': 'Hljó
 const KIND_Q = { bass: ' bass tab', guitar: ' guitar tab', chords: ' chords' };
 function showMore(q){
   const e = encodeURIComponent, a = (name, url) => '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(name) + ' ↗</a>';
-  const ear = searchKind === 'bass' ? '<p><b>Finnurðu ekki rétta tabið?</b> Appið finnur lagið á YouTube og Bassaeyrað skrifar bassatabið eftir eyranu (2–5 mín).</p><div><button type="button" class="btn primary" id="earBtn">Skrifa bassatabið fyrir mig</button></div>' : '';
+  const ear = searchKind === 'bass' ? '<p><b>Finnurðu ekki rétta tabið?</b> Appið finnur lagið á YouTube og Bassaeyrað skrifar bassatabið eftir eyranu (um 2 mín.).</p><div><button type="button" class="btn primary" id="earBtn">Skrifa bassatabið fyrir mig</button></div>' : '';
   $('sMore').innerHTML = ear + '<p><b>Leita á fleiri síðum.</b> Afritaðu tabið þar og ýttu á „Líma texta“ hér fyrir neðan.</p><div>'
     + a('Songsterr', 'https://www.songsterr.com/?pattern=' + e(q))
     + a('GuitareTab', 'https://www.guitaretab.com/fetch/?type=tab&query=' + e(q))
@@ -1978,12 +2211,13 @@ async function searchTabs(){
     $('sRes').querySelectorAll('button').forEach(b => b.onclick = () => {
       const x = list[+b.dataset.i]; if (!x) return;
       $('sRes').querySelectorAll('button').forEach(o => { o.disabled = o !== b; });
+      $('sRes').querySelectorAll('button').forEach(o => o.setAttribute('aria-current', String(o === b)));
       if (x.title) $('fTitle').value = x.title; if (x.artist) $('fArtist').value = x.artist;
       $('fUrl').value = x.url; updateUrlNote();
       searchMsg('Sæki „' + (x.title || '') + '“…');
       fetchFromUrl().then(() => {
         $('sRes').querySelectorAll('button').forEach(o => { o.disabled = false; });
-        if ($('fetchMsg').classList.contains('ok')){ searchMsg('Komið inn: ' + (x.title || '') + '. Ýttu á „Vista og spila“.', 'ok'); $('sRes').textContent = ''; $('sMore').hidden = true; }
+        if ($('fetchMsg').classList.contains('ok')){ searchMsg('Komið inn: ' + (x.title || '') + '. Skoðaðu tabið hér fyrir neðan, eða veldu aðra útgáfu.', 'ok'); $('prevF').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
         else searchMsg($('fetchMsg').textContent || 'Ekki tókst að sækja þessa útgáfu. Prófaðu aðra.', 'err');
       });
     });
@@ -2009,17 +2243,110 @@ let fetchSeq = 0;
 const EYRA_API = TAB_API.replace(/\/tab$/, '/eyra');
 function isYouTube(u){ return /^https?:\/\/(www\.|m\.|music\.)?(youtube\.com\/(watch\?|shorts\/)|youtu\.be\/)\S+$/i.test(String(u).trim()); }
 const EOPTS = { credentials: 'omit', referrerPolicy: 'no-referrer' };
-/* Bíður eftir Bassaeyranu (2–5 mín). live() segir hvort enn eigi að bíða; prog(texti) sýnir framvinduna. */
-async function eyraWait(job, live, prog){
+/* Öll lög sem Bassaeyrað er að vinna eða bíða í röð. Geymt í símanum, svo ekkert týnist þótt farið sé úr „Nýtt tab“ eða appinu lokað. */
+const JOBS_LS = 'bassatab.jobs', JOB_TTL = 23 * 3600000, jobWait = new Set();
+const jst = (v, n) => typeof v === 'string' ? v.slice(0, n) : '';
+let JOBS = (() => { try { const v = JSON.parse(localStorage.getItem(JOBS_LS) || '[]');
+  return (Array.isArray(v) ? v : []).filter(j => j && /^[A-Za-z0-9_-]{11}$/.test(j.id) && /^[a-f0-9]{32}$/.test(j.key) && Date.now() - (+j.t || 0) < JOB_TTL)
+    .map(j => ({ id: j.id, key: j.key, url: 'https://www.youtube.com/watch?v=' + j.id, title: jst(j.title, 200), artist: jst(j.artist, 200), t: +j.t, songId: jst(j.songId, 40), done: j.done === true, err: jst(j.err, 300), st: {} })); } catch(e){ return []; } })();
+function jobsSave(){ try { localStorage.setItem(JOBS_LS, JSON.stringify(JOBS.map(j => Object.assign({}, j, { st: undefined })))); } catch(e){} jobsRender(); }
+const jobOf = id => JOBS.find(j => j.id === id);
+function jobPut(id, o){ let j = jobOf(id); if (!j){ j = { id, key: '', url: 'https://www.youtube.com/watch?v=' + id, title: '', artist: '', t: Date.now(), songId: '', done: false, err: '', st: {} }; JOBS.push(j); } Object.assign(j, o); jobsSave(); return j; }
+function jobDel(id){ if (jobOf(id)){ JOBS = JOBS.filter(j => j.id !== id); jobsSave(); } }
+const newKey = () => [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
+/* Sama lag aftur: sami lykill, svo appið tengist verkinu sem er þegar í gangi eða búið */
+const jobKey = id => { const j = jobOf(id); return j && j.key && Date.now() - j.t < JOB_TTL ? j.key : newKey(); };
+/* Setur lagið í röðina. Ef netið dettur út eða þjónninn er að ræsa sig reynir appið aftur sjálft. */
+async function jobStart(id, key){
+  let r = null;
+  for (let k = 0; k < 5; k++){
+    if (k) await new Promise(x => setTimeout(x, k * 2000));
+    if (!jobOf(id)) return null;
+    r = await fetch(EYRA_API + '?yt=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id) + '&k=' + key, EOPTS).then(x => x.json()).catch(() => null);
+    if (r) break;
+  }
+  if (!r || !r.ok){ r = { ok: false, error: (r && r.error) || 'Næ ekki sambandi við Bassaeyrað. Athugaðu netsambandið.' }; if (jobOf(id)) jobPut(id, { err: r.error }); }
+  else if (jobOf(id) && !jobOf(id).st.state) jobPut(id, { st: { state: 'run' } });      // héðan í frá er fylgst með stöðunni, hvar sem notandinn er í appinu
+  return r;
+}
+function jobStatus(id, st){
+  const j = jobOf(id); if (!j) return;
+  if (!st){ j.miss = (j.miss || 0) + 1; jobsRender(); return; }
+  j.miss = 0;
+  if (st.done){ if (!st.ok){ j.err = String(st.error || 'Bassaeyrað náði ekki laginu.'); jobsSave(); } else { if (!j.title && st.title) j.title = jst(st.title, 200); j.done = true; jobsSave(); } return; }
+  j.st = { state: st.state === 'queue' ? 'queue' : 'run', ahead: Math.max(0, +st.ahead || 0), msg: jst(st.msg, 80), pct: Math.max(0, Math.min(99, Math.round(+st.pct || 0))), left: Math.max(0, +st.left || 0) }; jobsRender();
+}
+const leftTxt = s => !s ? '' : s < 50 ? ' · innan við mínúta eftir' : ' · um ' + Math.max(1, Math.round(s / 60)) + ' mín. eftir';
+function jobView(j){
+  const st = j.st || {}, q = st.state === 'queue';
+  if (j.err) return { k: 'err', p: '', w: 0, m: j.err };
+  if (j.done) return { k: 'done', p: '100%', w: 100, m: j.songId ? 'Set hljóðið og tímasetninguna í lagið' : 'Tabið er tilbúið. Opnaðu það til að skoða og vista.' };
+  if (j.miss > 2) return { k: 'run', p: (st.pct || 0) + '%', w: st.pct || 0, m: 'Næ ekki sambandi í bili. Vinnan heldur áfram og appið reynir aftur.' };
+  if (q) return { k: 'q', p: 'Nr. ' + (st.ahead + 1), w: 0, m: 'Í röð: ' + st.ahead + (st.ahead === 1 ? ' lag' : ' lög') + ' á undan' + (st.left ? ' · tilbúið eftir um ' + Math.max(1, Math.round(st.left / 60)) + ' mín.' : '') };
+  return { k: 'run', p: (st.pct || 0) + '%', w: st.pct || 0, m: (st.msg || 'Sendi lagið til Bassaeyrans') + leftTxt(st.left) };
+}
+/* Uppfærir aðeins tölur og texta á meðan ekkert bætist við, svo hnappar hverfi ekki undan fingrinum */
+function jobsRender(){
+  const order = j => j.done || j.err ? -1 : (j.st && j.st.state === 'queue') ? 1 + j.st.ahead : 0;
+  const all = JOBS.slice().sort((a, b) => order(a) - order(b) || a.t - b.t), cur = S.eyraCtx && S.eyraCtx.songId == null ? S.eyraCtx.vid : '';
+  const draw1 = (box, list, where) => {
+    const V = list.map(j => [j, jobView(j)]), sig = V.map(([j, v]) => j.id + v.k + j.title + j.songId + (j.id === cur)).join('|');
+    if (box._sig !== sig){
+      box._sig = sig;
+      box.innerHTML = V.map(([j, v]) => '<div class="job ' + v.k + '" data-job="' + esc(j.id) + '"><div class="jt"><b>' + (where === 'p' ? 'Bassaeyrað hlustar á lagið' : esc((j.title || 'YouTube-lag') + (j.artist ? ' · ' + j.artist : ''))) + '</b><span class="jp"></span></div><div class="jb" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i></div><div class="jf"><span class="jm"></span>'
+        + (v.k === 'err' ? '<button type="button" class="btn" data-a="retry">Reyna aftur</button>' : '')
+        + (where === 'lib' && v.k !== 'err' ? '<button type="button" class="btn' + (v.k === 'done' ? ' primary' : '') + '" data-a="open">Opna</button>' : '')
+        + (v.k === 'done' && j.songId ? '' : where === 'p' && v.k !== 'err' ? '' : '<button type="button" class="btn" data-a="stop">' + (v.k === 'err' || v.k === 'done' ? 'Fjarlægja' : 'Hætta við') + '</button>') + '</div></div>').join('');
+    }
+    V.forEach(([, v], i) => { const el = box.children[i]; if (!el) return; el.querySelector('.jp').textContent = v.p; el.querySelector('.jm').textContent = v.m; el.querySelector('.jb i').style.width = v.w + '%'; el.querySelector('.jb').setAttribute('aria-valuenow', v.w); });
+  };
+  draw1($('jobs'), all, 'lib');
+  draw1($('jobsE'), all.filter(j => j.id === cur ? !j.done : !j.done && !j.err), 'ed'); $('jobsE').hidden = !$('jobsE').children.length;
+  const mine = S.song ? all.filter(j => j.songId === S.song.id) : []; draw1($('jobP'), mine, 'p'); $('jobP').hidden = !mine.length;
+}
+function jobClick(e){
+  const b = e.target.closest('[data-a]'), el = b && b.closest('[data-job]'), j = el && jobOf(el.dataset.job); if (!j) return;
+  const song = j.songId && S.songs.find(s => s.id === j.songId);
+  if (b.dataset.a === 'stop'){ jobStop(j); return; }
+  if (song){ if (b.dataset.a === 'retry') eyraListen(song, j.id); else openPlayer(song); return; }
+  if ($('vEdit').hidden) openEditor(null);
+  $('fUrl').value = j.url; updateUrlNote(); fetchFromUrl(); $('jobsE').scrollIntoView({ block: 'center' });
+}
+function jobStop(j){
+  const c = S.eyraCtx;
+  fetch(EYRA_API + '/cancel?job=' + j.id + '&k=' + j.key, EOPTS).catch(() => {});
+  if (j.songId) eyraPendSet(j.songId, null);
+  if (c && c.vid === j.id){ c.off = true; if (c.songId == null){ S.eyraCtx = null; fetchSeq++; $('fetchBtn').disabled = false; $('fetchBtn').textContent = 'Sækja tab'; fetchMsg($('fRaw').value.trim() ? 'Hætt við að hlusta á lagið. Tabið er enn hér fyrir neðan.' : 'Hætt við.'); } }
+  jobDel(j.id);
+}
+setInterval(() => {
+  if (document.hidden) return;
+  JOBS.filter(j => !j.done && !j.err && j.st.state && !jobWait.has(j.id)).forEach(async j => jobStatus(j.id, await fetch(EYRA_API + '/status?job=' + j.id, EOPTS).then(r => r.json()).catch(() => null)));
+}, 3000);
+/* Lag sem er þegar vistað: Bassaeyrað hlustar á myndbandið og samstillir bendilinn við það */
+async function eyraListen(song, id){
+  const key = jobKey(id), old = eyraPend()[song.id];
+  jobPut(id, { key, title: song.title, artist: song.artist, songId: song.id, done: false, err: '', t: Date.now(), st: {} });
+  eyraPendSet(song.id, old && old.job === id ? old : { job: id, key, t: Date.now(), filled: null, bpm0: song.bpm === 80 && !tempoOf(song.raw) ? 80 : null, cands: [] });
+  const r = await jobStart(id, key);
+  if (r && r.ok) eyraResume(song);
+}
+/* Bíður eftir Bassaeyranu (um 2 mín). live() segir hvort enn eigi að bíða; framvindan fer í jobStatus. */
+async function eyraWait(job, live){
+  jobWait.add(job);
+  try { return await eyraWait1(job, live); } finally { jobWait.delete(job); }
+}
+async function eyraWait1(job, live){
   const t0 = Date.now();
-  for (;;){
-    await new Promise(r => setTimeout(r, 3000));
+  for (let k = 0; ; k++){
+    if (k) await new Promise(r => setTimeout(r, 2000));
     if (!live()) return null;
     const st = await fetch(EYRA_API + '/status?job=' + encodeURIComponent(job), EOPTS).then(r => r.json()).catch(() => null);
+    if (!live()) return null;
+    jobStatus(job, st);
     if (!st) continue;
     if (st.done){ if (!st.ok) throw { code: 'reader', msg: st.error || 'Bassaeyrað náði ekki laginu.' }; st.job = job; return st; }
-    prog('Bassaeyrað hlustar á lagið í bakgrunni: ' + String(st.msg || '') + (st.pct ? ' (' + Math.round(+st.pct || 0) + '%)' : '') + ' · ' + Math.round((Date.now() - t0) / 1000) + ' sek.');
-    if (Date.now() - t0 > 30 * 60000) throw { code: 'reader', msg: 'Bassaeyrað tók of langan tíma.' };
+    if (Date.now() - t0 > 3 * 3600000) throw { code: 'reader', msg: 'Bassaeyrað tók of langan tíma.' };
   }
 }
 async function eyraAudio(job, key){
@@ -2121,35 +2448,40 @@ async function eyraAttach(song, p, j){
     if (song.alh !== textHash(song.raw + '|' + song.bpb)){ song.al = nt; song.alh = ''; realignSong(song); }
   }
   if (blobs && (song.beats || []).length >= 5){
-    try { await Promise.all(Object.entries(blobs).map(([k, b]) => AUD.put(song.id, k, b))); song.under = song.under || 'bass'; note += 'Bendillinn fylgir nú laginu og hljóðið úr því er komið (Stillingar → Undirspil).'; }
+    try { await Promise.all(Object.entries(blobs).map(([k, b]) => AUD.put(song.id, k, b))); song.under = song.under || 'bass'; note += 'Bendillinn fylgir nú laginu og hljóðið úr því er komið (veldu það fyrir ofan tabið).'; }
     catch(e){ note += 'Ekki pláss til að geyma hljóðið í símanum.'; }
   } else if ((song.beats || []).length >= 5) note += 'Bendillinn fylgir nú laginu.';
-  song.updated = Date.now(); persist(); pushSong(song); eyraPendSet(song.id, null);
+  else if (nt.length) note += 'Tabið passar ekki nógu vel við þessa upptöku, svo bendillinn getur ekki fylgt henni. Prófaðu aðra upptöku.';
+  song.updated = Date.now(); persist(); pushSong(song); eyraPendSet(song.id, null); jobDel(p.job);
   if (S.song === song){ S.tuning = tuningOf(song.raw); S.parsed = prepare(song); render(); syncPlayerUI(); refreshUnder(); if (note) playerNote('Bassaeyrað er búið. ' + note); }
 }
 const eyraRunning = new Set();
 function eyraResume(song){
   const p = eyraPend()[song.id];
-  if (!p || eyraRunning.has(song.id)) return;
-  if (!/^[A-Za-z0-9_-]{11}$/.test(String(p.job)) || !/^[a-f0-9]{32}$/.test(String(p.key)) || Date.now() - (+p.t || 0) > 23 * 3600000){ eyraPendSet(song.id, null); return; }
+  if (!p || eyraRunning.has(song.id) || (jobOf(p.job) && jobOf(p.job).err)) return;
+  if (!/^[A-Za-z0-9_-]{11}$/.test(String(p.job)) || !/^[a-f0-9]{32}$/.test(String(p.key)) || Date.now() - (+p.t || 0) > 23 * 3600000){ eyraPendSet(song.id, null); jobDel(p.job); return; }
   eyraRunning.add(song.id);
-  eyraWait(p.job, () => S.songs.includes(song), () => {})
+  eyraWait(p.job, () => S.songs.includes(song) && !!eyraPend()[song.id] && eyraPend()[song.id].job === p.job)
     .then(j => j ? eyraAttach(song, p, j) : null)
-    .catch(e => { eyraPendSet(song.id, null); if (S.song === song) playerNote((e && e.msg) || 'Bassaeyrað náði ekki laginu.'); })
+    .catch(e => { if (S.song === song) playerNote((e && e.msg) || 'Bassaeyrað náði ekki laginu.'); })
     .finally(() => eyraRunning.delete(song.id));
 }
 
 async function fetchYouTube(url){
   const my = ++fetchSeq, btn = $('fetchBtn'); btn.disabled = true; btn.textContent = 'Sæki…';
   const live = () => my === fetchSeq && S.eyraCtx === ctx;
-  const key = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
-  const ctx = S.eyraCtx = { url, key, job: null, cands: [], filled: null, songId: null };
+  const vid = ytIdOf(url);
+  if (!vid){ btn.disabled = false; btn.textContent = 'Sækja tab'; fetchMsg('Þetta er ekki hlekkur á eitt myndband. Opnaðu lagið á YouTube, ýttu á Deila og afritaðu hlekkinn.', 'err'); return; }
+  const key = jobKey(vid);
+  const ctx = S.eyraCtx = { url, key, vid, job: null, cands: [], filled: null, songId: null };
   S.pendAudio = null; eyraSt('');
   fetchMsg('Sæki heiti lagsins…');
   // Bassaeyrað byrjar strax að hlusta (í bakgrunni), á meðan appið sækir tab eftir fólk
-  const started = fetch(EYRA_API + '?yt=' + encodeURIComponent(url) + '&k=' + key, EOPTS).then(r => r.json()).catch(() => null);
+  jobPut(vid, { key, songId: '', done: false, err: '', st: {}, t: jobOf(vid) ? jobOf(vid).t : Date.now() });
+  const started = jobStart(vid, key);
   try {
     const meta = await fetch(EYRA_API + '/meta?yt=' + encodeURIComponent(url), EOPTS).then(r => r.json()).catch(() => null);
+    if (meta && meta.ok && jobOf(vid)) jobPut(vid, { title: String(meta.title || '').slice(0, 200), artist: String(meta.artist || '').slice(0, 200) });
     if (!live()) return;
     if (meta && meta.ok){
       if (meta.title) $('fTitle').value = String(meta.title).slice(0, 120);
@@ -2167,19 +2499,19 @@ async function fetchYouTube(url){
       fillFromReader({ title: meta.title, artist: meta.artist, type: 'Bass Tabs', tab: c.raw }, url);
       if (meta.title) $('fTitle').value = String(meta.title).slice(0, 120);
       ctx.filled = clean(c.raw);
-      fetchMsg(humanMsg(c, 'Ýttu á „Vista og spila“. Bassaeyrað hlustar á lagið á meðan og lætur bendilinn fylgja laginu eftir 2–5 mínútur.'), 'ok');
+      fetchMsg(humanMsg(c, 'Ýttu á „Vista og spila“. Bassaeyrað hlustar á lagið á meðan (staðan sést hér fyrir neðan) og lætur svo bendilinn fylgja því.'), 'ok');
     } else fetchMsg((meta && meta.ok ? 'Fann ekkert bassatab skrifað af fólki fyrir „' + String(meta.title || '') + '“. ' : '')
-      + 'Bassaeyrað hlustar á lagið og skrifar tabið eftir eyranu. Það tekur 2–5 mínútur.');
+      + 'Bassaeyrað hlustar á lagið og skrifar tabið eftir eyranu. Það tekur um 2 mínútur. Þú mátt fara úr „Nýtt tab“ á meðan: staðan sést líka í safninu.');
   } finally { if (my === fetchSeq){ btn.disabled = false; btn.textContent = 'Sækja tab'; } }
 
   try { await eyraBg(ctx, started, live); } finally { if (ctx.songId != null) eyraRunning.delete(ctx.songId); }
 }
 async function eyraBg(ctx, started, live){
   const st = await started;
-  if (!live() && ctx.songId == null) return;
+  if (!live() && ctx.songId == null)return;
   if (!st || !st.ok || !/^[A-Za-z0-9_-]{11}$/.test(String(st.job))){
     const m = (st && st.error) || 'Bassaeyrað svaraði ekki.';
-    if (ctx.songId != null) return;
+    if (ctx.off || ctx.songId != null) return;
     if (ctx.cands.length) eyraSt(m + ' Tabið virkar samt, en bendillinn fylgir ekki upptökunni.'); else fetchMsg(m, 'err');
     return;
   }
@@ -2187,9 +2519,9 @@ async function eyraBg(ctx, started, live){
   const pend = () => eyraPendSet(ctx.songId, { job: ctx.job, key: ctx.key, t: Date.now(), filled: ctx.filled, bpm0: ctx.bpm0, cands: ctx.cands.map(c => ({ x: c.x, raw: c.raw })) });
   ctx.pend = pend; if (ctx.songId != null) pend();
   let j;
-  try { j = await eyraWait(ctx.job, () => S.eyraCtx === ctx || ctx.songId != null, t => { if (ctx.songId == null) eyraSt(t); }); }
+  try { j = await eyraWait(ctx.job, () => !ctx.off && (S.eyraCtx === ctx || ctx.songId != null)); }
   catch(e){
-    if (ctx.songId != null){ eyraPendSet(ctx.songId, null); if (S.song && S.song.id === ctx.songId) playerNote((e && e.msg) || 'Bassaeyrað náði ekki laginu.'); return; }
+    if (ctx.songId != null){ if (S.song && S.song.id === ctx.songId) playerNote((e && e.msg) || 'Bassaeyrað náði ekki laginu.'); return; }
     if (live()){ eyraSt(''); fetchMsg((e && e.msg) || 'Bassaeyrað náði ekki laginu.', ctx.cands.length ? '' : 'err'); }
     return;
   }
@@ -2213,10 +2545,10 @@ async function eyraBg(ctx, started, live){
         eyraSt('Bassaeyrað er búið. Bendillinn fylgir laginu þegar þú vistar' + (gotAudio ? ', og hljóðið úr laginu fylgir með.' : '.'));
       } else if (best){
         if (clean(best.raw) !== ctx.filled){ fillFromReader({ title: j.title, artist: j.artist, type: 'Bass Tabs', tab: best.raw }, ctx.url); ctx.filled = clean(best.raw); }
-        fetchMsg(humanMsg(best, Math.round(best.a.q * 100) + '% nótnanna í því heyrðust í upptökunni' + (gotAudio ? ' og bendillinn fylgir laginu. Veldu undirspil í Stillingum.' : '.') + ' Ýttu á „Vista og spila“.'), 'ok');
+        fetchMsg(humanMsg(best, Math.round(best.a.q * 100) + '% nótnanna í því heyrðust í upptökunni' + (gotAudio ? ' og bendillinn fylgir laginu. Veldu hljóðið fyrir ofan tabið.' : '.') + ' Ýttu á „Vista og spila“.'), 'ok');
         $('eyraAlt').hidden = false;
       } else useEyraTab();
-      if (j.tempo >= 30 && j.tempo <= 300 && !$('fBpm').dataset.touched && !tempoOf($('fRaw').value)) $('fBpm').value = Math.round(j.tempo);
+      if (j.tempo >= 30 && j.tempo <= 300 && !$('fBpm').dataset.touched && !tempoOf($('fRaw').value)){ $('fBpm').value = Math.round(j.tempo); prevSoon(); }
       return;
     }
   }
@@ -2230,7 +2562,7 @@ function useEyraTab(){
   if (S.pendAudio) S.pendAudio.human = false;
   $('eyraAlt').hidden = true;
   fetchMsg('Bassaeyrað skrifaði tabið' + (e.title ? ': ' + e.title : '') + '. Þetta er vélræn umritun, svo skoðaðu það og ýttu á „Vista og spila“.'
-    + (e.gotAudio ? ' Bassinn úr laginu spilast með tabinu (veldu í Stillingum: bassinn, lagið eða lagið án bassa).' : ''), 'ok');
+    + (e.gotAudio ? ' Bassinn úr laginu spilast með tabinu (veldu fyrir ofan tabið: bassinn, lagið, án bassa eða myndbandið).' : ''), 'ok');
 }
 async function fetchFromUrl(){
   const url = $('fUrl').value.trim();
@@ -3032,12 +3364,15 @@ function setVoice(v){
   voiceNote();
 }
 $('voiceSel').onchange = () => setVoice($('voiceSel').value);
-$('underSel').onchange = async () => {
-  const s = S.song; if (!s) return;
-  const was = S.playing; pause();
-  s.under = $('underSel').value; saveSong(); await loadUnder(); syncPlayerUI();
-  if (was && S.song === s) play();
-};
+$('srcs').onclick = e => { const b = e.target.closest('[data-u]'); if (b) setUnder(b.dataset.u); };
+$('vidPick').onclick = openVidPick; $('vidGo').onclick = vidFind; $('vidClose').onclick = () => { vidSeq++; $('vidBg').hidden = true; };
+$('vidBg').onclick = e => { if (e.target === $('vidBg')) $('vidClose').click(); };
+$('vidQ').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); vidFind(); } });
+$('optDrawn').onchange = () => { PREFS.drawn = $('optDrawn').checked; savePrefs(); render(); syncPlayerUI(); };
+['fTitle', 'fArtist', 'fBpm', 'fBpb'].forEach(i => $(i).addEventListener('input', prevSoon));
+$('prevSave').onclick = () => saveEditor();
+$('prevAll').onclick = () => { S.prevAll = !S.prevAll; prevRender(); };
+for (const id of ['jobs', 'jobsE', 'jobP']) $(id).onclick = jobClick;
 $('chordSel').onchange = () => { PREFS.chordVoice = $('chordSel').value === 'piano' ? 'piano' : 'gitar'; savePrefs(); ensureAudio(); loadVoice(PREFS.chordVoice); };
 $('gVoiceSel').onchange = () => setVoice($('gVoiceSel').value);
 $('bassVol').oninput = () => { PREFS.bassVol = +$('bassVol').value / 100; savePrefs(); };
@@ -3305,6 +3640,12 @@ if (!S.songs){
   persist();
 }
 measure(); renderLib(); startSync();
+if (STANDALONE){
+  // Verk sem voru í gangi þegar appinu var lokað halda áfram
+  Object.keys(eyraPend()).forEach(id => { const s = S.songs.find(x => x.id === id), p = eyraPend()[id]; if (!s){ eyraPendSet(id, null); return; } if (p && !jobOf(p.job) && /^[A-Za-z0-9_-]{11}$/.test(p.job) && /^[a-f0-9]{32}$/.test(p.key)) jobPut(p.job, { key: p.key, title: s.title, artist: s.artist, songId: id, t: +p.t || Date.now() }); const j = p && jobOf(p.job); if (!j || !j.err) eyraResume(s); });
+  JOBS.forEach(j => { if (j.songId && !S.songs.some(s => s.id === j.songId)) j.songId = ''; if (!j.done && !j.err && !j.st.state) j.st = { state: 'run' }; });
+  jobsSave();
+}
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measure(); if (!$('vPlay').hidden){ render(); syncPlayerUI(); } }).catch(() => {});
 })();
 </script>
