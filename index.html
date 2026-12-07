@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BQDfQ5NBR23lMobS2SxoHe7TgI4M9rJHZ8m0kKQ/Zxs=' 'sha256-hz29ijPtksCl+nhdtQXKPAvVnpkU0bhU89qnwiBDkiw=' 'sha256-hBum8ldWbme15HjSUOGfyoZ5Y/e8Ub8W3h0EkYCh+v8=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-WRyJWLNfJv+ZbBL33dZruVbQ7ka2BtCpYVbQXi/0Utc=' 'sha256-RwRFvj2EG6G42EE0hpmLuNbo2cNol5P0ftX0irLmgns=' 'sha256-hBum8ldWbme15HjSUOGfyoZ5Y/e8Ub8W3h0EkYCh+v8=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -297,7 +297,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "f80ee4d";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "ee2f7e1";</script>
 </head>
 <body>
 <div id="app">
@@ -607,14 +607,27 @@ function clean(raw){
     .filter(l => !/^\s*tab\s+generated\s+(at|by)\b/i.test(l))      // export stamps from tab editors (e.g. tabby.pro)
     .join('\n').replace(/^\n+|\n+$/g, '');
 }
+/* Línan án athugasemda aftan við síðasta taktstrikið ("| Repeat 4 times", "| (2nd time)", "| }") */
+function coreOf(t){
+  t = t.replace(REPEAT_RE, '');
+  const i = t.lastIndexOf('|'), tail = t.slice(i + 1);
+  if (i < 0 || !tail.trim() || i + 1 - t.match(LABEL_RE)[0].length < 5) return t;
+  return /^[-0-9hpbrsxXtvg\/\\~().^*<>=:]+$/.test(tail) || /-{3}/.test(tail) ? t : t.slice(0, i + 1);
+}
+const labelOf = t => { const m = t.match(/^\s*([A-Ga-g])([#b]?)\s*[|:\-+]/); return m ? m[1].toUpperCase() + m[2] : null; };
 function isTab(t){
-  const core = t.replace(REPEAT_RE, '');
+  const core = coreOf(t);
   const body = core.slice(core.match(LABEL_RE)[0].length);
   if (body.length < 5) return false;
   const d = (body.match(/-/g) || []).length;
+  const ok = (body.match(/[-0-9|:xXhpbrstvg\/\\~().^*<>=\[\] ]/g) || []).length / body.length;
+  if (labelOf(core)){
+    // Línan byrjar á strengjarheiti: "E|3333333355555555|" er tab þótt engin strik séu í henni
+    if (d >= 3 && d / body.length >= 0.15 && ok >= 0.6) return true;
+    if (/^\s*[A-Ga-g][#b]?\s*-?[|:]/.test(core) && /\d/.test(body) && ok >= 0.85 && !/\d\s+\d/.test(body)) return true;
+  }
   if (d < 3 || d / body.length < 0.3) return false;
-  const ok = (body.match(/[-0-9|:xXhpbrstvg\/\\~().^*<>=\[\] ]/g) || []).length;
-  return ok / body.length >= 0.85;
+  return ok >= 0.85;
 }
 function isChord(t){
   const toks = t.trim().split(/\s+/); let c = 0;
@@ -684,8 +697,8 @@ function makeStave(lines){
   const tabIdx = []; lines.forEach((l, i) => { if (l.kind === 'tab') tabIdx.push(i); });
   st.firstTab = tabIdx[0]; st.nTab = tabIdx.length;
   let ref = lines[tabIdx[0]].text, best = -1;
-  for (const i of tabIdx){ const n = groupsOf(lines[i].text).length; if (n > best){ best = n; ref = lines[i].text; } }
-  const core = ref.replace(REPEAT_RE, '');
+  for (const i of tabIdx){ const n = groupsOf(coreOf(lines[i].text)).length; if (n > best){ best = n; ref = lines[i].text; } }
+  const core = coreOf(ref);
   const labelEnd = core.match(LABEL_RE)[0].length;
   const g = groupsOf(core);
   const bars = [];
@@ -696,7 +709,7 @@ function makeStave(lines){
     if (g[0].s - labelEnd >= 3) bars.push({ x0: labelEnd, x1: g[0].s, gs: labelEnd, ge: g[0].e + 1 });
     for (let k = 0; k + 1 < g.length; k++){
       const x0 = g[k].e + 1, x1 = g[k+1].s;
-      if (x1 - x0 >= 2) bars.push({ x0, x1, gs: g[k].s, ge: g[k+1].e + 1 });
+      if (x1 - x0 >= 2 && core.slice(x0, x1).trim()) bars.push({ x0, x1, gs: g[k].s, ge: g[k+1].e + 1 });
     }
     const L = g[g.length-1];
     if (core.length - (L.e + 1) >= 3) bars.push({ x0: L.e + 1, x1: core.length, gs: L.s, ge: core.length });
@@ -741,6 +754,14 @@ function parse(raw){
 }
 function parseChunks(raw){
   const lines = clean(raw).split('\n').map((text, idx) => ({ text, kind: classify(text), idx }));
+  // Þögull strengur í ómerktu tabi er bara strik og lítur út eins og skillína: telst með ef hann fyllir upp í fjóra strengi
+  for (let i = 0; i < lines.length; i++){
+    const dash = l => l.kind === 'tab' || (l.kind === 'rule' && /^[\s-]+$/.test(l.text));
+    let j = i; while (j < lines.length && dash(lines[j])) j++;
+    const run = lines.slice(i, j), tabs = run.filter(l => l.kind === 'tab'), len = run.map(l => l.text.length);
+    if (run.length === 4 && tabs.length && tabs.length < 4 && !tabs.some(l => labelOf(l.text)) && Math.max(...len) - Math.min(...len) <= 12) run.forEach(l => { l.kind = 'tab'; });
+    if (j > i) i = j - 1;
+  }
   const chunks = []; let cur = [];
   for (const l of lines){ if (l.kind === 'blank'){ if (cur.length) chunks.push(cur); cur = []; } else cur.push(l); }
   if (cur.length) chunks.push(cur);
@@ -749,6 +770,12 @@ function parseChunks(raw){
     while (i < ls.length){
       if (ls[i].kind === 'tab'){
         let j = i; while (j < ls.length && ls[j].kind === 'tab') j++;
+        const lab = ls.slice(i, j).map(l => labelOf(l.text));
+        // Taktmerki ofan við strengina ("|-3-| |-3-|") er ekki strengur
+        const mark = lab.length >= 5 && !lab[0] && lab.slice(1).every(Boolean) ? ls[i] : null;
+        if (mark){ i++; lab.shift(); }
+        // Línur án auðrar línu á milli: skipta í eina línu af strengjum í einu
+        if (lab.length > 6){ const p = [4, 5, 6].find(p => lab.length % p === 0 && lab.every((x, k) => x === lab[k % p])); if (p) j = i + p; }
         if (j - i >= 2){
           const st = [];
           while (items.length && items[items.length-1].type === 'line' && st.length < 2){
@@ -757,6 +784,7 @@ function parseChunks(raw){
             if (!k) break;
             items.pop(); st.unshift({ text: it.text, kind: k, idx: it.idx });
           }
+          if (mark) st.push({ text: mark.text, kind: 'annot', idx: mark.idx });
           for (let k = i; k < j; k++) st.push({ text: ls[k].text, kind: 'tab', idx: ls[k].idx });
           if (j < ls.length && ls[j].kind === 'count'){ st.push({ text: ls[j].text, kind: 'count', idx: ls[j].idx }); j++; }
           items.push(makeStave(st)); i = j; continue;
@@ -1066,36 +1094,62 @@ function stringMidis(st, tuning = S.tuning){
   const lab = tabs.map(l => { const m = l.text.match(/^\s*([A-Ga-g])([#b]?)\s*[|:\-]/); return m ? m[1].toUpperCase() + m[2] : null; });
   const names = lab.every(Boolean) ? lab : (tuning && tuning.length === n ? tuning : DEF_STRINGS[n]);
   if (!names) return null;
+  // Bara hluti strengjanna skrifaður (t.d. G, D og A): þeir eru samt á sínum stað í venjulegri stillingu
+  const STD = { E: 28, A: 33, D: 38, G: 43 };
+  if (n < 4 && names.every(x => STD[x])) return names.map(x => STD[x]);
   const mid = openStrings(names);
   // Guitar (E B G D A E): same names as a bass but one octave higher
   if (mid && n === 6 && names.join('') === 'EBGDAE') return Object.assign(mid.map(m => m + 12), { guitar: true });
   return mid;
 }
 function buildEvents(){ S.events = eventsOf(S.staves, S.song.bpb, S.tuning); }
+/* Tölur sem standa þétt saman: "3333" = fjórar nótur á 3. bandi, "88881010" = 8 8 8 8 10 10. Velur þá skiptingu
+   sem hoppar minnst og er næst böndunum í kring (near). Skilar [færsla, band, stafafjöldi]. */
+function splitFrets(tok, near){
+  if (tok.length === 1 || (tok.length === 2 && +tok <= 24 && tok[0] !== '0' && !(+tok >= 21 && near < 8))) return [[0, +tok, tok.length]];
+  let st = [{ i: 0, f: null, c: 0, p: [] }], end = null;
+  for (let i = 0; i < tok.length; i++){
+    for (const a of st.filter(x => x.i === i)) for (const w of [1, 2]){
+      if (i + w > tok.length || (w === 2 && (tok[i] === '0' || +tok.substr(i, 2) > 24))) continue;
+      const f = +tok.substr(i, w);
+      const c = a.c + w * 0.15 * Math.abs(f - near) + (a.f == null || a.f === f ? 0 : 2 + 0.2 * Math.abs(f - a.f)) + (f > 14 ? 1 : 0);
+      const b = { i: i + w, f, c, p: a.p.concat([[i, f, w]]) };
+      const k = st.findIndex(x => x.i === b.i && x.f === f);
+      if (k < 0) st.push(b); else if (c < st[k].c) st[k] = b;
+    }
+    st = st.filter(x => x.i > i);
+  }
+  for (const x of st) if (!end || x.c < end.c) end = x;
+  return end.p;
+}
+/* Allar nótur í línu af strengjum: { s: strengur, col, fret, w } */
+function fretsOf(st){
+  const toks = []; let s = 0;
+  st.lines.forEach(l => {
+    if (l.kind !== 'tab') return;
+    const le = l.text.match(LABEL_RE)[0].length, end = coreOf(l.text).length, re = /\d+/g; let m;
+    while ((m = re.exec(l.text))) if (m.index >= le && m.index < end) toks.push({ s, col: m.index, tok: m[0] });
+    s++;
+  });
+  const sure = toks.filter(t => t.tok.length === 1 || (t.tok.length === 2 && +t.tok >= 10 && +t.tok <= 20 && t.tok !== '11'));
+  const out = [];
+  for (const t of toks){
+    let near = 5;
+    if (t.tok.length > 1 && sure.length){ const q = sure.filter(x => x !== t && +x.tok).sort((a, b) => Math.abs(a.col - t.col) - Math.abs(b.col - t.col)).slice(0, 4); if (q.length) near = q.reduce((a, x) => a + +x.tok, 0) / q.length; }
+    for (const [d, fret, w] of splitFrets(t.tok, near)) out.push({ s: t.s, col: t.col + d, fret, w });
+  }
+  return out;
+}
 function eventsOf(staves, bpb, tuning){
   const E = [];
   staves.forEach(st => {
     const mid = stringMidis(st, tuning); if (!mid) return;
-    let k = 0;
-    st.lines.forEach(l => {
-      if (l.kind !== 'tab') return;
-      const si = k++, base = mid[si], le = l.text.match(LABEL_RE)[0].length, re = /\d+/g; let m;
-      while ((m = re.exec(l.text))){
-        if (m.index < le) continue;
-        const tok = m[0];
-        // "444" = þrjár nótur á 4. bandi; "121212" = þrjár á 12. bandi
-        const pairs = tok.length % 2 === 0 && tok.match(/../g).every(p => +p >= 10 && +p <= 24);
-        const parts = tok.length > 1 && +tok > 24
-          ? (pairs ? tok.match(/../g).map((p, j) => [m.index + 2 * j, +p]) : tok.split('').map((d, j) => [m.index + j, +d]))
-          : [[m.index, +tok]];
-        for (const [col, fret] of parts){
-          const bi = st.bars.findIndex(b => col >= b.x0 - 0.01 && col < b.x1);
-          if (bi < 0) continue;
-          const b = st.bars[bi];
-          E.push({ beat: (st.b0 + bi) * bpb + (col - b.x0) / (b.x1 - b.x0) * bpb, midi: base + fret, str: si, inst: mid.guitar ? 'guitar' : 'bass' });
-        }
-      }
-    });
+    for (const n of fretsOf(st)){
+      const bi = st.bars.findIndex(b => n.col >= b.x0 - 0.01 && n.col < b.x1);
+      if (bi < 0) continue;
+      const b = st.bars[bi];
+      E.push({ beat: (st.b0 + bi) * bpb + (n.col - b.x0) / (b.x1 - b.x0) * bpb, midi: mid[n.s] + n.fret, str: n.s, inst: mid.guitar ? 'guitar' : 'bass' });
+    }
   });
   return E.sort((a, b) => a.beat - b.beat);
 }
@@ -1280,23 +1334,12 @@ function shiftBarOctave(raw, gb, dir){
   if (!mid || tl.some(l => l.idx == null)) return { err: 'Þekki ekki strengina í þessari línu.' };
   const rows = tl.map(l => lines[l.idx].split(''));
   const bar = st.bars[bi], notes = [];
-  tl.forEach((l, s) => {
-    const le = l.text.match(LABEL_RE)[0].length, re = /\d+/g; let m;
-    while ((m = re.exec(l.text))){
-      if (m.index < le) continue;
-      const tok = m[0];
-      const pairs = tok.length % 2 === 0 && tok.match(/../g).every(p => +p >= 10 && +p <= 24);
-      const parts = tok.length > 1 && +tok > 24
-        ? (pairs ? tok.match(/../g).map((p, j) => [m.index + 2 * j, +p, 2]) : tok.split('').map((d, j) => [m.index + j, +d, 1]))
-        : [[m.index, +tok, tok.length]];
-      parts.forEach(([col, fret, w], j) => {
-        if (col < bar.x0 || col >= bar.x1) return;
-        let tail = '';
-        if (j === parts.length - 1) for (let c = col + w; c < l.text.length && OCT_TAIL.test(l.text[c]); c++) tail += l.text[c];
-        notes.push({ s, col, fret, w, tail, midi: mid[s] + fret });
-      });
-    }
-  });
+  for (const { s, col, fret, w } of fretsOf(st)){
+    if (col < bar.x0 || col >= bar.x1) continue;
+    const t = tl[s].text; let tail = '';
+    for (let c = col + w; c < t.length && OCT_TAIL.test(t[c]); c++) tail += t[c];
+    notes.push({ s, col, fret, w, tail, midi: mid[s] + fret });
+  }
   if (!notes.length) return { err: 'Engar nótur í þessum takti.' };
   // Ein handstaða fyrir allan taktinn (bönd P..P+4, opnir strengir passa alls staðar), svo nótur
   // fari ekki fram og til baka um hálsinn. Tvær nótur í sama dálki mega ekki lenda á sama streng.
@@ -1364,8 +1407,12 @@ function octShow(on){
 function realignSong(song){
   if (!song.al || song.al.length < 8) return;
   const h = textHash(song.raw + '|' + song.bpb);
-  if (song.alh === h) return;
-  const t = tabEventsOf(song.raw, song.bpb), r = alignBeats(t.ev, t.total, song.al);
+  const t = tabEventsOf(song.raw, song.bpb), nb = (song.beats || []).length;
+  // Lesarinn getur hafa batnað síðan lagið var samstillt: þá passar fjöldi slaga ekki lengur við tabið.
+  // (Slagatímar Bassaeyrans sjálfs eru jafnmargir eða fleiri en slögin og standast áfram.)
+  if (song.alh === h && (!nb || nb === t.total + 1)) return;
+  const r = alignBeats(t.ev, t.total, song.al);
+  if (song.alh === h && r && r.q >= 0.97 && nb > t.total) return;
   song.beats = r && r.q >= 0.6 ? r.beats : [];
   song.alh = h; saveSong();
 }
