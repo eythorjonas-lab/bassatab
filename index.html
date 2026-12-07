@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-iHSHVjOGbhBtX7lDH5pjSkcQaeVGitzFb2Eqi8BSlfA=' 'sha256-aMId9+vHinPvcEh8BZOTdiNgBusXSZSeatTU21PZ5xs=' 'sha256-WJjFmWd70QOuzEkGWglnIhVx0azWNsXDFgwkyJcCUZA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zmtAr5UjYImOyw1tA5KoB2pijAuOKQp/I0BEtCCUCUE=' 'sha256-jmrPQF1d0gsdUjplL9LE8PkBGTK7FJn2V+cRM/g2CV0=' 'sha256-WJjFmWd70QOuzEkGWglnIhVx0azWNsXDFgwkyJcCUZA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -179,6 +179,9 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .dochead p{margin:.35em 0 0;font-size:.85em;color:var(--s-muted)}
 .sheet{font-family:var(--mono);line-height:1.32;font-variant-ligatures:none}
 .sheet.follow{max-width:100%}
+.sheet.follow.wide{width:fit-content;margin-inline:auto}
+.sheet.wide .dochead{font-size:18px;max-width:none}
+.sheet.wide .unit.g-small{margin-top:.9em}
 .sheet.follow::after{content:"";display:block;height:55vh}
 .sheet.fit{display:flex;gap:2.2em;justify-content:center;align-items:flex-start}
 .col{flex:none;min-width:0}
@@ -305,7 +308,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "dda70e9";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "ec17dcc";</script>
 </head>
 <body>
 <div id="app">
@@ -872,6 +875,40 @@ function wrapStave(st, W){
     return p;
   });
 }
+/* Breiður skjár: hreinar tab-línur í röð (engir hljómar, textar eða endurtekningar) renna saman í eina langa línu
+   sem wrapStave brýtur svo eftir breidd skjásins. Röð og staða taktanna er óbreytt. */
+function joinStaves(chunks){
+  /* Samfastar tölur (t.d. 3333) lesast út frá nótunum í kring og verða því að halda sinni upphaflegu línu */
+  const plain = st => st.hasGroups && !st.rep && st.bars.length && st.lines.every(l => l.kind === 'tab' && !/\d{3}|0\d|2[1-9]|[3-9]\d/.test(l.text) && l.text.length === st.lines[0].text.length && l.text.endsWith('|') && coreOf(l.text) === l.text && l.text[st.bars[0].x0 - 1] === '|');
+  const fits = (a, b) => a.lines.length === b.lines.length && a.labelEnd === b.labelEnd && a.lines.every((l, i) => l.text.slice(0, a.labelEnd) === b.lines[i].text.slice(0, b.labelEnd));
+  const out = []; let last = null;
+  for (const items of chunks){
+    const list = []; let moved = false;
+    for (const it of items){
+      const ok = it.type === 'stave' && plain(it);
+      if (ok && last && fits(last, it)){
+        const x0 = it.bars[0].x0, off = last.width - x0;
+        last.parts.push(it.lines.map(l => l.text.slice(x0)));
+        it.bars.forEach((b, i) => last.bars.push({ ...b, x0: b.x0 + off, x1: b.x1 + off, gs: (i ? b.gs : x0 - 1) + off, ge: b.ge + off }));
+        last.width += it.width - x0; moved = true; continue;
+      }
+      last = ok ? { ...it, bars: it.bars.slice(), parts: [] } : null;
+      list.push(last || it);
+    }
+    if (list.length || !moved) out.push(list);
+  }
+  out.forEach(items => items.forEach(it => { if (it.parts && it.parts.length) it.lines = it.lines.map((l, i) => ({ ...l, text: l.text + it.parts.map(p => p[i]).join('') })); }));
+  return out;
+}
+/* Hve breið lína á að vera: 2, 4, 8, 12… jafnir taktar í röð ef taktarnir eru jafn breiðir */
+function wideW(chunks, W){
+  const st = chunks.flat().filter(i => i.type === 'stave').sort((a, b) => b.bars.length - a.bars.length)[0]; if (!st || st.bars.length < 3) return W;
+  const B = st.bars, w0 = B[0].x1 - B[0].x0; if (B.filter(b => Math.abs(b.x1 - b.x0 - w0) <= 1).length < B.length * 0.9) return W;
+  let k = 1; while (k < B.length && st.labelEnd + 1 + B[k].ge - B[0].gs <= W) k++;
+  if (k === B.length) return W;
+  k = k >= 4 ? k - k % 4 : k >= 2 ? 2 : 1;
+  return st.labelEnd + 1 + B[k - 1].ge - B[0].gs;
+}
 /* Flatten into layout units: each unit ends with a stave; loose lines ride with the next stave */
 function layout(chunks, W){
   const units = [];
@@ -990,11 +1027,16 @@ function render(){
     S.fontPx = Math.max(5, Math.floor(r.px * 10) / 10);
     html = r.cols.map((c, i) => '<div class="col" style="width:' + r.widths[i] + 'ch">' + c.map(unitHTML).join('') + '</div>').join('');
   } else {
-    S.fontPx = S.song.font || defFont();
-    const W = Math.max(16, Math.floor((aw + 2) / (chR * S.fontPx)));
-    const s = S.song;
+    const s = S.song, wide = aw >= 700;
+    S.fontPx = s.font || (wide ? 22 : defFont());
+    let W = Math.max(16, Math.floor((aw + 2) / (chR * S.fontPx))), doc = S.parsed;
+    if (wide){
+      sheet.classList.add('wide'); doc = joinStaves(doc); W = wideW(doc, W);
+      const w = Math.max(0, ...layout(doc, W).filter(u => u.items.some(i => i.type === 'stave')).map(u => u.w));
+      if (!s.font) S.fontPx = w ? Math.max(14, Math.min(28, Math.floor(aw / (w * chR) * 10) / 10)) : defFont();
+    }
     html = '<header class="dochead"><h2>' + esc(s.title || 'Án titils') + (s.artist ? ' <span style="font-weight:400">·</span> <b>' + esc(s.artist) + '</b>' : '') + '</h2><p>' + kindOf(S.parsed) + ' · ' + esc(s.bpm) + ' BPM · ' + esc(s.bpb) + ' slög í takti</p></header>'
-         + '<div class="col">' + layout(S.parsed, W).map(unitHTML).join('') + '</div>';
+         + '<div class="col">' + layout(doc, W).map(unitHTML).join('') + '</div>';
   }
   sheet.style.fontSize = S.fontPx + 'px';
   if (!S.song.raw.trim()) html = S.song.pending
