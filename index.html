@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7hqbVooseNkLtF0Q15DhYvJqGjPxjCTRtbf3JgsFL9g=' 'sha256-cfnjZk5ZcyVGskp+tf8g3dJH2DKv7XvfNOYiEadPhIs=' 'sha256-WJjFmWd70QOuzEkGWglnIhVx0azWNsXDFgwkyJcCUZA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cj5UKO2ubNkkoX1llcJ1IjxsmbDEz0GaIM65YHEwuv4=' 'sha256-acczyrrGCdD4eW/G6YZsfx1xezJ/GWD126RLz7VciwI=' 'sha256-WJjFmWd70QOuzEkGWglnIhVx0azWNsXDFgwkyJcCUZA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -411,7 +411,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "2fb79ab";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "075ce47";</script>
 </head>
 <body>
 <div id="app">
@@ -1809,9 +1809,10 @@ async function loadUnder(){
   if (!s || s.under === 'none' || !mapOf(s) || !S.auKinds.includes(s.under)) return;
   const blob = await AUD.get(s.id, s.under);
   if (S.song !== s || !blob || S.au) return;
-  const el = new Audio(); el.preload = 'auto'; el.preservesPitch = true; el.webkitPreservesPitch = true;
+  // Alltaf sami spilarinn: iPhone man að notandinn hefur sett hann í gang og leyfir að skipta um hljóð í miðju lagi
+  const el = S.audEl || (S.audEl = new Audio()); el.preload = 'auto'; el.preservesPitch = true; el.webkitPreservesPitch = true;
   const url = URL.createObjectURL(blob); el.src = url;
-  el.addEventListener('ended', () => { if (S.au && S.au.el === el && S.playing){ pause(); } });
+  el.onended = () => { if (S.au && S.au.el === el && S.playing) pause(); };
   S.au = { el, url };
 }
 async function refreshUnder(){
@@ -1841,7 +1842,10 @@ function play(at){
     if (cont || intro){ S.pre = 0; S.auT0 = -1e9; }
     el.playbackRate = Math.max(0.5, S.song.speed); el.volume = Math.max(0, Math.min(1, PREFS.bassVol));
     try { S.mt = Math.max(0, (cont ? at : intro ? 0 : T0 + S.pre * spb) + PREFS.lag / 1000); el.currentTime = S.mt; } catch(e){}
-    el.play().catch(() => { fetchMsgP('Náði ekki að spila hljóðið. Spila tabið í staðinn.'); unloadUnder(); });
+    const au = S.au; el.play().catch(e => {
+      if (S.au !== au || !S.playing || (e && e.name === 'AbortError')) return;
+      if (e && e.name === 'NotAllowedError'){ pause(); playerNote('Ýttu á play til að halda áfram.'); return; }
+      fetchMsgP('Náði ekki að spila hljóðið. Spila tabið í staðinn.'); unloadUnder(); });
   }
   S.cur = -1; draw(true);
   setPlayingUI(); hideHint();
