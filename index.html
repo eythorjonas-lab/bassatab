@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-WRyJWLNfJv+ZbBL33dZruVbQ7ka2BtCpYVbQXi/0Utc=' 'sha256-RwRFvj2EG6G42EE0hpmLuNbo2cNol5P0ftX0irLmgns=' 'sha256-hBum8ldWbme15HjSUOGfyoZ5Y/e8Ub8W3h0EkYCh+v8=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aM+X98D7g/BL+stZFUQZTqKctxSezifuIWxuqYizaPs=' 'sha256-pBOrVQOrj4CjEN+A30ahBIwlrOkMLpNRT4m1mU+1lq4=' 'sha256-WJjFmWd70QOuzEkGWglnIhVx0azWNsXDFgwkyJcCUZA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -216,6 +216,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .play{width:56px;height:56px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;flex:none;box-shadow:0 4px 18px rgba(241,181,70,.28)}
 .play svg{width:26px;height:26px}
 .tgroup{display:flex;align-items:center;gap:4px}
+#repBadge{position:fixed;z-index:4;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:6px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--fg);font:700 13px/1.2 var(--ui);pointer-events:none}
 #countBadge{position:fixed;left:50%;top:calc(40% + env(safe-area-inset-top,0px));transform:translate(-50%,-50%);font:800 96px/1 var(--ui);color:var(--accent);pointer-events:none;text-shadow:0 4px 30px rgba(0,0,0,.4)}
 .octbar{flex:none;padding:8px var(--gy) 8px var(--gx);background:var(--panel);border-top:1px solid var(--line)}
 .octbar .msg{margin:0 0 6px;min-height:0;line-height:1.3}
@@ -297,7 +298,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "ee2f7e1";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "db92f49";</script>
 </head>
 <body>
 <div id="app">
@@ -380,6 +381,7 @@ E|------------|-1--1-1-3---|"></textarea>
 
   <!-- PLAYER -->
   <section id="vPlay" class="view" hidden>
+    <div id="repBadge" hidden></div>
     <header class="bar top">
       <button class="ib" id="pBack" aria-label="Til baka í safn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="ttl"><b id="pTitle"></b><span id="pArtist"></span></div>
@@ -652,7 +654,7 @@ function addLabels(st, tun){
 function prepare(song){
   let chunks = parse(song.raw);
   if (song.compact) chunks = chunks.map(items => items.filter(it => !(it.type === 'line' && (it.kind === 'text' || it.kind === 'rule')))).filter(c => c.length);
-  if (song.labels){ const tun = tuningOf(song.raw); chunks = chunks.map(items => items.map(it => it.type === 'stave' && it.labelEnd === 0 ? addLabels(it, tun) : it)); }
+  if (song.labels){ const tun = tuningOf(song.raw); chunks = chunks.map(items => items.map(it => it.type === 'stave' && it.labelEnd === 0 ? Object.assign(addLabels(it, tun), { rep: it.rep }) : it)); }
   return chunks;
 }
 function tempoOf(raw){
@@ -750,7 +752,42 @@ function parse(raw){
   widths.sort((a, b) => a - b);
   REF_BAR = widths.length ? widths[widths.length >> 1] : 16;
   out.forEach(items => items.forEach(it => { if (it.type === 'stave') it.bars = splitBars(it); }));
+  markRepeats(out);
   return out;
+}
+/* Endurtekningar eru aðeins spilaðar þegar merkingin er ótvíræð: "x4", "(x4)" eða "4x" beint aftan við síðasta
+   taktstrik línu = línan spiluð 4 sinnum. Allt annað ("Repeat 4 times", "x3-4", merki á kaflaheiti) er ekki snert.
+   Ef línan á undan í sama kafla er ómerkt gæti merkið átt við þær báðar: þá er heldur ekkert endurtekið. */
+function repeatOf(st){
+  const t = st.lines.filter(l => l.kind === 'tab').map(l => l.text.match(/\|([^|]*)$/)).map(m => m ? m[1].trim() : '').filter(Boolean);
+  const n = t.map(x => { const m = x.match(/^(?:[xX×]\s?(\d{1,2})|(\d{1,2})\s?[xX×]|\(\s?(?:[xX×]\s?(\d{1,2})|(\d{1,2})\s?[xX×])\s?\))$/); return m ? +(m[1] || m[2] || m[3] || m[4]) : 0; });
+  return n.length && n.every(x => x === n[0] && x >= 1 && x <= 32) ? n[0] : 0;
+}
+function markRepeats(chunks){
+  let open = false;                      // ómerkt lína á undan í sama kafla
+  chunks.forEach(items => items.forEach(it => {
+    if (it.type !== 'stave'){ if (HDR_RE.test(it.text)) open = false; return; }
+    if (it.lines.some(l => l.kind === 'annot' && HDR_RE.test(l.text))) open = false;
+    const n = repeatOf(it);
+    if (n > 1 && !open) it.rep = { n };
+    open = n ? open : true;
+  }));
+}
+/* Röð taktanna eins og þeir eru spilaðir. Lína sem brotnar í búta á mjóum skjá er endurtekin í heilu lagi. */
+function playOrder(staves){
+  const bars = []; let raw = 0;
+  staves.forEach(st => { st.r0 = raw; raw += st.bars.length; st.occ = []; });
+  for (let i = 0; i < staves.length; ){
+    let j = i + 1; const rep = staves[i].rep;
+    if (rep) while (j < staves.length && staves[j].rep === rep) j++;
+    for (let k = 0; k < (rep ? rep.n : 1); k++) for (let q = i; q < j; q++){
+      const st = staves[q]; st.occ.push(bars.length);
+      st.bars.forEach((b, x) => bars.push({ si: q, x0: b.x0, x1: b.x1, raw: st.r0 + x, rep: rep ? (k + 1) + '/' + rep.n : '' }));
+    }
+    i = j;
+  }
+  staves.forEach(st => { st.b0 = st.occ[0]; st.b1 = st.b0 + st.bars.length - 1; });
+  return bars;
 }
 function parseChunks(raw){
   const lines = clean(raw).split('\n').map((text, idx) => ({ text, kind: classify(text), idx }));
@@ -823,7 +860,7 @@ function wrapStave(st, W){
     const p = makeStave(lines);
     const off = k === 0 ? 0 : gs - st.labelEnd - (pipe ? 1 : 0);
     p.bars = B.slice(a, b + 1).map(x => ({ x0: x.x0 - off, x1: x.x1 - off, gs: x.gs - off, ge: x.ge - off, synth: x.synth }));
-    p.labelEnd = st.labelEnd; p.hasGroups = true;
+    p.labelEnd = st.labelEnd; p.hasGroups = true; p.rep = st.rep;
     return p;
   });
 }
@@ -967,8 +1004,7 @@ function render(){
   draw(false);
 }
 function buildTimeline(){
-  S.bars = [];
-  S.staves.forEach((st, i) => { st.b0 = S.bars.length; st.bars.forEach(b => S.bars.push({ si: i, x0: b.x0, x1: b.x1 })); st.b1 = S.bars.length - 1; });
+  S.bars = playOrder(S.staves);
   S.total = S.bars.length * S.song.bpb;
   if (S.pos > S.total) S.pos = 0;
   buildEvents();
@@ -977,7 +1013,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function draw(follow = true){
   const bpb = S.song.bpb;
   $('prog').style.width = S.total ? (100 * Math.min(1, S.pos / S.total)) + '%' : '0';
-  if (!S.bars.length) return;
+  if (!S.bars.length){ $('repBadge').hidden = true; return; }
   const bi = Math.min(S.bars.length - 1, Math.max(0, Math.floor(S.pos / bpb)));
   const frac = S.pos >= S.total ? 1 : Math.max(0, S.pos / bpb - bi);
   const b = S.bars[bi], el = S.els[b.si];
@@ -986,7 +1022,7 @@ function draw(follow = true){
     el.classList.add('on'); S.cur = b.si;
     if (follow) followTo(el);
   }
-  if (bi !== S.curBar){ el._hl.style.left = b.x0 + 'ch'; el._hl.style.width = (b.x1 - b.x0) + 'ch'; S.curBar = bi; if (!$('octBar').hidden) octSync(); }
+  if (bi !== S.curBar){ el._hl.style.left = b.x0 + 'ch'; el._hl.style.width = (b.x1 - b.x0) + 'ch'; $('repBadge').hidden = !b.rep; $('repBadge').textContent = 'Umferð ' + b.rep; S.curBar = bi; if (!$('octBar').hidden) octSync(); }
   const x = b.x0 + (b.x1 - b.x0) * frac;
   el._cur.style.transform = 'translateX(' + x + 'ch)';
   if (S.mode === 'follow'){
@@ -1148,7 +1184,7 @@ function eventsOf(staves, bpb, tuning){
       const bi = st.bars.findIndex(b => n.col >= b.x0 - 0.01 && n.col < b.x1);
       if (bi < 0) continue;
       const b = st.bars[bi];
-      E.push({ beat: (st.b0 + bi) * bpb + (n.col - b.x0) / (b.x1 - b.x0) * bpb, midi: mid[n.s] + n.fret, str: n.s, inst: mid.guitar ? 'guitar' : 'bass' });
+      for (const b0 of st.occ || [st.b0]) E.push({ beat: (b0 + bi) * bpb + (n.col - b.x0) / (b.x1 - b.x0) * bpb, midi: mid[n.s] + n.fret, str: n.s, inst: mid.guitar ? 'guitar' : 'bass' });
     }
   });
   return E.sort((a, b) => a.beat - b.beat);
@@ -1250,8 +1286,8 @@ function timeToBeat(t){
 function tabEventsOf(raw, bpb){
   const st = [];
   parse(raw).forEach(items => items.forEach(it => { if (it.type === 'stave') st.push(it); }));
-  let b = 0; st.forEach(s => { s.b0 = b; b += s.bars.length; });
-  return { ev: eventsOf(st, bpb, tuningOf(raw)), total: b * bpb };
+  const total = playOrder(st).length * bpb;
+  return { ev: eventsOf(st, bpb, tuningOf(raw)), total };
 }
 function alignBeats(ev, total, nt){
   const T = [];
@@ -1380,7 +1416,7 @@ function shiftBarOctave(raw, gb, dir){
   tl.forEach((l, s) => { lines[l.idx] = rows[s].join(''); });
   return { raw: lines.join('\n'), n: notes.length };
 }
-function octBarNo(){ return Math.max(0, Math.min(S.bars.length - 1, Math.floor(S.pos / S.song.bpb))); }
+function octBarNo(){ return S.bars[Math.max(0, Math.min(S.bars.length - 1, Math.floor(S.pos / S.song.bpb)))].raw; }      // númer takts í tabinu sjálfu
 function octSync(msg){
   if (!S.song) return;
   $('octMsg').textContent = msg || (S.bars.length ? 'Taktur ' + (octBarNo() + 1) + ' valinn. Ýttu á annan takt til að velja hann.' : 'Ekkert tab til að laga.');
@@ -2659,6 +2695,6 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { me
 })();
 </script>
 
-<script>if('serviceWorker' in navigator){var had=!!navigator.serviceWorker.controller,done=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!had||done)return;var e=document.getElementById('vEdit');if(e&&!e.hidden){addEventListener('visibilitychange',function(){if(!done){done=true;location.reload()}},{once:true});return}done=true;location.reload()});addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(r){r.update()}).catch(function(){})})}</script>
+<script>if('serviceWorker' in navigator){var had=!!navigator.serviceWorker.controller,done=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!had||done)return;var e=['vEdit','vPlay'].some(function(i){var v=document.getElementById(i);return v&&!v.hidden});if(e){addEventListener('visibilitychange',function(){if(!done){done=true;location.reload()}},{once:true});return}done=true;location.reload()});addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(r){r.update()}).catch(function(){})})}</script>
 </body>
 </html>
