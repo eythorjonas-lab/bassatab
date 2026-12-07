@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-kzJ68PS6OXHjsTBSIojSLf7ju540FAdeeu0cIv0LAHU=' 'sha256-+rB/5fHxJe+zdcIvvxWg02TaeSutej34/MDBEmhSiK4=' 'sha256-WJjFmWd70QOuzEkGWglnIhVx0azWNsXDFgwkyJcCUZA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Opf+kt4Lsi2VnS5S2hFPtK3A3mMCqGSOHt0rYanL/Pc=' 'sha256-cWb31NrdzKFp2x86CK6Amz0gnx6Ve9tDaF36P0R4EIk=' 'sha256-WJjFmWd70QOuzEkGWglnIhVx0azWNsXDFgwkyJcCUZA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -308,7 +308,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "a9b1293";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "2381c6e";</script>
 </head>
 <body>
 <div id="app">
@@ -354,6 +354,7 @@ html.vv{height:var(--vvh)}
             <label class="way" for="shotFile" id="shotBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg><b>Mynd eða upptaka</b></label>
             <label class="way" for="docFile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg><b>Skrá eða PDF</b></label>
             <button type="button" class="way" id="wLink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><b>Hlekkur af síðu</b></button>
+            <button type="button" class="way" id="capBtn" style="grid-column:1/-1" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8"/><circle cx="12" cy="10.5" r="2.5" fill="currentColor"/></svg><b>Taka upp skjáinn og lesa tabið</b></button>
           </div>
           <input type="file" id="shotFile" accept="image/*,video/*" multiple hidden>
           <input type="file" id="docFile" accept=".txt,.text,.tab,.md,.pdf,text/plain,application/pdf" multiple hidden>
@@ -1742,6 +1743,7 @@ function syncPlayerUI(){
 function show(v){
   ['vLib','vEdit','vPlay'].forEach(id => { $(id).hidden = id !== v; });
   if (v !== 'vPlay'){ pause(); wake(false); }
+  if (v !== 'vEdit') capStop(false);
 }
 S.filter = 'all'; S.newFolder = false; S.delFolderArm = false;
 function renderChips(){
@@ -2757,6 +2759,7 @@ async function gBands(W, H, draw, rows, say){
   c.width = c.height = 0;
 }
 /* Skjáupptaka: notandinn skrunar niður lagið, rammar eru teknir með stuttu bili og hver taktur lesinn af mörgum römmum */
+let gInfo = '';                                     // stærð og lengd síðustu upptöku, sýnd ef lesturinn gengur illa
 async function gVideo(file, rows, say){
   const v = document.createElement('video'), url = URL.createObjectURL(file);
   const on = (ev, ms) => new Promise((ok, no) => { const t = setTimeout(() => no(new Error(ev)), ms); v.addEventListener(ev, () => { clearTimeout(t); ok(); }, { once: true }); v.addEventListener('error', () => { clearTimeout(t); no(new Error('video')); }, { once: true }); });
@@ -2765,6 +2768,7 @@ async function gVideo(file, rows, say){
     const ready = on('loadeddata', 20000); v.src = url; v.load(); await ready;
     let D = v.duration;
     if (!isFinite(D)){ const s = on('seeked', 20000); v.currentTime = 1e7; await s; D = v.duration; if (!isFinite(D)) D = v.currentTime; }
+    gInfo = ' Upptakan er ' + v.videoWidth + ' × ' + v.videoHeight + ' punktar, ' + Math.round(D) + ' sek.';
     const k = Math.min(1, Math.sqrt(5e6 / (v.videoWidth * v.videoHeight))), W = Math.round(v.videoWidth * k), H = Math.round(v.videoHeight * k);
     const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d', { willReadFrequently: true });
     const g = Math.max(0.15, D / 600), N = Math.floor((D - 0.02) / g), done = new Set();
@@ -2827,7 +2831,7 @@ async function readDrawn(files){
   const cur = clean($('fRaw').value), more = !!(gPrev && cur && cur === gPrev.text), all = more ? gPrev.rows.concat(rows) : rows, R = gTab(all);
   if (!gTab(rows).bars.length || R.seen < 0.4){
     const n = gTab(rows).strings;
-    if (!n && vid){ shotMsg('Ég fann ekkert bassatab í upptökunni. Strengirnir, tölurnar og taktnúmerin þurfa að sjást á skjánum.', 'err'); return true; }
+    if (!n && vid){ shotMsg('Ég fann ekkert bassatab í upptökunni. Strengirnir, tölurnar og taktnúmerin þurfa að sjást á skjánum.' + gInfo, 'err'); return true; }
     if (!n) return false;
     shotMsg('Hér eru ' + n + ' strengir. Lesarinn les 4 strengja bassatab: veldu bassann á síðunni og taktu nýtt skjáskot eða upptöku.', 'err'); return true;
   }
@@ -2841,9 +2845,31 @@ async function readDrawn(files){
   shotMsg('Las takta ' + ns[0] + '–' + ns[ns.length - 1] + (R.tempo ? ', tempó ' + R.tempo + ' BPM' : '. Tempóið sést ekki á myndinni: skrifaðu það í reitinn') + '.'
     + (long ? ' Er ' + ns[ns.length - 1] + ' síðasti takturinn í laginu? Ef ekki vantar endinn.' : '')
     + (gaps.length ? ' Það vantar takta ' + gaps.join(', ') + (vid ? ': skrunaðu hægar þar eða bættu við skjáskoti af þeim.' : ': bættu við skjáskoti af þeim.') : '')
-    + (bad.length > R.bars.length * 0.15 ? (vid ? ' ' + bad.length + ' taktar eru óvissir. Skrunaðu hægar og stoppaðu aðeins á hverjum skjá.' : ' Myndin er óskýr og ' + bad.length + ' taktar eru óvissir. Taktu skjáskot í fullri stærð (ekki minnkað eða sent í gegnum spjall).') : bad.length ? ' Berðu þessa takta saman við síðuna: ' + bad.join(', ') + '.' : ' Lengdirnar ganga upp í öllum töktum.') + ' Skrifaðu heiti lagsins og ýttu á „Vista og spila“.', gaps.length || bad.length ? 'err' : 'ok');
+    + (bad.length > R.bars.length * 0.15 ? (vid ? ' ' + bad.length + ' taktar eru óvissir. Skrunaðu hægar og stoppaðu aðeins á hverjum skjá.' + gInfo : ' Myndin er óskýr og ' + bad.length + ' taktar eru óvissir. Taktu skjáskot í fullri stærð (ekki minnkað eða sent í gegnum spjall).') : bad.length ? ' Berðu þessa takta saman við síðuna: ' + bad.join(', ') + '.' : ' Lengdirnar ganga upp í öllum töktum.') + ' Skrifaðu heiti lagsins og ýttu á „Vista og spila“.', gaps.length || bad.length ? 'err' : 'ok');
   return true;
 }
+/* Upptaka beint úr appinu (aðeins í tölvu, iPhone leyfir það ekki): notandinn velur gluggann og skrunar sjálfur, upptakan fer aldrei úr tölvunni */
+let cap = null;
+const capCan = () => STANDALONE && !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia && window.MediaRecorder);
+function capUI(){ $('capBtn').hidden = !capCan(); $('capBtn').querySelector('b').textContent = cap ? 'Hætta að taka upp og lesa tabið' : 'Taka upp skjáinn og lesa tabið'; }
+function capStop(read){ const c = cap; if (!c) return; cap = null; c.read = read; clearTimeout(c.t); if (c.rec.state !== 'inactive') c.rec.stop(); c.stream.getTracks().forEach(t => t.stop()); capUI(); }
+async function capStart(){
+  let stream;
+  try { stream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 15 }, audio: false }); }
+  catch(e){ shotMsg(e && e.name === 'NotAllowedError' ? 'Upptakan fór ekki af stað. Ýttu aftur og veldu gluggann með tabinu. Ef ekkert gerist þarf að leyfa vafranum að taka upp skjáinn í Kerfisstillingum.' : 'Þessi vafri getur ekki tekið upp skjáinn.', 'err'); return; }
+  if ($('vEdit').hidden || cap){ stream.getTracks().forEach(t => t.stop()); return; }
+  const type = ['video/mp4', 'video/webm'].find(t => MediaRecorder.isTypeSupported(t)), parts = [];
+  let rec;
+  try { rec = new MediaRecorder(stream, { ...(type ? { mimeType: type } : {}), videoBitsPerSecond: 12e6 }); } catch(e){ stream.getTracks().forEach(t => t.stop()); shotMsg('Þessi vafri getur ekki tekið upp skjáinn.', 'err'); return; }
+  const c = cap = { stream, rec, read: false, t: setTimeout(() => capStop(true), 600000) };
+  rec.ondataavailable = e => { if (e.data && e.data.size) parts.push(e.data); };
+  rec.onstop = () => { if (cap === c) capStop(true); if (c.read && parts.length) importFiles([new File(parts, 'upptaka', { type: (rec.mimeType || type || 'video/webm').split(';')[0] })]); };
+  stream.getVideoTracks()[0].addEventListener('ended', () => { if (cap === c) capStop(true); });       // „Hætta að deila“ í vafranum
+  rec.start(1000); capUI();
+  shotMsg('Tek upp. Farðu í gluggann með tabinu og skrunaðu rólega frá fyrsta takti til þess síðasta. Komdu svo hingað og ýttu á „Hætta að taka upp og lesa tabið“.');
+}
+$('capBtn').onclick = () => cap ? capStop(true) : capStart();
+capUI();
 async function importFiles(list){
   const files = [...(list || [])]; if (!files.length) return;
   const imgs = files.filter(f => isImg(f) || isVid(f)), docs = files.filter(f => !isImg(f) && !isVid(f));
