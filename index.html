@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bpbyuNSkZNeXW0FnfIdC3I4pYRGmTxVh3EJs0xJ4uwA=' 'sha256-s6KJob/rT80DjNJsAwB1BGKRQcPCwZLqPXH3SuqIah8=' 'sha256-WJjFmWd70QOuzEkGWglnIhVx0azWNsXDFgwkyJcCUZA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-kzJ68PS6OXHjsTBSIojSLf7ju540FAdeeu0cIv0LAHU=' 'sha256-+rB/5fHxJe+zdcIvvxWg02TaeSutej34/MDBEmhSiK4=' 'sha256-WJjFmWd70QOuzEkGWglnIhVx0azWNsXDFgwkyJcCUZA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -308,7 +308,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "aa397fe";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "a9b1293";</script>
 </head>
 <body>
 <div id="app">
@@ -2402,7 +2402,7 @@ function gLines(I){
       }
       run = 0; ink = 0;
     }
-    const good = segs.filter(c => c.cov > Math.max(60, w * 0.08) && c.cov > (c.x1 - c.x0) * 0.25);
+    const good = segs.filter(c => c.cov > Math.max(28, w * 0.08) && c.cov > (c.x1 - c.x0) * 0.25);
     for (let k = open.length - 1; k >= 0; k--){
       const l = open[k], i = good.findIndex(c => Math.min(c.x1, l.x1) - Math.max(c.x0, l.x0) > 0.7 * Math.max(c.x1 - c.x0, l.x1 - l.x0));
       if (i < 0){ close(l); open.splice(k, 1); continue; }
@@ -2545,10 +2545,15 @@ function gRow(I, st, tpl){
   const T = gStrip(I, st), { w, g, n } = T, bot = G_TOP + (n - 1) * G_SP;
   // nótur og þagnir
   const ev = [], add = (x, o) => { let e = ev.find(e => Math.abs(e.x - x) < 7); if (!e) ev.push(e = { x, notes: [], rest: false }); o(e); };
-  const all = gBlobs(T, G_TOP - 12, bot + 12, 0.4), dots = all.filter(b => b.w <= 6 && b.h <= 6), thin = gBlobs(T, G_TOP - 16, bot + 22, 0.25);
-  const big = thin.filter(b => b.h > 24 && b.w > 17);       // taktboði (4/4) og bendill síðunnar
+  // Hve dökkir strengirnir eru: þröskuldarnir verða að vera fyrir ofan það, annars límast allar tölur í línunni saman
+  const lv = []; for (let s = 0; s < n; s++){ const a = []; for (let x = 10; x < w - 10; x += 2) a.push(Math.max(g[(G_TOP + s * G_SP - 1) * w + x], g[(G_TOP + s * G_SP) * w + x], g[(G_TOP + s * G_SP + 1) * w + x])); a.sort((p, q) => p - q); lv.push(a[a.length >> 1] || 0); }
+  const ink = Math.min(0.6, Math.max(...lv) * 1.2 + 0.03);
+  const all = gBlobs(T, G_TOP - 12, bot + 12, Math.max(0.4, ink)), dots = all.filter(b => b.w <= 6 && b.h <= 6), thin = gBlobs(T, G_TOP - 16, bot + 22, Math.max(0.25, ink));
+  const big = thin.filter(b => b.h > 24 && b.w > 17 && b.w < 70);       // taktboði (4/4) og bendill síðunnar
   const str = b => Math.round((b.cy - G_TOP) / G_SP), near = b => Math.abs(b.cy - G_TOP - str(b) * G_SP) < 5 && str(b) >= 0 && str(b) < n;
-  const isNum = b => near(b) && b.h >= 9 && b.h <= 21 && b.w >= 3 && b.w <= 24 && !big.some(k => b.cx > k.x0 - 5 && b.cx < k.x1 + 5);
+  // Bendill síðunnar er holur rammi utan um nótuna og nær út fyrir strengina: talan inni í honum er lesin, taktboðinn ekki
+  const inCur = (b, k) => k.h > (n - 1) * G_SP + 12 && k.w < 40 && b.x0 > k.x0 + 2 && b.x1 < k.x1 - 2 && Math.abs(b.cx - k.cx) < 5;
+  const isNum = b => near(b) && b.h >= 9 && b.h <= 21 && b.w >= 3 && b.w <= 24 && !big.some(k => b.cx > k.x0 - 5 && b.cx < k.x1 + 5 && !inCur(b, k));
   for (let s = 0; s < n; s++){
     const row = all.filter(b => isNum(b) && str(b) === s).sort((a, b) => a.x0 - b.x0);
     while (row.length){
@@ -2599,11 +2604,17 @@ function gRow(I, st, tpl){
   // taktar
   let B = gBars(T); if (!B.length || B[0] > 45) B.unshift(8); if (w - 8 - B[B.length - 1] > 30) B.push(w - 8);
   const bars = [], ng = gBlobs(T, G_TOP - 32, G_TOP - 8, 0.17).filter(b => b.h >= 8 && b.h <= 17 && b.w >= 3 && b.w <= 40);
+  // Taktstrik sem týndist: taktnúmerið fyrir ofan (einu hærra en númerið á undan) sýnir hvar það á að vera
+  const nums = gNumbers(T, ng, tpl).filter(k => k.q > 0.6 && /^\d{1,3}$/.test(k.text)), off = nums.map(k => { const b = B.filter(x => k.x0 > x - 8 && k.x0 < x + 34).pop(); return b == null ? null : k.x0 - b; }), o0 = off.find(v => v != null);
+  if (o0 != null) for (let i = 1; i < nums.length; i++) if (off[i] == null && +nums[i].text === +nums[i - 1].text + 1) B.push(nums[i].x0 - o0);
+  B.sort((a, b) => a - b);
+  // Leggur án nótu: eitthvað á skjánum felur nótuna, svo takturinn er ekki öruggur
+  const lone = S.filter(b => b.h >= 10 && b.h <= 45 && end != null && Math.abs(b.y1 - end) <= 4 && !ev.some(e => e.notes.length && e.x > b.x0 - 8 && e.x < b.x1 + 8));
   for (let i = 0; i + 1 < B.length; i++){
     const e = ev.filter(e => e.x > B[i] && e.x < B[i + 1]);
     if (B[i + 1] - B[i] < 30 && !e.length) continue;
     const nb = gNumbers(T, ng.filter(b => b.x0 > B[i] - 8 && b.x0 < B[i] + 34), tpl)[0];
-    bars.push({ x0: B[i], x1: B[i + 1], ev: e, num: nb && nb.q > 0.5 && /^\d{1,3}$/.test(nb.text) ? +nb.text : null });
+    bars.push({ x0: B[i], x1: B[i + 1], ev: e, lost: lone.some(b => b.cx > B[i] && b.cx < B[i + 1]), num: nb && nb.q > 0.5 && /^\d{1,3}$/.test(nb.text) ? +nb.text : null });
   }
   // taktnúmer línunnar: það sem flest númerin eru sammála um
   const vote = new Map(); bars.forEach((b, i) => { if (b.num != null && b.num - i > 0) vote.set(b.num - i, (vote.get(b.num - i) || 0) + 1); });
@@ -2675,7 +2686,7 @@ function gTab(all){
   for (const r of rows){
     const first = r.first != null ? r.first : next;
     r.bars.forEach((b, i) => {
-      const s = gSolve(b, beats, unit), o = { n: first + i, ev: b.ev, d: s.d, ok: s.ok, guess: s.guess, q: Math.min(1, ...b.ev.flatMap(e => e.notes.map(x => x.q))) };
+      const s = gSolve(b, beats, unit), o = { n: first + i, ev: b.ev, d: s.d, ok: s.ok && !b.lost, guess: s.guess, q: Math.min(1, ...b.ev.flatMap(e => e.notes.map(x => x.q))) };
       if (!map.has(o.n)) map.set(o.n, []); map.get(o.n).push(o);
     });
     next = first + r.bars.length;
