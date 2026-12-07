@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-TGeF/QnEvMd4P7xcSDr5W/ryZUMJuXj/ZiS3FxCigJQ=' 'sha256-gJngAngRrmRWzDEet1dPq9FTbd5oNivvdhSGu98zLD8=' 'sha256-hBum8ldWbme15HjSUOGfyoZ5Y/e8Ub8W3h0EkYCh+v8=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BQDfQ5NBR23lMobS2SxoHe7TgI4M9rJHZ8m0kKQ/Zxs=' 'sha256-hz29ijPtksCl+nhdtQXKPAvVnpkU0bhU89qnwiBDkiw=' 'sha256-hBum8ldWbme15HjSUOGfyoZ5Y/e8Ub8W3h0EkYCh+v8=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -297,7 +297,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "56357f4";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "f80ee4d";</script>
 </head>
 <body>
 <div id="app">
@@ -1855,24 +1855,45 @@ async function eyraAudio(job, key){
 }
 
 /* Tab eftir fólk á sekúndum: leitar með heiti lagsins og sækir 3 bestu bassatabin (eftir einkunn og fjölda atkvæða) samtímis. */
-const normTitle = x => String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
+const normTitle = x => String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(/['’‘`´]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+/* Bestu bassatöbin fyrir lagið: sama heiti og sami flytjandi ganga fyrir, síðan atkvæði × einkunn */
+const wantTitle = meta => normTitle(String(meta.title || '').replace(/\s(ft|feat|featuring)\b.*$/i, ''));
+function tabTier(meta, x){
+  const t = normTitle(x.title), a = normTitle(x.artist).replace(/^the /, ''), who = normTitle(meta.artist).replace(/^the /, '');
+  return (t === wantTitle(meta) ? 1 : 0) + (a && who && (a.includes(who) || who.includes(a)) ? 2 : 0);
+}
+/* Vinsælasta tabið er oft bara riffið: tab með færri en 200 nótum missir stig í hlutfalli við það sem vantar */
+const tabFull = n => Math.min(1, n / 200);
+const tabWorth = (x, n) => Math.log10(2 + (+x.votes || 0)) * ((+x.rating || 0) / 5 + 0.1) * tabFull(n);
+function rankTabs(meta, results){
+  const want = wantTitle(meta);
+  if (!want) return [];
+  const tier = x => tabTier(meta, x), pop = x => (+x.votes || 0) * (+x.rating || 0);
+  return results.filter(x => x && x.type === 'Bass Tabs' && /^https:\/\/(tabs\.ultimate-guitar\.com\/tab\/|www\.bigbasstabs\.com\/)/.test(String(x.url))
+    && (t => t && (t.includes(want) || want.includes(t)))(normTitle(x.title)))
+    .sort((a, b) => tier(b) - tier(a) || pop(b) - pop(a)).slice(0, 3);
+}
 async function humanTabs(meta){
-  const want = normTitle(meta.title); if (want.length < 2) return [];
+  if (!normTitle(meta.title)) return [];
   const q = (String(meta.artist || '') + ' ' + String(meta.title || '')).trim().slice(0, 120);
   const s = await fetch(SEARCH_API + '?kind=bass&q=' + encodeURIComponent(q), EOPTS).then(r => r.json()).catch(() => null);
   if (!s || !s.ok || s.fallback || !Array.isArray(s.results)) return [];
-  const list = s.results.filter(x => x && x.type === 'Bass Tabs' && /^https:\/\/(tabs\.ultimate-guitar\.com\/tab\/|www\.bigbasstabs\.com\/)/.test(String(x.url))
-    && (t => t && (t.includes(want) || want.includes(t)))(normTitle(x.title)))
-    .sort((a, b) => (+b.votes || 0) * (+b.rating || 0) - (+a.votes || 0) * (+a.rating || 0)).slice(0, 3);
+  const list = rankTabs(meta, s.results);
   const got = await Promise.allSettled(list.map(x => readerFetch(x.url)));
   return got.map((g, i) => g.status === 'fulfilled' ? { x: list[i], raw: clean(String(g.value.tab || '')) } : null)
-    .filter(c => c && c.raw.trim() && tabEventsOf(c.raw, 4).ev.length >= 8);
+    .map(c => c && c.raw.trim() ? { ...c, n: tabEventsOf(c.raw, 4).ev.length } : null).filter(c => c && c.n >= 8)
+    .sort((a, b) => tabTier(meta, b.x) - tabTier(meta, a.x) || tabWorth(b.x, b.n) - tabWorth(a.x, a.n));
 }
 /* Þegar Bassaeyrað hefur heyrt nóturnar: það tab sem passar best við upptökuna (rangt lag nær um 0,6 / 0,5) */
 function bestAligned(cands, nt){
   let best = null;
-  for (const c of cands){ const e = tabEventsOf(c.raw, 4), a = alignBeats(e.ev, e.total, nt); if (a && a.beats.length && (!best || a.q > best.a.q)) best = { ...c, a }; }
-  return best && best.a.q >= 0.7 && best.a.exact >= 0.4 ? best : null;
+  for (const c of cands){
+    const e = tabEventsOf(c.raw, 4), a = alignBeats(e.ev, e.total, nt);
+    if (!a || !a.beats.length || a.q < 0.7 || a.exact < 0.4) continue;
+    const w = a.q * (0.5 + 0.5 * tabFull(e.ev.length));
+    if (!best || w > best.w) best = { ...c, a, w };
+  }
+  return best;
 }
 function humanMsg(c, extra){
   const x = c.x;
