@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zmtAr5UjYImOyw1tA5KoB2pijAuOKQp/I0BEtCCUCUE=' 'sha256-jmrPQF1d0gsdUjplL9LE8PkBGTK7FJn2V+cRM/g2CV0=' 'sha256-WJjFmWd70QOuzEkGWglnIhVx0azWNsXDFgwkyJcCUZA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bpbyuNSkZNeXW0FnfIdC3I4pYRGmTxVh3EJs0xJ4uwA=' 'sha256-s6KJob/rT80DjNJsAwB1BGKRQcPCwZLqPXH3SuqIah8=' 'sha256-WJjFmWd70QOuzEkGWglnIhVx0azWNsXDFgwkyJcCUZA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -308,7 +308,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "ec17dcc";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "aa397fe";</script>
 </head>
 <body>
 <div id="app">
@@ -351,12 +351,13 @@ html.vv{height:var(--vvh)}
           <label>Eða settu það inn sjálfur</label>
           <div class="ways" id="dropZone">
             <button type="button" class="way" id="wPaste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6"/></svg><b>Líma texta</b></button>
-            <label class="way" for="shotFile" id="shotBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg><b>Mynd eða skjáskot</b></label>
+            <label class="way" for="shotFile" id="shotBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg><b>Mynd eða upptaka</b></label>
             <label class="way" for="docFile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg><b>Skrá eða PDF</b></label>
             <button type="button" class="way" id="wLink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><b>Hlekkur af síðu</b></button>
           </div>
-          <input type="file" id="shotFile" accept="image/*" multiple hidden>
+          <input type="file" id="shotFile" accept="image/*,video/*" multiple hidden>
           <input type="file" id="docFile" accept=".txt,.text,.tab,.md,.pdf,text/plain,application/pdf" multiple hidden>
+          <p class="fetchmsg">Langt tab á vefsíðu? Taktu upp skjáinn og skrunaðu rólega frá fyrsta takti til þess síðasta, eða vistaðu alla síðuna sem PDF. Ein skrá dugar fyrir allt lagið.</p>
           <div class="fetchmsg" id="shotMsg" role="status"></div>
         </div>
         <div class="field"><label for="fTitle">Heiti lags</label><input id="fTitle" autocomplete="off"></div>
@@ -2280,7 +2281,7 @@ Transcribe the tab EXACTLY as plain monospace ASCII text:
 - If the song title and artist are visible, put them on the first line as: Title - Artist
 - Leave out website menus, buttons, ads, view counts, comments and ratings.
 Answer with ONLY the transcription inside one \`\`\`text code block.`;
-function setShotBusy(b){ const l = $('shotBtn'); l.setAttribute('aria-disabled', b ? 'true' : 'false'); l.querySelector('b').textContent = b ? 'Les…' : 'Mynd eða skjáskot'; }
+function setShotBusy(b){ const l = $('shotBtn'); l.setAttribute('aria-disabled', b ? 'true' : 'false'); l.querySelector('b').textContent = b ? 'Les…' : 'Mynd eða upptaka'; }
 /* ---------- import from files: text, PDF, images ---------- */
 const isImg = f => /^image\//.test(f.type) || /\.(png|jpe?g|webp|gif|heic|heif)$/i.test(f.name);
 const isPdf = f => /pdf/.test(f.type) || /\.pdf$/i.test(f.name);
@@ -2297,11 +2298,15 @@ function appendRaw(text, name){
   $('fRaw').dispatchEvent(new Event('input')); updateSum();
   return parse(tab).some(items => items.some(it => it.type === 'stave'));
 }
-async function pdfToText(file){
+async function pdfOpen(file){
   const V = '3.11.174';
   await loadScript('https://cdn.jsdelivr.net/npm/pdfjs-dist@' + V + '/build/pdf.min.js');
   const lib = window.pdfjsLib; lib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@' + V + '/build/pdf.worker.min.js';
   const doc = await lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false, disableFontFace: true, enableXfa: false }).promise;
+  return doc;
+}
+async function pdfToText(file){
+  const doc = await pdfOpen(file);
   const pages = [];
   for (let i = 1; i <= doc.numPages; i++){ const pg = await doc.getPage(i); pages.push((await pg.getTextContent()).items.filter(it => it.str && it.str.length)); }
   const all = pages.flat();
@@ -2655,21 +2660,41 @@ function gRows(im, tpl){
 }
 /* Raðir úr einni eða fleiri myndum -> taktar í réttri röð, hver taktur einu sinni */
 function gTab(all){
+  // Úr upptöku eða löngu skjali: hver lína sést oft, svo aðeins línur með öruggt taktnúmer eru notaðar
+  if (all.some(r => r.multi)) all = all.filter(r => !r.multi || r.first != null);
   const rows = all.filter(r => r.n === 4), strings = Math.max(0, ...all.filter(r => r.n > 4 && r.bars.some(b => b.ev.some(e => e.notes.length && e.dur))).map(r => r.n));
-  const tempo = (rows.find(r => r.tempo) || {}).tempo || null;
+  const tc = new Map(); rows.forEach(r => { if (r.tempo) tc.set(r.tempo, (tc.get(r.tempo) || 0) + 1); });
+  const tempo = all.some(r => r.multi) ? ([...tc].sort((a, b) => b[1] - a[1])[0] || [null])[0] : (rows.find(r => r.tempo) || {}).tempo || null;
   if (!rows.some(r => r.bars.some(b => b.ev.some(e => e.notes.length)))) return { bars: [], strings, seen: 0 };
   const ns = rows.flatMap(r => r.bars.flatMap(b => b.ev.filter(e => e.notes.length))), seen = ns.filter(e => e.dur).length / ns.length;
   const w = []; rows.forEach(r => r.bars.forEach(b => b.ev.forEach((e, i) => { if (e.dur && e.notes.length && i + 1 < b.ev.length) w.push((b.ev[i + 1].x - e.x) / Math.pow(e.dur, 0.55)); })));
   w.sort((a, b) => a - b); const unit = w.length ? w[w.length >> 1] : 68;
   const sums = new Map(); rows.forEach(r => r.bars.forEach(b => { if (b.ev.length && b.ev.every(e => e.dur)){ const s = b.ev.reduce((a, e) => a + e.dur, 0); sums.set(s, (sums.get(s) || 0) + 1); } }));
   const bs = [...sums].filter(s => Number.isInteger(s[0]) && s[0] >= 2 && s[0] <= 7).sort((a, b) => b[1] - a[1])[0], beats = bs ? bs[0] : 4;
-  const map = new Map(); let next = 1;
+  const map = new Map(), multi = rows.some(r => r.multi); let next = 1;
   for (const r of rows){
     const first = r.first != null ? r.first : next;
-    r.bars.forEach((b, i) => { const s = gSolve(b, beats, unit), o = { n: first + i, ev: b.ev, d: s.d, ok: s.ok, guess: s.guess, q: Math.min(1, ...b.ev.flatMap(e => e.notes.map(x => x.q))) }, p = map.get(o.n); if (!p || (!p.ok && o.ok) || (p.ok === o.ok && o.q > p.q + 0.02)) map.set(o.n, o); });
+    r.bars.forEach((b, i) => {
+      const s = gSolve(b, beats, unit), o = { n: first + i, ev: b.ev, d: s.d, ok: s.ok, guess: s.guess, q: Math.min(1, ...b.ev.flatMap(e => e.notes.map(x => x.q))) };
+      if (!map.has(o.n)) map.set(o.n, []); map.get(o.n).push(o);
+    });
     next = first + r.bars.length;
   }
-  return { bars: [...map.values()].sort((a, b) => a.n - b.n), tempo, beats, strings, seen };
+  const better = (p, o) => !p || (!p.ok && o.ok) || (p.ok === o.ok && o.q > p.q + 0.02) ? o : p;
+  let bars = [...map.values()].map(c => {
+    if (!multi) return c.reduce(better, null);
+    // Sami takturinn lesinn oft: sá lestur sem kemur oftast (og gengur upp) vinnur; ef lestrarnir eru ósammála er takturinn merktur óviss
+    const g = new Map();
+    for (const o of c){ const k = o.ev.map((e, i) => (o.d ? o.d[i] : '?') + ':' + e.notes.map(x => x.s + '.' + x.fret + (x.tie ? 't' : '')).sort().join(',')).join(' '), v = g.get(k) || { w: 0, o: null, g: true }; if (!o.guess) v.g = false; v.w += o.ok ? (o.guess ? 0.6 : 1) : 0.15; v.o = better(v.o, o); g.set(k, v); }
+    const l = [...g.values()].sort((a, b) => b.w - a.w || b.o.q - a.o.q), sum = l.reduce((a, v) => a + v.w, 0);
+    return { ...l[0].o, guess: l[0].g, seen: c.length, w: l[0].w, split: l[0].w < sum * 0.6 };
+  }).sort((a, b) => a.n - b.n);
+  if (multi){
+    // Stakur kafli langt frá hinum sem sást aðeins einu sinni er mislesið taktnúmer, ekki hluti af laginu
+    const runs = []; for (const b of bars){ const l = runs[runs.length - 1]; if (l && b.n === l[l.length - 1].n + 1) l.push(b); else runs.push([b]); }
+    const sure = runs.filter(r => r.some(b => b.seen > 1)); if (sure.length) bars = sure.flat();
+  }
+  return { bars, tempo, beats, strings, seen };
 }
 /* Taktarnir sem venjulegt texta-tab, 4 taktar í línu */
 function gText(R){
@@ -2705,50 +2730,126 @@ function gTpl(){
 }
 /* Skjáskot af teiknuðu tabi (t.d. Songsterr) -> tab í reitinn. Skilar false ef þetta er ekki svona mynd. */
 let gPrev = null;                                   // raðirnar úr síðustu myndum, svo hægt sé að bæta fleiri skjáskotum við sama lag
+const isVid = f => /^video\//.test(f.type) || /\.(mov|mp4|m4v|webm)$/i.test(f.name);
+const gWait = ms => new Promise(r => setTimeout(r, ms));
+/* Löng síða er lesin í bútum sem skarast, svo hún haldi fullri skerpu. draw(x, y, h) teiknar bút sem byrjar í y. */
+async function gBands(W, H, draw, rows, say){
+  const bh = Math.min(H, Math.round(Math.min(W * 1.6, 12e6 / W))), step = Math.max(1, Math.round(bh * 0.5)), multi = bh < H;
+  const c = document.createElement('canvas'); c.width = W; c.height = bh; const x = c.getContext('2d', { willReadFrequently: true });
+  for (let y = 0; ; y = Math.min(y + step, H - bh)){
+    x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#fff'; x.fillRect(0, 0, W, bh);
+    await draw(x, y, bh);
+    rows.push(...gRows(x.getImageData(0, 0, W, bh), gTpl()).map(r => ({ ...r, multi })));
+    if (y + bh >= H) break;
+    say(Math.round(100 * (y + bh) / H)); await gWait(10);
+  }
+  c.width = c.height = 0;
+}
+/* Skjáupptaka: notandinn skrunar niður lagið, rammar eru teknir með stuttu bili og hver taktur lesinn af mörgum römmum */
+async function gVideo(file, rows, say){
+  const v = document.createElement('video'), url = URL.createObjectURL(file);
+  const on = (ev, ms) => new Promise((ok, no) => { const t = setTimeout(() => no(new Error(ev)), ms); v.addEventListener(ev, () => { clearTimeout(t); ok(); }, { once: true }); v.addEventListener('error', () => { clearTimeout(t); no(new Error('video')); }, { once: true }); });
+  v.muted = v.playsInline = true; v.preload = 'auto';
+  try {
+    const ready = on('loadeddata', 20000); v.src = url; v.load(); await ready;
+    let D = v.duration;
+    if (!isFinite(D)){ const s = on('seeked', 20000); v.currentTime = 1e7; await s; D = v.duration; if (!isFinite(D)) D = v.currentTime; }
+    const k = Math.min(1, Math.sqrt(5e6 / (v.videoWidth * v.videoHeight))), W = Math.round(v.videoWidth * k), H = Math.round(v.videoHeight * k);
+    const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d', { willReadFrequently: true });
+    const g = Math.max(0.15, D / 600), N = Math.floor((D - 0.02) / g), done = new Set();
+    const read = async list => {
+      list = [...new Set(list)].filter(i => i >= 0 && i <= N && !done.has(i)).sort((a, b) => a - b);
+      for (let j = 0; j < list.length; j++){
+        const i = list[j]; done.add(i);
+        const s = on('seeked', 10000); v.currentTime = i * g + 0.01; await s;
+        x.drawImage(v, 0, 0, W, H);
+        rows.push(...gRows(x.getImageData(0, 0, W, H), gTpl()).map(r => ({ ...r, multi: true, at: i })));
+        say(Math.max(1, Math.round(100 * (j + 1) / list.length))); await gWait(0);
+      }
+    };
+    // Fyrst fáir rammar; svo aðeins fleiri þar sem taktar vantar, sjást of sjaldan eða eru óvissir
+    const all = [1, 2, N - 5, N - 3, N - 2, N - 1, N]; for (let i = 0; i < N; i += 4) all.push(i); await read(all);
+    for (const st of [2, 1]){
+      const R = gTab(rows), B = new Map(R.bars.map(b => [b.n, b])), hi = R.bars.length ? R.bars[R.bars.length - 1].n : 0, more = [];
+      const at = (a, b) => rows.filter(r => r.first != null && r.first <= b && r.first + r.bars.length > a).map(r => r.at);
+      if (!hi) for (let i = 0; i <= N; i += st) more.push(i);
+      for (let n = 1; n <= hi; n++){
+        const b = B.get(n); if (b && b.ok && !b.guess && !b.split && b.w >= 2 && b.q >= 0.65) continue;
+        let t = []; for (let d = 1; d < 40 && !t.length; d++) t = at(n - d, n + d);
+        for (const i of t) for (let j = i - 4; j <= i + 4; j += 1) if (j % st === 0) more.push(j);
+      }
+      if (!more.length) break;
+      await read(more);
+    }
+    c.width = c.height = 0;
+  } finally { v.removeAttribute('src'); v.load(); URL.revokeObjectURL(url); }
+}
 async function readDrawn(files){
-  const rows = [];
+  const rows = [], vid = files.some(isVid);
   setShotBusy(true);
   try {
     for (let i = 0; i < files.length; i++){
-      shotMsg('Les tabið af mynd ' + (i + 1) + ' af ' + files.length + '…'); await new Promise(r => setTimeout(r, 20));
-      const bmp = await createImageBitmap(files[i]), k = Math.min(1, Math.sqrt(16e6 / (bmp.width * bmp.height)));
-      const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
-      const x = c.getContext('2d', { willReadFrequently: true }); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(bmp, 0, 0, c.width, c.height);
-      rows.push(...gRows(x.getImageData(0, 0, c.width, c.height), gTpl()));
-      c.width = c.height = 0; if (bmp.close) bmp.close();
+      const f = files[i], of = files.length > 1 ? ' ' + (i + 1) + ' af ' + files.length : '', what = isVid(f) ? 'Les upptökuna' : isPdf(f) ? 'Les PDF-skrána' : 'Les tabið af myndinni';
+      const say = pc => shotMsg(what + of + '… ' + (pc ? pc + '%' : '')); say(0); await gWait(20);
+      if (isVid(f)) await gVideo(f, rows, say);
+      else if (isPdf(f)){
+        const doc = await pdfOpen(f);
+        for (let p = 1; p <= doc.numPages; p++){
+          const pg = await doc.getPage(p), one = pg.getViewport({ scale: 1 }), sc = Math.min(4, 1900 / one.width);
+          await gBands(Math.round(one.width * sc), Math.round(one.height * sc), (x, y) => pg.render({ canvasContext: x, viewport: pg.getViewport({ scale: sc, offsetY: -y }) }).promise, rows, pc => say(Math.round((p - 1 + pc / 100) / doc.numPages * 100)));
+        }
+        doc.destroy();
+      } else {
+        const bmp = await createImageBitmap(f), tall = bmp.height > bmp.width * 2.4, k = tall ? Math.min(1, 2400 / bmp.width) : Math.min(1, Math.sqrt(16e6 / (bmp.width * bmp.height)));
+        const W = Math.round(bmp.width * k), H = Math.round(bmp.height * k);
+        if (tall) await gBands(W, H, (x, y, h) => x.drawImage(bmp, 0, y / k, bmp.width, h / k, 0, 0, W, h), rows, say);
+        else {
+          const c = document.createElement('canvas'); c.width = W; c.height = H;
+          const x = c.getContext('2d', { willReadFrequently: true }); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.drawImage(bmp, 0, 0, W, H);
+          rows.push(...gRows(x.getImageData(0, 0, W, H), gTpl()));
+          c.width = c.height = 0;
+        }
+        if (bmp.close) bmp.close();
+      }
     }
-  } catch(e){ return false; } finally { setShotBusy(false); }
+  } catch(e){ if (vid){ shotMsg('Ekki tókst að opna upptökuna. Reyndu aftur eða taktu nýja upptöku.', 'err'); return true; } return false; } finally { setShotBusy(false); }
   const cur = clean($('fRaw').value), more = !!(gPrev && cur && cur === gPrev.text), all = more ? gPrev.rows.concat(rows) : rows, R = gTab(all);
   if (!gTab(rows).bars.length || R.seen < 0.4){
-    const n = gTab(rows).strings; if (!n) return false;
-    shotMsg('Á myndinni eru ' + n + ' strengir. Lesarinn les 4 strengja bassatab: veldu bassann á síðunni og taktu nýtt skjáskot.', 'err'); return true;
+    const n = gTab(rows).strings;
+    if (!n && vid){ shotMsg('Ég fann ekkert bassatab í upptökunni. Strengirnir, tölurnar og taktnúmerin þurfa að sjást á skjánum.', 'err'); return true; }
+    if (!n) return false;
+    shotMsg('Hér eru ' + n + ' strengir. Lesarinn les 4 strengja bassatab: veldu bassann á síðunni og taktu nýtt skjáskot eða upptöku.', 'err'); return true;
   }
-  const text = gText(R), ns = R.bars.map(b => b.n), gaps = [];
+  const text = gText(R), ns = R.bars.map(b => b.n), gaps = [], long = all.some(r => r.multi);
+  if (long && ns[0] > 1) gaps.push(ns[0] === 2 ? '1' : '1–' + (ns[0] - 1));
   for (let i = 1; i < ns.length; i++) if (ns[i] > ns[i - 1] + 1) gaps.push(ns[i] === ns[i - 1] + 2 ? String(ns[i] - 1) : (ns[i - 1] + 1) + '–' + (ns[i] - 1));
-  const bad = R.bars.filter(b => !b.ok || b.guess || b.q < 0.65).map(b => b.n);
+  const bad = R.bars.filter(b => !b.ok || b.guess || b.split || b.q < 0.65).map(b => b.n);
   $('fRaw').value = !cur || more ? text : $('fRaw').value.trim() + '\n\n' + text;
   $('fBpb').value = R.beats; $('fRaw').dispatchEvent(new Event('input')); updateSum();
   gPrev = !cur || more ? { rows: all, text: clean(text) } : null;
   shotMsg('Las takta ' + ns[0] + '–' + ns[ns.length - 1] + (R.tempo ? ', tempó ' + R.tempo + ' BPM' : '. Tempóið sést ekki á myndinni: skrifaðu það í reitinn') + '.'
-    + (gaps.length ? ' Það vantar takta ' + gaps.join(', ') + ': bættu við skjáskoti af þeim.' : '')
-    + (bad.length > R.bars.length * 0.15 ? ' Myndin er óskýr og ' + bad.length + ' taktar eru óvissir. Taktu skjáskot í fullri stærð (ekki minnkað eða sent í gegnum spjall).' : bad.length ? ' Berðu þessa takta saman við myndina: ' + bad.join(', ') + '.' : ' Lengdirnar ganga upp í öllum töktum.') + ' Skrifaðu heiti lagsins og ýttu á „Vista og spila“.', gaps.length || bad.length ? 'err' : 'ok');
+    + (long ? ' Er ' + ns[ns.length - 1] + ' síðasti takturinn í laginu? Ef ekki vantar endinn.' : '')
+    + (gaps.length ? ' Það vantar takta ' + gaps.join(', ') + (vid ? ': skrunaðu hægar þar eða bættu við skjáskoti af þeim.' : ': bættu við skjáskoti af þeim.') : '')
+    + (bad.length > R.bars.length * 0.15 ? (vid ? ' ' + bad.length + ' taktar eru óvissir. Skrunaðu hægar og stoppaðu aðeins á hverjum skjá.' : ' Myndin er óskýr og ' + bad.length + ' taktar eru óvissir. Taktu skjáskot í fullri stærð (ekki minnkað eða sent í gegnum spjall).') : bad.length ? ' Berðu þessa takta saman við síðuna: ' + bad.join(', ') + '.' : ' Lengdirnar ganga upp í öllum töktum.') + ' Skrifaðu heiti lagsins og ýttu á „Vista og spila“.', gaps.length || bad.length ? 'err' : 'ok');
   return true;
 }
 async function importFiles(list){
   const files = [...(list || [])]; if (!files.length) return;
-  const imgs = files.filter(isImg), docs = files.filter(f => !isImg(f));
-  let got = 0, bad = [];
+  const imgs = files.filter(f => isImg(f) || isVid(f)), docs = files.filter(f => !isImg(f) && !isVid(f));
+  let got = 0, bad = [], drawn = false;
   for (const f of docs){
     try {
       const text = isPdf(f) ? (shotMsg('Les PDF-skrána…'), await pdfToText(f)) : await f.text();
+      const has = parse(clean(text)).some(items => items.some(it => it.type === 'stave'));
+      if (!has && isPdf(f) && await readDrawn([f])){ drawn = true; continue; }     // teiknað tab í PDF (t.d. heil vefsíða vistuð sem PDF)
       if (appendRaw(text, f.name)) got++; else bad.push(f.name);
     } catch(e){ bad.push(f.name); }
   }
-  if (docs.length) shotMsg(got ? 'Tabið úr ' + (got === 1 ? 'skránni' : got + ' skrám') + ' er komið inn. Skoðaðu það og ýttu á „Vista og spila“.' + (bad.length ? ' Engin tab-lína fannst í: ' + bad.join(', ') : '') : 'Engin tab-lína fannst í skránni. Er þetta textaskrá eða PDF með texta (ekki mynd)?', got ? 'ok' : 'err');
+  if (docs.length && (got || !drawn)) shotMsg(got ? 'Tabið úr ' + (got === 1 ? 'skránni' : got + ' skrám') + ' er komið inn. Skoðaðu það og ýttu á „Vista og spila“.' + (bad.length ? ' Engin tab-lína fannst í: ' + bad.join(', ') : '') : 'Engin tab-lína fannst í skránni. Er þetta textaskrá eða PDF með texta (ekki mynd)?', got ? 'ok' : 'err');
   if (imgs.length && !(await readDrawn(imgs))){
     let sample = null;
     try { sample = window.claude && window.claude.use ? await window.claude.use('sample') : null; } catch(e){}
-    if (sample) await readShots(imgs); else await ocrImages(imgs);
+    if (sample) await readShots(imgs.filter(isImg)); else await ocrImages(imgs.filter(isImg));
   }
   $('shotFile').value = '';
 }
