@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aM+X98D7g/BL+stZFUQZTqKctxSezifuIWxuqYizaPs=' 'sha256-pBOrVQOrj4CjEN+A30ahBIwlrOkMLpNRT4m1mU+1lq4=' 'sha256-WJjFmWd70QOuzEkGWglnIhVx0azWNsXDFgwkyJcCUZA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-thYP+jWNV4p4xQGf/crslefHXnfIeZSBsJr+DMR2ZqY=' 'sha256-bW3gDrhyAdJ9h1IpXAaCIEaXemdYBLvBmeyFwMssZ2Q=' 'sha256-WJjFmWd70QOuzEkGWglnIhVx0azWNsXDFgwkyJcCUZA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -298,7 +298,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "db92f49";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "e49bd73";</script>
 </head>
 <body>
 <div id="app">
@@ -1824,7 +1824,9 @@ function saveEditor(){
   if (!pa && cx && cx.url === data.url && cx.songId == null && !cx.done){
     // Bassaeyrað er enn að hlusta: lagið vistast strax og samstilling og hljóð bætast við þegar það klárar
     cx.songId = song.id; if (cx.filled != null && song.raw !== cx.filled) cx.filled = null;
-    if (cx.job) eyraPendSet(song.id, { job: cx.job, key: cx.key, t: Date.now(), filled: cx.filled, cands: cx.cands.map(c => ({ x: c.x, raw: c.raw })) });
+    // Tempóið var hvorki slegið inn né gefið upp í tabinu: Bassaeyrað setur það rétta þegar það klárar
+    cx.bpm0 = $('fBpm').dataset.touched || tempoOf(song.raw) ? null : song.bpm;
+    if (cx.job) eyraPendSet(song.id, { job: cx.job, key: cx.key, t: Date.now(), filled: cx.filled, bpm0: cx.bpm0, cands: cx.cands.map(c => ({ x: c.x, raw: c.raw })) });
     eyraRunning.add(song.id); eyraSt('');
   }
   persist(); pushSong(song); renderLib(); openPlayer(song);
@@ -1954,29 +1956,39 @@ function rankTabs(meta, results){
   const tier = x => tabTier(meta, x), pop = x => (+x.votes || 0) * (+x.rating || 0);
   return results.filter(x => x && x.type === 'Bass Tabs' && /^https:\/\/(tabs\.ultimate-guitar\.com\/tab\/|www\.bigbasstabs\.com\/)/.test(String(x.url))
     && (t => t && (t.includes(want) || want.includes(t)))(normTitle(x.title)))
-    .sort((a, b) => tier(b) - tier(a) || pop(b) - pop(a)).slice(0, 3);
+    .sort((a, b) => tier(b) - tier(a) || pop(b) - pop(a)).slice(0, 6);
 }
-async function humanTabs(meta){
-  if (!normTitle(meta.title)) return [];
-  const q = (String(meta.artist || '') + ' ' + String(meta.title || '')).trim().slice(0, 120);
-  const s = await fetch(SEARCH_API + '?kind=bass&q=' + encodeURIComponent(q), EOPTS).then(r => r.json()).catch(() => null);
-  if (!s || !s.ok || s.fallback || !Array.isArray(s.results)) return [];
-  const list = rankTabs(meta, s.results);
+async function tabsOf(meta, list){
   const got = await Promise.allSettled(list.map(x => readerFetch(x.url)));
   return got.map((g, i) => g.status === 'fulfilled' ? { x: list[i], raw: clean(String(g.value.tab || '')) } : null)
     .map(c => c && c.raw.trim() ? { ...c, n: tabEventsOf(c.raw, 4).ev.length } : null).filter(c => c && c.n >= 8)
     .sort((a, b) => tabTier(meta, b.x) - tabTier(meta, a.x) || tabWorth(b.x, b.n) - tabWorth(a.x, a.n));
 }
+/* 3 bestu strax (eða næstu 3 ef þau eru öll ónothæf); more() sækir hin í bakgrunni svo Bassaeyrað hafi úr fleirum að velja */
+async function humanTabs(meta){
+  const none = { cands: [], more: async () => [] };
+  if (!normTitle(meta.title)) return none;
+  const q = (String(meta.artist || '') + ' ' + String(meta.title || '')).trim().slice(0, 120);
+  const s = await fetch(SEARCH_API + '?kind=bass&q=' + encodeURIComponent(q), EOPTS).then(r => r.json()).catch(() => null);
+  if (!s || !s.ok || s.fallback || !Array.isArray(s.results)) return none;
+  const list = rankTabs(meta, s.results), cands = await tabsOf(meta, list.slice(0, 3));
+  if (cands.length || list.length < 4) return { cands, more: () => tabsOf(meta, list.slice(3)) };
+  return { cands: await tabsOf(meta, list.slice(3)), more: none.more };
+}
 /* Þegar Bassaeyrað hefur heyrt nóturnar: það tab sem passar best við upptökuna (rangt lag nær um 0,6 / 0,5) */
-function bestAligned(cands, nt){
-  let best = null;
+const alignWorth = (q, n) => q * q * (0.5 + 0.5 * tabFull(n));
+/* cur: tabið sem er þegar í laginu. Því er haldið nema annað passi greinilega betur við upptökuna. */
+async function bestAligned(cands, nt, cur){
+  let best = null, now = null;
   for (const c of cands){
+    await new Promise(r => setTimeout(r, 0));          // spilarinn má ekki frjósa á meðan
     const e = tabEventsOf(c.raw, 4), a = alignBeats(e.ev, e.total, nt);
     if (!a || !a.beats.length || a.q < 0.7 || a.exact < 0.4) continue;
-    const w = a.q * (0.5 + 0.5 * tabFull(e.ev.length));
-    if (!best || w > best.w) best = { ...c, a, w };
+    const o = { ...c, a, w: alignWorth(a.q, e.ev.length) };
+    if (cur != null && c.raw === cur) now = o;
+    if (!best || o.w > best.w) best = o;
   }
-  return best;
+  return now && best.w <= now.w + 0.08 ? now : best;
 }
 function humanMsg(c, extra){
   const x = c.x;
@@ -1998,12 +2010,16 @@ function playerNote(t){
 async function eyraAttach(song, p, j){
   const nt = cleanNotes(j.nt); let blobs = null;
   if (j.audio === true && cleanBeats(j.beats).length){ try { blobs = await eyraAudio(p.job, p.key); } catch(e){} }
+  const idle = async () => { while (S.song === song && S.playing) await new Promise(r => setTimeout(r, 500)); };   // aldrei skipta um neitt í miðju lagi
+  await idle();
   let note = '';
+  if (p.bpm0 != null && song.bpm === p.bpm0 && j.tempo >= 30 && j.tempo <= 300){ song.bpm = Math.round(j.tempo); note = 'Tempóið er ' + song.bpm + ' BPM. '; }
   if (nt.length){
     const untouched = p.filled != null && song.raw === p.filled;
     const t = tabEventsOf(song.raw, song.bpb), a = alignBeats(t.ev, t.total, nt);
-    if (untouched && song.bpb === 4 && !(a && a.q >= 0.7 && a.exact >= 0.4)){
-      const best = bestAligned(p.cands || [], nt);
+    const best = untouched && song.bpb === 4 ? await bestAligned(p.cands || [], nt, song.raw) : null;
+    await idle();
+    if (untouched && song.raw === p.filled && song.bpb === 4 && (best ? best.raw !== song.raw : !(a && a.q >= 0.7 && a.exact >= 0.4))){
       if (best){ song.raw = best.raw; note = 'Skipti yfir í bassatab sem passar betur við lagið (' + Math.round(best.a.q * 100) + '% nótnanna heyrðust). '; }
       else if (j.tab){ song.raw = clean(String(j.tab)); song.al = nt; song.beats = cleanBeats(j.beats); song.alh = textHash(song.raw + '|' + song.bpb); note = 'Tabið eftir fólk passaði illa við upptökuna, svo tab Bassaeyrans kom í staðinn. '; }
     }
@@ -2044,8 +2060,12 @@ async function fetchYouTube(url){
       if (meta.title) $('fTitle').value = String(meta.title).slice(0, 120);
       if (meta.artist) $('fArtist').value = String(meta.artist).slice(0, 120);
       fetchMsg('Leita að bassatabi fyrir „' + String(meta.title || '') + '“…');
-      ctx.cands = await humanTabs(meta).catch(() => []);
+      const h = await humanTabs(meta).catch(() => null);
       if (!live()) return;
+      if (h){
+        ctx.cands = h.cands;
+        if (h.cands.length) ctx.more = h.more().then(m => { ctx.cands = ctx.cands.concat(m); if (ctx.pend && ctx.songId != null) ctx.pend(); }).catch(() => {});
+      }
     }
     if (ctx.cands.length){
       const c = ctx.cands[0];
@@ -2069,8 +2089,8 @@ async function eyraBg(ctx, started, live){
     return;
   }
   ctx.job = st.job;
-  const pend = () => eyraPendSet(ctx.songId, { job: ctx.job, key: ctx.key, t: Date.now(), filled: ctx.filled, cands: ctx.cands.map(c => ({ x: c.x, raw: c.raw })) });
-  if (ctx.songId != null) pend();
+  const pend = () => eyraPendSet(ctx.songId, { job: ctx.job, key: ctx.key, t: Date.now(), filled: ctx.filled, bpm0: ctx.bpm0, cands: ctx.cands.map(c => ({ x: c.x, raw: c.raw })) });
+  ctx.pend = pend; if (ctx.songId != null) pend();
   let j;
   try { j = await eyraWait(ctx.job, () => S.eyraCtx === ctx || ctx.songId != null, t => { if (ctx.songId == null) eyraSt(t); }); }
   catch(e){
@@ -2084,11 +2104,13 @@ async function eyraBg(ctx, started, live){
     eyraSt('Sæki hljóðið úr laginu…');
     let gotAudio = false, pa = null;
     if (j.audio === true && cleanBeats(j.beats).length){ try { pa = { url: ctx.url, beats: cleanBeats(j.beats), blobs: await eyraAudio(ctx.job, ctx.key) }; gotAudio = true; } catch(e){} }
+    const nt = cleanNotes(j.nt), eyraTab = String(j.tab || '');
+    await ctx.more;
+    const best = nt.length ? await bestAligned(ctx.cands, nt, ctx.filled) : null;
+    // Héðan í frá er ekkert beðið: annaðhvort er lagið enn óvistað, eða það var vistað á meðan og fær þetta í eyraAttach
     if (ctx.songId == null){
       if (!live()) return;
       eyraSt(''); ctx.done = true; S.pendAudio = pa;
-      const nt = cleanNotes(j.nt), eyraTab = String(j.tab || '');
-      const best = nt.length ? bestAligned(ctx.cands, nt) : null;
       S.pendEyra = { url: ctx.url, title: j.title, artist: j.artist, tab: eyraTab, gotAudio };
       const untouched = ctx.filled == null ? !$('fRaw').value.trim() : clean($('fRaw').value) === ctx.filled;
       if (pa) Object.assign(pa, { nt, eyraTab: clean(eyraTab), human: !!best || !untouched });
@@ -2099,13 +2121,13 @@ async function eyraBg(ctx, started, live){
         fetchMsg(humanMsg(best, Math.round(best.a.q * 100) + '% nótnanna í því heyrðust í upptökunni' + (gotAudio ? ' og bendillinn fylgir laginu. Veldu undirspil í Stillingum.' : '.') + ' Ýttu á „Vista og spila“.'), 'ok');
         $('eyraAlt').hidden = false;
       } else useEyraTab();
-      if (j.tempo >= 30 && j.tempo <= 300) $('fBpm').value = Math.round(j.tempo);
+      if (j.tempo >= 30 && j.tempo <= 300 && !$('fBpm').dataset.touched && !tempoOf($('fRaw').value)) $('fBpm').value = Math.round(j.tempo);
       return;
     }
   }
   // lagið var vistað á meðan Bassaeyrað hlustaði: bæta samstillingu og hljóði við það
   const song = S.songs.find(s => s.id === ctx.songId); if (!song) return;
-  pend(); await eyraAttach(song, eyraPend()[song.id], j);
+  await ctx.more; pend(); await eyraAttach(song, { job: ctx.job, key: ctx.key, filled: ctx.filled, bpm0: ctx.bpm0, cands: ctx.cands }, j);
 }
 function useEyraTab(){
   const e = S.pendEyra; if (!e) return;
