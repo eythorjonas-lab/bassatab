@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1H2JJ2fJOTvUi1BnYNFioyds1coy0/fnFEcgex/LY4o=' 'sha256-5oTdoEptmr6MFh5hlF3UOmquIOZrRcp+Nf1S7y7lqaw=' 'sha256-WJjFmWd70QOuzEkGWglnIhVx0azWNsXDFgwkyJcCUZA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-JcceUn8iYH4K9ijnWNBT3NtFz1uJue0EUKCDzzAub9k=' 'sha256-wFcKt4Sjxz7ia3BT6nBHLLG+gOMFiSvrK4JxQ4jq+mY=' 'sha256-WJjFmWd70QOuzEkGWglnIhVx0azWNsXDFgwkyJcCUZA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -446,7 +446,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "46a274e";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "9ae58eb";</script>
 </head>
 <body>
 <div id="app">
@@ -752,16 +752,19 @@ function verForget(s){
   if (!s.vs[s.ver]) s.ver = 'mine';
   Object.assign(s, { raw: s.vs[s.ver].raw, bpm: s.vs[s.ver].bpm, bpb: s.vs[s.ver].bpb });
 }
-const mineHash = s => textHash(s.vs.mine.raw + '|' + s.vs.mine.bpb);
+/* Talan fremst hækkar þegar mixTab batnar: betrumbætt tab er þá búið til aftur næst þegar það er valið */
+const mineHash = s => textHash('2|' + s.vs.mine.raw + '|' + s.vs.mine.bpb);
 /* Betrumbætta tabið búið til (aftur) úr tabinu þínu. Skilar { st, help } ef það varð til. */
 async function verBuild(s, others){
   verSave(s); const m = s.vs && s.vs.mine, x = s.vs && s.vs.mix;
   if (!m || !s.vs.eyra || (s.al || []).length < 8 || (s.beats || []).length < 8) return null;
   const h = mineHash(s); if (x && (verEdited(x) || (x.h === h && !others))) return null;
-  const r = await mixAll(m.raw, m.bpb, s.al, s.beats, s.vs.eyra.bpm, others || []).catch(() => null);
+  const r = await mixAll(m.raw, m.bpb, s.al, s.beats, s.vs.eyra.bpm, others || [], s.vs.eyra.raw).catch(() => null);
   verSave(s); if (!s.vs.mine || mineHash(s) !== h || verEdited(s.vs.mix)) return null;
   if (!r){ if (s.vs.mix && s.ver !== 'mix') delete s.vs.mix; return null; }
-  verPut(s, 'mix', { raw: r.raw, bpm: s.vs.eyra.bpm, bpb: 4, h }); return r;
+  verPut(s, 'mix', { raw: r.raw, bpm: s.vs.eyra.bpm, bpb: 4, h });
+  if (r.add && !verEdited(s.vs.eyra)) verPut(s, 'eyra', { raw: rebar(s.vs.eyra.raw, s.al, s.vs.eyra.bpm, r.add), bpm: s.vs.eyra.bpm, bpb: 4 });
+  return r;
 }
 /* Skipta um útgáfu. Lagið heldur áfram á sama stað. */
 async function setVer(k){
@@ -1386,6 +1389,10 @@ function render(){
       if (!s.font) S.fontPx = w ? Math.max(14, Math.min(28, Math.floor(aw / (w * chR) * 10) / 10)) : defFont();
     }
     if (!wide) doc = chordDoc(doc, s);
+    if (!wide && !s.font){                                                   // heill taktur á alltaf að komast á skjáinn í síma: letrið minnkar aðeins ef þarf
+      const w = Math.max(0, ...layout(doc, W).filter(u => u.items.some(i => i.type === 'stave')).map(u => u.w)), px = w > W ? Math.floor(aw / (w * chR) * 10) / 10 : 0;
+      if (px >= 9.5 && px < S.fontPx){ S.fontPx = px; W = Math.max(W, Math.floor((aw + 2) / (chR * px))); }
+    }
     html = '<header class="dochead"><h2>' + esc(s.title || 'Án titils') + (s.artist ? ' <span style="font-weight:400">·</span> <b>' + esc(s.artist) + '</b>' : '') + '</h2><p>' + kindOf(S.parsed) + ' · ' + esc(s.bpm) + ' BPM · ' + esc(s.bpb) + ' slög í takti</p></header>'
          + gripsHTML(doc) + '<div class="col">' + layout(doc, W).map(unitHTML).join('') + '</div>';
   }
@@ -1595,11 +1602,12 @@ function eventsOf(staves, bpb, tuning){
   const E = [];
   staves.forEach(st => {
     const mid = stringMidis(st, tuning); if (!mid) return;
+    const tl = st.lines.filter(l => l.kind === 'tab');
     for (const n of fretsOf(st)){
-      const bi = st.bars.findIndex(b => n.col >= b.x0 - 0.01 && n.col < b.x1);
+      const tail = (tl[n.s].text[n.col + n.w] || '').replace(/[^hp\/\\sb~]/, ''), bi = st.bars.findIndex(b => n.col >= b.x0 - 0.01 && n.col < b.x1);
       if (bi < 0) continue;
       const b = st.bars[bi];
-      for (const b0 of st.occ || [st.b0]) E.push({ beat: (b0 + bi) * bpb + (n.col - b.x0) / (b.x1 - b.x0) * bpb, midi: mid[n.s] + n.fret, str: n.s, fret: n.fret, inst: mid.guitar ? 'guitar' : 'bass' });
+      for (const b0 of st.occ || [st.b0]) E.push({ beat: (b0 + bi) * bpb + (n.col - b.x0) / (b.x1 - b.x0) * bpb, midi: mid[n.s] + n.fret, str: n.s, fret: n.fret, tail, inst: mid.guitar ? 'guitar' : 'bass' });
     }
   });
   return E.sort((a, b) => a.beat - b.beat);
@@ -1704,7 +1712,7 @@ function tabEventsOf(raw, bpb){
    upptökunnar sem er í tabinu. Rétt tab nær cover 0,6–1; tab við annað lag mældist mest 0,46. */
 function mapSong(ev, total, nt, bpb){
   const T = [];
-  for (const e of ev){ const l = T[T.length - 1]; if (l && Math.abs(l.beat - e.beat) < 1e-6){ if (e.midi < l.midi){ l.midi = e.midi; l.fret = e.fret; } } else T.push({ beat: e.beat, midi: e.midi, fret: e.fret }); }
+  for (const e of ev){ const l = T[T.length - 1]; if (l && Math.abs(l.beat - e.beat) < 1e-6){ if (e.midi < l.midi){ l.midi = e.midi; l.fret = e.fret; l.str = e.str; l.tail = e.tail; } } else T.push({ beat: e.beat, midi: e.midi, fret: e.fret, str: e.str, tail: e.tail }); }
   const n = T.length, m = nt.length;
   if (n < 8 || m < 8 || total < 2 || n * m > 8e6) return null;
   const bar0 = new Uint8Array(n); for (let i = 0; i < n; i++) if (!i || Math.floor(T[i].beat / bpb + 1e-6) !== Math.floor(T[i - 1].beat / bpb + 1e-6)) bar0[i] = 1;
@@ -1780,7 +1788,38 @@ function mapSong(ev, total, nt, bpb){
    spilaður (mapSong hoppar): rangar nótur eru leiðréttar ef upptakan er sammála sjálfri sér, nótur sem heyrast aldrei detta út, nótur sem vantaði
    bætast við. Áttund, strengur og staður á hálsi koma úr tabinu þínu. Kaflar sem eru ekki í tabinu koma beint úr bassanum. */
 const MIX = { near: 0.3, own: 0.5, skip: 0.5, skip1: true, ext: 0.5, ext1: true };
-function mixTab(raw, bpb, nt, beats, map){
+/* Hvaða slag grindarinnar (0–3) er fyrsta slag í takti samkvæmt tabinu: fyrsta nóta í hverjum takti greiðir atkvæði */
+function barVotes(r, nt, slot){
+  const h = [0, 0, 0, 0]; r.pr.forEach(P => P.forEach(p => { const b = r.T[p.i].beat, g = slot(nt[p.j][0]); if (p.d % 12 === 0 && b % 4 < 0.35 && g % 4 === 0) h[(g / 4 % 4 + 4) % 4]++; })); return h;
+}
+/* Sextándapartar sem bætast fremst svo taktstrikin lendi rétt. Aðeins ef töbin eru greinilega sammála. */
+function barShift(h){ const n = h.reduce((a, b) => a + b, 0), m = Math.max(...h), k = h.indexOf(m); return n >= 12 && m >= 0.6 * n && k ? (4 - k) * 4 : 0; }
+/* Tab sem Bassaeyrað eða writeTab skrifaði -> sextándapartur, band og strengur hverrar nótu. Hver sextándapartur er ein tala og eitt bil. */
+function gridOf(raw){
+  const L = clean(raw).split('\n'), out = []; let b0 = 0;
+  for (let i = 0; i < L.length; i++){
+    if (!/^[A-G][#b]? *\|/.test(L[i])) continue;
+    let j = i; while (j < L.length && /^[A-G][#b]? *\|/.test(L[j])) j++;
+    const rows = L.slice(i, j).map(x => x.slice(x.indexOf('|') + 1).split('|').slice(0, -1)), nb = rows[0].length; i = j;
+    if (rows.some(r => r.length !== nb)) return null;
+    for (let b = 0; b < nb; b++){
+      const W = rows[0][b].length; let c = 0, g = 0;
+      while (c < W){ let w = 1; rows.forEach((r, s) => { const m = r[b].slice(c).match(/^\d+/); if (m){ w = Math.max(w, m[0].length); out.push({ g: (b0 + b) * 16 + g, s, fret: +m[0] }); } }); c += w + 1; g++; }
+      if (g !== 16) return null;
+    }
+    b0 += nb;
+  }
+  return out;
+}
+/* Nóturnar sem heyrðust (nt) eru í sömu röð og nóturnar í tabi Bassaeyrans: tími -> nákvæmur sextándapartur */
+function knownOf(raw, nt){ const G = raw && gridOf(raw); return G && G.length === nt.length && G.every((x, i) => !i || x.g > G[i - 1].g) ? new Map(nt.map((x, i) => [x[0], G[i].g])) : null; }
+function slotOf(B, known){
+  const L = B.length - 1, spb = (B[L] - B[0]) / L, at = t => { let x; if (t <= B[0]) x = (t - B[0]) / (B[1] - B[0]); else if (t >= B[L]) x = L + (t - B[L]) / spb; else { let lo = 0, hi = L; while (hi - lo > 1){ const q = (lo + hi) >> 1; if (B[q] <= t) lo = q; else hi = q; } x = lo + (t - B[lo]) / (B[lo + 1] - B[lo]); } return Math.round(x * 4); };
+  if (!known) return at;
+  const d = [...known].map(([t, g]) => g - at(t)).sort((a, b) => a - b), off = d[d.length >> 1];            // taktstrikin geta hafa verið færð (rebar)
+  return t => known.has(t) ? known.get(t) : at(t) + off;
+}
+function mixTab(raw, bpb, nt, beats, map, add = 0, known = null){
   if (!nt || nt.length < 8 || !beats || beats.length < 8) return null;
   const e = map ? null : tabEventsOf(raw, bpb), r = map || mapSong(e.ev, e.total, nt, bpb);
   if (!r || r.cover < 0.4) return null;
@@ -1790,7 +1829,7 @@ function mixTab(raw, bpb, nt, beats, map){
   if (up && r.sh){ r.sh -= up; r.pr.forEach(P => P.forEach(p => { p.d -= up; })); up = 0; }
   if (up) nt = nt.map(x => [x[0], x[1] + up]);
   const T = r.T, n = T.length, spb = (beats[beats.length - 1] - beats[0]) / (beats.length - 1), B = beats, own = r.sh === 0;
-  const slot = t => { const L = B.length - 1; let x; if (t <= B[0]) x = (t - B[0]) / (B[1] - B[0]); else if (t >= B[L]) x = L + (t - B[L]) / spb; else { let lo = 0, hi = L; while (hi - lo > 1){ const q = (lo + hi) >> 1; if (B[q] <= t) lo = q; else hi = q; } x = lo + (t - B[lo]) / (B[lo + 1] - B[lo]); } return Math.round(x * 4); };
+  const s0 = slotOf(B, known), slot = t => s0(t) + add;
   const pass = new Float32Array(n), hit = new Float32Array(n), votes = T.map(() => ({})), ext = {}, gap = {}, used = new Uint8Array(nt.length);
   // Nóta í tabinu sem heyrðist ekki og nóta sem heyrðist á sama stað en er ekki í tabinu: sama nótan, önnur tónhæð
   const runs = r.pr.map(P => {
@@ -1820,14 +1859,14 @@ function mixTab(raw, bpb, nt, beats, map){
   }));
   const st = { fixed: 0, added: 0, dropped: 0, kept: 0 }, fixed = new Set(), gone = new Set(), kept = new Set(), more = new Set(), out = new Map();
   const pitch = T.map((t, i) => { const tp = t.midi + r.sh; let b = tp, bw = (votes[i][tp] || 0) + MIX.own; for (const x in votes[i]) if (+x !== tp && votes[i][x] > bw){ b = +x; bw = votes[i][x]; } return b; });
-  const put = (g, p, fret, w, t) => { const o = out.get(g); if (!o || o.w < w) out.set(g, { g, p, fret, w, t }); };
+  const put = (g, p, fret, w, t, i = -1) => { const o = out.get(g); if (!o || o.w < w) out.set(g, { g, p, fret, w, t, i: fret >= 0 ? i : -1 }); };
   runs.forEach(P => P.forEach((p, k) => {
     const tp = T[p.i].midi + r.sh, same = pitch[p.i] === tp;
-    put(slot(nt[p.j][0]), pitch[p.i], own && same ? T[p.i].fret : -1, 3, nt[p.j][0]); (same ? kept : fixed).add(p.i);
+    put(slot(nt[p.j][0]), pitch[p.i], own && same ? T[p.i].fret : -1, 3, nt[p.j][0], p.i); (same ? kept : fixed).add(p.i);
     const q = P[k - 1]; if (!q) return;
     const t0 = nt[q.j][0], t1 = nt[p.j][0], b0 = T[q.i].beat, b1 = T[p.i].beat;
     for (let i = q.i + 1; i < p.i; i++){
-      if (pass[i] >= 2 ? hit[i] / pass[i] >= MIX.skip : MIX.skip1) { const t = t0 + (T[i].beat - b0) / Math.max(1e-6, b1 - b0) * (t1 - t0); put(slot(t), pitch[i], own && pitch[i] === T[i].midi ? T[i].fret : -1, 2, t); kept.add(i); }
+      if (pass[i] >= 2 ? hit[i] / pass[i] >= MIX.skip : MIX.skip1) { const t = t0 + (T[i].beat - b0) / Math.max(1e-6, b1 - b0) * (t1 - t0); put(slot(t), pitch[i], own && pitch[i] === T[i].midi ? T[i].fret : -1, 2, t, i); kept.add(i); }
       else gone.add(i);
     }
     const g = gap[q.i + '|' + p.i];
@@ -1837,6 +1876,8 @@ function mixTab(raw, bpb, nt, beats, map){
   fixed.forEach(i => kept.delete(i)); kept.forEach(i => gone.delete(i));
   st.added = more.size; st.fixed = fixed.size; st.dropped = gone.size; st.kept = kept.size;
   const N = [...out.values()].filter(x => x.g >= 0).sort((a, b) => a.g - b.g);
+  // h, p, / og \\ fylgja með ef næsta nóta í tabinu er líka næsta nótan hér og á sama streng; b og ~ eiga við eina nótu
+  N.forEach((n, k) => { const x = n.i >= 0 && T[n.i].tail, m = N[k + 1]; if (x && (/[b~]/.test(x) || (m && m.i === n.i + 1 && T[m.i].str === T[n.i].str && m.p !== n.p && m.g - n.g <= 8))) n.tail = x; });
   // Kaflaheitin úr tabinu (t.d. [Chorus]) fara á hvern stað þar sem kaflinn er spilaður
   const heads = [], H = [];
   { let name = ''; const L = []; parse(raw).forEach(items => items.forEach(it => {
@@ -1877,6 +1918,7 @@ function writeTab(N, bpm, heads = [], tun = null){
     prev = cur;
   });
   let e = prev.reduce((a, b) => b.c < a.c ? b : a); const pos = []; while (e.b){ pos.push(e); e = e.b; } pos.reverse();
+  pos.forEach((x, i) => { const t = N[i].tail; if (t && (/[b~]/.test(t) || (pos[i + 1] && pos[i + 1].s === x.s))) x.tail = t; });
   const bars = []; N.forEach((n, i) => { const b = Math.floor(n.g / 16); (bars[b] = bars[b] || [])[n.g % 16] = pos[i]; });
   const out = ['Tempo: ' + Math.round(bpm) + ' BPM   4/4', ''], first = bars.findIndex(Boolean), hd = new Map(heads.map(h => [h.bar, h.name]));
   if (!hd.has(first) && hd.has(first + 1) && bars[first].filter(Boolean).length <= 2){ hd.set(first, hd.get(first + 1)); hd.delete(first + 1); }      // upptaktur
@@ -1885,7 +1927,7 @@ function writeTab(N, bpm, heads = [], tun = null){
     if (hd.has(b)) out.push(hd.get(b));
     const rows = open.map((_, s) => lab[s] + '|');
     for (; b < z; b++){
-      for (let k = 0; k < 16; k++){ const x = bars[b] && bars[b][k], t = x ? String(x.f) : '-'; rows.forEach((r, s) => { rows[s] = r + (x && x.s === s ? t : '-'.repeat(t.length)) + '-'; }); }
+      for (let k = 0; k < 16; k++){ const x = bars[b] && bars[b][k], t = x ? String(x.f) : '-'; rows.forEach((r, s) => { rows[s] = r + (x && x.s === s ? t + (x.tail || '-') : '-'.repeat(t.length + 1)); }); }
       rows.forEach((r, s) => { rows[s] = r + '|'; });
     }
     out.push(...rows, '');
@@ -1894,18 +1936,24 @@ function writeTab(N, bpm, heads = [], tun = null){
 }
 /* Tabið þitt, bassinn og (ef þau finnast) önnur bassatöb við sama lag. Aðeins þegar tabið á við upptökuna: passi það illa (mapGood)
    verður blandan verri en tabið úr bassanum einum. Mælt á 15 lögum: tab 81% rétt, úr bassanum 84%, betrumbætt 86% (88% með öðrum töbum). */
-async function mixAll(raw, bpb, nt, beats, bpm, others = []){
+async function mixAll(raw, bpb, nt, beats, bpm, others = [], eyra = ''){
   const e = tabEventsOf(raw, bpb), map = mapSong(e.ev, e.total, nt, bpb); if (!mapGood(map)) return null;
-  let N = nt, help = 0;
+  let N = nt, help = 0; const known = knownOf(eyra, nt), slot = slotOf(beats, known), bv = bpb === 4 ? barVotes(map, nt, slot) : [0, 0, 0, 0];
   for (const o of others.slice(0, 4)){
     if (clean(o) === raw) continue;
     await new Promise(r => setTimeout(r, 0));
     if (tabEventsOf(clean(o), 4).ev.length * nt.length > 1.2e6) continue;            // síminn má ekki frjósa
-    const x = mixTab(clean(o), 4, N, beats); if (x && x.cover >= 0.6 && x.notes.length >= 8){ N = x.notes.map(n => [n.t, n.p]).sort((a, b) => a[0] - b[0]); help++; }
+    const oe = tabEventsOf(clean(o), 4), om = mapSong(oe.ev, oe.total, N, 4), x = om && om.cover >= 0.6 ? mixTab(clean(o), 4, N, beats, om, 0, known) : null;
+    if (x && x.notes.length >= 8){ barVotes(om, N, slot).forEach((v, i) => { bv[i] += v; }); N = x.notes.map(n => [n.t, n.p]).sort((a, b) => a[0] - b[0]); help++; }
   }
   await new Promise(r => setTimeout(r, 0));
-  const r = mixTab(raw, bpb, N, beats, help ? null : map); if (!r || r.notes.length < 8) return null;
-  return { raw: writeTab(r.notes, bpm, r.heads, r.tun), st: r.st, help };
+  const add = barShift(bv), r = mixTab(raw, bpb, N, beats, help ? null : map, add, known); if (!r || r.notes.length < 8) return null;
+  return { raw: writeTab(r.notes, bpm, r.heads, r.tun), st: r.st, help, add };
+}
+/* Tabið úr bassanum með taktstrikum á réttum stað (sömu nótur og sömu bönd) */
+function rebar(raw, nt, bpm, add){
+  const G = add && gridOf(raw), open = usualTuning(raw); if (!G || !open || G.length !== nt.length) return raw;
+  return writeTab(G.map((x, i) => ({ g: x.g + add, p: open[x.s] + x.fret, fret: x.fret, t: nt[i][0] })), bpm, [], open);
 }
 const mapGood = r => !!r && r.cover >= 0.55 && r.q >= 0.5;
 /* Kort lagsins: hvar í tabinu hver tími upptökunnar er. Reiknað í símanum og geymt í minni. */
