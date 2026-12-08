@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-KmazRMPyDq+sOyvIXZmzc5mnd3rAD2UNMFhujPnxIT0=' 'sha256-Iy/yhlRXfyAxA0Ism7W5zGMOxUDnks4WVzfwH2Qp64U=' 'sha256-WJjFmWd70QOuzEkGWglnIhVx0azWNsXDFgwkyJcCUZA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-XwL1ytuFBnsjC+cvNsd0fljCgwp0PKZPOQoJy2g13j8=' 'sha256-hOKts5rBFCNS0Pcl5EGQQrcVhd3hOQUCy4bV1jrpt8g=' 'sha256-WJjFmWd70QOuzEkGWglnIhVx0azWNsXDFgwkyJcCUZA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -450,7 +450,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "eed11ed";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "29e7bea";</script>
 </head>
 <body>
 <div id="app">
@@ -2898,7 +2898,7 @@ function saveEditor(){
     cx.songId = song.id; if (cx.filled != null && song.raw !== cx.filled) cx.filled = null;
     // Tempóið var hvorki slegið inn né gefið upp í tabinu: Bassaeyrað setur það rétta þegar það klárar
     cx.bpm0 = $('fBpm').dataset.touched || tempoOf(song.raw) ? null : song.bpm;
-    if (cx.job) eyraPendSet(song.id, { job: cx.job, key: cx.key, t: Date.now(), filled: cx.filled, bpm0: cx.bpm0, cands: cx.cands.map(c => ({ x: c.x, raw: c.raw })) });
+    if (cx.job) eyraPendSet(song.id, { job: cx.job, key: cx.key, t: Date.now(), filled: cx.filled, draft: !!cx.draft, bpm0: cx.bpm0, cands: cx.cands.map(c => ({ x: c.x, raw: c.raw })) });
     eyraRunning.add(song.id); eyraSt(''); if (jobOf(cx.vid)) jobPut(cx.vid, { songId: song.id });
   } else if (cx && cx.url === data.url && cx.done) jobDel(cx.vid);
   if (pa && pa.eyraTab){
@@ -3129,19 +3129,20 @@ async function eyraListen(song, id){
   if (r && r.ok) eyraResume(song);
 }
 /* Bíður eftir Bassaeyranu (um 2 mín). live() segir hvort enn eigi að bíða; framvindan fer í jobStatus. */
-async function eyraWait(job, live){
+async function eyraWait(job, live, draft){
   jobWait.add(job);
-  try { return await eyraWait1(job, live); } finally { jobWait.delete(job); }
+  try { return await eyraWait1(job, live, draft); } finally { jobWait.delete(job); }
 }
-async function eyraWait1(job, live){
-  const t0 = Date.now();
+async function eyraWait1(job, live, draft){
+  const t0 = Date.now(); let want = !!draft;
   for (let k = 0; ; k++){
     if (k) await new Promise(r => setTimeout(r, 2000));
     if (!live()) return null;
-    const st = await fetch(EYRA_API + '/status?job=' + encodeURIComponent(job), EOPTS).then(r => r.json()).catch(() => null);
+    const st = await fetch(EYRA_API + '/status?job=' + encodeURIComponent(job) + (want ? '&d=1' : ''), EOPTS).then(r => r.json()).catch(() => null);
     if (!live()) return null;
     jobStatus(job, st);
     if (!st) continue;
+    if (want && !st.done && st.draft && draft(st.draft)) want = false;
     if (st.done){ if (!st.ok) throw { code: 'reader', msg: st.error || 'Bassaeyrað náði ekki laginu.' }; st.job = job; return st; }
     if (Date.now() - t0 > 3 * 3600000) throw { code: 'reader', msg: 'Bassaeyrað tók of langan tíma.' };
   }
@@ -3266,6 +3267,9 @@ async function eyraAttach(song, p, j){
   let mix = null, on = false;
   if (nt.length){
     const eyra = clean(String(j.tab || '')), tell = k => { note += k; };
+    if (p.draft === true && !song.ver && song.raw === p.filled && eyra.trim()){      // lagið var vistað með drögunum og þú hefur ekki breytt þeim: allt tabið kemur í staðinn
+      song.raw = eyra; song.bpb = eyraM(eyra).bpb; if (j.tempo >= 30 && j.tempo <= 300) song.bpm = Math.round(j.tempo); tell('Allt tabið er komið. ');
+    }
     if (!song.ver){ song.vs = {}; song.ver = song.raw === eyra || (song.alh && song.alh === textHash(song.raw + '|' + song.bpb)) ? 'eyra' : 'mine'; song.vs[song.ver] = { o: song.ver === 'eyra' ? textHash(song.raw) : '', h: '', web: false }; verSave(song); }
     const untouched = p.filled != null && song.ver === 'mine' && song.raw === p.filled;
     let cands = p.cands || [], fits = true;
@@ -3361,11 +3365,22 @@ async function fetchYouTube(url){
       if (meta.title) $('fTitle').value = String(meta.title).slice(0, 120);
       ctx.filled = clean(c.raw);
       fetchMsg(humanMsg(c, 'Ýttu á „Vista og spila“. Bassaeyrað hlustar á lagið á meðan (staðan sést hér fyrir neðan) og lætur svo bendilinn fylgja því.'), 'ok');
-    } else fetchMsg((ctx.terr ? ctx.terr + ' ' : meta && meta.ok ? 'Fann ekkert bassatab skrifað af fólki fyrir „' + String(meta.title || '') + '“. ' : '')
-      + 'Bassaeyrað hlustar á lagið og skrifar tabið eftir eyranu. Það tekur oftast um 1 mínútu. Þú mátt fara úr „Nýtt tab“ á meðan: staðan sést líka í safninu.');
+    } else { ctx.none = true; fetchMsg((ctx.terr ? ctx.terr + ' ' : meta && meta.ok ? 'Fann ekkert bassatab skrifað af fólki fyrir „' + String(meta.title || '') + '“. ' : '')
+      + 'Bassaeyrað hlustar á lagið og skrifar tabið eftir eyranu. Byrjunin birtist oftast eftir um 20 sekúndur og allt tabið eftir um 1 mínútu. Þú mátt fara úr „Nýtt tab“ á meðan: staðan sést líka í safninu.'); }
   } finally { if (my === fetchSeq){ btn.disabled = false; btn.textContent = 'Sækja tab'; } }
 
   try { await eyraBg(ctx, started, live); } finally { if (ctx.songId != null) eyraRunning.delete(ctx.songId); }
+}
+/* Byrjun tabsins (fyrstu 40 sek.) sýnd á meðan Bassaeyrað skrifar restina. Aðeins ef ekkert tab fannst og reiturinn er tómur; lokatabið kemur í staðinn. true = búið að afgreiða drögin */
+function eyraDraft(ctx, d, live){
+  const tab = clean(String(d && d.tab || '').slice(0, 40000));
+  if (!tab.trim() || ctx.songId != null || ctx.cands.length) return true;
+  if (!ctx.none || !live()) return false;
+  if ($('fRaw').value.trim()) return true;
+  $('fRaw').value = tab; $('fRaw').dispatchEvent(new Event('input', { bubbles: true })); ctx.filled = clean($('fRaw').value); ctx.draft = true;
+  if (d.tempo >= 30 && d.tempo <= 300 && !$('fBpm').dataset.touched) $('fBpm').value = Math.round(d.tempo);
+  fetchMsg('Hér er byrjunin á tabinu (um ' + Math.round(+d.sec || 40) + ' sek.). Bassaeyrað er að skrifa restina og þá kemur allt tabið í staðinn. Þú mátt ýta á „Vista og spila“ strax.', 'ok'); prevSoon();
+  return true;
 }
 async function eyraBg(ctx, started, live){
   const st = await started;
@@ -3377,10 +3392,10 @@ async function eyraBg(ctx, started, live){
     return;
   }
   ctx.job = st.job;
-  const pend = () => eyraPendSet(ctx.songId, { job: ctx.job, key: ctx.key, t: Date.now(), filled: ctx.filled, bpm0: ctx.bpm0, cands: ctx.cands.map(c => ({ x: c.x, raw: c.raw })) });
+  const pend = () => eyraPendSet(ctx.songId, { job: ctx.job, key: ctx.key, t: Date.now(), filled: ctx.filled, draft: !!ctx.draft, bpm0: ctx.bpm0, cands: ctx.cands.map(c => ({ x: c.x, raw: c.raw })) });
   ctx.pend = pend; if (ctx.songId != null) pend();
   let j;
-  try { j = await eyraWait(ctx.job, () => !ctx.off && (S.eyraCtx === ctx || ctx.songId != null)); }
+  try { j = await eyraWait(ctx.job, () => !ctx.off && (S.eyraCtx === ctx || ctx.songId != null), d => eyraDraft(ctx, d, live)); }
   catch(e){
     if (ctx.songId != null){ if (S.song && S.song.id === ctx.songId) playerNote((e && e.msg) || 'Bassaeyrað náði ekki laginu.'); return; }
     if (live()){ eyraSt(''); fetchMsg((e && e.msg) || 'Bassaeyrað náði ekki laginu.', ctx.cands.length ? '' : 'err'); }
@@ -3403,7 +3418,8 @@ async function eyraBg(ctx, started, live){
       const untouched = ctx.filled == null ? !$('fRaw').value.trim() : clean($('fRaw').value) === ctx.filled;
       if (pa) Object.assign(pa, { ch: cleanChords(j.ch), nt, eyraTab: clean(eyraTab), human: !!best || !untouched });
       if (!untouched){
-        eyraSt('Bassaeyrað er búið. Bendillinn fylgir laginu þegar þú vistar' + (gotAudio ? ', og hljóðið úr laginu fylgir með.' : '.'));
+        if (ctx.draft) $('eyraAlt').hidden = false;      // þú breyttir byrjuninni: allt tabið er einum hnappi frá
+        eyraSt('Bassaeyrað er búið. ' + (ctx.draft ? 'Þú breyttir byrjuninni, svo henni er haldið. Ýttu á „Nota tab Bassaeyrans“ til að fá allt tabið. ' : '') + 'Bendillinn fylgir laginu þegar þú vistar' + (gotAudio ? ', og hljóðið úr laginu fylgir með.' : '.'));
       } else if (best){
         if (clean(best.raw) !== ctx.filled){ fillFromReader({ title: j.title, artist: j.artist, type: 'Bass Tabs', tab: best.raw }, ctx.url); ctx.filled = clean(best.raw); }
         fetchMsg(humanMsg(best, Math.round(best.a.cover * 100) + '% af bassanum sem heyrist í laginu er í þessu tabi' + (gotAudio ? ' og bendillinn fylgir laginu. Veldu hljóðið fyrir ofan tabið.' : '.') + ' Ýttu á „Vista og spila“.'), 'ok');
@@ -3415,7 +3431,7 @@ async function eyraBg(ctx, started, live){
   }
   // lagið var vistað á meðan Bassaeyrað hlustaði: bæta samstillingu og hljóði við það
   const song = S.songs.find(s => s.id === ctx.songId); if (!song) return;
-  await ctx.more; pend(); await eyraAttach(song, { job: ctx.job, key: ctx.key, filled: ctx.filled, bpm0: ctx.bpm0, cands: ctx.cands }, j);
+  await ctx.more; pend(); await eyraAttach(song, { job: ctx.job, key: ctx.key, filled: ctx.filled, draft: !!ctx.draft, bpm0: ctx.bpm0, cands: ctx.cands }, j);
 }
 function useEyraTab(){
   const e = S.pendEyra; if (!e) return;
