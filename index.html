@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-XwL1ytuFBnsjC+cvNsd0fljCgwp0PKZPOQoJy2g13j8=' 'sha256-hOKts5rBFCNS0Pcl5EGQQrcVhd3hOQUCy4bV1jrpt8g=' 'sha256-WJjFmWd70QOuzEkGWglnIhVx0azWNsXDFgwkyJcCUZA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-xmnP/3ivUgh2/PdxL07Io1c4K3yd/rBmS05LW56Rao0=' 'sha256-d50uPjmRbTctkn63Uxu7NeXUfCALHBlwZ+WztC2P0dk=' 'sha256-WJjFmWd70QOuzEkGWglnIhVx0azWNsXDFgwkyJcCUZA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -450,7 +450,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "29e7bea";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "087d402";</script>
 </head>
 <body>
 <div id="app">
@@ -3136,7 +3136,7 @@ async function eyraWait(job, live, draft){
 async function eyraWait1(job, live, draft){
   const t0 = Date.now(); let want = !!draft;
   for (let k = 0; ; k++){
-    if (k) await new Promise(r => setTimeout(r, 2000));
+    if (k) await new Promise(r => setTimeout(r, want ? 1000 : 2000));
     if (!live()) return null;
     const st = await fetch(EYRA_API + '/status?job=' + encodeURIComponent(job) + (want ? '&d=1' : ''), EOPTS).then(r => r.json()).catch(() => null);
     if (!live()) return null;
