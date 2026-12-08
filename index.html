@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-eEBjvStiSvFz/60Gt7kuhAq7ylKZTwdf0W9vGUUhSug=' 'sha256-pvKaSagy4r0Fwgsj/zmVFDNgz1ApJ7RPpevddxag0SI=' 'sha256-WJjFmWd70QOuzEkGWglnIhVx0azWNsXDFgwkyJcCUZA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/LU54J8pzCPKoogFF6Xwof9v/z6XnXidRsyXr89HIok=' 'sha256-VppSLQbTRm2Tr03TieUFy5MhBtvKiw9ZgFd2KRxroic=' 'sha256-WJjFmWd70QOuzEkGWglnIhVx0azWNsXDFgwkyJcCUZA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -450,7 +450,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "3e766b1";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "0d406fd";</script>
 </head>
 <body>
 <div id="app">
@@ -2906,7 +2906,11 @@ function saveEditor(){
     verPut(song, 'eyra', { raw: song.ver === 'eyra' ? song.raw : pa.eyraTab, bpm: song.ver === 'eyra' ? song.bpm : pa.tempo, bpb: song.ver === 'eyra' ? song.bpb : 0 });
   }
   persist(); pushSong(song); renderLib(); openPlayer(song);
-  verBuild(song, pa && cx ? cx.cands.map(c => c.raw) : null).then(r => { if (!r) return; persist(); pushSong(song); if (S.song === song){ srcsRender(); playerNote(mixNote(r)); } });
+  verBuild(song, pa && cx ? cx.cands.map(c => c.raw) : null).then(async r => {
+    if (!r) return; while (S.song === song && S.playing) await new Promise(x => setTimeout(x, 500));                 // aldrei skipta um tab í miðju lagi
+    const on = !!pa && mixPick(song); persist(); pushSong(song);
+    if (S.song === song){ if (on){ S.tuning = tuningOf(song.raw); S.parsed = prepare(song); S.pos = 0; render(); syncPlayerUI(); refreshUnder(); } srcsRender(); playerNote(mixNote(r, on)); }
+  });
   if (pa) Promise.all(Object.entries(pa.blobs).map(([k, b]) => AUD.put(song.id, k, b)))
     .then(() => { if (S.song === song) refreshUnder(); })
     .catch(() => { fetchMsgP('Ekki pláss til að geyma hljóðið í símanum.'); });
@@ -3247,7 +3251,7 @@ async function eyraAttach(song, p, j){
     song.deep = p.job.slice(0, 11); if (worse){ nt = song.al; blobs = null; }
   }
   if (p.bpm0 != null && song.bpm === p.bpm0 && j.tempo >= 30 && j.tempo <= 300){ song.bpm = Math.round(j.tempo); note = 'Tempóið er ' + song.bpm + ' BPM. '; }
-  let mix = null;
+  let mix = null, on = false;
   if (nt.length){
     const eyra = clean(String(j.tab || '')), tell = k => { note += k; };
     if (!song.ver){ song.vs = {}; song.ver = song.raw === eyra || (song.alh && song.alh === textHash(song.raw + '|' + song.bpb)) ? 'eyra' : 'mine'; song.vs[song.ver] = { o: song.ver === 'eyra' ? textHash(song.raw) : '', h: '', web: false }; verSave(song); }
@@ -3269,7 +3273,7 @@ async function eyraAttach(song, p, j){
     if (S.wantEyra === song.id) S.wantEyra = null;
     if (song.vs.mine && fits){
       if (!cands.length && song.title) cands = await humanTabs({ title: song.title, artist: song.artist }).then(async h => up ? [...h.cands, ...await h.more().catch(() => [])] : h.cands).catch(() => []);
-      mix = await verBuild(song, cands.map(c => c.raw), up); await idle();
+      mix = await verBuild(song, cands.map(c => c.raw), up); await idle(); on = !!mix && untouched && mixPick(song);
     }
   }
   if (!worse && cleanChords(j.ch).length) song.ch = cleanChords(j.ch);
@@ -3280,7 +3284,7 @@ async function eyraAttach(song, p, j){
     catch(e){ note += 'Ekki pláss til að geyma hljóðið í símanum.'; }
   } else if (mapOf(song)) note += 'Bendillinn fylgir nú laginu.';
   else if (nt.length) note += 'Tabið passar ekki nógu vel við þessa upptöku, svo bendillinn getur ekki fylgt henni. Veldu „Úr bassanum“ fyrir ofan tabið, eða „Skipta um lag“.';
-  if (mix) note = mixNote(mix) + ' ' + note;
+  if (mix) note = mixNote(mix, on) + ' ' + note;
   else if (song.vs && song.vs.eyra && song.ver !== 'eyra' && mapOf(song)) note = 'Nú getur þú líka valið „Úr bassanum“ fyrir ofan tabið. ' + note;
   if (up){
     const d = !worse && before && song.vs.eyra ? tabDiff(before, song.vs.eyra.raw) : 0;
@@ -3289,9 +3293,14 @@ async function eyraAttach(song, p, j){
   song.updated = Date.now(); persist(); pushSong(song); eyraPendSet(song.id, null); jobDel(p.job);
   if (S.song === song){ S.tuning = tuningOf(song.raw); S.parsed = prepare(song); render(); syncPlayerUI(); refreshUnder(); if (note) playerNote('Bassaeyrað er búið. ' + note); }
 }
-function mixNote(r){
+/* Tab af netinu sem þú hefur ekki breytt: „Betrumbætt“ er valið í staðinn (mælt: 77 -> 82% rétt). „Af netinu“ er áfram til. */
+function mixPick(s){
+  verSave(s); if (s.ver !== 'mine' || !s.vs.mine || !s.vs.mine.web || !s.vs.mix) return false;
+  s.ver = 'mix'; Object.assign(s, { raw: s.vs.mix.raw, bpm: s.vs.mix.bpm, bpb: s.vs.mix.bpb }); return true;
+}
+function mixNote(r, on){
   const n = (k, a, b) => k + ' ' + (k % 10 === 1 && k % 100 !== 11 ? a : b), st = r.st, w = [st.fixed && 'lagaði ' + n(st.fixed, 'nótu', 'nótur'), st.added && 'bætti við ' + n(st.added, 'nótu', 'nótum'), st.dropped && 'tók út ' + n(st.dropped, 'nótu', 'nótur')].filter(Boolean);
-  return '„Betrumbætt“ er komið fyrir ofan tabið' + (w.length ? ': ' + w.join(', ').replace(/, ([^,]*)$/, ' og $1') : '') + '. Tabið sem var fyrir er óbreytt.';
+  return (on ? '„Betrumbætt“ er nú valið' : '„Betrumbætt“ er komið fyrir ofan tabið') + (w.length ? ': ' + w.join(', ').replace(/, ([^,]*)$/, ' og $1') : '') + (on ? '. Upprunalega tabið er undir „Af netinu“.' : '. Tabið sem var fyrir er óbreytt.');
 }
 const eyraRunning = new Set();
 function eyraResume(song){
