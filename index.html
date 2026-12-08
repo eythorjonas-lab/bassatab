@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-xmnP/3ivUgh2/PdxL07Io1c4K3yd/rBmS05LW56Rao0=' 'sha256-d50uPjmRbTctkn63Uxu7NeXUfCALHBlwZ+WztC2P0dk=' 'sha256-WJjFmWd70QOuzEkGWglnIhVx0azWNsXDFgwkyJcCUZA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-jdnWmO/7djXE+InXzny9fd5FLKlZx5+jFwF36N1SCno=' 'sha256-0YpYn9QKx8H/RPLYFa31QC41wXNRqeqe59kenn7S4Ws=' 'sha256-WJjFmWd70QOuzEkGWglnIhVx0azWNsXDFgwkyJcCUZA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -450,7 +450,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "087d402";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "d30e6b2";</script>
 </head>
 <body>
 <div id="app">
@@ -2162,7 +2162,9 @@ function rebar(raw, nt, bpm, add){
   const G = add && gridOf(raw), open = usualTuning(raw); if (!G || !open || G.length !== nt.length) return raw;
   return writeTab(G.map((x, i) => ({ g: x.g + add, p: open[x.s] + x.fret, fret: x.fret, t: nt[i][0] })), bpm, [], open, eyraM(raw));
 }
-const mapGood = r => !!r && r.cover >= 0.55 && r.q >= 0.5;
+/* Er þetta rétt tab við lagið? cover = hve mikið af upptökunni er í tabinu, q = hve mikið af tabinu er notað. Sé allt lagið skrifað út og kaflarnir líkir er q lágt þótt tabið sé rétt;
+   rangt lag nær þekju yfir 0,7 aðeins með örfáum nótum (q undir 0,13). Mælt: rétt töb samþykkt 88 -> 101 af 160; röng 3 af 1920 pörum, öll vegna fyrri reglunnar. */
+const mapGood = r => !!r && (r.cover >= 0.55 && r.q >= 0.5 || r.cover >= 0.7 && r.q >= 0.25);
 /* Kort lagsins: hvar í tabinu hver tími upptökunnar er. Reiknað í símanum og geymt í minni. */
 const MAPS = new WeakMap();
 function mapOf(song){
@@ -3353,7 +3355,7 @@ async function fetchYouTube(url){
       const was = meta.title, h = await humanTabs(meta).catch(() => null);
       if (meta.title !== was && jobOf(vid)) jobPut(vid, { title: String(meta.title || '').slice(0, 200), artist: String(meta.artist || '').slice(0, 200) });
       if (!live()) return;
-      if (meta.title !== was){ $('fTitle').value = String(meta.title || '').slice(0, 120); $('fArtist').value = String(meta.artist || '').slice(0, 120); }
+      if (meta.title !== was){ ctx.name = { title: String(meta.title || ''), artist: String(meta.artist || '') }; $('fTitle').value = String(meta.title || '').slice(0, 120); $('fArtist').value = String(meta.artist || '').slice(0, 120); }
       if (h){
         ctx.cands = h.cands; ctx.terr = h.err || '';
         if (h.cands.length) ctx.more = h.more().then(m => { ctx.cands = ctx.cands.concat(m); if (ctx.pend && ctx.songId != null) ctx.pend(); }).catch(() => {});
@@ -3402,6 +3404,7 @@ async function eyraBg(ctx, started, live){
     return;
   }
   if (!j) return;
+  if (ctx.name) Object.assign(j, ctx.name);      // lag og flytjandi voru í öfugri röð á YouTube
   if (ctx.songId == null){
     if (!live()) return;
     eyraSt('Sæki hljóðið úr laginu…');
