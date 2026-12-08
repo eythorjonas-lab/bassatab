@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vpzMOP49MLz8+gAO3gpugMsAGV9zKMyLzg0EnFi01IM=' 'sha256-oosEZK6lhKc7KPNcFk+oC3jMiXYlmDd5o9Og7DmiTGQ=' 'sha256-WJjFmWd70QOuzEkGWglnIhVx0azWNsXDFgwkyJcCUZA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-KmazRMPyDq+sOyvIXZmzc5mnd3rAD2UNMFhujPnxIT0=' 'sha256-Iy/yhlRXfyAxA0Ism7W5zGMOxUDnks4WVzfwH2Qp64U=' 'sha256-WJjFmWd70QOuzEkGWglnIhVx0azWNsXDFgwkyJcCUZA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -450,7 +450,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "4233b89";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "eed11ed";</script>
 </head>
 <body>
 <div id="app">
@@ -720,7 +720,7 @@ function cleanSong(o){
     speed: num(o.speed, 0.25, 2, 1), click: !!o.click, countIn: o.countIn !== false, labels: !!o.labels, compact: !!o.compact,
     fav: !!o.fav, bass: o.bass !== false, folder: str(o.folder, 40), pending: !!o.pending, fetchError: str(o.fetchError, 300),
     example: !!o.example, synced: !!o.synced,
-    deep: /^[A-Za-z0-9_-]{11}$/.test(String(o.deep || '')) ? String(o.deep) : '', beats: cleanBeats(o.beats), al: cleanNotes(o.al), alh: typeof o.alh === 'string' && /^[a-z0-9]{1,16}$/.test(o.alh) ? o.alh : '', yt: typeof o.yt === 'string' && /^[A-Za-z0-9_-]{11}$/.test(o.yt) ? o.yt : '', under:['bass', 'mix', 'nobass', 'guitar', 'piano', 'none', 'video'].includes(o.under) ? o.under : 'bass', pic: !!o.pic || o.under === 'video', ch: cleanChords(o.ch),
+    deep: /^[A-Za-z0-9_-]{11}$/.test(String(o.deep || '')) ? String(o.deep) : '', dv: Math.max(0, Math.min(999, Math.round(+o.dv) || 0)), beats: cleanBeats(o.beats), al: cleanNotes(o.al), alh: typeof o.alh === 'string' && /^[a-z0-9]{1,16}$/.test(o.alh) ? o.alh : '', yt: typeof o.yt === 'string' && /^[A-Za-z0-9_-]{11}$/.test(o.yt) ? o.yt : '', under:['bass', 'mix', 'nobass', 'guitar', 'piano', 'none', 'video'].includes(o.under) ? o.under : 'bass', pic: !!o.pic || o.under === 'video', ch: cleanChords(o.ch),
     ...cleanVers(o),
     created: num(o.created, 0, 9e15, Date.now()), updated: num(o.updated, 0, 9e15, Date.now())
   };
@@ -887,6 +887,7 @@ function fixDo(k){
   F.undo = [was]; F.done = m; fixSet(s.raw);
 }
 /* „Uppfæra“: 1) læra af breytingum þínum, 2) hlusta einu sinni dýpra á hverja upptöku (.up), 3) leita að fleiri töbum og búa „Betrumbætt“ til aftur */
+const EAR_V = 6;      // sama og VERSION í run.py: „Uppfæra“ hlustar aftur á lög sem eldri útgáfa Bassaeyrans hlustaði á
 async function updTab(){
   const s = S.song, vid = s && vidOf(s); if (!s || !vid || S.upd) return;
   fixClose();
@@ -894,7 +895,7 @@ async function updTab(){
   S.upd = true; const show = () => { s.updated = Date.now(); persist(); pushSong(s); if (S.song === s){ S.tuning = tuningOf(s.raw); S.parsed = prepare(s); render(); syncPlayerUI(); } };
   try {
     const n = learnNow(s), said = n ? 'Lagaði ' + n + (n % 10 === 1 && n % 100 !== 11 ? ' annan takt' : ' aðra takta') + ' eins og þú lagaðir. ' : ''; if (n) show();
-    if (s.deep !== vid){ playerNote(said + 'Hlusta nú betur á bassann með tveimur líkönum.'); eyraListen(s, vid + '.up'); syncPlayerUI(); return; }
+    if (s.deep !== vid || (s.dv || 0) < EAR_V){ playerNote(said + 'Hlusta nú betur á bassann með tveimur líkönum.'); eyraListen(s, vid + '.up'); syncPlayerUI(); return; }
     playerNote(said + 'Leita að fleiri bassatöbum við lagið …');
     const was = s.vs.mix ? s.vs.mix.raw : '', h = await humanTabs({ title: s.title, artist: s.artist }).catch(() => null), all = h ? [...h.cands, ...await h.more().catch(() => [])] : [];
     while (S.song === s && S.playing) await new Promise(r => setTimeout(r, 500));
@@ -3259,7 +3260,7 @@ async function eyraAttach(song, p, j){
   if (up && nt.length){
     verSave(song); const m = song.vs && song.vs.mine;
     if (m && (song.al || []).length){ const t = tabEventsOf(m.raw, m.bpb), c = n => { const a = mapSong(t.ev, t.total, n, m.bpb); return a && mapGood(a) ? a.cover : 0; }; worse = c(nt) < c(song.al) - 0.03; }      // passar verr við tabið þitt en fyrri hlustunin: halda henni
-    song.deep = p.job.slice(0, 11); if (worse){ nt = song.al; blobs = null; }
+    song.deep = p.job.slice(0, 11); song.dv = EAR_V; if (worse){ nt = song.al; blobs = null; }
   }
   if (p.bpm0 != null && song.bpm === p.bpm0 && j.tempo >= 30 && j.tempo <= 300){ song.bpm = Math.round(j.tempo); note = 'Tempóið er ' + song.bpm + ' BPM. '; }
   let mix = null, on = false;
