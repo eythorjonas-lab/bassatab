@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/LU54J8pzCPKoogFF6Xwof9v/z6XnXidRsyXr89HIok=' 'sha256-VppSLQbTRm2Tr03TieUFy5MhBtvKiw9ZgFd2KRxroic=' 'sha256-WJjFmWd70QOuzEkGWglnIhVx0azWNsXDFgwkyJcCUZA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vpzMOP49MLz8+gAO3gpugMsAGV9zKMyLzg0EnFi01IM=' 'sha256-oosEZK6lhKc7KPNcFk+oC3jMiXYlmDd5o9Og7DmiTGQ=' 'sha256-WJjFmWd70QOuzEkGWglnIhVx0azWNsXDFgwkyJcCUZA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -450,7 +450,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "0d406fd";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "4233b89";</script>
 </head>
 <body>
 <div id="app">
@@ -3158,12 +3158,15 @@ async function eyraAudio(job, key, kinds = ['bass', 'nobass', 'mix']){
 }
 
 /* Tab eftir fólk á sekúndum: leitar með heiti lagsins og sækir 3 bestu bassatabin (eftir einkunn og fjölda atkvæða) samtímis. */
-const normTitle = x => String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(/['’‘`´]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+const normTitle = x => String(x || '').replace(/(^|[^a-z0-9])((?:[a-z]\.){2,}[a-z]?)(?![a-z0-9])/gi, (m, a, b) => a + b.replace(/\./g, '')).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(/['’‘`´]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 /* Bestu bassatöbin fyrir lagið: sama heiti og sami flytjandi ganga fyrir, síðan atkvæði × einkunn */
 const wantTitle = meta => normTitle(String(meta.title || '').replace(/\s(ft|feat|featuring)\b.*$/i, ''));
+/* Svigar í heiti: „(Sittin' On) The Dock of the Bay“ er líka „Sittin On The Dock Of The Bay“. `alias` = sama heiti með svigum, fengið úr leitinni. */
+const openTitle = x => normTitle(String(x || '').replace(/[\(\)\[\]]/g, ' '));
+const sameArtist = (meta, x) => { const a = normTitle(x.artist).replace(/^the /, ''), who = normTitle(meta.artist).replace(/^the /, ''); return !!(a && who && (a.includes(who) || who.includes(a))); };
 function tabTier(meta, x){
-  const t = normTitle(x.title), a = normTitle(x.artist).replace(/^the /, ''), who = normTitle(meta.artist).replace(/^the /, '');
-  return (t === wantTitle(meta) ? 1 : 0) + (a && who && (a.includes(who) || who.includes(a)) ? 2 : 0);
+  const t = normTitle(x.title), full = openTitle(x.title), want = wantTitle(meta);
+  return (t === want || full === want || full === openTitle(meta.title) || (meta.alias || []).includes(full) ? 1 : 0) + (sameArtist(meta, x) ? 2 : 0);
 }
 /* Vinsælasta tabið er oft bara riffið: tab með færri en 200 nótum missir stig í hlutfalli við það sem vantar */
 const tabFull = n => Math.min(1, n / 200);
@@ -3171,6 +3174,7 @@ const tabWorth = (x, n) => Math.log10(2 + (+x.votes || 0)) * ((+x.rating || 0) /
 function rankTabs(meta, results){
   const want = wantTitle(meta);
   if (!want) return [];
+  meta.alias = results.filter(x => x && x.type === 'Bass Tabs' && /[\(\[]/.test(String(x.title)) && normTitle(x.title) === want && sameArtist(meta, x)).map(x => openTitle(x.title));
   const tier = x => tabTier(meta, x), pop = x => (+x.votes || 0) * (+x.rating || 0);
   return results.filter(x => x && x.type === 'Bass Tabs' && /^https:\/\/(tabs\.ultimate-guitar\.com\/tab\/|www\.bigbasstabs\.com\/)/.test(String(x.url))
     && (t => t && (t.includes(want) || want.includes(t)))(normTitle(x.title)))
@@ -3186,10 +3190,17 @@ async function tabsOf(meta, list){
 async function humanTabs(meta){
   const none = { cands: [], more: async () => [] };
   if (!normTitle(meta.title)) return none;
-  const q = (String(meta.artist || '') + ' ' + String(meta.title || '')).trim().slice(0, 120);
+  const q = [meta.artist, meta.title].map(x => String(x || '').replace(/\s[\(\[]?(ft|feat|featuring)\b.*$/i, '')).join(' ').trim().slice(0, 120);
   const s = await fetch(SEARCH_API + '?kind=bass&q=' + encodeURIComponent(q), EOPTS).then(r => r.json()).catch(() => null);
-  if (!s || !s.ok || s.fallback || !Array.isArray(s.results)) return none;
-  const list = rankTabs(meta, s.results), cands = await tabsOf(meta, list.slice(0, 3));
+  if (!s || !s.ok) return { ...none, err: String(s && s.error || 'Tab-leitin svaraði ekki.') };
+  if (s.fallback || !Array.isArray(s.results)) return none;
+  let list = rankTabs(meta, s.results);
+  // „Valerie - Amy Winehouse“: lag og flytjandi í öfugri röð. Aðeins snúið við ef bæði passa þá nákvæmlega.
+  if (!list.some(x => tabTier(meta, x) >= 2)){
+    const sw = { title: meta.artist, artist: String(meta.title || '').replace(/\p{Extended_Pictographic}/gu, '').trim() }, l2 = rankTabs(sw, s.results).filter(x => tabTier(sw, x) === 3);
+    if (l2.length){ list = l2; Object.assign(meta, sw); }
+  }
+  const cands = await tabsOf(meta, list.slice(0, 3));
   if (cands.length || list.length < 4) return { cands, more: () => tabsOf(meta, list.slice(3)) };
   return { cands: await tabsOf(meta, list.slice(3)), more: none.more };
 }
@@ -3334,10 +3345,12 @@ async function fetchYouTube(url){
       if (meta.title) $('fTitle').value = String(meta.title).slice(0, 120);
       if (meta.artist) $('fArtist').value = String(meta.artist).slice(0, 120);
       fetchMsg('Leita að bassatabi fyrir „' + String(meta.title || '') + '“…');
-      const h = await humanTabs(meta).catch(() => null);
+      const was = meta.title, h = await humanTabs(meta).catch(() => null);
+      if (meta.title !== was && jobOf(vid)) jobPut(vid, { title: String(meta.title || '').slice(0, 200), artist: String(meta.artist || '').slice(0, 200) });
       if (!live()) return;
+      if (meta.title !== was){ $('fTitle').value = String(meta.title || '').slice(0, 120); $('fArtist').value = String(meta.artist || '').slice(0, 120); }
       if (h){
-        ctx.cands = h.cands;
+        ctx.cands = h.cands; ctx.terr = h.err || '';
         if (h.cands.length) ctx.more = h.more().then(m => { ctx.cands = ctx.cands.concat(m); if (ctx.pend && ctx.songId != null) ctx.pend(); }).catch(() => {});
       }
     }
@@ -3347,7 +3360,7 @@ async function fetchYouTube(url){
       if (meta.title) $('fTitle').value = String(meta.title).slice(0, 120);
       ctx.filled = clean(c.raw);
       fetchMsg(humanMsg(c, 'Ýttu á „Vista og spila“. Bassaeyrað hlustar á lagið á meðan (staðan sést hér fyrir neðan) og lætur svo bendilinn fylgja því.'), 'ok');
-    } else fetchMsg((meta && meta.ok ? 'Fann ekkert bassatab skrifað af fólki fyrir „' + String(meta.title || '') + '“. ' : '')
+    } else fetchMsg((ctx.terr ? ctx.terr + ' ' : meta && meta.ok ? 'Fann ekkert bassatab skrifað af fólki fyrir „' + String(meta.title || '') + '“. ' : '')
       + 'Bassaeyrað hlustar á lagið og skrifar tabið eftir eyranu. Það tekur oftast um 1 mínútu. Þú mátt fara úr „Nýtt tab“ á meðan: staðan sést líka í safninu.');
   } finally { if (my === fetchSeq){ btn.disabled = false; btn.textContent = 'Sækja tab'; } }
 
