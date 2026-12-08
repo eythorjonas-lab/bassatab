@@ -1,7 +1,7 @@
 // Bassatab offline: keep the app on the phone, refresh it in the background when online.
-const CACHE = 'bassatab-d6325d9';
+const CACHE = 'bassatab-a8b7fa8';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
+self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
@@ -14,7 +14,7 @@ self.addEventListener('fetch', e => {
   if (!ours && !libs) return;
   if (req.mode === 'navigate' && ours){
     e.respondWith(caches.open(CACHE).then(async c => {
-      try { const r = await Promise.race([fetch(req), new Promise((_, no) => setTimeout(no, 3500))]); if (r && r.ok){ c.put('./index.html', r.clone()); return r; } } catch(err){}
+      try { const r = await Promise.race([fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }), new Promise((_, no) => setTimeout(no, 3500))]); if (r && r.ok){ c.put('./index.html', r.clone()); return r; } } catch(err){}
       return (await c.match('./index.html')) || (await c.match(req)) || Response.error();
     }));
     return;
