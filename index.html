@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-R5lW++mHAYxLWWv5Ab95Jh6OSGnIDxofR7dYNmntsME=' 'sha256-MxKrO/7kLh1ar+bigL56Ih0Jky4yz1TC7W5S0gU1PU0=' 'sha256-WJjFmWd70QOuzEkGWglnIhVx0azWNsXDFgwkyJcCUZA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-eEBjvStiSvFz/60Gt7kuhAq7ylKZTwdf0W9vGUUhSug=' 'sha256-pvKaSagy4r0Fwgsj/zmVFDNgz1ApJ7RPpevddxag0SI=' 'sha256-WJjFmWd70QOuzEkGWglnIhVx0azWNsXDFgwkyJcCUZA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -236,6 +236,9 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .octbar .acts{display:flex;gap:6px}
 .octbar .btn{height:36px;padding:0 10px;flex:1 1 auto;justify-content:center;min-width:0}
 .octbar .btn.sm{flex:0 0 40px;padding:0}
+#fixBar .acts+.acts{margin-top:6px}#fixBar .btn{height:42px;padding:0 6px;font-size:14px;white-space:nowrap}#fixBar .btn:disabled{opacity:.35}#fixBar .btn[hidden]{display:none}
+#fixBar .msg b{font-size:16px}
+.fixsel{position:absolute;border:2px solid var(--s-cur,var(--accent));border-radius:5px;pointer-events:none;z-index:2;box-sizing:border-box}
 .hint.note{white-space:normal;text-align:center;width:max-content;max-width:calc(100% - 32px);border-radius:12px;color:var(--fg)}
 .hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font-size:12px;color:var(--muted);background:var(--panel);border:1px solid var(--line);padding:6px 12px;border-radius:999px;white-space:nowrap;pointer-events:none;transition:opacity .4s}
 
@@ -447,7 +450,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "dd97e74";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "3e766b1";</script>
 </head>
 <body>
 <div id="app">
@@ -559,6 +562,11 @@ E|------------|-1--1-1-3---|"></textarea>
     <div class="octbar" id="octBar" hidden>
       <p class="msg" id="octMsg" aria-live="polite"></p>
       <div class="acts"><button class="btn" id="octDn">▼ Niður</button><button class="btn" id="octUp">▲ Upp</button><button class="btn sm" id="octUndo" aria-label="Afturkalla" title="Afturkalla">↶</button><button class="btn primary" id="octDone">Lokið</button></div>
+    </div>
+    <div class="octbar" id="fixBar" role="group" aria-label="Laga nótu" hidden>
+      <p class="msg" id="fixMsg" aria-live="polite"></p>
+      <div class="acts" id="fixA"><button class="btn" id="fixL" aria-label="Fyrri reitur">◀</button><button class="btn" id="fixR" aria-label="Næsti reitur">▶</button><button class="btn" id="fixDn" aria-label="Band niður">− Band</button><button class="btn" id="fixUp" aria-label="Band upp">+ Band</button></div>
+      <div class="acts"><button class="btn" id="fixSU" aria-label="Strengur fyrir ofan">▲</button><button class="btn" id="fixSD" aria-label="Strengur fyrir neðan">▼</button><button class="btn" id="fixDel">Eyða</button><button class="btn" id="fixUndo" aria-label="Afturkalla" title="Afturkalla">↶</button><button class="btn primary" id="fixDone">Búið</button></div>
     </div>
     <footer class="bar bottom">
       <div class="prog" id="prog"></div>
@@ -755,23 +763,23 @@ function slotsOf(raw){
 }
 function headsOf(raw){ const H = []; let b = 0, name = ''; parse(raw).forEach(items => items.forEach(it => { if (it.type !== 'stave'){ if (HDR_RE.test(it.text)) name = it.text.trim(); return; } it.lines.forEach(l => { if (l.kind === 'annot' && HDR_RE.test(l.text)) name = l.text.trim(); }); if (name) H.push({ bar: b, name }); name = ''; b += it.bars.length; })); return H; }
 const barOf = (T, b) => { const o = new Map(); for (let k = 0; k < T.per; k++){ const x = T.S.get(b * T.per + k); if (x) o.set(k, x); } return o; };
+const sameNote = (a, b) => !!a && !!b && a.p === b.p && a.fret === b.fret;
 const barLike = (a, b) => { let h = 0; a.forEach((x, k) => { const y = b.get(k); if (y && y.p === x.p) h++; }); return a.size + b.size ? 2 * h / (a.size + b.size) : 0; };
-function slotsTab(T, like, bpm){ const N = [...T.S].sort((a, b) => a[0] - b[0]).map(([g, x]) => ({ g, p: x.p, fret: x.fret, tail: x.tail, t: g * 60 / bpm / T.M.div })); return writeTab(N, bpm, headsOf(like), usualTuning(like), T.M); }
+function slotsTab(T, like, bpm){ const N = [...T.S].sort((a, b) => a[0] - b[0]).map(([g, x]) => ({ g, p: x.p, fret: x.fret, tail: x.tail, t: g * 60 / bpm / T.M.div })); return writeTab(N, bpm, headsOf(like), usualTuning(like), T.M, T.bars); }
 /* was = tabið eins og appið skrifaði það, now = eins og það er eftir þig. Sama breyting fer í alla takta sem voru (nánast) eins og sá sem þú lagaðir.
    done = taktar sem þú hafðir lagað áður; þeim er aldrei breytt. Skilar { raw, mine: [taktar sem þú lagaðir], bars: fjöldi takta sem fylgdu }. */
 function learnTab(was, now, bpm, done = []){
   const A = slotsOf(was), B = slotsOf(now); if (!A || !B || A.per !== B.per || A.M.div !== B.M.div || A.bars !== B.bars) return null;
-  const n = A.bars, a = [], b = [], ed = []; for (let i = 0; i < n; i++){ a.push(barOf(A, i)); b.push(barOf(B, i)); if (a[i].size !== b[i].size || (a[i].size && barLike(a[i], b[i]) < 1)) ed.push(i); }
+  const n = A.bars, a = [], b = [], ed = []; for (let i = 0; i < n; i++){ a.push(barOf(A, i)); b.push(barOf(B, i)); if (a[i].size !== b[i].size || [...a[i]].some(([k, v]) => !sameNote(v, b[i].get(k)))) ed.push(i); }
   const keep = new Set([...done, ...ed]); let bars = 0;
   if (ed.length && ed.length <= Math.max(8, n * 0.5)) for (let i = 0; i < n; i++){
     if (keep.has(i) || a[i].size < 2) continue;
     let best = -1, bs = 0.85; for (const e of ed){ const s = barLike(a[e], a[i]); if (a[e].size >= 2 && s >= bs){ bs = s + 1e-6; best = e; } }
     if (best < 0) continue;
-    const x = a[best], y = b[best], rem = [...x].filter(([k, v]) => !y.get(k) || y.get(k).p !== v.p), add = [...y].filter(([k, v]) => !x.get(k) || x.get(k).p !== v.p);
+    const x = a[best], y = b[best], rem = [...x].filter(([k, v]) => !sameNote(v, y.get(k))), add = [...y].filter(([k, v]) => !sameNote(v, x.get(k)));
     if (!rem.every(([k, v]) => a[i].get(k) && a[i].get(k).p === v.p) || !add.every(([k]) => !a[i].has(k) || rem.some(r => r[0] === k))) continue;      // þessi staður hljómaði öðruvísi: ekki giska
     rem.forEach(([k]) => B.S.delete(i * B.per + k)); add.forEach(([k, v]) => B.S.set(i * B.per + k, v)); bars++;
   }
-  if (Math.min(...B.S.keys()) >= B.per) bars = 0;      // fyrsti takturinn er tómur: writeTab myndi sleppa honum og hliðra öllu
   return { raw: bars ? slotsTab(B, now, bpm) : now, mine: [...keep].sort((p, q) => p - q), bars, edits: ed.length };
 }
 /* Ný hlustun (gen) í stað útgáfu sem þú breyttir: taktarnir sem þú lagaðir haldast, og eins taktar læra af þeim aftur */
@@ -781,8 +789,7 @@ function carryTab(old, mine, gen, bpm){
   if (top < 0.5 * Math.min(A.S.size, G.S.size)) return null;
   const set = new Set();
   for (const b of mine){ for (let k = 0; k < A.per; k++) G.S.delete(b * A.per + k + sh); barOf(A, b).forEach((x, k) => { const g = b * A.per + k + sh; if (g >= 0){ G.S.set(g, x); } }); for (const k of [0, A.per - 1]){ const z = Math.floor((b * A.per + k + sh) / A.per); if (z >= 0) set.add(z); } }
-  const first = Math.floor(Math.min(...G.S.keys()) / G.per), now = slotsTab(G, gen, bpm), done = [...set].map(x => x - first).filter(x => x >= 0);
-  const l = first === 0 ? learnTab(gen, now, bpm) : null; return { raw: l ? l.raw : now, mine: done };
+  const now = slotsTab(G, gen, bpm), l = learnTab(gen, now, bpm); return { raw: l ? l.raw : now, mine: [...set] };
 }
 /* Eins og verPut, en útgáfa sem þú breyttir heldur breytingunum þínum */
 function verKeep(s, k, d){
@@ -805,9 +812,84 @@ function learnNow(s){
   const l = learnTab(v.g, v.raw, v.bpm, v.e || []); if (!l) return 0;
   Object.assign(v, { raw: l.raw, g: l.raw, e: l.mine }); s.raw = l.raw; return l.bars;
 }
+/* ---------- Laga nótu í spilaranum ----------
+   Ýtt á nótu í „Úr bassanum“ eða „Betrumbætt“ á meðan ekkert spilast. S.fix = { T: reitirnir, g: valinn reitur, str: valinn strengur, open: strengirnir, undo: [] } */
+const fixCan = s => !!s && !!s.vs && ['eyra', 'mix'].includes(s.ver);
+/* Reitirnir í takti bi: dálkur og breidd hvers. null ef takturinn er ekki á grindinni. */
+function cellCols(st, bi, per){
+  const b = st.bars[bi], tl = st.lines.filter(l => l.kind === 'tab'), out = []; let c = b.x0;
+  while (c < b.x1 && out.length < per){ let w = 1; tl.forEach(l => { const m = l.text.slice(c, b.x1).match(/^\d+/); if (m) w = Math.max(w, m[0].length); }); out.push({ c, w }); c += w + 1; }
+  return out.length === per ? out : null;
+}
+/* Hvaða reitur er undir fingrinum? Skilar { g, str, d } (d = fjarlægð í stöfum) */
+function fixHit(e, T){
+  const el = e.target.closest && e.target.closest('.stave'), st = el && S.staves[+el.dataset.i]; if (!st) return null;
+  const x = (e.clientX - el.getBoundingClientRect().left) / (chR * S.fontPx) - 0.5; let best = null;
+  const rows = [...el.querySelectorAll('.ln.k-tab')].map(q => { const z = q.getBoundingClientRect(); return (z.top + z.bottom) / 2; });
+  st.bars.forEach((b, bi) => { const C = cellCols(st, bi, T.per); if (C) C.forEach((q, k) => { const g = (st.b0 + bi) * T.per + k, n = T.S.get(g), d = Math.max(0, q.c - x, x - (q.c + q.w - 1)); rows.forEach((y, i) => { const str = i, dy = Math.abs(e.clientY - y) / (LH * S.fontPx), t = d + dy * 1.5, on = !!n && n.str === str; if (!best || t - (on ? 0.8 : 0) < best.r) best = { g, str, on, d: t, r: t - (on ? 0.8 : 0) }; }); }); });
+  return best;
+}
+function fixSlots(raw){
+  const T = slotsOf(raw), open = usualTuning(raw); if (!T || !open) return null;
+  T.S.forEach(n => { n.str = open.indexOf(n.p - n.fret); }); return [...T.S.values()].every(n => n.str >= 0) ? { T, open, raw } : null;
+}
+function fixSet(raw){ Object.assign(S.fix, fixSlots(raw)); setSongRaw(raw); }
+/* Ýtt á tabið. Skilar true ef ýtt var á nótu (eða á reit þegar glugginn er opinn). */
+function fixTap(e){
+  const s = S.song; if (S.playing || !fixCan(s) || !$('octBar').hidden) return false;
+  const F = S.fix || fixSlots(s.raw); if (!F) return false;
+  const h = fixHit(e, F.T); if (!h || (!S.fix && (!h.on || h.d > 1.4))) return false;
+  if (!S.fix) S.fix = { ...F, undo: [] };
+  Object.assign(S.fix, { g: h.g, str: h.str, done: 0 }); $('chPop').hidden = true; fixShow(); fixPlay(); return true;
+}
+function fixClose(){ if (!S.fix && $('fixBar').hidden) return; S.fix = null; $('fixBar').hidden = true; document.querySelectorAll('.fixsel').forEach(x => x.remove()); }
+function fixPlay(){ const F = S.fix, n = F && F.T.S.get(F.g); if (!n) return; ensureAudio(); pluck({ midi: n.p, str: 'fix', inst: 'bass', len: 0.9 }); }
+function fixShow(){
+  const F = S.fix; if (!F) return;
+  const first = $('fixBar').hidden, n = F.T.S.get(F.g), b = Math.floor(F.g / F.T.per); if (n) F.str = n.str;
+  const nm = o => PC_NAME[o % 12]; clearTimeout(S.hintT); $('hint').hidden = true; $('fixBar').hidden = false;
+  $('fixMsg').innerHTML = F.done ? esc('Lagaði líka ' + F.done + (F.done % 10 === 1 && F.done % 100 !== 11 ? ' annan eins takt.' : ' aðra eins takta.')) : 'Taktur ' + (b + 1) + ' · ' + (n ? '<b>' + esc(nm(F.open[n.str])) + '-strengur, band ' + n.fret + '</b> (' + esc(nm(n.p)) + ')' : '<b>engin nóta</b> (' + esc(nm(F.open[F.str])) + '-strengur)');
+  const can = d => { const o = F.open[F.str + d]; return o != null && (!n || (n.p - o >= 0 && n.p - o <= 24)); };
+  $('fixA').hidden = !!F.done; $('fixA').style.display = F.done ? 'none' : '';
+  for (const k of ['fixSU', 'fixSD', 'fixDel']) $(k).hidden = !!F.done;
+  $('fixL').disabled = F.g <= 0; $('fixR').disabled = F.g >= F.T.bars * F.T.per - 1;
+  $('fixDn').disabled = !n || n.fret <= 0; $('fixUp').disabled = !n || n.fret >= 24; $('fixSU').disabled = !can(-1); $('fixSD').disabled = !can(1);
+  $('fixDel').textContent = n ? 'Eyða' : 'Bæta við'; $('fixUndo').disabled = !F.undo.length; $('fixUndo').textContent = F.done ? '↶ Bara þennan takt' : '↶'; $('fixDone').textContent = F.done ? 'Loka' : 'Búið';
+  document.querySelectorAll('.fixsel').forEach(x => x.remove()); if (F.done) return;
+  const i = S.staves.findIndex(st => b >= st.b0 && b < st.b0 + st.bars.length), st = S.staves[i], C = st && cellCols(st, b - st.b0, F.T.per); if (!C) return;
+  const q = C[F.g % F.T.per], d = document.createElement('span'); d.className = 'fixsel';
+  d.style.cssText = 'left:' + (q.c - 0.35) + 'ch;width:' + (q.w + 0.7) + 'ch;top:' + (st.firstTab + F.str) * LH + 'em;height:' + LH + 'em'; S.els[i].appendChild(d);
+  const z = d.getBoundingClientRect(), v = $('stage').getBoundingClientRect(); if (z.bottom > v.bottom - 8 || z.top < v.top + 8) $('stage').scrollTop += z.top - v.top - v.height / 2;
+}
+/* Skrifar tabið upp á nýtt með breytingunni. Aðrar nótur haldast á sínum stað. */
+function fixWrite(){
+  const s = S.song, F = S.fix, raw = slotsTab(F.T, s.raw, s.bpm), N = raw && slotsOf(raw);
+  if (!N || N.bars !== F.T.bars || N.S.size !== F.T.S.size){ Object.assign(F, fixSlots(s.raw)); playerNote('Ekki tókst að breyta þessu hér. Notaðu blýantinn.'); return; }
+  F.undo.push(s.raw); fixSet(raw); fixPlay();
+}
+function fixDo(k){
+  const F = S.fix, s = S.song; if (!F || !s) return; if (S.playing) pause();
+  const n = F.T.S.get(F.g);
+  if (k === 'L' || k === 'R'){ F.g = Math.max(0, Math.min(F.T.bars * F.T.per - 1, F.g + (k === 'L' ? -1 : 1))); fixShow(); fixPlay(); return; }
+  if (k === 'SU' || k === 'SD'){ const z = F.str + (k === 'SU' ? -1 : 1), o = F.open[z]; if (o == null) return; if (!n){ F.str = z; fixShow(); return; } if (n.p - o < 0 || n.p - o > 24) return; F.T.S.set(F.g, { ...n, fret: n.p - o, str: z, tail: '' }); F.str = z; fixWrite(); return; }
+  if (k === 'Dn' || k === 'Up'){ if (!n) return; const f = n.fret + (k === 'Up' ? 1 : -1); if (f < 0 || f > 24) return; F.T.S.set(F.g, { ...n, fret: f, p: F.open[n.str] + f, tail: '' }); fixWrite(); return; }
+  if (k === 'Del'){
+    if (n){ if (F.T.S.size < 2) return; F.T.S.delete(F.g); }
+    else { const c = [...F.T.S].filter(([, x]) => x.str === F.str).sort((a, b) => Math.abs(a[0] - F.g) - Math.abs(b[0] - F.g))[0], f = c && Math.abs(c[0] - F.g) <= 2 * F.T.per ? c[1].fret : 0; F.T.S.set(F.g, { p: F.open[F.str] + f, fret: f, str: F.str, tail: '' }); }
+    fixWrite(); return;
+  }
+  if (k === 'Undo'){
+    if (!F.undo.length) return; const was = F.undo.pop(), v = s.vs[s.ver], d = F.done; F.done = 0; fixSet(was); if (d){ v.g = was; saveSong(); }                      // breytingin þín helst í þínum takti en fer ekki í aðra
+    return;
+  }
+  if (F.done || !F.undo.length){ fixClose(); return; }
+  const was = s.raw, m = learnNow(s); if (!m){ saveSong(); fixClose(); playerNote('Nótan er löguð.'); return; }
+  F.undo = [was]; F.done = m; fixSet(s.raw);
+}
 /* „Uppfæra“: 1) læra af breytingum þínum, 2) hlusta einu sinni dýpra á hverja upptöku (.up), 3) leita að fleiri töbum og búa „Betrumbætt“ til aftur */
 async function updTab(){
   const s = S.song, vid = s && vidOf(s); if (!s || !vid || S.upd) return;
+  fixClose();
   if (S.playing) pause();
   S.upd = true; const show = () => { s.updated = Date.now(); persist(); pushSong(s); if (S.song === s){ S.tuning = tuningOf(s.raw); S.parsed = prepare(s); render(); syncPlayerUI(); } };
   try {
@@ -846,6 +928,7 @@ async function verBuild(s, others, up){
 /* Skipta um útgáfu. Lagið heldur áfram á sama stað. */
 async function setVer(k){
   const s = S.song; if (!s || !s.vs || !s.vs[k] || s.ver === k) return;
+  fixClose();
   const was = S.playing, snd = auActive() || S.free, at = snd && S.pre >= 0 ? (S.free && S.yt ? S.yt.el.currentTime : S.mt) : null; pause();
   verSave(s); if (k === 'mix') await verBuild(s);                     // tabinu þínu var breytt síðan síðast
   if (S.song !== s || !s.vs[k]) return;
@@ -1516,6 +1599,7 @@ function render(){
   S.cur = -1; S.curBar = -1;
   if (S.loop != null && S.loop >= S.staves.length) S.loop = null;
   draw(false);
+  if (S.fix){ if (S.fix.raw === S.song.raw) fixShow(); else fixClose(); }                 // tabið breyttist annars staðar
 }
 function buildTimeline(){
   S.bars = playOrder(S.staves);
@@ -2017,10 +2101,11 @@ function usualTuning(raw){
   const c = new Map(); parse(raw).flat().forEach(it => { if (it.type !== 'stave') return; const m = stringMidis(it, tuningOf(raw)); if (m && !m.guitar && (m.length === 4 || m.length === 5)) c.set(m.join(), (c.get(m.join()) || 0) + it.bars.length); });
   const k = [...c.keys()].sort((a, b) => c.get(b) - c.get(a))[0]; return k ? k.split(',').map(Number) : null;
 }
-function writeTab(N, bpm, heads = [], tun = null, M = M44){
+function writeTab(N, bpm, heads = [], tun = null, M = M44, keep = 0){            // keep: föst bönd og jafn margir taktar, þótt fyrsti eða síðasti taktur sé tómur
   if (!N.length) return ''; const per = M.bpb * M.div;
   const open = tun || [43, 38, 33, 28], nm = open.map(m => PC_NAME[m % 12]), lw = Math.max(...nm.map(x => x.length)), lab = nm.map(x => x.padEnd(lw)), hi = open[0] + 24;
   N.forEach(n => { while (n.p < open[open.length - 1]) n.p += 12; while (n.p > hi) n.p -= 12; });
+  if (keep) N.forEach(n => { n.fix = open.includes(n.p - n.fret); });
   // Kaflar sem voru ekki í tabinu: sama nóta er tekin á sama stað og annars staðar í laginu
   const fv = {}; N.forEach(n => { if (n.fret >= 0){ const o = fv[n.p] = fv[n.p] || {}; o[n.fret] = (o[n.fret] || 0) + 1; } });
   const like = p => { const o = fv[p]; return o ? +Object.keys(o).sort((a, b) => o[b] - o[a])[0] : -1; };
@@ -2031,7 +2116,7 @@ function writeTab(N, bpm, heads = [], tun = null, M = M44){
       const f = n.p - o; if (f < 0 || f > 24) return; let best = null;
       for (const q of prev){
         const d = f ? Math.abs(f - q.h) : 0, mv = (0.12 * d + 0.6 * Math.max(0, d - 3)) * (gap > 0.6 ? Math.max(0.1, 1.6 - gap) : 1);
-        const c = q.c + mv + 0.06 * f + (i ? 0.15 * Math.abs(s - q.s) : 0) + (f > 12 ? 0.5 : 0) + (n.fret >= 0 ? (n.fret !== f ? 2.5 : 0) : lk >= 0 && lk !== f ? 0.4 : 0);
+        const c = q.c + mv + 0.06 * f + (i ? 0.15 * Math.abs(s - q.s) : 0) + (f > 12 ? 0.5 : 0) + (n.fret >= 0 ? (n.fret !== f ? (n.fix ? 1e4 : 2.5) : 0) : lk >= 0 && lk !== f ? 0.4 : 0);
         if (!best || c < best.c) best = { c, h: f || q.h, s, f, b: q };
       }
       cur.push(best);
@@ -2041,8 +2126,8 @@ function writeTab(N, bpm, heads = [], tun = null, M = M44){
   let e = prev.reduce((a, b) => b.c < a.c ? b : a); const pos = []; while (e.b){ pos.push(e); e = e.b; } pos.reverse();
   pos.forEach((x, i) => { const t = N[i].tail; if (t && (/[b~]/.test(t) || (pos[i + 1] && pos[i + 1].s === x.s))) x.tail = t; });
   const bars = []; N.forEach((n, i) => { const b = Math.floor(n.g / per); (bars[b] = bars[b] || [])[n.g % per] = pos[i]; });
-  const out = ['Tempo: ' + Math.round(bpm) + ' BPM   ' + (M.div % 3 ? M.bpb + '/4' : M.bpb * 3 + '/8'), ''], first = bars.findIndex(Boolean), hd = new Map(heads.map(h => [h.bar, h.name]));
-  if (!hd.has(first) && hd.has(first + 1) && bars[first].filter(Boolean).length <= 2){ hd.set(first, hd.get(first + 1)); hd.delete(first + 1); }      // upptaktur
+  const out = ['Tempo: ' + Math.round(bpm) + ' BPM   ' + (M.div % 3 ? M.bpb + '/4' : M.bpb * 3 + '/8'), ''], first = keep ? 0 : bars.findIndex(Boolean), hd = new Map(heads.map(h => [h.bar, h.name])); if (bars.length < keep) bars.length = keep;
+  if (!keep && !hd.has(first) && hd.has(first + 1) && bars[first].filter(Boolean).length <= 2){ hd.set(first, hd.get(first + 1)); hd.delete(first + 1); }      // upptaktur
   for (let b = first; b < bars.length; ){
     let z = b + 1; while (z < Math.min(bars.length, b + 4) && !hd.has(z)) z++;
     if (hd.has(b)) out.push(hd.get(b));
@@ -2188,6 +2273,7 @@ function octMove(dir){
   octSync('Taktur ' + (gb + 1) + ' færður ' + (dir > 0 ? 'upp' : 'niður') + ' um áttund.');
 }
 function octShow(on){
+  fixClose();
   $('octBar').hidden = !on; S.octUndo = on ? [] : S.octUndo;
   if (on){ $('setBg').hidden = true; clearTimeout(S.hintT); $('hint').hidden = true; }
   render(); if (on) octSync();
@@ -2648,6 +2734,7 @@ function syncPlayerUI(){
 
 /* ---------- views ---------- */
 function show(v){
+  fixClose();
   ['vLib','vEdit','vPlay'].forEach(id => { $(id).hidden = id !== v; });
   if (v !== 'vPlay'){ pause(); wake(false); }
   if (v !== 'vEdit') capStop(false);
@@ -2693,12 +2780,12 @@ function renderLib(){
 }
 function toggleFav(s){ s.fav = !s.fav; s.updated = Date.now(); persist(); pushSong(s); }
 function openPlayer(song){
-  S.song = song; S.tuning = tuningOf(song.raw); S.parsed = prepare(song); S.mode = song.mode || 'follow';
+  fixClose(); S.song = song; S.tuning = tuningOf(song.raw); S.parsed = prepare(song); S.mode = song.mode || 'follow';
   S.pos = 0; S.mt = 0; S.loopT = S.loopA = null; S.loop = null; S.cur = -1; S.auKinds = []; unloadUnder(); refreshUnder();
   $('pTitle').textContent = song.title || 'Án titils'; $('pArtist').textContent = song.artist || '';
   show('vPlay'); $('stage').scrollTop = 0; $('octBar').hidden = true;
   render(); syncPlayerUI(); wake(true); eyraResume(song);
-  const h = $('hint'); h.classList.remove('note'); h.textContent = 'Ýttu á takt til að byrja þar'; h.style.opacity = 1; h.hidden = false; clearTimeout(S.hintT); S.hintT = setTimeout(hideHint, 4000);
+  const h = $('hint'); h.classList.remove('note'); h.textContent = fixCan(song) ? 'Ýttu á takt til að byrja þar, eða á nótu til að laga hana' : 'Ýttu á takt til að byrja þar'; h.style.opacity = 1; h.hidden = false; clearTimeout(S.hintT); S.hintT = setTimeout(hideHint, 4000);
 }
 function hideHint(){ $('hint').style.opacity = 0; }
 
@@ -4292,8 +4379,10 @@ $('bLoop').onclick = () => {
   else { const b = S.bars[Math.min(S.bars.length - 1, Math.floor(S.pos / S.song.bpb))]; S.loop = b ? b.si : null; }
   syncPlayerUI();
 };
+for (const k of ['L', 'R', 'Dn', 'Up', 'SU', 'SD', 'Del', 'Undo', 'Done']) $('fix' + k).onclick = () => fixDo(k);
 $('sheet').addEventListener('click', e => {
   const el = e.target.closest('.stave'); if (!el) return;
+  if (!(e.target.closest('.c, .grip'))) fixTap(e);
   const st = S.staves[+el.dataset.i]; const r = el.getBoundingClientRect();
   const x = (e.clientX - r.left) / (chR * S.fontPx);
   let k = 0; st.bars.forEach((b, j) => { if (x >= b.x0 - 1) k = j; });
