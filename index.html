@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-pFN7uWQEzkN/nM1x7G7EiFIM6I+RPiYLIY4TmXz2UE4=' 'sha256-cbITLp+DXLPkPDV2bht8v7Gy8Sq8FrI6ECJ4vdfIa3Y=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7Y0phP1kDgK+7BpmE4r7c7JQ/0djC9m1X9GMKol7pmc=' 'sha256-gfsRQLgQOcmw+jZSYmAqZOPSpo3qz2+hCpRpdx8HE/M=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -469,7 +469,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "ec352f9";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "baa202a";</script>
 </head>
 <body>
 <div id="app">
@@ -950,8 +950,8 @@ async function updTab(){
   fixClose();
   if (S.playing) pause();
   if (s.ver === 'gitar' || s.ver === 'piano'){        // gítarinn eða píanóið er valið: hlusta aftur á þau
-    if ((s.gv || 0) >= GP_V){ playerNote('Gítarinn og píanóið eru þegar skrifuð með nýjustu og bestu hlustuninni.'); return; }
-    playerNote('Hlusta aftur á gítarinn og píanóið með betri líkönum. Það tekur um það bil jafn langan tíma og lagið sjálft.'); eyraListen(s, vid + '.gp'); syncPlayerUI(); return;
+    // Alltaf spurt: þjónninn svarar strax ef hann á þegar nýjustu hlustunina (eldri útgáfur appsins skráðu ranga útgáfu í song.gv)
+    playerNote((s.gv || 0) >= GP_V ? 'Sæki nýjustu hlustunina á gítarinn og píanóið …' : 'Hlusta aftur á gítarinn og píanóið með betri líkönum. Það tekur um það bil jafn langan tíma og lagið sjálft.'); eyraListen(s, vid + '.gp'); syncPlayerUI(); return;
   }
   S.upd = true; const show = () => { s.updated = Date.now(); persist(); pushSong(s); if (S.song === s){ S.tuning = tuningOf(s.raw); S.parsed = prepare(s); render(); syncPlayerUI(); } };
   try {
@@ -1001,6 +1001,7 @@ async function setVer(k){
   if (at != null && mapOf(s)){ S.mt = at; S.pos = Math.max(0, Math.min(S.total - 0.01, timeToBeat(at).b)); }
   render(); syncPlayerUI(); $('versB').querySelectorAll('button').forEach(b => { if (b.dataset.v === k) b.focus({ preventScroll: true }); });
   if (was && S.song === s) play(auActive() && at != null ? at : undefined);
+  else if ((k === 'gitar' || k === 'piano') && (s.gv || 0) < GP_V && vidOf(s)) playerNote((k === 'piano' ? 'Píanóið var skrifað' : 'Gítarinn var skrifaður') + ' með eldri og ónákvæmari hlustun. Ýttu á „Uppfæra“ til að hlusta aftur með betri líkönum.');
 }
 function versRender(){
   const s = S.song, box = $('versB'); if (!s) return;
@@ -3765,7 +3766,7 @@ async function gpAttach(song, p, j){
   if (!song.ver){ song.vs = { mine: { o: '', h: '', web: false } }; song.ver = 'mine'; verSave(song); }
   const got = [['guitar', 'gitar', 'gítarinn'], ['piano', 'piano', 'píanóið']].filter(([k, v]) => { const x = j[k], raw = x ? clean(String(x.tab || '')) : '', b = x ? cleanBeats(x.beats) : []; return raw.trim() && b.length && verPut(song, v, { raw, bpm: j.tempo, b }); });
   if (blobs) await Promise.all(Object.entries(blobs).map(([k, b]) => AUD.put(song.id, k, b))).catch(() => { full = true; });
-  song.gv = EAR_V; song.updated = Date.now(); persist(); pushSong(song); eyraPendSet(song.id, null); jobDel(p.job);
+  song.gv = Math.max(0, Math.min(999, Math.round(+j.v) || 0)); song.updated = Date.now(); persist(); pushSong(song); eyraPendSet(song.id, null); jobDel(p.job);     // útgáfan sem hlustaði í alvöru, svo „Uppfæra“ viti ef hún var gömul
   note = got.length ? 'Nóturnar fyrir ' + got.map(g => g[2]).join(' og ') + ' eru komnar fyrir ofan tabið' + (blobs && !full ? ', og hljóðið líka.' : '.') + ' Margir tónar hljóma í einu, svo stöku nóta getur verið röng.' : kinds.length && blobs ? 'Hljóðið er komið, en nóturnar heyrðust ekki nógu vel til að skrifa þær.' : 'Ekkert nýtt fannst.';
   if (got.length && kinds.length === 1) note += kinds[0] === 'guitar' ? ' Ekkert píanó heyrist í laginu.' : ' Enginn gítar heyrist í laginu.';
   if (full) note += ' Ekki pláss til að geyma hljóðið í símanum.';
