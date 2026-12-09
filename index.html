@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-deoaKALuj3V7fNi9Rr0lhNaoqeSisNa1bxNMY5BarMo=' 'sha256-1Vh/+Wv/FDvxOdOxSwL3DVBN29a2JxrRe+XbvpAZJPY=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7O2zXmaw8ZiJI4Q6yMaOnsOKE2jxt2DXTjaxJGXtroM=' 'sha256-fP8ejwwiXY4Cr8/LMZ+VQcmo9qa48F/1dXMShLr/kPU=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -467,7 +467,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "1c73905";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "424514a";</script>
 </head>
 <body>
 <div id="app">
@@ -755,7 +755,7 @@ function cleanSong(o){
     speed: num(o.speed, 0.25, 2, 1), click: !!o.click, countIn: o.countIn !== false, labels: !!o.labels, compact: !!o.compact,
     fav: !!o.fav, bass: o.bass !== false, folder: str(o.folder, 40), pending: !!o.pending, fetchError: str(o.fetchError, 300),
     example: !!o.example, synced: !!o.synced,
-    deep: /^[A-Za-z0-9_-]{11}$/.test(String(o.deep || '')) ? String(o.deep) : '', dv: Math.max(0, Math.min(999, Math.round(+o.dv) || 0)), gv: Math.max(0, Math.min(999, Math.round(+o.gv) || 0)), beats: cleanBeats(o.beats), al: cleanNotes(o.al), ec: cleanEc(o.ec), alh: typeof o.alh === 'string' && /^[a-z0-9]{1,16}$/.test(o.alh) ? o.alh : '', yt: typeof o.yt === 'string' && /^[A-Za-z0-9_-]{11}$/.test(o.yt) ? o.yt : '', under:['bass', 'mix', 'nobass', 'vocals', 'drums', 'guitar', 'piano', 'none', 'video'].includes(o.under) ? o.under : 'bass', pic: !!o.pic || o.under === 'video', ch: cleanChords(o.ch), va: cleanVa(o.va), ly: cleanLy(o.ly),
+    deep: /^[A-Za-z0-9_-]{11}$/.test(String(o.deep || '')) ? String(o.deep) : '', dv: Math.max(0, Math.min(999, Math.round(+o.dv) || 0)), gv: Math.max(0, Math.min(999, Math.round(+o.gv) || 0)), beats: cleanBeats(o.beats), al: cleanNotes(o.al), ec: cleanEc(o.ec), alh: typeof o.alh === 'string' && /^[a-z0-9]{1,16}$/.test(o.alh) ? o.alh : '', yt: typeof o.yt === 'string' && /^[A-Za-z0-9_-]{11}$/.test(o.yt) ? o.yt : '', under:['bass', 'mix', 'nobass', 'vocals', 'drums', 'guitar', 'piano', 'none', 'video'].includes(o.under) ? o.under : 'bass', pic: !!o.pic || o.under === 'video', ch: cleanChords(o.ch), va: cleanVa(o.va), ly: cleanLy(o.ly), wd: cleanWd(o.wd), wq: Math.max(0, +o.wq || 0),
     ...cleanVers(o),
     created: num(o.created, 0, 9e15, Date.now()), updated: num(o.updated, 0, 9e15, Date.now())
   };
@@ -1455,12 +1455,70 @@ function lyFit(L, va){
   }
   return best;
 }
-/* Orðin með tíma: orðin í hverri línu dreifast eftir lengd sinni */
-function lyWords(s){
-  if (!lySync(s)) return []; const L = s.ly.L, o = lyOff(s), out = [];
-  L.forEach((x, i) => { if (!x[1]) return; const w = x[1].split(' '), n = x[1].length + 1, d = lyLen(L, i) * 0.92; let k = 0; w.forEach(q => { out.push([x[0] + o + d * k / n, q]); k += q.length + 1; }); });
-  return out;
+/* Orðin sem Whisper heyrði í röddinni (Bassaeyrað, verk .tx). Geymt sem texti: ein lína á hverja sungna línu, „sek orð sek orð …“ (sek í hundraðshlutum). */
+const cleanWd = v => typeof v === 'string' && v.length < 80000 ? v.replace(/[^\S\n ]+/g, ' ').replace(/[\u0000-\u0009\u000b-\u001f<>]/g, '') : '';
+const wdPack = (W, S) => { if (!Array.isArray(W)) return ''; const st = new Set(Array.isArray(S) ? S : [0]); let o = '';
+  W.slice(0, 4000).forEach((w, i) => { if (!Array.isArray(w) || !Number.isFinite(+w[0])) return; const t = Math.round(Math.max(0, Math.min(3600, +w[0])) * 100), x = String(w[2] || '').replace(/\s+/g, '').slice(0, 40); if (!x) return; o += (o && st.has(i) ? '\n' : o ? ' ' : '') + t + ' ' + x; }); return cleanWd(o); };
+/* -> [[sek, orð, ný lína?]] */
+const wdOf = s => { const out = []; String(s.wd || '').split('\n').forEach(l => { const p = l.split(' '); for (let k = 0; k + 1 < p.length; k += 2){ const t = +p[k] / 100; if (Number.isFinite(t) && p[k + 1]) out.push([t, p[k + 1], k === 0]); } }); return out; };
+/* Textinn á réttan stað: orðin í textanum eru pöruð við orðin sem Whisper heyrði, í sömu röð (stöku orð mega vanta eða vera misheyrð).
+   Þannig fær hvert orð sinn tíma, líka þótt upptakan sé önnur útgáfa en textinn var tímasettur eftir. null ef of fátt passar. */
+const lyNorm = w => String(w).toLowerCase().replace(/ð/g, 'd').replace(/þ/g, 'th').replace(/æ/g, 'ae').replace(/ø/g, 'o').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
+function lySim(a, b){
+  if (a === b) return 1; const n = a.length, m = b.length; if (!n || !m || Math.abs(n - m) > Math.max(n, m) / 2) return 0;
+  let p = Array.from({ length: m + 1 }, (_, j) => j);
+  for (let i = 1; i <= n; i++){ const q = [i]; for (let j = 1; j <= m; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = q; }
+  const r = 1 - p[m] / Math.max(n, m); return r >= 0.6 ? r * 0.8 : 0;
 }
+function lyAlign(L, W){
+  const A = []; L.forEach((x, i) => { if (x[1]) x[1].split(' ').forEach(w => A.push({ i, w, z: lyNorm(w) })); });
+  const B = W.map(x => lyNorm(x[1])), n = A.length, m = B.length; if (n < 4 || m < 4 || n * m > 3e6) return null;
+  // Hvert orð má sleppa (smá frádráttur), samsvörun gefur stig. Upphaf og endir upptökunnar eru frjáls.
+  const G = -0.12, M = m + 1, S = new Float32Array((n + 1) * M), P = new Uint8Array((n + 1) * M);
+  for (let i = 1; i <= n; i++){ S[i * M] = S[(i - 1) * M] + G; P[i * M] = 1; }
+  for (let j = 1; j <= m; j++) P[j] = 2;
+  for (let i = 1; i <= n; i++){ const z = A[i - 1].z, gj = i === n ? 0 : G;
+    for (let j = 1; j <= m; j++){
+      let v = S[(i - 1) * M + j] + G, p = 1; const u = S[i * M + j - 1] + gj; if (u > v){ v = u; p = 2; }
+      const q = z && B[j - 1] ? lySim(z, B[j - 1]) : 0; if (q > 0){ const d = S[(i - 1) * M + j - 1] + q; if (d > v){ v = d; p = 3; } }
+      S[i * M + j] = v; P[i * M + j] = p;
+    } }
+  const T = new Array(n).fill(null); let i = n, j = m, hit = 0;
+  while (i > 0 && j > 0){ const p = P[i * M + j]; if (p === 3){ T[i - 1] = W[j - 1][0]; hit++; i--; j--; } else if (p === 1) i--; else j--; }
+  if (hit < Math.max(4, 0.3 * n)) return null;
+  // Lína þar sem ekkert orð heyrðist (t.d. misheyrð): tíminn úr textasafninu, með sömu hliðrun og næsta lína á undan sem heyrðist
+  const got = L.map(() => 0); A.forEach((a, k) => { if (T[k] != null) got[a.i]++; }); let off = null;
+  A.forEach((a, k) => { if (T[k] != null && (k === 0 || A[k - 1].i !== a.i || T[k - 1] == null) && L[a.i][0] >= 0 && got[a.i] >= 2) off = T[k] - L[a.i][0];
+    if (!got[a.i] && L[a.i][0] >= 0 && off != null){ let q = k + 1; while (q < n && T[q] == null) q++; const t = L[a.i][0] + off + 0.3 * A.slice(0, k).filter(x => x.i === a.i).length; if ((k === 0 || T[k - 1] == null || t >= T[k - 1]) && (q >= n || t < T[q])) T[k] = t; } });
+  // Orð sem pössuðu ekki fá tíma á milli nágrannanna, eftir lengd orðanna (um 0,06 sek. á staf ef ekkert annað er vitað)
+  const pos = []; let c = 0; A.forEach(a => { pos.push(c); c += a.w.length + 1; });
+  for (let a = 0; a < n; a++){
+    if (T[a] != null) continue; const p = a - 1; let q = a + 1; while (q < n && T[q] == null) q++;
+    const tp = p >= 0 ? T[p] : null, tq = q < n ? T[q] : null;
+    if (tp != null && tq != null && tq - tp < 0.12 * (pos[q] - pos[p])) T[a] = tp + (tq - tp) * (pos[a] - pos[p]) / (pos[q] - pos[p]);
+    else if (tp != null && (tq == null || A[a].i === A[p].i)) T[a] = tp + 0.06 * (pos[a] - pos[p]);
+    else if (tq != null) T[a] = tq - 0.06 * (pos[q] - pos[a]);
+  }
+  for (let a = 1; a < n; a++) if (T[a] < T[a - 1]) T[a] = T[a - 1];
+  const lines = L.map(x => [-1, x[1]]), words = [];
+  A.forEach((a, k) => { if (lines[a.i][0] < 0) lines[a.i][0] = T[k]; words.push([T[k], a.w]); });
+  // Auðar línur (hlé) koma rétt á eftir línunni á undan
+  for (let k = 0; k < lines.length; k++) if (lines[k][0] < 0){ let e = k ? lines[k - 1][0] : 0, nx = 1e9; A.forEach((a, q) => { if (a.i < k) e = Math.max(e, T[q] + 0.4); else if (a.i > k) nx = Math.min(nx, T[q]); }); lines[k][0] = Math.min(e, nx); }
+  return { L: lines, W: words, hit: hit / n };
+}
+/* Tímasetti textinn sem birtist: { L: [[sek, lína]], W: [[sek, orð]], src } eða null.
+   1) Texti + orðin úr röddinni: hvert orð á sinn stað. 2) Tímasettur texti úr safninu: ein hliðrun fyrir allt lagið. 3) Aðeins orðin úr röddinni: þau eru textinn. */
+const LYT = new WeakMap();
+function lyT(s){
+  if (!s) return null; const c = LYT.get(s), k = [s.ly, s.wd, s.ly && s.ly.u, s.ly && s.ly.o]; if (c && c.k.every((x, i) => x === k[i])) return c.v;
+  let v = null; const W = wdOf(s), u = s.ly ? s.ly.u || 0 : 0, L = s.ly ? s.ly.L : [];
+  const a = W.length && L.some(x => x[1]) ? lyAlign(L, W) : null;
+  if (a) v = { L: a.L.map(x => [x[0] + u, x[1]]), W: a.W.map(x => [x[0] + u, x[1]]), src: 'al' };
+  else if (lySync(s)){ const o = lyOff(s); v = { L: L.map(x => [x[0] + o, x[1]]), W: [], src: 'lrc' }; L.forEach((x, i) => { if (!x[1]) return; const w = x[1].split(' '), n = x[1].length + 1, d = lyLen(L, i) * 0.92; let q = 0; w.forEach(z => { v.W.push([x[0] + o + d * q / n, z]); q += z.length + 1; }); }); }
+  else if (W.length && !L.some(x => x[1])){ v = { L: [], W: W.map(x => [x[0] + u, x[1]]), src: 'ear' }; W.forEach(x => { if (x[2] || !v.L.length) v.L.push([x[0] + u, x[1]]); else v.L[v.L.length - 1][1] += ' ' + x[1]; }); }
+  LYT.set(s, { k, v }); return v;
+}
+const lyWords = s => { const t = lyT(s); return t ? t.W : []; };
 /* Textinn undir tabinu, orð fyrir orð á réttum stað. Kafli sem er skrifaður einu sinni en spilaður oft fær textann úr fyrsta skiptinu; línan efst (#lyNow) fylgir alltaf laginu. */
 function lyDoc(doc, song){
   const W = PREFS.lyr ? lyWords(song) : [], m = W.length ? mapOf(song) : null; if (!m) return doc;
@@ -2683,7 +2741,7 @@ async function vidUse(id){
   const s = S.song; if (!s) return;
   vidSeq++; $('vidBg').hidden = true;
   const same = vidOf(s) === id && !!mapOf(s);
-  if (!same){ verForget(s); S.tuning = tuningOf(s.raw); S.parsed = prepare(s); s.beats = []; s.al = []; s.ec = ''; s.va = ''; if (s.ly) s.ly.o = null; s.ch = []; s.alh = ''; AUD.del(s.id); S.auKinds = []; }       // tímasetning og hljómar eiga við aðra upptöku
+  if (!same){ verForget(s); S.tuning = tuningOf(s.raw); S.parsed = prepare(s); s.beats = []; s.al = []; s.ec = ''; s.va = ''; s.wd = ''; s.wq = 0; if (s.ly) s.ly.o = null; s.ch = []; s.alh = ''; AUD.del(s.id); S.auKinds = []; }       // tímasetning og hljómar eiga við aðra upptöku
   s.yt = id; s.under = 'video'; s.pic = true; S.pos = S.mt = 0; unloadUnder(); saveSong();
   if (!same){ eyraListen(s, id); render(); }
   await loadUnder(); syncPlayerUI();
@@ -3021,7 +3079,7 @@ function openPlayer(song){
   S.pos = 0; S.mt = 0; S.loopT = S.loopA = null; S.loop = null; S.cur = -1; S.auKinds = []; unloadUnder(); refreshUnder();
   $('pTitle').textContent = song.title || 'Án titils'; $('pArtist').textContent = song.artist || '';
   show('vPlay'); $('stage').scrollTop = 0; $('octBar').hidden = true;
-  S.mk = ''; render(); syncPlayerUI(); wake(true); eyraResume(song); lyFetch(song);
+  S.mk = ''; render(); syncPlayerUI(); wake(true); eyraResume(song); lyFetch(song); txMaybe(song);
   const h = $('hint'); h.classList.remove('note'); h.textContent = fixCan(song) ? 'Ýttu á takt til að byrja þar, eða á nótu til að laga hana' : 'Ýttu á takt til að byrja þar'; h.style.opacity = 1; h.hidden = false; clearTimeout(S.hintT); S.hintT = setTimeout(hideHint, 4000);
 }
 function hideHint(){ $('hint').style.opacity = 0; }
@@ -3157,23 +3215,23 @@ function saveEditor(){
 
 /* ---------- Textinn: línan efst, glugginn og leitin ---------- */
 const lyNowT = () => auActive() && S.playing ? S.mt : S.song && mapOf(S.song) ? beatToTime(S.pos) : null;
-const lyIdx = (s, t) => { const L = s.ly.L, o = lyOff(s); let k = -1; while (k + 1 < L.length && L[k + 1][0] + o <= t + 0.15) k++; return k; };
+const lyIdx = (L, t) => { let k = -1; while (k + 1 < L.length && L[k + 1][0] <= t + 0.15) k++; return k; };
 function lyBar(){
-  const s = S.song, b = $('lyNow'), on = !!s && PREFS.lyr && lySync(s) && S.bars.length > 0 && !!mapOf(s); b.hidden = !on; S.lyI = null; if (on) lyTick();
+  const s = S.song, b = $('lyNow'), on = !!s && PREFS.lyr && !!lyT(s) && S.bars.length > 0 && !!mapOf(s); b.hidden = !on; S.lyI = null; if (on) lyTick();
 }
 function lyTick(){
-  const s = S.song, bar = !$('lyNow').hidden, dlg = !$('lyBg').hidden; if ((!bar && !dlg) || !lySync(s)) return; const t = lyNowT(); if (t == null) return;
-  const L = s.ly.L, i = lyIdx(s, t), cur = i >= 0 && L[i][1], k = i + (cur && t < L[i][0] + lyOff(s) + lyLen(L, i) + 1.5 ? 'a' : 'b'); if (k === S.lyI) return; S.lyI = k;
+  const s = S.song, bar = !$('lyNow').hidden, dlg = !$('lyBg').hidden; const T = lyT(s); if ((!bar && !dlg) || !T) return; const t = lyNowT(); if (t == null) return;
+  const L = T.L, i = lyIdx(L, t), cur = i >= 0 && L[i][1], k = i + (cur && t < L[i][0] + lyLen(L, i) + 1.5 ? 'a' : 'b'); if (k === S.lyI) return; S.lyI = k;
   let n = i + 1; while (n < L.length && !L[n][1]) n++; const live = k.endsWith('a');
   if (bar){ $('lyNow').textContent = live ? cur : n < L.length ? L[n][1] : '♪'; $('lyNow').classList.toggle('next', !live); }
   if (dlg){ $('lyList').querySelectorAll('[aria-current]').forEach(x => x.removeAttribute('aria-current')); const e = $('lyList').querySelector('[data-i="' + i + '"]'); if (e){ e.setAttribute('aria-current', 'true'); if (S.playing){ const p = $('lyList'); p.scrollTop = e.offsetTop - p.offsetTop - p.clientHeight / 2 + e.offsetHeight; } } }
 }
 /* Textinn úr leitinni settur í lagið. list: aðeins svör sem passa við lagið. Röddin í upptökunni velur á milli þeirra og finnur hliðrunina. */
 function lyPick(s, list){
-  const end = (s.al || []).length ? s.al[s.al.length - 1][0] : 0; let best = null;
+  const end = (s.al || []).length ? s.al[s.al.length - 1][0] : 0, W = wdOf(s); let best = null;
   for (const x of list){
-    const L = lrcLines(x.synced || x.plain); if (L.length < 3) continue; const sy = !!x.synced, f = sy && s.va ? lyFit(L, s.va) : null;
-    const w = (sy ? 100 : 0) + (f ? f.w : end && x.dur ? -Math.abs(x.dur - end) / 30 : 0); if (!best || w > best.w + 0.05) best = { w, L, o: f ? f.o : null };
+    const L = lrcLines(x.synced || x.plain); if (L.length < 3) continue; const sy = !!x.synced, f = sy && s.va ? lyFit(L, s.va) : null, a = W.length ? lyAlign(L, W) : null;
+    const w = (a ? 200 + 100 * a.hit : 0) + (sy ? 100 : 0) + (f ? f.w : end && x.dur ? -Math.abs(x.dur - end) / 30 : 0);      // passar best við orðin sem heyrðust if (!best || w > best.w + 0.05) best = { w, L, o: f ? f.o : null };
   }
   if (best) s.ly = cleanLy({ L: best.L, o: best.o, u: 0, src: 'web', q: Date.now() }); return !!best;
 }
@@ -3194,9 +3252,11 @@ async function lyFetch(s, force, heard){
   } finally { lyBusy.delete(s.id); if (S.song === s && !$('lyBg').hidden) lyShow(); }
 }
 function lyShow(){
-  const s = S.song, L = s.ly ? s.ly.L : [], sy = lySync(s), map = sy && !!mapOf(s);
+  const s = S.song, T = lyT(s), L = T ? T.L : s.ly ? s.ly.L : [], sy = !!T, map = sy && !!mapOf(s), tx = jobOf(vidOf(s) + '.tx');
   $('lyEd').hidden = true; $('lyView').hidden = false;
-  $('lySt').textContent = lyBusy.has(s.id) ? 'Leita að textanum …' : !L.length ? 'Enginn texti er í laginu. Leitaðu að honum eða límdu hann inn.' : map ? 'Ýttu á línu til að fara þangað í laginu.' : sy ? 'Textinn fylgir laginu þegar Bassaeyrað hefur hlustað á það.' : 'Þessi texti er ekki tímasettur, svo hann getur ekki fylgt laginu.';
+  $('lySt').textContent = lyBusy.has(s.id) ? 'Leita að textanum …' : !L.length ? (tx && !tx.err && !tx.done ? 'Bassaeyrað er að hlusta á sönginn og skrifar textann.' : 'Enginn texti er í laginu. Leitaðu að honum eða límdu hann inn.')
+    : (T && T.src === 'ear' ? 'Textinn er skrifaður eftir söngnum og sum orð geta verið misheyrð. Lagaðu þau með „Skrifa eða laga“; tíminn helst. ' : T && T.src === 'al' ? 'Hvert orð er tímasett eftir söngnum. ' : '')
+    + (map ? 'Ýttu á línu til að fara þangað í laginu.' : sy ? 'Textinn fylgir laginu þegar Bassaeyrað hefur hlustað á það.' : 'Þessi texti er ekki tímasettur. Hann fylgir laginu þegar Bassaeyrað hefur heyrt sönginn.');
   $('lyList').innerHTML = L.map((x, i) => x[1] ? '<button type="button" data-i="' + i + '"' + (map ? '' : ' disabled') + '>' + esc(x[1]) + '</button>' : '<br>').join(''); $('lyList').hidden = !L.length;
   $('lyMove').hidden = !map; $('lyU').textContent = s.ly && s.ly.u ? (s.ly.u > 0 ? '+' : '−') + String(Math.abs(s.ly.u)).replace('.', ',') + ' sek.' : 'Stilla tíma'; $('lyPlay').hidden = !map; $('lyPlay').textContent = S.playing ? 'Stöðva' : 'Spila'; $('lyFind').hidden = !STANDALONE; S.lyI = null; lyTick();
 }
@@ -3342,7 +3402,7 @@ const EYRA_API = TAB_API.replace(/\/tab$/, '/eyra');
 function isYouTube(u){ return /^https?:\/\/(www\.|m\.|music\.)?(youtube\.com\/(watch\?|shorts\/)|youtu\.be\/)\S+$/i.test(String(u).trim()); }
 const EOPTS = { credentials: 'omit', referrerPolicy: 'no-referrer' };
 /* Öll lög sem Bassaeyrað er að vinna eða bíða í röð. Geymt í símanum, svo ekkert týnist þótt farið sé úr „Nýtt tab“ eða appinu lokað. */
-const JOB_RE = /^[A-Za-z0-9_-]{11}(\.(gp|up))?$/;       // YouTube-auðkenni; .gp = gítar og píanó úr sama lagi, .up = dýpri hlustun
+const JOB_RE = /^[A-Za-z0-9_-]{11}(\.(gp|up|tx))?$/;       // YouTube-auðkenni; .gp = gítar og píanó úr sama lagi, .up = dýpri hlustun, .tx = textinn úr söngnum
 const JOBS_LS = 'bassatab.jobs', JOB_TTL = 23 * 3600000, jobWait = new Set();
 const jst = (v, n) => typeof v === 'string' ? v.slice(0, n) : '';
 let JOBS = (() => { try { const v = JSON.parse(localStorage.getItem(JOBS_LS) || '[]');
@@ -3392,7 +3452,7 @@ function jobsRender(){
     const V = list.map(j => [j, jobView(j)]), sig = V.map(([j, v]) => j.id + v.k + j.title + j.songId + (j.id === cur)).join('|');
     if (box._sig !== sig){
       box._sig = sig;
-      box.innerHTML = V.map(([j, v]) => '<div class="job ' + v.k + '" data-job="' + esc(j.id) + '"><div class="jt"><b>' + (where === 'p' ? (j.id.endsWith('.gp') ? 'Gítar og píanó tekin úr laginu' : j.id.endsWith('.up') ? 'Uppfæri: hlusta betur á bassann' : 'Bassaeyrað hlustar á lagið') : esc((j.title || 'YouTube-lag') + (j.artist ? ' · ' + j.artist : ''))) + '</b><span class="jp"></span></div><div class="jb" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i></div><div class="jf"><span class="jm"></span>'
+      box.innerHTML = V.map(([j, v]) => '<div class="job ' + v.k + '" data-job="' + esc(j.id) + '"><div class="jt"><b>' + (where === 'p' ? (j.id.endsWith('.gp') ? 'Gítar og píanó tekin úr laginu' : j.id.endsWith('.tx') ? 'Bassaeyrað skrifar textann eftir söngnum' : j.id.endsWith('.up') ? 'Uppfæri: hlusta betur á bassann' : 'Bassaeyrað hlustar á lagið') : esc((j.title || 'YouTube-lag') + (j.artist ? ' · ' + j.artist : ''))) + '</b><span class="jp"></span></div><div class="jb" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i></div><div class="jf"><span class="jm"></span>'
         + (v.k === 'err' ? '<button type="button" class="btn" data-a="retry">Reyna aftur</button>' : '')
         + (where === 'lib' && v.k !== 'err' ? '<button type="button" class="btn' + (v.k === 'done' ? ' primary' : '') + '" data-a="open">Opna</button>' : '')
         + (v.k === 'done' && j.songId ? '' : where === 'p' && v.k !== 'err' ? '' : '<button type="button" class="btn" data-a="stop">' + (v.k === 'err' || v.k === 'done' ? 'Fjarlægja' : 'Hætta við') + '</button>') + '</div></div>').join('');
@@ -3560,9 +3620,26 @@ async function gpAttach(song, p, j){
   if (got.length && kinds.length === 1) note += kinds[0] === 'guitar' ? ' Ekkert píanó heyrist í laginu.' : ' Enginn gítar heyrist í laginu.';
   if (full) note += ' Ekki pláss til að geyma hljóðið í símanum.';
   if (S.song === song){ if (song.ver === 'gitar' || song.ver === 'piano'){ S.tuning = tuningOf(song.raw); S.parsed = prepare(song); render(); } syncPlayerUI(); await refreshUnder(); playerNote(note); }
+  txMaybe(song);
+}
+/* Textinn úr söngnum: hvert orð fær sinn tíma (verk .tx). Byrjar sjálft þegar lag með upptöku er opnað eða Bassaeyrað klárar, einu sinni á 3 daga fresti. */
+function txMaybe(song){
+  const vid = vidOf(song), va = String(song.va || '');
+  if (!STANDALONE || !PREFS.lyr || !song || song.example || !vid || !(song.al || []).length || song.wd || (song.wq && Date.now() - song.wq < 3 * 86400000)) return;
+  if (eyraPend()[song.id] || (va.length > 40 && Math.max(...va.split('').map(Number)) < 4)) return;      // annað verk í gangi, eða enginn söngur í laginu
+  song.wq = Date.now(); persist(); eyraListen(song, vid + '.tx');
+}
+async function txAttach(song, p, j){
+  const wd = wdPack(j.wd, j.wl); song.wq = Date.now(); eyraPendSet(song.id, null); jobDel(p.job);
+  if (!wd){ persist(); return; }
+  song.wd = wd; if (!song.va && cleanVa(j.va)) song.va = cleanVa(j.va);
+  const had = !!(song.ly && song.ly.L.some(x => x[1])); lyDone(song);
+  if (!had) await lyFetch(song, true);                     // texti sem er ekki tímasettur passar nú líka
+  if (S.song === song){ const T = lyT(song); playerNote(!T ? 'Bassaeyrað heyrði sönginn en náði ekki að tengja hann við textann.' : T.src === 'ear' ? 'Textinn er kominn, skrifaður eftir söngnum. Sum orð geta verið misheyrð: ýttu á „Texti“ til að laga þau.' : 'Textinn er nú tímasettur orð fyrir orð eftir söngnum.'); }
 }
 async function eyraAttach(song, p, j){
   if (String(p.job).endsWith('.gp')) return gpAttach(song, p, j);
+  if (String(p.job).endsWith('.tx')) return txAttach(song, p, j);
   const up = String(p.job).endsWith('.up'), before = up && song.vs && song.vs.eyra ? song.vs.eyra.raw : ''; let nt = cleanNotes(j.nt), blobs = null, worse = false;
   if (j.audio === true && (cleanBeats(j.beats).length || cleanNotes(j.nt).length)){ try { blobs = await eyraAudio(p.job, p.key); } catch(e){} }
   const more = blobs && stemsOf(j).length ? eyraAudio(p.job, p.key, stemsOf(j)).catch(() => null) : null;
@@ -3622,7 +3699,7 @@ async function eyraAttach(song, p, j){
   song.updated = Date.now(); persist(); pushSong(song); eyraPendSet(song.id, null); jobDel(p.job);
   if (S.song === song){ S.tuning = tuningOf(song.raw); S.parsed = prepare(song); render(); syncPlayerUI(); refreshUnder(); if (note) playerNote('Bassaeyrað er búið. ' + note); }
   if (more) stemsPut(song, more);
-  lyFetch(song, false, true);
+  lyFetch(song, false, true); txMaybe(song);
 }
 /* Tab af netinu sem þú hefur ekki breytt: „Betrumbætt“ er valið í staðinn (mælt: 77 -> 82% rétt). „Af netinu“ er áfram til. */
 function mixPick(s){
@@ -3641,7 +3718,8 @@ function eyraResume(song){
   eyraRunning.add(song.id);
   eyraWait(p.job, () => S.songs.includes(song) && !!eyraPend()[song.id] && eyraPend()[song.id].job === p.job)
     .then(j => j ? eyraAttach(song, p, j) : null)
-    .catch(e => { if (S.song === song) playerNote((e && e.msg) || 'Bassaeyrað náði ekki laginu.'); })
+    .catch(e => { if (String(p.job).endsWith('.tx')){ eyraPendSet(song.id, null); jobDel(p.job); if (S.song === song) playerNote('Textinn: ' + ((e && e.msg) || 'Bassaeyrað náði ekki söngnum.')); return; }      // aukaverk: ekkert villuspjald
+      if (S.song === song) playerNote((e && e.msg) || 'Bassaeyrað náði ekki laginu.'); })
     .finally(() => eyraRunning.delete(song.id));
 }
 
@@ -4565,10 +4643,10 @@ $('vidBg').onclick = e => { if (e.target === $('vidBg')) $('vidClose').click(); 
 $('vidQ').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); vidFind(); } });
 $('optLyr').onchange = () => { PREFS.lyr = $('optLyr').checked; savePrefs(); render(); };
 $('lyNow').onclick = lyOpen; $('lyClose').onclick = () => { $('lyBg').hidden = true; }; $('lyBg').onclick = e => { if (e.target === $('lyBg')) $('lyBg').hidden = true; }; $('lyFind').onclick = lySearch; $('lyPlay').onclick = () => { $('bPlay').click(); lyShow(); };
-$('lyEdit').onclick = () => { const s = S.song; $('lyTa').value = s.ly ? s.ly.L.map(x => x[1]).join('\n') : ''; $('lyEd').hidden = false; $('lyView').hidden = true; }; $('lyOk').onclick = lySave; $('lyNo').onclick = lyShow;
-const lyNudge = d => { const s = S.song; if (!s.ly) return; s.ly.u = Math.max(-60, Math.min(60, Math.round(((s.ly.u || 0) + d) * 100) / 100)); saveSong(); if (!S.playing) render(); lyShow(); };
+$('lyEdit').onclick = () => { const s = S.song; const T = lyT(s); $('lyTa').value = (s.ly && s.ly.L.length ? s.ly.L : T ? T.L : []).map(x => x[1]).join('\n'); $('lyEd').hidden = false; $('lyView').hidden = true; }; $('lyOk').onclick = lySave; $('lyNo').onclick = lyShow;
+const lyNudge = d => { const s = S.song; if (!s.ly) s.ly = cleanLy({ L: [], q: Date.now() }); s.ly.u = Math.max(-60, Math.min(60, Math.round(((s.ly.u || 0) + d) * 100) / 100)); saveSong(); if (!S.playing) render(); lyShow(); };
 $('lyDn').onclick = () => lyNudge(-0.5); $('lyUp').onclick = () => lyNudge(0.5);
-$('lyList').onclick = e => { const b = e.target.closest('[data-i]'), s = S.song; if (!b || !mapOf(s)) return; const t = Math.max(0, s.ly.L[+b.dataset.i][0] + lyOff(s)); S.loop = null; S.mt = t; S.pos = Math.min(S.total - 0.01, timeToBeat(t).b); S.cur = -1; S.lyI = null; draw(true); };
+$('lyList').onclick = e => { const b = e.target.closest('[data-i]'), s = S.song; if (!b || !mapOf(s)) return; const T = lyT(s); if (!T || !T.L[+b.dataset.i]) return; const t = Math.max(0, T.L[+b.dataset.i][0]); S.loop = null; S.mt = t; S.pos = Math.min(S.total - 0.01, timeToBeat(t).b); S.cur = -1; S.lyI = null; draw(true); };
 $('sheet').addEventListener('click', e => { const b = e.target.closest('[data-mk]'); if (!b) return; e.stopPropagation(); S.mk = S.mk === b.dataset.mk ? '' : b.dataset.mk; render(); });
 $('optChords').onchange = () => { PREFS.chords = $('optChords').checked; savePrefs(); render(); syncPlayerUI(); };
 /* Gripin efst í laginu. Hljómurinn hljómar eins og hljóðfærið sem er valið (gítar eða píanó). */
