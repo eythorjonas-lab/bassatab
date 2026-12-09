@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SehteNe2e9N4IUrxsdhf/6lvCoheKdbMbP2BZ1MJAD8=' 'sha256-BcyvO82AmscjdehvMTc891e1VuaWoKKRTPZNOQwsi+g=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-WEfI5Fuzzifncetulf53lEryM3dH1cJ+rAu1aNXbFyw=' 'sha256-s8bwBfCJNgUqpiedNw9kuDEE/g0SNBj2yMF34HAFXcw=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -477,7 +477,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "caed081";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "5eb22e6";</script>
 </head>
 <body>
 <div id="app">
@@ -1856,7 +1856,7 @@ function gripSVG(g, big){
 }
 /* Öll gripin í laginu, efst í tabinu */
 function gripsHTML(doc){
-  if (PREFS.grip === 'off') return '';
+  if (PREFS.grip === 'off' || (S.song && S.song.ver === 'trommur')) return '';      // trommur: gripin koma ekki að gagni, hljómaheitin sjást áfram
   const names = []; doc.flat().forEach(it => (it.type === 'stave' ? it.lines : [it]).forEach(l => { if (l.kind === 'chord') l.text.split(/\s+/).forEach(k => { k = k.replace(/[()*]/g, ''); if (k && CHORD_RE.test(k) && !names.includes(k)) names.push(k); }); }));
   const h = names.slice(0, 24).map(n => { const g = gripFor(n, PREFS.grip); return g ? '<button type="button" class="grip' + (g.piano ? ' pno' : '') + '" data-c="' + esc(n) + '"><b>' + esc(n) + '</b>' + drawGrip(g) + '</button>' : ''; }).join('');
   return h ? '<div class="gsel" role="group" aria-label="Hljóðfæri fyrir gripin">' + [['bass', 'Bassi'], ['guitar', 'Gítar'], ['piano', 'Píanó']].map(x => '<button type="button" data-g="' + x[0] + '" aria-pressed="' + (PREFS.grip === x[0]) + '">' + x[1] + '</button>').join('') + '</div><div class="grips" role="group" aria-label="Hljómar í laginu">' + h + '</div>' : '';
@@ -3661,6 +3661,10 @@ function saveEditor(){
     if (song.ver === 'mine') song.vs.mine = { raw: song.raw, bpm: song.bpm, bpb: song.bpb, o: '', h: '', web: !!cx && song.raw === cx.filled };
     verPut(song, 'eyra', { raw: song.ver === 'eyra' ? song.raw : pa.eyraTab, bpm: song.ver === 'eyra' ? song.bpm : pa.tempo, bpb: song.ver === 'eyra' ? song.bpb : 0 });
   }
+  if (pa && pa.dt && (pa.beats || []).length >= 8 && pa.dt.split('\n').some(l => DRUM_RE.test(l.trim()))){        // trommurnar á sömu slögum og bassinn
+    if (!song.ver){ song.vs = { mine: { raw: song.raw, bpm: song.bpm, bpb: song.bpb, o: '', h: '', web: !!cx && song.raw === cx.filled } }; song.ver = 'mine'; }
+    verPut(song, 'trommur', { raw: pa.dt, bpm: pa.tempo, b: pa.beats });
+  }
   if (pa && pa.va) song.va = pa.va;
   persist(); pushSong(song); renderLib(); openPlayer(song);
   if (pa && pa.more) stemsPut(song, pa.more);
@@ -4273,7 +4277,7 @@ async function eyraBg(ctx, started, live){
       eyraSt(''); ctx.done = true; S.pendAudio = pa;
       S.pendEyra = { url: ctx.url, title: j.title, artist: j.artist, tab: eyraTab, gotAudio };
       const untouched = ctx.filled == null ? !$('fRaw').value.trim() : clean($('fRaw').value) === ctx.filled;
-      if (pa) Object.assign(pa, { ch: cleanChords(j.ch), ec: cleanEc(j.ec), nt, eyraTab: clean(eyraTab), human: !!best || !untouched });
+      if (pa) Object.assign(pa, { ch: cleanChords(j.ch), ec: cleanEc(j.ec), nt, eyraTab: clean(eyraTab), human: !!best || !untouched, dt: clean(String(j.dt || '')) });
       if (!untouched){
         if (ctx.draft) $('eyraAlt').hidden = false;      // þú breyttir byrjuninni: allt tabið er einum hnappi frá
         eyraSt('Bassaeyrað er búið. ' + (ctx.draft ? 'Þú breyttir byrjuninni, svo henni er haldið. Ýttu á „Nota tab Bassaeyrans“ til að fá allt tabið. ' : '') + 'Bendillinn fylgir laginu þegar þú vistar' + (gotAudio ? ', og hljóðið úr laginu fylgir með.' : '.'));
@@ -5118,7 +5122,7 @@ $('gripSel').onchange = () => setGrip($('gripSel').value);
 $('meSel').onchange = async () => {
   PREFS.me = $('meSel').value; savePrefs(); S.meDone = null; if (['bass', 'guitar', 'piano'].includes(PREFS.me)) setGrip(PREFS.me);
   const s = S.song; if (!s || S.playing) return; meApply(s); saveSong(); await loadUnder(); syncPlayerUI();
-  const u = ME_UNDER[PREFS.me]; if (u && !(S.auKinds || []).includes(u) && vidOf(s)) playerNote(PREFS.me === 'bass' ? 'Hljóðið án bassans kemur þegar Bassaeyrað hefur hlustað á lagið.' : PREFS.me === 'guitar' || PREFS.me === 'piano' ? 'Ýttu á „+ Gítar og píanó“ til að fá nóturnar þínar og lagið án ' + (PREFS.me === 'guitar' ? 'gítarsins.' : 'píanósins.') : 'Lagið án ' + (PREFS.me === 'vocals' ? 'söngsins' : 'trommnanna') + ' fylgir lögum sem Bassaeyrað hlustar á héðan í frá. Eldri lög: ýttu á „Uppfæra“.');
+  const u = ME_UNDER[PREFS.me]; if (u && !(S.auKinds || []).includes(u) && vidOf(s)) playerNote(PREFS.me === 'bass' ? 'Hljóðið án bassans kemur þegar Bassaeyrað hefur hlustað á lagið.' : PREFS.me === 'guitar' || PREFS.me === 'piano' ? 'Ýttu á „+ Gítar og píanó“ til að fá nóturnar þínar og lagið án ' + (PREFS.me === 'guitar' ? 'gítarsins.' : 'píanósins.') : 'Lagið án ' + (PREFS.me === 'vocals' ? 'söngsins' : 'trommanna') + ' fylgir lögum sem Bassaeyrað hlustar á héðan í frá. Eldri lög: ýttu á „Uppfæra“.');
 };
 $('optDrawn').onchange = () => { PREFS.drawn = $('optDrawn').checked; savePrefs(); render(); syncPlayerUI(); };
 const setLag = d => { PREFS.lag = Math.max(-200, Math.min(500, PREFS.lag + d)); savePrefs(); syncPlayerUI(); };
