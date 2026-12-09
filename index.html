@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-J6Q8VhMmxDVUdBRLZORlR8YILv+RzgTp/h0BhDRGjZA=' 'sha256-O/fqnqVOQKFQ62PTPwdIUncWkTPqtuyudFINCEtte18=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qNeyJzKnDwh8vQ+a/+hsHvT6zkCls0ugjFuWqCdREl0=' 'sha256-Vf9PZeFQQajQmwePGKZIWfLhPICtEz4TQjGelNccMzM=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -300,7 +300,7 @@ ellipse.lmk{fill:none;stroke-width:2.4}ellipse.lmk.ok{stroke:#1c9a4b}ellipse.lmk
 .k-lyric{color:var(--s-fg);opacity:.85}
 #lyList{max-height:34vh;overflow-y:auto;margin:0 0 8px;-webkit-overflow-scrolling:touch}#lyList button{display:block;width:100%;text-align:left;padding:6px 8px;min-height:34px;font-size:16px;line-height:1.35;color:var(--fg);border-radius:8px}#lyList button[aria-current]{background:var(--raise);color:var(--accent);font-weight:700}
 .lyrow{display:flex;gap:8px;align-items:center;margin-top:8px}.lyrow .btn{flex:1 1 0;justify-content:center;min-width:0}.lyrow span{flex:0 0 84px;text-align:center;font-size:13px;color:var(--muted)}#lyTa{width:100%;min-height:40vh;font-family:var(--ui);font-size:16px;color:var(--fg)}
-.pn{position:absolute;left:0;overflow:visible;pointer-events:none}.pno .k-tab{visibility:hidden}
+.pn{position:absolute;left:0;overflow:visible;pointer-events:none}.n.gh{opacity:.5}.pno .k-tab{visibility:hidden}
 .ps{stroke:var(--s-str);stroke-width:.7;fill:none}.pr{stroke:var(--s-muted);stroke-width:1;fill:none}.pq{stroke:var(--s-str);stroke-width:.5;stroke-dasharray:1.5 2.5;fill:none}
 .ph{fill:#1f6fc4}.pl{fill:#b65200}.pt{font:800 6.4px var(--ui);fill:#fff}.pc{font:26px "Apple Symbols","Noto Music","Segoe UI Symbol",serif;fill:var(--s-fg)}.pc.pb{font-size:22px}
 #keys{flex:none;height:54px;background:var(--panel);border-top:1px solid var(--line);padding:4px var(--gy) 0 var(--gx);display:flex;gap:6px;justify-content:center}#keys svg{display:block;flex:1;min-width:0;max-width:760px;height:100%;touch-action:manipulation;cursor:pointer}#keys .kp{fill:#9ab}
@@ -477,7 +477,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "731a096";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "18d438f";</script>
 </head>
 <body>
 <div id="app">
@@ -1940,7 +1940,7 @@ function tabHTML(t){
   const le = t.match(LABEL_RE)[0].length;
   let h = le ? '<span class="lbl">' + esc(t.slice(0, le)) + '</span>' : '';
   const lp = t.lastIndexOf('|'), end = lp >= le && !t.slice(lp).includes('-') ? lp + 1 : Math.max(le, t.replace(/\s+[xX×(].*$/, '').trimEnd().length);      // „x4“ aftan við er ekki á strengnum
-  if (DRUM_RE.test(t.trim())) return h + '<span class="d">' + t.slice(le).replace(/([xXoOg])|([|])|([^xXoOg|]+)/g, (m, n, b, d) => n ? '<span class="n dr">' + n + '</span>' : b ? '<i class="b">|</i>' : esc(d)) + '</span>';
+  if (DRUM_RE.test(t.trim())) return h + '<span class="d">' + t.slice(le).replace(/([xXoOg])|([|])|([^xXoOg|]+)/g, (m, n, b, d) => n ? '<span class="n dr' + (n === 'g' ? ' gh' : '') + '">' + n + '</span>' : b ? '<i class="b">|</i>' : esc(d)) + '</span>';
   const part = x => x.replace(/(\d+)|([^\d\-|:\s]+)|([|:])|([-\s]+)/g, (m, n, tq, b, d) =>
     n ? '<span class="n">' + n + '</span>' : tq ? '<span class="t">' + esc(tq) + '</span>' : b ? '<i class="b' + (b === ':' ? ' r' : '') + '">' + b + '</i>' : d);
   return h + '<span class="d">' + part(t.slice(le, end)) + '</span>' + part(t.slice(end));
@@ -3303,6 +3303,7 @@ function lrnPass(end){
 }
 /* Trommur: hljóðneminn heyrir hvenær þú slærð (styrkurinn rís snöggt), ekki hvaða trommu. Högg á sama reit (t.d. hi-hat og bassatromma) eru eitt högg. */
 function lrnDrums(L, E, D, sec){
+  E = E.filter(e => e.gain >= 0.5); if (!E.length) return;                    // draugahögg heyrast varla: ekki dæmd
   const rs = D.map(d => d.r).filter(r => r > 0).sort((p, q) => p - q), fl = Math.max(1e-4, rs.length ? rs[Math.floor(rs.length * 0.1)] : 1e-3), O = [];
   for (let i = 3; i < D.length; i++){ const d = D[i], lo = Math.min(D[i - 1].r, D[i - 2].r, D[i - 3].r);
     if (d.r > Math.max(fl * 4, 0.002) && d.r > 1.8 * lo && (!O.length || d.b - O[O.length - 1].b > sec(0.07))) O.push(d); }
