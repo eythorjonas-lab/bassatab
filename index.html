@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-RNG6SDC4PlkdJTrqvRfK1CDQzm/YG7L+kcFwRET3+G0=' 'sha256-dv/y5+0eNNxTocs9uRayPTcySYOnPhfzp3ocew1iX8Q=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-3BTIy7GV1ShJpfqIOhvtcdxQIcIc684D4iASd13SyRY=' 'sha256-kvahKWJtgv8/WF3VWmcRUL0jRyvldt+Pi16UAD5icNM=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -323,6 +323,7 @@ svg text{font-family:var(--ui);text-anchor:middle}.gt{font-size:7px;font-weight:
 .vers button[aria-pressed="true"]{color:var(--fg);border-bottom-color:var(--accent)}
 .vers button[data-v="make"],.vers button[data-v="gp"],.vers button[data-v="up"]{color:var(--accent)}
 .vers button[data-v="up"]{position:sticky;right:0;margin-left:auto;background:var(--panel);box-shadow:-8px 0 8px var(--panel),20px 0 0 var(--panel);z-index:1}
+.hint.note{z-index:2}
 @media (min-width:700px){.vers button{flex:none;padding:0 16px}}
 #vid{flex:none;background:#000;color:#fff;display:flex;flex-direction:column}
 #vidF{height:max(200px, min(56.25vw, 32vh))}
@@ -450,7 +451,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "20af885";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "8518ed6";</script>
 </head>
 <body>
 <div id="app">
@@ -720,7 +721,7 @@ function cleanSong(o){
     speed: num(o.speed, 0.25, 2, 1), click: !!o.click, countIn: o.countIn !== false, labels: !!o.labels, compact: !!o.compact,
     fav: !!o.fav, bass: o.bass !== false, folder: str(o.folder, 40), pending: !!o.pending, fetchError: str(o.fetchError, 300),
     example: !!o.example, synced: !!o.synced,
-    deep: /^[A-Za-z0-9_-]{11}$/.test(String(o.deep || '')) ? String(o.deep) : '', dv: Math.max(0, Math.min(999, Math.round(+o.dv) || 0)), beats: cleanBeats(o.beats), al: cleanNotes(o.al), ec: cleanEc(o.ec), alh: typeof o.alh === 'string' && /^[a-z0-9]{1,16}$/.test(o.alh) ? o.alh : '', yt: typeof o.yt === 'string' && /^[A-Za-z0-9_-]{11}$/.test(o.yt) ? o.yt : '', under:['bass', 'mix', 'nobass', 'guitar', 'piano', 'none', 'video'].includes(o.under) ? o.under : 'bass', pic: !!o.pic || o.under === 'video', ch: cleanChords(o.ch),
+    deep: /^[A-Za-z0-9_-]{11}$/.test(String(o.deep || '')) ? String(o.deep) : '', dv: Math.max(0, Math.min(999, Math.round(+o.dv) || 0)), gv: Math.max(0, Math.min(999, Math.round(+o.gv) || 0)), beats: cleanBeats(o.beats), al: cleanNotes(o.al), ec: cleanEc(o.ec), alh: typeof o.alh === 'string' && /^[a-z0-9]{1,16}$/.test(o.alh) ? o.alh : '', yt: typeof o.yt === 'string' && /^[A-Za-z0-9_-]{11}$/.test(o.yt) ? o.yt : '', under:['bass', 'mix', 'nobass', 'guitar', 'piano', 'none', 'video'].includes(o.under) ? o.under : 'bass', pic: !!o.pic || o.under === 'video', ch: cleanChords(o.ch),
     ...cleanVers(o),
     created: num(o.created, 0, 9e15, Date.now()), updated: num(o.updated, 0, 9e15, Date.now())
   };
@@ -887,15 +888,19 @@ function fixDo(k){
   F.undo = [was]; F.done = m; fixSet(s.raw);
 }
 /* „Uppfæra“: 1) læra af breytingum þínum, 2) hlusta einu sinni dýpra á hverja upptöku (.up), 3) leita að fleiri töbum og búa „Betrumbætt“ til aftur */
-const EAR_V = 7;      // sama og VERSION í run.py: „Uppfæra“ hlustar aftur á lög sem eldri útgáfa Bassaeyrans hlustaði á
+const EAR_V = 8;      // sama og VERSION í run.py: „Uppfæra“ hlustar aftur á lög sem eldri útgáfa Bassaeyrans hlustaði á
 async function updTab(){
   const s = S.song, vid = s && vidOf(s); if (!s || !vid || S.upd) return;
   fixClose();
   if (S.playing) pause();
+  if (s.ver === 'gitar' || s.ver === 'piano'){        // gítarinn eða píanóið er valið: hlusta aftur á þau
+    if ((s.gv || 0) >= EAR_V){ playerNote('Gítarinn og píanóið eru þegar skrifuð með nýjustu og bestu hlustuninni.'); return; }
+    playerNote('Hlusta aftur á gítarinn og píanóið með betri líkönum. Það tekur um það bil jafn langan tíma og lagið sjálft.'); eyraListen(s, vid + '.gp'); syncPlayerUI(); return;
+  }
   S.upd = true; const show = () => { s.updated = Date.now(); persist(); pushSong(s); if (S.song === s){ S.tuning = tuningOf(s.raw); S.parsed = prepare(s); render(); syncPlayerUI(); } };
   try {
     const n = learnNow(s), said = n ? 'Lagaði ' + n + (n % 10 === 1 && n % 100 !== 11 ? ' annan takt' : ' aðra takta') + ' eins og þú lagaðir. ' : ''; if (n) show();
-    if (s.deep !== vid || (s.dv || 0) < EAR_V){ playerNote(said + 'Hlusta nú betur á bassann með tveimur líkönum.'); eyraListen(s, vid + '.up'); syncPlayerUI(); return; }
+    if (s.deep !== vid || (s.dv || 0) < EAR_V){ playerNote(said + 'Einangra bassann nú upp á nýtt með besta líkaninu og hlusta betur. Það tekur um það bil jafn langan tíma og lagið sjálft.'); eyraListen(s, vid + '.up'); syncPlayerUI(); return; }
     playerNote(said + 'Leita að fleiri bassatöbum við lagið …');
     const was = s.vs.mix ? s.vs.mix.raw : '', h = await humanTabs({ title: s.title, artist: s.artist }).catch(() => null), all = h ? [...h.cands, ...await h.more().catch(() => [])] : [];
     while (S.song === s && S.playing) await new Promise(r => setTimeout(r, 500));
@@ -944,7 +949,7 @@ function versRender(){
   const s = S.song, box = $('versB'); if (!s) return;
   const ks = s.vs ? VER_KEYS.filter(k => s.vs[k]) : [], can = STANDALONE && vidOf(s) && (s.al || []).length && !JOBS.some(j => j.songId === s.id && !j.err), ask = can && !(s.vs && s.vs.eyra), gp = can && !ks.includes('gitar') && !ks.includes('piano');
   const h = (ks.length > 1 ? ks : ask || gp ? [s.ver || 'mine'] : []).map(k => '<button type="button" data-v="' + k + '" aria-pressed="' + (ks.length < 2 || s.ver === k) + '">' + (s.vs && s.vs[k] ? verName(s, k) : 'Mitt tab') + '</button>').join('')
-    + (ask ? '<button type="button" data-v="make">+ Tab úr bassanum</button>' : '') + (gp ? '<button type="button" data-v="gp">+ Gítar og píanó</button>' : '') + (can && s.vs && s.vs.eyra ? '<button type="button" data-v="up">Uppfæra</button>' : '');
+    + (ask ? '<button type="button" data-v="make">+ Tab úr bassanum</button>' : '') + (gp ? '<button type="button" data-v="gp">+ Gítar og píanó</button>' : '') + (can && s.vs && (s.vs.eyra || s.ver === 'gitar' || s.ver === 'piano') ? '<button type="button" data-v="up">Uppfæra</button>' : '');
   box.hidden = !h; if (box._h !== h){ box.innerHTML = h; box._h = h; const c = box.querySelector('[aria-pressed="true"]'), u = box.querySelector('[data-v="up"]'); if (c && ks.length > 1) box.scrollLeft = Math.max(0, c.offsetLeft + c.offsetWidth + (u ? u.offsetWidth : 0) + 32 - box.clientWidth); }
 }
 /* Slagatímar (sek) frá Bassaeyranu: hvar hvert slag tabsins er í upptökunni. Aðeins vaxandi tölur. */
@@ -3264,11 +3269,11 @@ async function gpAttach(song, p, j){
   if (!song.ver){ song.vs = { mine: { o: '', h: '', web: false } }; song.ver = 'mine'; verSave(song); }
   const got = [['guitar', 'gitar', 'gítarinn'], ['piano', 'piano', 'píanóið']].filter(([k, v]) => { const x = j[k], raw = x ? clean(String(x.tab || '')) : '', b = x ? cleanBeats(x.beats) : []; return raw.trim() && b.length && verPut(song, v, { raw, bpm: j.tempo, b }); });
   if (blobs) await Promise.all(Object.entries(blobs).map(([k, b]) => AUD.put(song.id, k, b))).catch(() => { full = true; });
-  song.updated = Date.now(); persist(); pushSong(song); eyraPendSet(song.id, null); jobDel(p.job);
-  note = got.length ? 'Nóturnar fyrir ' + got.map(g => g[2]).join(' og ') + ' eru komnar fyrir ofan tabið' + (blobs && !full ? ', og hljóðið líka.' : '.') + ' Þær eru drög: margir tónar hljóma í einu og sumir heyrast illa.' : kinds.length && blobs ? 'Hljóðið er komið, en nóturnar heyrðust ekki nógu vel til að skrifa þær.' : 'Ekkert nýtt fannst.';
+  song.gv = EAR_V; song.updated = Date.now(); persist(); pushSong(song); eyraPendSet(song.id, null); jobDel(p.job);
+  note = got.length ? 'Nóturnar fyrir ' + got.map(g => g[2]).join(' og ') + ' eru komnar fyrir ofan tabið' + (blobs && !full ? ', og hljóðið líka.' : '.') + ' Margir tónar hljóma í einu, svo stöku nóta getur verið röng.' : kinds.length && blobs ? 'Hljóðið er komið, en nóturnar heyrðust ekki nógu vel til að skrifa þær.' : 'Ekkert nýtt fannst.';
   if (got.length && kinds.length === 1) note += kinds[0] === 'guitar' ? ' Ekkert píanó heyrist í laginu.' : ' Enginn gítar heyrist í laginu.';
   if (full) note += ' Ekki pláss til að geyma hljóðið í símanum.';
-  if (S.song === song){ syncPlayerUI(); await refreshUnder(); playerNote(note); }
+  if (S.song === song){ if (song.ver === 'gitar' || song.ver === 'piano'){ S.tuning = tuningOf(song.raw); S.parsed = prepare(song); render(); } syncPlayerUI(); await refreshUnder(); playerNote(note); }
 }
 async function eyraAttach(song, p, j){
   if (String(p.job).endsWith('.gp')) return gpAttach(song, p, j);
@@ -3280,7 +3285,7 @@ async function eyraAttach(song, p, j){
   if (up && nt.length){
     verSave(song); const m = song.vs && song.vs.mine;
     if (m && (song.al || []).length){ const t = tabEventsOf(m.raw, m.bpb), c = n => { const a = mapSong(t.ev, t.total, n, m.bpb); return a && mapGood(a) ? a.cover : 0; }; worse = c(nt) < c(song.al) - 0.03; }      // passar verr við tabið þitt en fyrri hlustunin: halda henni
-    song.deep = p.job.slice(0, 11); song.dv = EAR_V; if (worse){ nt = song.al; blobs = null; }
+    song.deep = p.job.slice(0, 11); song.dv = EAR_V; if (worse) nt = song.al;       // hljóðið er samt betur einangrað og kemur í staðinn
   }
   if (p.bpm0 != null && song.bpm === p.bpm0 && j.tempo >= 30 && j.tempo <= 300){ song.bpm = Math.round(j.tempo); note = 'Tempóið er ' + song.bpm + ' BPM. '; }
   let mix = null, on = false;
