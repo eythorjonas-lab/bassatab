@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-WEfI5Fuzzifncetulf53lEryM3dH1cJ+rAu1aNXbFyw=' 'sha256-s8bwBfCJNgUqpiedNw9kuDEE/g0SNBj2yMF34HAFXcw=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-sjXmyemGbETTeSwNsQXIscqOwGZDGtFapLxCy41j/qw=' 'sha256-1lroM9o5g9JksSgRqXCQJkWd6u0M7uN/NterlWzVJHY=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -477,7 +477,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "5eb22e6";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "d8b261a";</script>
 </head>
 <body>
 <div id="app">
@@ -5122,7 +5122,9 @@ $('gripSel').onchange = () => setGrip($('gripSel').value);
 $('meSel').onchange = async () => {
   PREFS.me = $('meSel').value; savePrefs(); S.meDone = null; if (['bass', 'guitar', 'piano'].includes(PREFS.me)) setGrip(PREFS.me);
   const s = S.song; if (!s || S.playing) return; meApply(s); saveSong(); await loadUnder(); syncPlayerUI();
-  const u = ME_UNDER[PREFS.me]; if (u && !(S.auKinds || []).includes(u) && vidOf(s)) playerNote(PREFS.me === 'bass' ? 'Hljóðið án bassans kemur þegar Bassaeyrað hefur hlustað á lagið.' : PREFS.me === 'guitar' || PREFS.me === 'piano' ? 'Ýttu á „+ Gítar og píanó“ til að fá nóturnar þínar og lagið án ' + (PREFS.me === 'guitar' ? 'gítarsins.' : 'píanósins.') : 'Lagið án ' + (PREFS.me === 'vocals' ? 'söngsins' : 'trommanna') + ' fylgir lögum sem Bassaeyrað hlustar á héðan í frá. Eldri lög: ýttu á „Uppfæra“.');
+  const u = ME_UNDER[PREFS.me];
+  if (PREFS.me === 'drums' && vidOf(s) && !(s.vs && s.vs.trommur) && (S.auKinds || []).includes(u)) playerNote('Trommutabið kemur þegar þú ýtir á „Uppfæra“. Bassaeyrað hlustaði á þetta lag áður en það lærði að skrifa trommur.');
+  else if (u && !(S.auKinds || []).includes(u) && vidOf(s)) playerNote(PREFS.me === 'bass' ? 'Hljóðið án bassans kemur þegar Bassaeyrað hefur hlustað á lagið.' : PREFS.me === 'guitar' || PREFS.me === 'piano' ? 'Ýttu á „+ Gítar og píanó“ til að fá nóturnar þínar og lagið án ' + (PREFS.me === 'guitar' ? 'gítarsins.' : 'píanósins.') : 'Lagið án ' + (PREFS.me === 'vocals' ? 'söngsins' : 'trommanna') + ' fylgir lögum sem Bassaeyrað hlustar á héðan í frá. Eldri lög: ýttu á „Uppfæra“.');
 };
 $('optDrawn').onchange = () => { PREFS.drawn = $('optDrawn').checked; savePrefs(); render(); syncPlayerUI(); };
 const setLag = d => { PREFS.lag = Math.max(-200, Math.min(500, PREFS.lag + d)); savePrefs(); syncPlayerUI(); };
