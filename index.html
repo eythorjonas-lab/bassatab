@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-sjXmyemGbETTeSwNsQXIscqOwGZDGtFapLxCy41j/qw=' 'sha256-1lroM9o5g9JksSgRqXCQJkWd6u0M7uN/NterlWzVJHY=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-K1q+aq+zZ6Qg+pcsKiUBhg8ofrg2xzu4EQ4cUPNmPIc=' 'sha256-uN3KG7h0eNekJYQoe5C21UNTcQT84rtRyjABovTYBsQ=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -477,7 +477,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "d8b261a";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "246cba5";</script>
 </head>
 <body>
 <div id="app">
@@ -784,7 +784,7 @@ function cleanSong(o){
     speed: num(o.speed, 0.25, 2, 1), click: !!o.click, countIn: o.countIn !== false, climb: !!o.climb, labels: !!o.labels, compact: !!o.compact,
     fav: !!o.fav, bass: o.bass !== false, folder: str(o.folder, 40), pending: !!o.pending, fetchError: str(o.fetchError, 300),
     example: !!o.example, synced: !!o.synced,
-    deep: /^[A-Za-z0-9_-]{11}$/.test(String(o.deep || '')) ? String(o.deep) : '', dv: Math.max(0, Math.min(999, Math.round(+o.dv) || 0)), gv: Math.max(0, Math.min(999, Math.round(+o.gv) || 0)), beats: cleanBeats(o.beats), al: cleanNotes(o.al), ec: cleanEc(o.ec), alh: typeof o.alh === 'string' && /^[a-z0-9]{1,16}$/.test(o.alh) ? o.alh : '', yt: typeof o.yt === 'string' && /^[A-Za-z0-9_-]{11}$/.test(o.yt) ? o.yt : '', under:['bass', 'mix', 'nobass', 'vocals', 'drums', 'guitar', 'piano', 'novocals', 'nodrums', 'noguitar', 'nopiano', 'none', 'video'].includes(o.under) ? o.under : 'bass', uw: !!o.uw, pic: !!o.pic || o.under === 'video', ch: cleanChords(o.ch), va: cleanVa(o.va), ly: cleanLy(o.ly), wd: cleanWd(o.wd), lrn: cleanLrn(o.lrn), wq: Math.max(0, +o.wq || 0),
+    deep: /^[A-Za-z0-9_-]{11}$/.test(String(o.deep || '')) ? String(o.deep) : '', dv: Math.max(0, Math.min(999, Math.round(+o.dv) || 0)), gv: Math.max(0, Math.min(999, Math.round(+o.gv) || 0)), beats: cleanBeats(o.beats), al: cleanNotes(o.al), ec: cleanEc(o.ec), alh: typeof o.alh === 'string' && /^[a-z0-9]{1,16}$/.test(o.alh) ? o.alh : '', yt: typeof o.yt === 'string' && /^[A-Za-z0-9_-]{11}$/.test(o.yt) ? o.yt : '', under:['bass', 'mix', 'nobass', 'vocals', 'drums', 'guitar', 'piano', 'novocals', 'nodrums', 'noguitar', 'nopiano', 'none', 'video'].includes(o.under) ? o.under : 'bass', uw: !!o.uw, pic: !!o.pic || o.under === 'video', ch: cleanChords(o.ch), va: cleanVa(o.va), ly: cleanLy(o.ly), wd: cleanWd(o.wd), lrn: cleanLrn(o.lrn), wq: Math.max(0, +o.wq || 0), uq: Math.max(0, +o.uq || 0), gq: Math.max(0, +o.gq || 0), ev: Math.max(0, Math.min(999, Math.round(+o.ev) || 0)),
     ...cleanVers(o),
     created: num(o.created, 0, 9e15, Date.now()), updated: num(o.updated, 0, 9e15, Date.now())
   };
@@ -3540,7 +3540,7 @@ function openPlayer(song){
   S.pos = 0; S.mt = 0; S.loopT = S.loopA = null; S.loop = null; S.cur = -1; S.auKinds = []; unloadUnder(); refreshUnder();
   $('pTitle').textContent = song.title || 'Án titils'; $('pArtist').textContent = song.artist || '';
   show('vPlay'); $('stage').scrollTop = 0; $('octBar').hidden = true;
-  S.mk = ''; render(); syncPlayerUI(); wake(true); eyraResume(song); lyFetch(song); txMaybe(song);
+  S.mk = ''; render(); syncPlayerUI(); wake(true); eyraResume(song); lyFetch(song); autoNext(song);
   const h = $('hint'); h.classList.remove('note'); h.textContent = fixCan(song) || pnoCan(song) ? 'Ýttu á takt til að byrja þar, eða á nótu til að laga hana' : 'Ýttu á takt til að byrja þar'; h.style.opacity = 1; h.hidden = false; clearTimeout(S.hintT); S.hintT = setTimeout(hideHint, 4000);
 }
 function hideHint(){ $('hint').style.opacity = 0; }
@@ -3666,6 +3666,7 @@ function saveEditor(){
     verPut(song, 'trommur', { raw: pa.dt, bpm: pa.tempo, b: pa.beats });
   }
   if (pa && pa.va) song.va = pa.va;
+  if (pa && pa.v) song.ev = pa.v;
   persist(); pushSong(song); renderLib(); openPlayer(song);
   if (pa && pa.more) stemsPut(song, pa.more);
   verBuild(song, pa && cx ? cx.cands.map(c => c.raw) : null).then(async r => {
@@ -4086,6 +4087,17 @@ async function gpAttach(song, p, j){
   if (got.length && kinds.length === 1) note += kinds[0] === 'guitar' ? ' Ekkert píanó heyrist í laginu.' : ' Enginn gítar heyrist í laginu.';
   if (full) note += ' Ekki pláss til að geyma hljóðið í símanum.';
   if (S.song === song){ if (song.ver === 'gitar' || song.ver === 'piano'){ S.tuning = tuningOf(song.raw); S.parsed = prepare(song); render(); } syncPlayerUI(); await refreshUnder(); playerNote(note); }
+  autoNext(song); if (S.song && S.song !== song) autoNext(S.song);
+}
+/* Allt sjálfkrafa (notandinn vill ekki ýta á hnappa): á eftir bassanum koma gítar og píanó og svo textinn úr söngnum.
+   Lag sem eldri útgáfa Bassaeyrans hlustaði á (engar trommur, rödd né hljóð án trommanna) fær nýju hlustunina þegar það er opnað.
+   Það sem er komið inn er strax nothæft. Eitt verk í einu á hvert lag, aðeins eitt sjálfvirkt þungt verk í einu, og hvert reynt mest einu sinni á 3 dögum. */
+function autoNext(song){
+  const vid = song && vidOf(song), now = Date.now(), wait = t => t && now - t < 3 * 86400000;
+  if (!STANDALONE || !song || song.example || !vid || !(song.al || []).length || eyraPend()[song.id] || !S.songs.includes(song)) return;
+  const busy = JOBS.some(j => !j.done && !j.err && !j.id.endsWith('.tx'));
+  if (!busy && Math.max(song.ev || 0, song.dv || 0) < EAR_V && !wait(song.uq)){ song.uq = now; persist(); eyraListen(song, vid + '.up'); jobsRender(); return; }
+  if (!busy && (song.gv || 0) < GP_V && !wait(song.gq)){ song.gq = now; persist(); eyraListen(song, vid + '.gp'); jobsRender(); return; }
   txMaybe(song);
 }
 /* Textinn úr söngnum: hvert orð fær sinn tíma (verk .tx). Byrjar sjálft þegar lag með upptöku er opnað eða Bassaeyrað klárar, einu sinni á 3 daga fresti. */
@@ -4106,6 +4118,7 @@ async function txAttach(song, p, j){
 async function eyraAttach(song, p, j){
   if (String(p.job).endsWith('.gp')) return gpAttach(song, p, j);
   if (String(p.job).endsWith('.tx')) return txAttach(song, p, j);
+  if (+j.v > 0) song.ev = Math.min(999, Math.round(+j.v));      // útgáfan sem hlustaði: eldri lög fá nýju hlustunina sjálfkrafa (autoNext)
   const up = String(p.job).endsWith('.up'), before = up && song.vs && song.vs.eyra ? song.vs.eyra.raw : ''; let nt = cleanNotes(j.nt), blobs = null, worse = false;
   if (j.audio === true && (cleanBeats(j.beats).length || cleanNotes(j.nt).length)){ try { blobs = await eyraAudio(p.job, p.key); } catch(e){} }
   const more = blobs && stemsOf(j).length ? eyraAudio(p.job, p.key, stemsOf(j)).catch(() => null) : null;
@@ -4166,7 +4179,7 @@ async function eyraAttach(song, p, j){
   song.updated = Date.now(); persist(); pushSong(song); eyraPendSet(song.id, null); jobDel(p.job);
   if (S.song === song){ S.tuning = tuningOf(song.raw); S.parsed = prepare(song); render(); syncPlayerUI(); refreshUnder(); if (note) playerNote('Bassaeyrað er búið. ' + note); }
   if (more) stemsPut(song, more);
-  lyFetch(song, false, true); txMaybe(song);
+  lyFetch(song, false, true); autoNext(song); if (S.song && S.song !== song) autoNext(S.song);      // lagið sem er opið gæti hafa beðið eftir þessu verki
 }
 /* Tab af netinu sem þú hefur ekki breytt: „Betrumbætt“ er valið í staðinn (mælt: 77 -> 82% rétt). „Af netinu“ er áfram til. */
 function mixPick(s){
@@ -4277,7 +4290,7 @@ async function eyraBg(ctx, started, live){
       eyraSt(''); ctx.done = true; S.pendAudio = pa;
       S.pendEyra = { url: ctx.url, title: j.title, artist: j.artist, tab: eyraTab, gotAudio };
       const untouched = ctx.filled == null ? !$('fRaw').value.trim() : clean($('fRaw').value) === ctx.filled;
-      if (pa) Object.assign(pa, { ch: cleanChords(j.ch), ec: cleanEc(j.ec), nt, eyraTab: clean(eyraTab), human: !!best || !untouched, dt: clean(String(j.dt || '')) });
+      if (pa) Object.assign(pa, { ch: cleanChords(j.ch), ec: cleanEc(j.ec), nt, eyraTab: clean(eyraTab), human: !!best || !untouched, dt: clean(String(j.dt || '')), v: Math.min(999, Math.round(+j.v) || 0) });
       if (!untouched){
         if (ctx.draft) $('eyraAlt').hidden = false;      // þú breyttir byrjuninni: allt tabið er einum hnappi frá
         eyraSt('Bassaeyrað er búið. ' + (ctx.draft ? 'Þú breyttir byrjuninni, svo henni er haldið. Ýttu á „Nota tab Bassaeyrans“ til að fá allt tabið. ' : '') + 'Bendillinn fylgir laginu þegar þú vistar' + (gotAudio ? ', og hljóðið úr laginu fylgir með.' : '.'));
