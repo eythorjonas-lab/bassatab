@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-X1O7zH4rlWx1rTrdeHl3egWeaWi2NLpdj1HV+BDNDLE=' 'sha256-FlmStSNWuvzezLRs+Zt9BGU4DRJgcCKWNrQd2eGXoik=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-82dAZqWfxcy9C8mvh5Y8ddMlPvsuBPWxzXUCD/0qTyM=' 'sha256-VzeutGlu6oxePpjD93Mg4zJT05tiPgSOWjd9hXZqHDQ=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -480,7 +480,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "e6de744";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "7fba7c5";</script>
 </head>
 <body>
 <div id="app">
@@ -4149,19 +4149,19 @@ function playerNote(t){
 /* Bassaeyrað búið eftir að lagið var vistað: nóturnar samstilla bendilinn, hljóðið fer í símann.
    Ef tabið sem var sett inn sjálfkrafa passar illa við upptökuna (og þú hefur ekki breytt því) kemur betra tab í staðinn. */
 /* Gítar og píanó tekin úr laginu: hljóðið fer í símann og nóturnar verða útgáfur af tabinu */
-async function gpAttach(song, p, j){
+async function gpAttach(song, p, j, fast){        // fast: fljót drög á meðan „.gp“ keyrir (htdemucs_6s); lokaniðurstaða BS-RoFormer kemur svo sjálf í staðinn
   const all = (Array.isArray(j.audio) ? j.audio : []).filter(k => ['guitar', 'piano', 'noguitar', 'nopiano'].includes(k)), kinds = all.filter(k => k === 'guitar' || k === 'piano'); let note = '', full = false, blobs = null;
   if (kinds.length) blobs = await eyraAudio(p.job, p.key, all).catch(() => null);
   while (S.song === song && S.playing && !S.free) await new Promise(r => setTimeout(r, 500));
   if (!song.ver){ song.vs = { mine: { o: '', h: '', web: false } }; song.ver = 'mine'; verSave(song); }
   const got = [['guitar', 'gitar', 'gítarinn'], ['piano', 'piano', 'píanóið']].filter(([k, v]) => { const x = j[k], raw = x ? clean(String(x.tab || '')) : '', b = x ? cleanBeats(x.beats) : []; return raw.trim() && b.length && verPut(song, v, { raw, bpm: j.tempo, b }); });
   if (blobs) await Promise.all(Object.entries(blobs).map(([k, b]) => AUD.put(song.id, k, b))).catch(() => { full = true; });
-  song.gv = Math.max(0, Math.min(999, Math.round(+j.v) || 0)); song.updated = Date.now(); persist(); pushSong(song); eyraPendSet(song.id, null); jobDel(p.job);     // útgáfan sem hlustaði í alvöru, svo „Uppfæra“ viti ef hún var gömul
-  note = got.length ? 'Nóturnar fyrir ' + got.map(g => g[2]).join(' og ') + ' eru komnar fyrir ofan tabið' + (blobs && !full ? ', og hljóðið líka.' : '.') + ' Margir tónar hljóma í einu, svo stöku nóta getur verið röng.' : kinds.length && blobs ? 'Hljóðið er komið, en nóturnar heyrðust ekki nógu vel til að skrifa þær.' : 'Ekkert nýtt fannst.';
+  if (!fast){ song.gv = Math.max(0, Math.min(999, Math.round(+j.v) || 0)); eyraPendSet(song.id, null); jobDel(p.job); } song.updated = Date.now(); persist(); pushSong(song);     // útgáfan sem hlustaði í alvöru, svo „Uppfæra“ viti ef hún var gömul
+  note = got.length ? (fast ? 'Gítar og píanó eru komin, fyrstu drög. Bassaeyrað hlustar betur á þau í bakgrunni og lagar nóturnar sjálft.' : 'Nóturnar fyrir ' + got.map(g => g[2]).join(' og ') + ' eru ' + (song.gq ? 'uppfærðar' : 'komnar fyrir ofan tabið') + (blobs && !full ? ', og hljóðið líka.' : '.') + ' Margir tónar hljóma í einu, svo stöku nóta getur verið röng.') : kinds.length && blobs ? 'Hljóðið er komið, en nóturnar heyrðust ekki nógu vel til að skrifa þær.' : 'Ekkert nýtt fannst.';
   if (got.length && kinds.length === 1) note += kinds[0] === 'guitar' ? ' Ekkert píanó heyrist í laginu.' : ' Enginn gítar heyrist í laginu.';
   if (full) note += ' Ekki pláss til að geyma hljóðið í símanum.';
-  if (S.song === song){ if (song.ver === 'gitar' || song.ver === 'piano'){ S.tuning = tuningOf(song.raw); S.parsed = prepare(song); render(); } syncPlayerUI(); await refreshUnder(); playerNote(note); }
-  autoNext(song); if (S.song && S.song !== song) autoNext(S.song);
+  if (S.song === song){ if (song.ver === 'gitar' || song.ver === 'piano'){ S.tuning = tuningOf(song.raw); S.parsed = prepare(song); render(); } syncPlayerUI(); await refreshUnder(); if (got.length || !fast) playerNote(note); }
+  if (!fast){ autoNext(song); if (S.song && S.song !== song) autoNext(S.song); }
 }
 /* Allt sjálfkrafa (notandinn vill ekki ýta á hnappa): á eftir bassanum koma gítar og píanó og svo textinn úr söngnum.
    Lag sem eldri útgáfa Bassaeyrans hlustaði á (engar trommur, rödd né hljóð án trommanna) fær nýju hlustunina þegar það er opnað.
@@ -4273,7 +4273,8 @@ function eyraResume(song){
   if (!p || eyraRunning.has(song.id) || (jobOf(p.job) && jobOf(p.job).err)) return;
   if (!JOB_RE.test(String(p.job)) || !/^[a-f0-9]{32}$/.test(String(p.key)) || Date.now() - (+p.t || 0) > 23 * 3600000){ eyraPendSet(song.id, null); jobDel(p.job); return; }
   eyraRunning.add(song.id);
-  eyraWait(p.job, () => S.songs.includes(song) && !!eyraPend()[song.id] && eyraPend()[song.id].job === p.job)
+  const gpd = String(p.job).endsWith('.gp') && !(song.gv > 0) ? d => { if (!d || !d.gp) return false; gpAttach(song, p, d.gp, true).catch(() => {}); return true; } : undefined;     // fljót drög að gítar og píanó, aðeins ef lagið hefur ekkert enn
+  eyraWait(p.job, () => S.songs.includes(song) && !!eyraPend()[song.id] && eyraPend()[song.id].job === p.job, gpd)
     .then(j => j ? eyraAttach(song, p, j) : null)
     .catch(e => { if (String(p.job).endsWith('.tx')){ eyraPendSet(song.id, null); jobDel(p.job); if (S.song === song) playerNote('Textinn: ' + ((e && e.msg) || 'Bassaeyrað náði ekki söngnum.')); return; }      // aukaverk: ekkert villuspjald
       if (S.song === song) playerNote((e && e.msg) || 'Bassaeyrað náði ekki laginu.'); })
