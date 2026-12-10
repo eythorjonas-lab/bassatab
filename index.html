@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-K1q+aq+zZ6Qg+pcsKiUBhg8ofrg2xzu4EQ4cUPNmPIc=' 'sha256-uN3KG7h0eNekJYQoe5C21UNTcQT84rtRyjABovTYBsQ=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rtm7YplQKfVa/R29h6qbPA4PoyljaIqxZIRjC4eVp+k=' 'sha256-wSzJTY/Sk7ScHykHYQXtzXkrXy4F96ZpYSpLE+IW9aY=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -238,11 +238,13 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .octbar .btn.sm{flex:0 0 40px;padding:0}
 #fixBar .acts+.acts,#pfBar .acts+.acts{margin-top:6px}#fixBar .btn,#pfBar .btn{height:42px;padding:0 6px;font-size:14px;white-space:nowrap}#fixBar .btn:disabled,#pfBar .btn:disabled{opacity:.35}#fixBar .btn[hidden]{display:none}
 #fixBar .msg b,#pfBar .msg b{font-size:16px}
-#lrnBar{padding-top:6px}#lrnBar .msg{font-size:13px;margin:4px 0 6px}#lrnBar .msg small{color:var(--muted)}
+#lrnBar{padding-top:6px}#lrnBar .msg{font-size:14px;margin:8px 0;line-height:1.35}#lrnBar .msg small{color:var(--muted)}
+.lhead{display:flex;align-items:center;gap:8px;margin-bottom:6px}.lhead b{flex:1 1 auto;min-width:0;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lprog{flex:none;font-size:12px;color:var(--muted);white-space:nowrap}#lrnBar .lhead .btn.sm{flex:0 0 36px;height:32px}
 .lsecs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--gy)) 0 0}.lsecs::-webkit-scrollbar{display:none}
 .lsecs button{flex:none;height:28px;padding:0 9px;border-radius:14px;border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap;background:transparent}
 .lsecs button.ok{color:#1c9a4b;border-color:rgba(30,165,80,.45)}.lsecs button[aria-current="true"]{color:var(--fg);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.lsecs small{opacity:.7}
-#lrnBar .acts+.acts{margin-top:6px}#lrnBar .btn{height:36px;padding:0 6px;font-size:13px;white-space:nowrap}#lrnBar .lsteps .btn{flex:1 1 0}#lrnBar .lsteps .btn[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--accent);color:var(--fg)}
+#lrnBar .btn{height:42px;padding:0 8px;font-size:15px;white-space:nowrap}
+.lsteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:8px}.lsteps.all{grid-template-columns:repeat(5,minmax(0,1fr))}.lsteps button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:46px;padding:0 2px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--muted);font-size:11.5px;font-weight:600;line-height:1.1;min-width:0}.lsteps button i{font-style:normal;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--line);color:var(--fg);font-size:11px}.lsteps button.ok i{background:#1c9a4b;color:#fff}.lsteps button[aria-pressed="true"]{border-color:var(--accent);color:var(--fg);box-shadow:inset 0 0 0 1px var(--accent)}.lsteps button[aria-pressed="true"] i{background:var(--accent);color:#fff}.lsteps button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #lrnMic[aria-pressed="true"]{color:#d33}#lrnOk[hidden]{display:none}
 .stave>.lmk{position:absolute;z-index:1;pointer-events:none;border-radius:4px}.stave>.lmk.ok{background:rgba(30,165,80,.32);box-shadow:inset 0 0 0 1.5px #1c9a4b}.stave>.lmk.bad{background:rgba(215,50,50,.3);box-shadow:inset 0 0 0 1.5px #c33}.stave>.lmk.miss{background:rgba(240,150,0,.25);box-shadow:inset 0 0 0 1.5px #d98200}
 ellipse.lmk{fill:none;stroke-width:2.4}ellipse.lmk.ok{stroke:#1c9a4b}ellipse.lmk.bad{stroke:#c33}ellipse.lmk.miss{stroke:#d98200;stroke-dasharray:3 2}
@@ -367,14 +369,15 @@ svg text{font-family:var(--ui);text-anchor:middle}.gt{font-size:7px;font-weight:
 .hasvid:not(.vsmall) .vrow .vbtn{display:block;flex:1;height:34px}
 @media (max-width:700px) and (orientation:portrait){
   /* Lítið myndband í síma: myndband | takkar, og tabið fyrir neðan */
-  #vPlay.vsmall.hasvid{display:grid;grid-template-columns:clamp(150px,48vw,220px) minmax(0,1fr);grid-template-rows:auto auto auto auto auto auto auto minmax(0,1fr);grid-template-areas:"h h" "v f" "s s" "t t" "j j" "x x" "o o" "m m"}
+  #vPlay.vsmall.hasvid{display:grid;grid-template-columns:clamp(150px,48vw,220px) minmax(0,1fr);grid-template-rows:auto auto auto auto auto auto auto auto minmax(0,1fr) auto;grid-template-areas:"h h" "v f" "s s" "t t" "l l" "j j" "x x" "o o" "m m" "k k"}
   .vsmall.hasvid>header{grid-area:h;padding-block:2px}
   .vsmall.hasvid>header .ib{height:38px}
   .vsmall.hasvid>#srcs{grid-area:s;padding-block:4px}
   .vsmall.hasvid>#srcs button{height:30px}
   .vsmall.hasvid>#versB{grid-area:t}.vsmall.hasvid>#versB button{height:32px}
   .vsmall.hasvid>#jobP{grid-area:j}
-  .vsmall.hasvid>#octBar{grid-area:o}
+  .vsmall.hasvid>#octBar,.vsmall.hasvid>#fixBar,.vsmall.hasvid>#pfBar,.vsmall.hasvid>#lrnBar{grid-area:o}
+  .vsmall.hasvid>#lyNow{grid-area:l}.vsmall.hasvid>#keys{grid-area:k}
   .vsmall.hasvid>#pmid,.vsmall.hasvid #vid{display:contents}
   .vsmall.hasvid #vidF{grid-area:v;height:auto;aspect-ratio:16/9;background:#000}
   .vsmall.hasvid #vidMsg{grid-area:x}
@@ -477,7 +480,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "246cba5";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "b87db05";</script>
 </head>
 <body>
 <div id="app">
@@ -603,10 +606,11 @@ E|------------|-1--1-1-3---|"></textarea>
       <div class="acts"><button class="btn" id="pfOD" aria-label="Áttund niður">8↓</button><button class="btn" id="pfOU" aria-label="Áttund upp">8↑</button><button class="btn" id="pfDel">Eyða</button><button class="btn" id="pfUndo" aria-label="Afturkalla" title="Afturkalla">↶</button><button class="btn primary" id="pfDone">Búið</button></div>
     </div>
     <div class="octbar" id="lrnBar" role="group" aria-label="Læra lagið" hidden>
+      <div class="lhead"><b id="lrnTitle"></b><span class="lprog" id="lrnProg"></span><button class="btn sm" id="lrnX" aria-label="Hætta að æfa" title="Hætta að æfa">✕</button></div>
       <div class="lsecs" id="lrnSecs" role="group" aria-label="Kaflar lagsins"></div>
+      <div class="lsteps" id="lrnSteps" role="group" aria-label="Skref"></div>
       <p class="msg" id="lrnMsg" aria-live="polite"></p>
-      <div class="acts lsteps" id="lrnSteps"></div>
-      <div class="acts"><button class="btn" id="lrnMic" aria-pressed="false">Hlusta á mig</button><button class="btn primary" id="lrnOk">Næsta skref</button><button class="btn sm" id="lrnX" aria-label="Hætta að æfa" title="Hætta að æfa">✕</button></div>
+      <div class="acts"><button class="btn" id="lrnMic" aria-pressed="false">Hlusta á mig</button><button class="btn primary" id="lrnOk">Næsta skref</button></div>
     </div>
     <footer class="bar bottom">
       <div class="prog" id="prog"></div>
@@ -3143,10 +3147,10 @@ function lrnClose(){
   if (s){ Object.assign(s, L.saved); saveSong(); loadUnder().then(syncPlayerUI); } try { localStorage.removeItem('bassatab.lrnSaved'); } catch(e){} versRender();
 }
 function lrnAt(bar){ const L = S.lrn; if (!L) return; const i = L.secs.findIndex(c => bar >= c.a && bar < c.z); if (i < 0 || i === L.i) return; lrnSel(i); }
-function lrnSel(i){ const L = S.lrn, s = S.song; if (S.playing) pause(); L.i = i; L.step = Math.min(3, lrnDone(s, L.secs[i])); L.res = null; L.note = ''; lrnMarks(); lrnRange(); lrnShow(); }
+function lrnSel(i){ const L = S.lrn, s = S.song; if (S.playing) pause(); L.go = false; L.i = i; L.step = Math.min(3, lrnDone(s, L.secs[i])); L.res = null; L.note = ''; lrnMarks(); lrnRange(); lrnShow(); }
 /* Skref k í kaflanum: undirspil, hraði og lykkja stillt, og spilað frá byrjun kaflans */
 async function lrnStep(k){
-  const L = S.lrn, s = S.song; if (!L || !s) return; if (S.playing) pause(); L.step = k; L.res = null; lrnMarks();
+  const L = S.lrn, s = S.song; if (!L || !s) return; if (S.playing) pause(); L.step = k; L.res = null; L.go = true; lrnMarks();
   const c = L.secs[L.i], m = mapOf(s), A = c.a * s.bpb, Z = c.z * s.bpb;
   // Upptakan verður að ná yfir allan kaflann, annars finnur lykkjan ekki staðinn í henni: þá spilar tabið kaflann
   const rec = !!m && m.segs.some(g => g.b[0] <= A + 0.5 && g.b[g.b.length - 1] >= Z - 1), kinds = S.auKinds || [], has = x => rec && kinds.includes(x), minus = ME_UNDER[L.inst];
@@ -3163,6 +3167,7 @@ async function lrnStep(k){
 /* Kann þetta: skrefið er búið. Eftir „Án þín“ er kaflinn lærður og næsti ólærði kafli valinn. */
 function lrnOk(){
   const L = S.lrn, s = S.song; if (!L) return; const c = L.secs[L.i];
+  if (!L.go){ ensureAudio(); lrnStep(L.step); return; }      // ▶ Byrja: núverandi skref spilast
   s.lrn = s.lrn || { k: {}, b: {} }; s.lrn.k[c.key] = Math.max(lrnDone(s, c), L.step + 1); saveSong(); if (S.playing) pause();
   if (L.step < 3){ lrnStep(L.step + 1); return; }
   const n = L.secs.findIndex((x, i) => i > L.i && lrnDone(s, x) < 4), m = n >= 0 ? n : L.secs.findIndex(x => lrnDone(s, x) < 4);
@@ -3173,7 +3178,7 @@ function lrnOk(){
 async function lrnAll(){
   const L = S.lrn, s = S.song; if (!L) return; if (S.playing) pause();
   const minus = ME_UNDER[L.inst], ok = mapOf(s) && (S.auKinds || []).includes(minus);
-  s.speed = 1; s.climb = false; s.under = ok ? minus : 'none'; S.lrMute = !ok; s.click = ok ? L.saved.click : true; L.step = 4; L.res = null; lrnMarks();
+  s.speed = 1; s.climb = false; s.under = ok ? minus : 'none'; S.lrMute = !ok; s.click = ok ? L.saved.click : true; L.step = 4; L.go = true; L.res = null; lrnMarks();
   await loadUnder(); S.lr = null; S.loop = null; S.pos = 0; S.mt = 0; syncPlayerUI(); lrnShow(); play();
 }
 function lrnShow(){
@@ -3183,13 +3188,17 @@ function lrnShow(){
   const sh = L.secs.map((c, i) => '<button type="button" data-i="' + i + '"' + (i === L.i && L.step < 4 ? ' aria-current="true"' : '') + (lrnDone(s, c) >= 4 ? ' class="ok"' : '') + '>' + (/^Kafli \d/.test(c.name) ? '' : (i + 1) + ' ') + esc(c.name.slice(0, 22)) + (c.lead !== i ? ' <small>=' + (c.lead + 1) + '</small>' : '') + (lrnDone(s, c) >= 4 ? ' ✓' : '') + '</button>').join('');
   if ($('lrnSecs')._h !== sh){ $('lrnSecs').innerHTML = sh; $('lrnSecs')._h = sh; const b = $('lrnSecs').querySelector('[aria-current]'); if (b) $('lrnSecs').scrollLeft = Math.max(0, b.offsetLeft - 40); }
   const c = L.secs[L.i], d = lrnDone(s, c), inst = LRN_INST[L.inst];
-  $('lrnSteps').innerHTML = LRN_STEPS.map((t, k) => '<button type="button" class="btn" data-k="' + k + '" aria-pressed="' + (L.step === k) + '">' + (k < d ? '✓ ' : (k + 1) + ' ') + t + '</button>').join('') + (all ? '<button type="button" class="btn" data-k="all" aria-pressed="' + (L.step === 4) + '">Allt lagið</button>' : '');
-  const say = L.step === 4 ? 'Allt lagið án þín. Þú kannt ' + done + ' af ' + L.secs.length + ' köflum.'
-    : ['Hlustaðu á ' + inst + ' í „' + c.name + '“ og fylgstu með nótunum.', 'Spilaðu með, hægt. Hraðinn hækkar um 5% í hverri umferð upp í 100%.', 'Spilaðu með laginu á fullum hraða.', S.lrMute ? 'Nú spilar þú ' + inst + ' sjálf(ur), tabið þegir.' : 'Nú spilar þú ' + inst + ': hljómsveitin er án ' + ({ bass: 'bassans', piano: 'píanósins', guitar: 'gítarsins', drums: 'trommanna' })[L.inst] + '.'][L.step];
+  $('lrnTitle').textContent = L.step === 4 ? 'Allt lagið' : c.name + ' · taktar ' + (c.a + 1) + '–' + c.z;
+  $('lrnProg').textContent = done + ' af ' + L.secs.length + ' köflum';
+  $('lrnSteps').className = 'lsteps' + (all ? ' all' : '');
+  $('lrnSteps').innerHTML = LRN_STEPS.map((t, k) => '<button type="button" data-k="' + k + '" aria-pressed="' + (L.step === k) + '"' + (k < d ? ' class="ok"' : '') + '><i>' + (k < d ? '✓' : k + 1) + '</i><span>' + t + '</span></button>').join('')
+    + (all ? '<button type="button" data-k="all" aria-pressed="' + (L.step === 4) + '"><i>★</i><span>Allt lagið</span></button>' : '');
+  const say = L.step === 4 ? 'Spilaðu allt lagið án hjálpar. Þú kannt ' + done + ' af ' + L.secs.length + ' köflum.'
+    : ['Hlustaðu á ' + inst + ' og fylgstu með nótunum.', 'Spilaðu með, hægt. Hraðinn hækkar um 5% í hverri umferð upp í 100%.', 'Spilaðu með laginu á fullum hraða.', S.lrMute ? 'Nú spilar þú ' + inst + ' ein(n), tabið þegir.' : 'Nú spilar þú ' + inst + ': hljómsveitin heyrist án ' + ({ bass: 'bassans', piano: 'píanósins', guitar: 'gítarsins', drums: 'trommanna' })[L.inst] + '.'][L.step];
   const best = s.lrn && s.lrn.b && s.lrn.b[c.key];
-  $('lrnMsg').innerHTML = '<b>' + esc(c.name) + '</b> · taktar ' + (c.a + 1) + '–' + c.z + ' · ' + done + '/' + L.secs.length + ' lærðir<br>' + esc(L.res ? L.res.say : say + (L.note ? ' ' + L.note : '')) + (best && !L.res ? ' <small>Best: ' + best + '%</small>' : '');
-  $('lrnMic').setAttribute('aria-pressed', LM.on); $('lrnMic').textContent = LM.on ? '● Hlusta á mig' : 'Hlusta á mig';
-  $('lrnOk').textContent = L.step === 4 ? 'Búið' : L.step < 3 ? 'Næsta skref' : 'Kann þetta ✓'; $('lrnOk').hidden = L.step === 4;
+  $('lrnMsg').innerHTML = esc(L.res ? L.res.say : say + (L.note ? ' ' + L.note : '')) + (best && !L.res ? ' <small>Best hingað til: ' + best + '%</small>' : '');
+  $('lrnMic').setAttribute('aria-pressed', LM.on); $('lrnMic').textContent = LM.on ? '● Hlustar á þig' : 'Hlusta á mig';
+  $('lrnOk').textContent = !L.go ? '▶ Byrja' : L.step === 4 ? 'Búið' : L.step < 3 ? 'Næsta skref →' : 'Kann þetta ✓'; $('lrnOk').hidden = L.step === 4 && L.go;
 }
 /* ---------- Hljóðneminn ---------- */
 const LM = { on: false, st: null, node: null, an: null, iv: 0, det: [], hist: [], floor: 0.002 };
