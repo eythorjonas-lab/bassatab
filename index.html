@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rtm7YplQKfVa/R29h6qbPA4PoyljaIqxZIRjC4eVp+k=' 'sha256-wSzJTY/Sk7ScHykHYQXtzXkrXy4F96ZpYSpLE+IW9aY=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cWcY5qUCOaMJFUQ7SRb7pYFZegMWfxQS0FbK0xW+Qnw=' 'sha256-T+ljrIqQRQiGBZOwY4T2DY2zEWGSvuNmw2uF3FWIQWs=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -480,7 +480,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "b87db05";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "39437f9";</script>
 </head>
 <body>
 <div id="app">
@@ -980,7 +980,7 @@ async function updTab(){
   S.upd = true; const show = () => { s.updated = Date.now(); persist(); pushSong(s); if (S.song === s){ S.tuning = tuningOf(s.raw); S.parsed = prepare(s); render(); syncPlayerUI(); } };
   try {
     const n = learnNow(s), said = n ? 'Lagaði ' + n + (n % 10 === 1 && n % 100 !== 11 ? ' annan takt' : ' aðra takta') + ' eins og þú lagaðir. ' : ''; if (n) show();
-    if (s.deep !== vid || (s.dv || 0) < EAR_V){ playerNote(said + 'Einangra bassann nú upp á nýtt með besta líkaninu og hlusta betur. Það tekur um það bil jafn langan tíma og lagið sjálft.'); eyraListen(s, vid + '.up'); syncPlayerUI(); return; }
+    if (s.deep !== vid || (s.dv || 0) < LISTEN_MIN){ playerNote(said + 'Einangra bassann nú upp á nýtt með besta líkaninu og hlusta betur. Það tekur um það bil jafn langan tíma og lagið sjálft.'); eyraListen(s, vid + '.up'); syncPlayerUI(); return; }
     playerNote(said + 'Leita að fleiri bassatöbum við lagið …');
     const was = s.vs.mix ? s.vs.mix.raw : '', h = await humanTabs({ title: s.title, artist: s.artist }).catch(() => null), all = h ? [...h.cands, ...await h.more().catch(() => [])] : [];
     while (S.song === s && S.playing) await new Promise(r => setTimeout(r, 500));
@@ -2322,6 +2322,13 @@ function chordNotes(name){
 function playChord(name){
   const c = chordNotes(name); if (!c) return;
   ensureAudio(); if (!S.ac) return;
+  if (PREFS.grip === 'bass'){        // bassagripið: tónarnir í gripinu, einn í einu með bassahljóðinu (grunntónninn fyrst)
+    const g = gripOf(name, 'bass'); if (!g || !g.dots.length) return; stopAllVoices();
+    const open = [28, 33, 38, 43], ns = g.dots.map(d => ({ midi: open[d.s] + d.f, s: d.s, root: d.root })).sort((x, y) => x.midi - y.midi);
+    const first = ns.findIndex(n => n.root), order = first > 0 ? [ns[first], ...ns.filter((n, i) => i !== first)] : ns;
+    const t0 = S.ac.currentTime + 0.03; order.forEach((n, i) => pluck({ midi: n.midi, str: 'cb' + i, gain: 0.9, len: 0.9 }, t0 + i * 0.26));
+    return;
+  }
   const voice = PREFS.chordVoice;
   if (!SAMPLES[voice] || SAMPLES[voice].status !== 'ok') loadVoice(voice);
   stopAllVoices();
@@ -2873,7 +2880,7 @@ function srcsRender(){
     + b('pic', vid ? 'Myndband' : '+ Lag af YouTube', !!S.yt)
     + (vid ? '<button type="button" data-u="pick" class="swap' + (bad ? ' bad' : '') + '">' + (bad ? 'Passar ekki' : pct ? 'Passar ' + pct + '%' : '') + (S.yt && (bad || pct) ? '' : (bad || pct ? ' · ' : '') + 'Skipta um lag') + '</button>' : '')
     + (vid && !busy && (!kinds.length || !(s.ch || []).length) && !bad ? b('audio', !kinds.length ? '+ Hljóð og hljómar' : '+ Hljómar') : '')
-    + (vid && !busy && !bad && m && kinds.includes('bass') && !kinds.includes('vocals') && !kinds.includes('drums') && !(s.deep === vid && (s.dv || 0) >= EAR_V) ? b('stems', '+ Rödd og trommur') : '');
+    + (vid && !busy && !bad && m && kinds.includes('bass') && !kinds.includes('vocals') && !kinds.includes('drums') && !(s.deep === vid && (s.dv || 0) >= LISTEN_MIN) ? b('stems', '+ Rödd og trommur') : '');
   if (box._h !== h){ box.innerHTML = h; box._h = h; }
 }
 /* Hvað heyrist: tabið (none), bassinn, lagið, án bassa, eða YouTube sjálft (video) á meðan hljóðið úr laginu er ekki komið í símann */
@@ -4101,12 +4108,15 @@ async function gpAttach(song, p, j){
 /* Allt sjálfkrafa (notandinn vill ekki ýta á hnappa): á eftir bassanum koma gítar og píanó og svo textinn úr söngnum.
    Lag sem eldri útgáfa Bassaeyrans hlustaði á (engar trommur, rödd né hljóð án trommanna) fær nýju hlustunina þegar það er opnað.
    Það sem er komið inn er strax nothæft. Eitt verk í einu á hvert lag, aðeins eitt sjálfvirkt þungt verk í einu, og hvert reynt mest einu sinni á 3 dögum. */
+/* Lag er aðeins hlustað á aftur ef eitthvað vantar í það (útgáfa 10 = trommur, rödd og hljóð án hvers hljóðfæris). Smábreyting sem hækkar EAR_V lætur ekki öll lög bíða í 4 mín. */
+const LISTEN_MIN = 10;
 function autoNext(song){
   const vid = song && vidOf(song), now = Date.now(), wait = t => t && now - t < 3 * 86400000;
   if (!STANDALONE || !song || song.example || !vid || !(song.al || []).length || eyraPend()[song.id] || !S.songs.includes(song)) return;
   const busy = JOBS.some(j => !j.done && !j.err && !j.id.endsWith('.tx'));
-  if (!busy && Math.max(song.ev || 0, song.dv || 0) < EAR_V && !wait(song.uq)){ song.uq = now; persist(); eyraListen(song, vid + '.up'); jobsRender(); return; }
+  if (!busy && Math.max(song.ev || 0, song.dv || 0) < LISTEN_MIN && !(song.vs && song.vs.trommur) && !wait(song.uq)){ song.uq = now; persist(); eyraListen(song, vid + '.up'); jobsRender(); return; }
   if (!busy && (song.gv || 0) < GP_V && !wait(song.gq)){ song.gq = now; persist(); eyraListen(song, vid + '.gp'); jobsRender(); return; }
+  if (!busy && song.deep !== vid.slice(0, 11) && !wait(song.uq)){ song.uq = now; persist(); eyraListen(song, vid + '.up'); jobsRender(); return; }      // betri hlustun í bakgrunni: „Uppfæra“ er þá tilbúið strax
   txMaybe(song);
 }
 /* Textinn úr söngnum: hvert orð fær sinn tíma (verk .tx). Byrjar sjálft þegar lag með upptöku er opnað eða Bassaeyrað klárar, einu sinni á 3 daga fresti. */
