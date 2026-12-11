@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-quM4RdqsiiWoD5XiBgvbJsQPdup3GmJ/CMEX1KzvDFY=' 'sha256-GfI2jOC63L25vJ4ocLXA/QkDFumF5roo739qqt84e4A=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LzAS4mL9XkdLKSut7phkMSf7jxrhdQLlGiYXrXJgv+A=' 'sha256-oSrrpTw+YKIiVV+cMviiH4k4xGOLSyOtMd8AmgmJkSA=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -482,7 +482,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "13400b4"; window.BASSATAB_BUILT = "11.12. kl. 22:27";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "27e6710"; window.BASSATAB_BUILT = "11.12. kl. 22:47";</script>
 </head>
 <body>
 <div id="app">
@@ -984,7 +984,8 @@ async function updTab(){
   S.upd = true; const show = () => { s.updated = Date.now(); persist(); pushSong(s); if (S.song === s){ S.tuning = tuningOf(s.raw); S.parsed = prepare(s); render(); syncPlayerUI(); } };
   try {
     const n = learnNow(s), said = n ? 'Lagaði ' + n + (n % 10 === 1 && n % 100 !== 11 ? ' annan takt' : ' aðra takta') + ' eins og þú lagaðir. ' : ''; if (n) show();
-    if (s.deep !== vid || (s.dv || 0) < LISTEN_MIN){ playerNote(said + 'Einangra bassann nú upp á nýtt með besta líkaninu og hlusta betur. Það tekur um það bil jafn langan tíma og lagið sjálft.'); eyraListen(s, vid + '.up'); syncPlayerUI(); return; }
+    /* Ný útgáfa Bassaeyrans: Uppfæra hlustar alltaf aftur (áður aðeins ef eitthvað vantaði, svo ný einangrun komst aldrei í lagið) */
+    if (s.deep !== vid || (s.dv || 0) < EAR_V){ playerNote(said + 'Einangra bassann nú upp á nýtt með besta líkaninu og hlusta betur. Það tekur um það bil jafn langan tíma og lagið sjálft.'); eyraListen(s, vid + '.up'); syncPlayerUI(); return; }
     playerNote(said + 'Leita að fleiri bassatöbum við lagið …');
     const was = s.vs.mix ? s.vs.mix.raw : '', h = await humanTabs({ title: s.title, artist: s.artist }).catch(() => null), all = h ? [...h.cands, ...await h.more().catch(() => [])] : [];
     while (S.song === s && S.playing) await new Promise(r => setTimeout(r, 500));
@@ -1017,11 +1018,20 @@ async function verBuild(s, others, up){
   return r;
 }
 /* Skipta um útgáfu. Lagið heldur áfram á sama stað. */
+/* Villur í símanum fara í logg Bassaeyrans (aðeins villutextinn og útgáfan, aldrei tab eða heiti), svo hægt sé að finna það sem aðeins gerist á iPhone */
+let errN = 0;
+function errSend(m){ if (!STANDALONE || errN++ > 20) return; try { fetch(EYRA_API + '/err?m=' + encodeURIComponent(String(m).slice(0, 380) + ' | ' + (window.BASSATAB_VERSION || '')), EOPTS).catch(() => {}); } catch(e){} }
+window.addEventListener('error', e => errSend((e.message || 'villa') + ' @' + (e.lineno || '') + ':' + (e.colno || '')));
+window.addEventListener('unhandledrejection', e => { const r = e.reason; errSend('rej ' + (r && (r.message || r.name) || r) + ' ' + (r && r.stack ? String(r.stack).split('\n').slice(0, 2).join(' / ') : '')); });
 async function setVer(k){
+  try { await setVer0(k); }
+  catch(e){ errSend('setVer ' + k + ': ' + (e && e.message) + ' ' + (e && e.stack ? String(e.stack).split('\n').slice(0, 3).join(' / ') : '')); playerNote('Gat ekki skipt um útgáfu (' + (e && e.message || 'villa') + '). Villan var send til Bassaeyrans svo hægt sé að laga hana.'); }
+}
+async function setVer0(k){
   const s = S.song; if (!s || !s.vs || !s.vs[k] || s.ver === k) return;
   fixClose();
   const was = S.playing, snd = auActive() || S.free, at = snd && S.pre >= 0 ? (S.free && S.yt ? S.yt.el.currentTime : S.mt) : null; pause();
-  verSave(s); if (k === 'mix') await verBuild(s);                     // tabinu þínu var breytt síðan síðast
+  verSave(s); if (k === 'mix'){ playerNote('Opna Betrumbætt …'); await verBuild(s); hideHint(); }                     // tabinu þínu var breytt síðan síðast
   if (S.song !== s || !s.vs[k]) return;
   s.ver = k; Object.assign(s, { raw: s.vs[k].raw, bpm: s.vs[k].bpm, bpb: s.vs[k].bpb });
   S.loop = null; S.loopA = S.loopT = null; S.octUndo = []; S.cur = S.curBar = -1; S.tuning = tuningOf(s.raw); S.parsed = prepare(s); S.pos = 0; saveSong(); render();
