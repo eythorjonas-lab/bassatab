@@ -1,5 +1,5 @@
 // Bassatab offline: keep the app on the phone, refresh it in the background when online.
-const CACHE = 'bassatab-7cb6eeb';
+const CACHE = 'bassatab-c4fd219';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
