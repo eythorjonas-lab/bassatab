@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4fZXSKaVF49LWTQ8cdkkvucVFvG8D27jVWXuEtPVWsU=' 'sha256-8UHVWwDTYFIkXjKa6G1Jite6f9Eb5Em02KV5wk91lUg=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-nd2iGHSqjl7cHHzwGHIlahkFzO+jl/yuLAY6G6aT/bw=' 'sha256-TnSazmpbrvzZ2/lFFk/3zFRm0qoy1/3SpvQu9yGRiIg=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -482,7 +482,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "24c1bea";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "7cb6eeb";</script>
 </head>
 <body>
 <div id="app">
@@ -972,7 +972,7 @@ function fixDo(k){
   F.undo = [was]; F.done = m; fixSet(s.raw);
 }
 /* „Uppfæra“: 1) læra af breytingum þínum, 2) hlusta einu sinni dýpra á hverja upptöku (.up), 3) leita að fleiri töbum og búa „Betrumbætt“ til aftur */
-const EAR_V = 12, GP_V = 8;      // sama og VERSION í run.py: „Uppfæra“ hlustar aftur á lög sem eldri útgáfa Bassaeyrans hlustaði á
+const EAR_V = 13, GP_V = 8;      // sama og VERSION í run.py: „Uppfæra“ hlustar aftur á lög sem eldri útgáfa Bassaeyrans hlustaði á
 async function updTab(){
   const s = S.song, vid = s && vidOf(s); if (!s || !vid || S.upd) return;
   fixClose();
@@ -2474,10 +2474,11 @@ const AUD = (() => {
     t.oncomplete = () => res(q && 'result' in q ? q.result : undefined); t.onerror = t.onabort = () => rej(t.error);
   }));
   return {
-    put: (id, kind, blob) => run('readwrite', st => { if (kind === 'bass') st.delete(id + ':bassx'); return st.put(blob, id + ':' + kind); }),      // nýr bassi: heyranlega útgáfan reiknuð aftur
+    put: (id, kind, blob) => run('readwrite', st => { if (kind === 'bass'){ st.delete(id + ':bassx'); st.delete(id + ':bassx2'); } return st.put(blob, id + ':' + kind); }),      // nýr bassi: heyranlega útgáfan reiknuð aftur
+    drop: (id, kind) => run('readwrite', st => st.delete(id + ':' + kind)).catch(() => {}),
     get: (id, kind) => run('readonly', st => st.get(id + ':' + kind)).then(b => b instanceof Blob ? b : null).catch(() => null),
     kinds: id => run('readonly', st => st.getAllKeys(IDBKeyRange.bound(id + ':', id + ':~'))).then(ks => (ks || []).map(k => String(k).split(':')[1])).catch(() => []),
-    del: id => run('readwrite', st => { Object.keys(UNDER_NAMES).concat('bassx').forEach(k => st.delete(id + ':' + k)); }).catch(() => {})
+    del: id => run('readwrite', st => { Object.keys(UNDER_NAMES).concat('bassx', 'bassx2').forEach(k => st.delete(id + ':' + k)); }).catch(() => {})
   };
 })();
 function dropSongAudio(id){ AUD.del(id); }
@@ -2493,7 +2494,7 @@ function wav16(x, sr){
   return new Blob([b], { type: 'audio/wav' });
 }
 async function bassAudible(id, blob){
-  const c = await AUD.get(id, 'bassx'); if (c) return c;
+  const c = await AUD.get(id, 'bassx2'); if (c) return c;      // bassx2: aðlöguð útgáfa (bassx, sú fyrsta, er hent)
   const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!OAC) return blob;
   try {
     const ab = await blob.arrayBuffer(), d = new OAC(1, BX_SR, BX_SR);
@@ -2501,18 +2502,21 @@ async function bassAudible(id, blob){
     const n = buf.length; if (n < BX_SR) return blob;
     if (buf.numberOfChannels > 1){ const m = d.createBuffer(1, n, buf.sampleRate), x = m.getChannelData(0), C = buf.numberOfChannels; for (let c = 0; c < C; c++){ const y = buf.getChannelData(c); for (let i = 0; i < n; i++) x[i] += y[i] / C; } buf = m; }
     const x = buf.getChannelData(0); let pk = 1e-6, rx = 0; for (let i = 0; i < n; i++){ const a = Math.abs(x[i]); if (a > pk) pk = a; rx += x[i] * x[i]; }
-    const oc = new OAC(1, n, buf.sampleRate), src = oc.createBufferSource(), f = (type, hz) => { const q = oc.createBiquadFilter(); q.type = type; q.frequency.value = hz; q.Q.value = 0.707; return q; };
-    const pre = oc.createGain(), ws = oc.createWaveShaper(), K = 2049, cv = new Float32Array(K);
+    const oc = new OAC(2, n, buf.sampleRate), src = oc.createBufferSource(), f = (type, hz) => { const q = oc.createBiquadFilter(); q.type = type; q.frequency.value = hz; q.Q.value = 0.707; return q; };
+    const pre = oc.createGain(), ws = oc.createWaveShaper(), K = 2049, cv = new Float32Array(K), mg = oc.createChannelMerger(2);
     for (let i = 0; i < K; i++){ const t = Math.tanh(3 * (i / (K - 1) * 2 - 1)); cv[i] = 0.5 * t + 0.5 * Math.abs(t); }      // oddatölu- og sléttir yfirtónar
     ws.curve = cv; pre.gain.value = 1 / pk; src.buffer = buf;
-    const chain = [src, f('lowpass', 300), pre, ws, f('highpass', 180), f('highpass', 180), f('lowpass', 2500), oc.destination];
-    for (let i = 0; i + 1 < chain.length; i++) chain[i].connect(chain[i + 1]);
-    src.start(0); const h = (await oc.startRendering()).getChannelData(0);
-    let rh = 0; for (let i = 0; i < n; i++) rh += h[i] * h[i];
-    const k = 0.6 * Math.sqrt(rx / Math.max(1e-12, rh)); let top = 1e-6;
+    const link = c => { for (let i = 0; i + 1 < c.length; i++) c[i].connect(c[i + 1]); };
+    const tail = [src, f('lowpass', 150), f('lowpass', 150), pre, ws, f('highpass', 180), f('highpass', 180), f('lowpass', 2500)];      // aðeins grunntónarnir inn: minni bjögun á milli tóna
+    link(tail); tail[tail.length - 1].connect(mg, 0, 0);
+    const up = [f('highpass', 250), f('highpass', 250)]; src.connect(up[0]); up[0].connect(up[1]); up[1].connect(mg, 0, 1);      // yfirtónarnir sem eru þegar í bassanum
+    mg.connect(oc.destination);
+    src.start(0); const R = await oc.startRendering(), h = R.getChannelData(0), xh = R.getChannelData(1);
+    let rh = 0, ru = 0; for (let i = 0; i < n; i++){ rh += h[i] * h[i]; ru += xh[i] * xh[i]; }
+    const k = Math.max(0, (0.4 * Math.sqrt(rx) - Math.sqrt(ru)) / Math.sqrt(Math.max(1e-12, rh))); let top = 1e-6;      // bara það sem vantar upp á: bassi sem hefur sína eigin yfirtóna fær lítið sem ekkert
     for (let i = 0; i < n; i++){ h[i] = x[i] + k * h[i]; const a = Math.abs(h[i]); if (a > top) top = a; }
     const g = 0.9 / top; for (let i = 0; i < n; i++) h[i] *= g;
-    const out = wav16(h, buf.sampleRate); AUD.put(id, 'bassx', out).catch(() => {}); return out;
+    const out = wav16(h, buf.sampleRate); AUD.put(id, 'bassx2', out).then(() => AUD.drop(id, 'bassx')).catch(() => {}); return out;
   } catch(e){ return blob; }
 }
 function tabEventsOf(raw, bpb){
@@ -3098,7 +3102,7 @@ async function loadUnder(){
   if (S.au && S.au.kind === kind && S.au.id === s.id){ vidMsg(''); return; }
   closeAu();
   let blob = await AUD.get(s.id, kind);
-  if (blob && kind === 'bass' && PREFS.bx){ const first = !(await AUD.kinds(s.id)).includes('bassx'); if (first) playerNote('Geri bassann heyranlegan í símanum (bara í fyrsta sinn)…'); blob = await bassAudible(s.id, blob); if (first) hideHint(); }
+  if (blob && kind === 'bass' && PREFS.bx){ const first = !(await AUD.kinds(s.id)).includes('bassx2'); if (first) playerNote('Geri bassann heyranlegan í símanum (bara í fyrsta sinn)…'); blob = await bassAudible(s.id, blob); if (first) hideHint(); }
   if (S.song !== s || my !== S.luSeq) return;
   if (!blob){ if (S.yt){ useYt(); return; } playerNote('Hljóðið fannst ekki í tækinu. Spila tabið í staðinn.'); return; }
   // Alltaf sami spilarinn: iPhone man að notandinn hefur sett hann í gang og leyfir að skipta um hljóð í miðju lagi
