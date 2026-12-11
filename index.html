@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LzAS4mL9XkdLKSut7phkMSf7jxrhdQLlGiYXrXJgv+A=' 'sha256-oSrrpTw+YKIiVV+cMviiH4k4xGOLSyOtMd8AmgmJkSA=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-kcB/IUq+5glne1ScIcVf3P+ee98gHuXzjk/tOh+yqTE=' 'sha256-GZuOlIg1xSGQ6iFK+k4yVYmqycL+ZGGjdZHZO8DyKII=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -482,7 +482,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "27e6710"; window.BASSATAB_BUILT = "11.12. kl. 22:47";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "5682f57"; window.BASSATAB_BUILT = "11.12. kl. 23:00";</script>
 </head>
 <body>
 <div id="app">
@@ -1851,7 +1851,8 @@ function webMarks(s){
    Nóta í „Úr bassanum“/„Betrumbætt“ er staðfest ef tab eftir fólk hefur sama tón á sama stað. Taktur með ósamræmi = „athuga“ (gulur), taktur sem ekkert tab nær yfir = óstaðfestur.
    Aldrei sagt „rétt“: aðeins hvað tvær óháðar leiðir eru sammála um. */
 function trustOf(s){
-  const w = webMarks(s); if (!w || !w.same || !w.good) return null;           // tab sem passar ekki við upptökuna staðfestir ekkert const M = eyraM(s.raw), per = M.bpb * M.div, bad = new Set(), ok = new Set(), un = new Set();
+  const w = webMarks(s); if (!w || !w.same || !w.good) return null;           // tab sem passar ekki við upptökuna staðfestir ekkert
+  const M = eyraM(s.raw), per = M.bpb * M.div, bad = new Set(), ok = new Set(), un = new Set();
   w.same.forEach(k => ok.add(Math.floor(k / per))); w.K.forEach((v, k) => (v === 3 ? un : bad).add(Math.floor(k / per)));
   bad.forEach(b => ok.delete(b)); ok.forEach(b => un.delete(b)); bad.forEach(b => un.delete(b));
   const agree = w.same.size, all = agree + w.n[1] + w.n[2] + w.n[4]; return { bad, ok, un, pct: all ? Math.round(100 * agree / all) : 0, all, per };
