@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Qy5TwKvEsqPeKpSwTIFw8VIP4NJZTFssNKculLoWRgQ=' 'sha256-0HMs/Rckm890z792XFtuqIVrg+jEc7pEiQBsxFICqp4=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4fZXSKaVF49LWTQ8cdkkvucVFvG8D27jVWXuEtPVWsU=' 'sha256-8UHVWwDTYFIkXjKa6G1Jite6f9Eb5Em02KV5wk91lUg=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -482,7 +482,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "d783437";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "24c1bea";</script>
 </head>
 <body>
 <div id="app">
@@ -972,7 +972,7 @@ function fixDo(k){
   F.undo = [was]; F.done = m; fixSet(s.raw);
 }
 /* „Uppfæra“: 1) læra af breytingum þínum, 2) hlusta einu sinni dýpra á hverja upptöku (.up), 3) leita að fleiri töbum og búa „Betrumbætt“ til aftur */
-const EAR_V = 11, GP_V = 8;      // sama og VERSION í run.py: „Uppfæra“ hlustar aftur á lög sem eldri útgáfa Bassaeyrans hlustaði á
+const EAR_V = 12, GP_V = 8;      // sama og VERSION í run.py: „Uppfæra“ hlustar aftur á lög sem eldri útgáfa Bassaeyrans hlustaði á
 async function updTab(){
   const s = S.song, vid = s && vidOf(s); if (!s || !vid || S.upd) return;
   fixClose();
