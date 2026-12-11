@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-R7XJjCigYpjOnkb/HV9J7uty48qeeMyp7dXx0iC9mp0=' 'sha256-feQh4Dz0SQjhxI7dR/w89Zj2Vq5VJ2iPMH6WdDgYXiQ=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8ovyKwqjF67uzYiHtDuwP56HXmnnC5/RbFNo9IYfi8U=' 'sha256-gh5gu3x/ONzPQIuNUjm0/tkrSIH1QeycvB982cxNmLI=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -408,11 +408,11 @@ svg text{font-family:var(--ui);text-anchor:middle}.gt{font-size:7px;font-weight:
 @media (max-height:500px){.hasvid .dochead{display:none}}
 
 /* Sheet dialogs */
-.sheetbg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
-.sheetp{width:100%;max-width:520px;background:var(--panel);border-radius:18px 18px 0 0;padding-block:18px max(18px, env(safe-area-inset-bottom, 0px));padding-left:var(--gx);padding-right:var(--gy);display:flex;flex-direction:column;gap:4px;max-height:88%;overflow:auto;border:1px solid var(--line);border-bottom:0}
+.sheetbg{position:fixed;inset:0;overflow-y:auto;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.sheetp{width:100%;max-width:520px;background:var(--panel);border-radius:18px 18px 0 0;padding-block:18px max(18px, env(safe-area-inset-bottom, 0px));padding-left:var(--gx);padding-right:var(--gy);display:flex;flex-direction:column;gap:4px;max-height:88%;max-height:88vh;max-height:88dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border:1px solid var(--line);border-bottom:0}
 @media (min-width:700px){.sheetbg{align-items:center}.sheetp{border-radius:18px;border-bottom:1px solid var(--line)}}
 .sheetp>*{flex-shrink:0}
-.sheetp h3{margin:0 0 6px;font-size:18px;font-weight:800}
+.sheetp h3{margin:0 0 6px;font-size:18px;font-weight:800}.sheetp h3 .appver{display:block;margin-top:2px;font-size:12px;font-weight:600;color:var(--muted)}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;border-bottom:1px solid var(--line)}
 .row:last-of-type{border-bottom:0}
 .row>span{font-weight:500}
@@ -469,7 +469,7 @@ svg text{font-family:var(--ui);text-anchor:middle}.gt{font-size:7px;font-weight:
   #vPlay>#pmid{order:3}
   #vPlay>#keys{order:4;padding-bottom:max(4px, env(safe-area-inset-bottom,0px))}
   .sheetbg{align-items:flex-start;padding-top:max(8px, env(safe-area-inset-top,0px))}
-  .sheetp{border-radius:0 0 18px 18px;border-top:0;border-bottom:1px solid var(--line);max-height:80%;padding-top:14px}
+  .sheetp{border-radius:0 0 18px 18px;border-top:0;border-bottom:1px solid var(--line);max-height:80%;max-height:calc(100vh - 60px);max-height:calc(100dvh - 60px - env(safe-area-inset-top,0px));padding-top:14px}
   .hint{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
   #vPlay:has(#keys:not([hidden])) .hint{display:none}
   .prog{top:auto;bottom:-1px}
@@ -482,7 +482,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "c4fd219";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "fc268b9"; window.BASSATAB_BUILT = "11.12. kl. 22:21";</script>
 </head>
 <body>
 <div id="app">
@@ -640,7 +640,7 @@ E|------------|-1--1-1-3---|"></textarea>
 <!-- Player settings -->
 <div class="sheetbg" id="setBg" hidden>
   <div class="sheetp" role="dialog" aria-label="Stillingar">
-    <h3>Stillingar</h3>
+    <h3>Stillingar<small class="appver"></small></h3>
     <label class="row" for="optBass"><span>Bassahljóð<small>Spilar nóturnar í tabinu þegar þú ýtir á play. Í iPhone þarf hljóðrofinn á hliðinni að vera á.</small></span><input type="checkbox" id="optBass" class="sw"></label>
     <div class="row solo-only-row" id="vidRow"><span>Lag af YouTube<small>Spilast með tabinu. Bassaeyrað hlustar á lagið svo bendillinn fylgi því.</small></span><button class="btn" id="vidPick">Velja</button></div>
     <label class="row" for="meSel"><span>Hljóðfærið mitt<small>Lagið heyrist án þín, og þínar nótur og grip eru valin</small></span><select id="meSel" class="vsel"><option value="">Ekkert valið</option><option value="bass">Bassi</option><option value="guitar">Gítar</option><option value="piano">Píanó</option><option value="vocals">Söngur</option><option value="drums">Trommur</option></select></label>
@@ -700,7 +700,7 @@ E|------------|-1--1-1-3---|"></textarea>
 <!-- General settings -->
 <div class="sheetbg" id="gsetBg" hidden>
   <div class="sheetp" role="dialog" aria-label="Stillingar">
-    <h3>Stillingar</h3>
+    <h3>Stillingar<small class="appver"></small></h3>
     <div class="row"><span>Útlit<small id="gLookNote">Ljóst eins og pappír, eða dökkt allt appið</small></span><div class="segw" role="group" aria-label="Útlit"><button id="gLkPaper">Ljóst</button><button id="gLkDark">Dökkt</button></div></div>
     <label class="row" for="gVoiceSel"><span>Hljóðfæri<small>Hljóðið sem spilar tabið</small></span><select id="gVoiceSel" class="vsel"><option value="fingur">Rafbassi, fingur</option><option value="nogl">Rafbassi, nögl</option><option value="kontra">Kontrabassi</option><option value="synth">Hljóðgervill</option></select></label>
     <label class="row" for="gBassVol"><span>Styrkur bassans</span><input type="range" id="gBassVol" min="0" max="100" step="5" value="80"></label>
@@ -1084,6 +1084,8 @@ function applyLook(){
   document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.content = dark ? '#161c22' : '#ffffff'; m.removeAttribute('media'); });
 }
 applyLook();
+/* Útgáfa appsins efst í stillingum, svo notandinn sjái að hann sé með nýjustu útgáfuna */
+function appVer(){ return window.BASSATAB_VERSION ? 'Útgáfa ' + (window.BASSATAB_BUILT ? window.BASSATAB_BUILT + ' · ' : '') + window.BASSATAB_VERSION + ' · Bassaeyrað ' + EAR_V : 'Útgáfan í Claude · Bassaeyrað ' + EAR_V; }
 function savePrefs(){ try { localStorage.setItem('bassatab.prefs', JSON.stringify(PREFS)); } catch(e){} }
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
 function newSong(o){ return Object.assign({ id: uid(), title: '', artist: '', url: '', raw: '', bpm: 80, bpb: 4, font: null, mode: 'follow', speed: 1, click: false, countIn: true, beats: [], under: 'bass', created: Date.now(), updated: Date.now() }, o); }
@@ -5422,6 +5424,7 @@ function syncGeneral(){
   $('gLkPaper').setAttribute('aria-pressed', PREFS.look === 'paper'); $('gLkDark').setAttribute('aria-pressed', PREFS.look !== 'paper');
   $('gLookNote').textContent = PREFS.look === 'dark' ? 'Dökkt: allt appið dökkt, þægilegt í myrkri og á sviði' : 'Ljóst: hvítt eins og pappír, best í dagsbirtu';
   $('gBassVol').value = Math.round(PREFS.bassVol * 100); $('gVoiceSel').value = PREFS.voice;
+  document.querySelectorAll('.appver').forEach(x => { x.textContent = appVer(); });
   $('verInfo').textContent = 'Bassatab' + (window.BASSATAB_VERSION ? ' · útgáfa ' + window.BASSATAB_VERSION : '') + ' · ' + S.songs.length + (S.songs.length % 10 === 1 && S.songs.length % 100 !== 11 ? ' lag' : ' lög');
 }
 (() => {
@@ -5610,6 +5613,7 @@ if (STANDALONE){
   JOBS.forEach(j => { if (j.songId && !S.songs.some(s => s.id === j.songId)) j.songId = ''; if (!j.done && !j.err && !j.st.state) j.st = { state: 'run' }; });
   jobsSave();
 }
+document.querySelectorAll('.appver').forEach(x => { x.textContent = appVer(); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measure(); if (!$('vPlay').hidden){ render(); syncPlayerUI(); } }).catch(() => {});
 })();
 </script>
