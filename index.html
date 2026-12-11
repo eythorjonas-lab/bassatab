@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k+Yph2u8a9T26KmMQxcyLmNgzvb+aNJFr6FBIuPjE3Y=' 'sha256-yRPFP1G40UJhSSShdhEo7Nbf6dgXpe2P9nDqB8RWFPM=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-uG9B6HC1OOMg5Qr3cUGBGwml5X2M4KfDU27U+FSMWCw=' 'sha256-CpJw/aJEqj+tFmR2ir5zVOArivKRn5KrMom5h6hhgxo=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -481,7 +481,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "f6c2d80";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "fbcb101";</script>
 </head>
 <body>
 <div id="app">
@@ -1844,7 +1844,10 @@ function trustOf(s){
 /* Einkunn útgáfunnar: stutt og heiðarleg. -> { c: 'hi'|'mid'|'lo'|'na', t: texti } */
 function gradeOf(s){
   const v = s.vs && s.vs[s.ver], k = s.ver || 'mine';
-  if (k === 'gitar' || k === 'piano') return v && v.fast ? { c: 'lo', t: 'Fyrstu drög. Bassaeyrað hlustar betur í bakgrunni og nóturnar lagast sjálfar.' } : { c: 'mid', t: 'Engin önnur heimild til að bera saman við: athugaðu nótur með „Heyra“ (ýttu á nótu þegar ekkert spilast).' };
+  if (k === 'gitar' || k === 'piano'){
+    if (v && v.fast) return { c: 'lo', t: 'Fyrstu drög. Bassaeyrað hlustar betur í bakgrunni og nóturnar lagast sjálfar.' };
+    return k === 'piano' ? { c: 'mid', t: 'Í prófum voru um 7 af 10 píanónótum réttar þegar önnur hljóðfæri leika með (orgel og strengir geta bætt við nótum). Athugaðu með „Heyra“: ýttu á nótu þegar ekkert spilast.' }
+      : { c: 'lo', t: 'Gítarinn er erfiðastur: í prófum náðist oft aðeins hluti nótnanna þegar önnur hljóðfæri leika með. Notaðu þetta sem drög og athugaðu með „Heyra“.' }; }
   if (k === 'trommur') return { c: 'mid', t: 'Bassatromma og sneriltromma eru yfirleitt réttar, hi-hat oftast. Symbalar eru óvissir og tom-tommur ekki skrifaðar.' };
   if (k === 'eyra' || k === 'mix'){
     const T = trustOf(s);
