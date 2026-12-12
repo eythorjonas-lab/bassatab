@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-TO17YBni3o6a8kVwh0sZCMx1cl3WzCkqSMhFJbHn06w=' 'sha256-6TbfHDFyIO3nXiwTrV2PL7tyWTFJWCMOrbhUuNkncIM=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-AOee8JJZ8+XaDG7pYk8sFHSXu8X9XfwD7I+W/foRG4k=' 'sha256-DpNzdHN2J7V5jNlVQEw7GrXPTi9ZPOcZRqjQj0bPWIA=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -482,7 +482,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "49ba1d0"; window.BASSATAB_BUILT = "12.12. kl. 00:33";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "8efcc60"; window.BASSATAB_BUILT = "12.12. kl. 00:49";</script>
 </head>
 <body>
 <div id="app">
@@ -792,7 +792,7 @@ function cleanSong(o){
     speed: num(o.speed, 0.25, 2, 1), click: !!o.click, countIn: o.countIn !== false, climb: !!o.climb, labels: !!o.labels, compact: !!o.compact,
     fav: !!o.fav, bass: o.bass !== false, folder: str(o.folder, 40), pending: !!o.pending, fetchError: str(o.fetchError, 300),
     example: !!o.example, synced: !!o.synced,
-    deep: /^[A-Za-z0-9_-]{11}$/.test(String(o.deep || '')) ? String(o.deep) : '', dv: Math.max(0, Math.min(999, Math.round(+o.dv) || 0)), gv: Math.max(0, Math.min(999, Math.round(+o.gv) || 0)), beats: cleanBeats(o.beats), al: cleanNotes(o.al), ec: cleanEc(o.ec), alh: typeof o.alh === 'string' && /^[a-z0-9]{1,16}$/.test(o.alh) ? o.alh : '', yt: typeof o.yt === 'string' && /^[A-Za-z0-9_-]{11}$/.test(o.yt) ? o.yt : '', under:['bass', 'mix', 'nobass', 'vocals', 'drums', 'guitar', 'piano', 'novocals', 'nodrums', 'noguitar', 'nopiano', 'none', 'video'].includes(o.under) ? o.under : 'bass', uw: !!o.uw, pic: !!o.pic || o.under === 'video', ch: cleanChords(o.ch), va: cleanVa(o.va), ly: cleanLy(o.ly), wd: cleanWd(o.wd), lrn: cleanLrn(o.lrn), wq: Math.max(0, +o.wq || 0), uq: Math.max(0, +o.uq || 0), gq: Math.max(0, +o.gq || 0), ev: Math.max(0, Math.min(999, Math.round(+o.ev) || 0)),
+    deep: /^[A-Za-z0-9_-]{11}$/.test(String(o.deep || '')) ? String(o.deep) : '', dv: Math.max(0, Math.min(999, Math.round(+o.dv) || 0)), gv: Math.max(0, Math.min(999, Math.round(+o.gv) || 0)), beats: cleanBeats(o.beats), al: cleanNotes(o.al), ec: cleanEc(o.ec), alh: typeof o.alh === 'string' && /^[a-z0-9]{1,16}$/.test(o.alh) ? o.alh : '', yt: typeof o.yt === 'string' && /^[A-Za-z0-9_-]{11}$/.test(o.yt) ? o.yt : '', under:['bass', 'mix', 'nobass', 'vocals', 'drums', 'guitar', 'piano', 'novocals', 'nodrums', 'noguitar', 'nopiano', 'none', 'video'].includes(o.under) ? o.under : 'bass', uw: !!o.uw, pic: !!o.pic || o.under === 'video', ch: cleanChords(o.ch), va: cleanVa(o.va), ly: cleanLy(o.ly), wd: cleanWd(o.wd), lrn: cleanLrn(o.lrn), wq: Math.max(0, +o.wq || 0), uq: Math.max(0, +o.uq || 0), uqv: Math.max(0, Math.min(999, Math.round(+o.uqv) || 0)), gq: Math.max(0, +o.gq || 0), ev: Math.max(0, Math.min(999, Math.round(+o.ev) || 0)),
     ...cleanVers(o),
     created: num(o.created, 0, 9e15, Date.now()), updated: num(o.updated, 0, 9e15, Date.now())
   };
@@ -4268,14 +4268,15 @@ async function gpAttach(song, p, j, fast){        // fast: fljót drög á meða
 /* Allt sjálfkrafa (notandinn vill ekki ýta á hnappa): á eftir bassanum koma gítar og píanó og svo textinn úr söngnum.
    Lag sem eldri útgáfa Bassaeyrans hlustaði á (engar trommur, rödd né hljóð án trommanna) fær nýju hlustunina þegar það er opnað.
    Það sem er komið inn er strax nothæft. Eitt verk í einu á hvert lag, aðeins eitt sjálfvirkt þungt verk í einu, og hvert reynt mest einu sinni á 3 dögum. */
-/* Lag er aðeins hlustað á aftur ef eitthvað vantar í það (útgáfa 10 = trommur, rödd og hljóð án hvers hljóðfæris). Smábreyting sem hækkar EAR_V lætur ekki öll lög bíða í 4 mín. */
+/* LISTEN_MIN: lag sem vantar trommur/rödd fær hlustun strax. Hækki EAR_V fær opna lagið nýju hlustunina sjálfkrafa (einu sinni á útgáfu, eitt verk í einu). */
 const LISTEN_MIN = 10;
 function autoNext(song){
   const vid = song && vidOf(song), now = Date.now(), wait = t => t && now - t < 3 * 86400000;
   if (!STANDALONE || !song || song.example || !vid || !(song.al || []).length || eyraPend()[song.id] || !S.songs.includes(song)) return;
   const busy = JOBS.some(j => !j.done && !j.err && !j.id.endsWith('.tx'));
   if (!busy && Math.max(song.ev || 0, song.dv || 0) < LISTEN_MIN && !(song.vs && song.vs.trommur) && !wait(song.uq)){ song.uq = now; persist(); eyraListen(song, vid + '.up'); jobsRender(); return; }
-  if (!busy && song.deep !== vid.slice(0, 11) && !wait(song.uq)){ song.uq = now; persist(); eyraListen(song, vid + '.up'); jobsRender(); return; }      // betri hlustun á bassann fyrst (bassi 80 -> 83 rétt), svo gítar og píanó
+  /* Ný útgáfa Bassaeyrans (EAR_V) hlustar sjálfkrafa aftur á lagið þegar það er opnað, einu sinni á hverja útgáfu: notandinn á aldrei að þurfa að ýta á „Uppfæra“ */
+  if (!busy && (song.deep !== vid.slice(0, 11) || (song.dv || 0) < EAR_V) && (!wait(song.uq) || (song.uqv || 0) < EAR_V)){ song.uq = now; song.uqv = EAR_V; persist(); eyraListen(song, vid + '.up'); jobsRender(); return; }      // betri hlustun á bassann fyrst (bassi 80 -> 83 rétt), svo gítar og píanó
   if (!busy && (song.gv || 0) < GP_V && !wait(song.gq)){ song.gq = now; persist(); eyraListen(song, vid + '.gp'); jobsRender(); return; }
   txMaybe(song);
 }
