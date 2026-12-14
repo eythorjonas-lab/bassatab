@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-X4RivYGyuVeXmKuC8hZXEDaYWxqDVAgqea0ClKYCzzU=' 'sha256-+KPfIfTu86k+s1hWUQmqnalPrR8ep6+/8ow+JBn1yjg=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YTpcc0BmMZMFCfPaHH7s3EeulxxTepuC3QqNrnwTWSk=' 'sha256-EXwlkEjhtjlOGTtAT3u1xxSqV4D3Li6ut1fJOlcK/uA=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -509,6 +509,26 @@ svg text{font-family:var(--ui);text-anchor:middle}.gt{font-size:7px;font-weight:
 .star[aria-pressed="true"]{color:var(--accent)}
 .star[aria-pressed="true"] svg{fill:currentColor}
 .folderact{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+/* Forsíðan */
+.song{gap:12px!important;padding:10px 12px!important}
+.th{position:relative;flex:none;width:72px;height:48px;border-radius:10px;overflow:hidden;display:grid;place-items:center;background:hsl(var(--h) 45% 42%);color:#fff}
+.th b{font-size:20px;font-weight:750;white-space:nowrap}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rj{display:flex!important;flex-direction:column;gap:4px;margin-top:5px}.rj[hidden]{display:none!important}
+.rj em{font-style:normal;font-size:12px;font-weight:600;color:var(--accent);white-space:normal;line-height:1.3}.song .st .rj{white-space:normal;overflow:visible}
+.rj i{display:block;height:4px;border-radius:2px;background:var(--raise);overflow:hidden}.rj u{display:block;height:100%;width:0;background:var(--accent);transition:width .8s linear}
+.rj.err em{color:var(--danger);font-weight:500}.rj.err i{display:none}
+.resume{margin:0 0 12px}
+.rsm{width:100%;display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:var(--panel);border:1px solid var(--line);text-align:left}
+.rsm .th{width:96px;height:64px;border-radius:12px}
+.rsm .st{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.rsm small{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.rsm b{font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rsm .st span{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rplay{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink)}.rplay svg{width:22px;height:22px;margin-left:2px}
+#jobs:empty{display:none}#jobs .job{margin-bottom:12px}
+.chips{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin-bottom:12px}.chips .chip{flex:none}
+@media (max-width:360px){.th{width:60px;height:40px}.rsm .th{width:76px;height:52px}}
 .field select{height:42px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 10px;min-width:0;width:100%}
 .lbl-short{display:none}
 #pMode{display:none}
@@ -540,7 +560,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "db82595"; window.BASSATAB_BUILT = "14.12. kl. 11:56";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "d3a6f85"; window.BASSATAB_BUILT = "14.12. kl. 11:59";</script>
 </head>
 <body>
 <div id="app">
@@ -557,6 +577,7 @@ html.vv{height:var(--vvh)}
     <div class="scroll"><div class="wrap">
       <input class="search" id="q" type="search" placeholder="Leita að lagi eða flytjanda" aria-label="Leita">
       <div class="jobs" id="jobs" aria-label="Bassaeyrað"></div>
+      <div class="resume" id="resume" hidden></div>
       <div class="chips" id="chips" role="group" aria-label="Möppur"></div>
       <div class="list" id="list"></div>
       <div class="folderact" id="folderAct" hidden></div>
@@ -3773,11 +3794,15 @@ function renderLib(){
   renderChips();
   const q = $('q').value.trim().toLowerCase();
   const f = S.filter;
-  const list = S.songs.slice().sort((a, b) => (b.fav ? 1 : 0) - (a.fav ? 1 : 0) || b.updated - a.updated)
+  const RC = recent(), when = x => Math.max(x.updated || 0, RC[x.id] || 0);
+  const list = S.songs.slice().sort((a, b) => (b.fav ? 1 : 0) - (a.fav ? 1 : 0) || when(b) - when(a))
     .filter(s => !q || (s.title + ' ' + s.artist).toLowerCase().includes(q))
     .filter(s => f === 'all' || (f === 'fav' ? s.fav : s.folder === f.slice(2)));
+  const R = recent(), last = !q && f === 'all' ? S.songs.filter(s => R[s.id]).sort((a, b) => R[b.id] - R[a.id])[0] : null;
+  const rs = $('resume'); rs.hidden = !last;
+  rs.innerHTML = last ? '<button class="rsm" data-id="' + esc(last.id) + '">' + thumbHTML(last) + '<span class="st"><small>Halda áfram</small><b>' + esc(last.title || 'Án titils') + '</b><span>' + esc(last.artist || '') + '</span></span><span class="rplay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>' : '';
   $('list').innerHTML = list.length ? list.map(s =>
-    '<div class="songrow"><button class="swipedel" data-swdel="' + esc(s.id) + '" tabindex="-1">Eyða</button><div class="rowin"><button class="song" data-id="' + esc(s.id) + '"><span class="st"><b>' + esc(s.title || 'Án titils') + (s.example ? '<span class="tag">Dæmi</span>' : '') + (s.pending && !s.raw ? '<span class="tag">Sæki tab…</span>' : '') + '</b><span>' + esc(s.artist || '') + (s.folder && !f.startsWith('f:') ? ' · ' + esc(s.folder) : '') + '</span>' + insHTML(s) + '</span><span class="meta">' + esc(s.bpm) + '<br><small>BPM</small></span></button>'
+    '<div class="songrow"><button class="swipedel" data-swdel="' + esc(s.id) + '" tabindex="-1">Eyða</button><div class="rowin"><button class="song" data-id="' + esc(s.id) + '">' + thumbHTML(s) + '<span class="st"><b>' + esc(s.title || 'Án titils') + (s.example ? '<span class="tag">Dæmi</span>' : '') + (s.pending && !s.raw ? '<span class="tag">Sæki tab…</span>' : '') + '</b><span>' + esc(s.artist || '') + (s.folder && !f.startsWith('f:') ? ' · ' + esc(s.folder) : '') + '</span>' + insHTML(s) + '<span class="rj" data-rj="' + esc(s.id) + '" hidden><em></em><i><u></u></i></span></span></button>'
     + '<button class="star" data-star="' + esc(s.id) + '" aria-pressed="' + !!s.fav + '" aria-label="' + (s.fav ? 'Taka úr uppáhalds' : 'Setja í uppáhalds') + '">' + STAR_SVG + '</button></div></div>'
   ).join('') : '<div class="empty">' + (q ? 'Ekkert lag passar við leitina.' : f === 'fav' ? 'Engin uppáhaldslög ennþá. Ýttu á stjörnuna við lag.' : f.startsWith('f:') ? 'Þessi mappa er tóm. Opnaðu lag, ýttu á blýantinn og veldu möppuna, eða búðu til nýtt tab hér.' : 'Ekkert tab ennþá. Ýttu á „Nýtt tab“ og límdu inn.') + '</div>';
   const fa = $('folderAct');
@@ -3785,9 +3810,28 @@ function renderLib(){
     fa.hidden = false;
     fa.innerHTML = '<button class="btn danger" id="delFolder">' + (S.delFolderArm ? 'Ýttu aftur til að eyða möppunni' : 'Eyða möppunni „' + esc(f.slice(2)) + '“') + '</button>';
   } else { fa.hidden = true; fa.innerHTML = ''; }
+  rowJobs();
+}
+/* Forsíðan: smámynd úr myndbandinu (annars fyrsti stafurinn), síðast opnað lag efst, og staða Bassaeyrans á laginu sjálfu */
+function recent(){ try { return JSON.parse(localStorage.getItem('bassatab.recent') || '{}') || {}; } catch(e){ return {}; } }
+function recentSet(id){ const r = recent(); r[id] = Date.now(); const k = Object.keys(r).sort((a, b) => r[b] - r[a]).slice(0, 60), o = {}; k.forEach(x => o[x] = r[x]); try { localStorage.setItem('bassatab.recent', JSON.stringify(o)); } catch(e){} }
+function thumbHTML(s){
+  const v = vidOf(s), ch = String(s.title || '?').trim().charAt(0).toUpperCase() || '?';
+  let h = 0; for (const c of String(s.title || '') + (s.artist || '')) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return '<span class="th" style="--h:' + (h % 360) + '" aria-hidden="true"><b>' + esc(ch) + '</b>' + (/^[\w-]{11}$/.test(v) ? '<img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + v + '/mqdefault.jpg">' : '') + '</span>';
+}
+function rowJobs(){
+  const by = {}; JOBS.forEach(j => { if (j.songId && !j.done && (!by[j.songId] || j.err && !by[j.songId].err)) by[j.songId] = j; });
+  document.querySelectorAll('[data-rj]').forEach(el => {
+    const j = by[el.dataset.rj]; el.hidden = !j; if (!j) return;
+    const v = jobView(j), kind = j.id.endsWith('.tx') ? 'Texti' : j.id.endsWith('.gp') ? 'Gítar og píanó' : j.id.endsWith('.up') ? 'Betri hlustun' : 'Bassaeyrað hlustar';
+    el.className = 'rj ' + v.k; el.querySelector('em').textContent = v.k === 'err' ? 'Tókst ekki. Opnaðu lagið og ýttu á ↻.' : v.k === 'q' ? kind + ' · í röð (' + v.p + ')' : kind + ' · ' + v.p;
+    el.querySelector('u').style.width = v.w + '%';
+  });
 }
 function toggleFav(s){ s.fav = !s.fav; s.updated = Date.now(); persist(); pushSong(s); }
 function openPlayer(song){
+  recentSet(song.id);
   lrnClose(); fixClose(); S.meDone = null; S.earB = null; S.song = song; S.tuning = tuningOf(song.raw); S.parsed = prepare(song); S.mode = song.mode || 'follow';
   S.pos = 0; S.mt = 0; S.loopT = S.loopA = null; S.loop = null; S.cur = -1; S.auKinds = []; unloadUnder(); refreshUnder();
   $('pTitle').textContent = song.title || 'Án titils'; $('pArtist').textContent = song.artist || '';
@@ -4178,7 +4222,7 @@ function jobsRender(){
     }
     V.forEach(([, v], i) => { const el = box.children[i]; if (!el) return; el.querySelector('.jp').textContent = v.p; el.querySelector('.jm').textContent = v.m; el.querySelector('.jb i').style.width = v.w + '%'; el.querySelector('.jb').setAttribute('aria-valuenow', v.w); });
   };
-  draw1($('jobs'), all, 'lib');
+  draw1($('jobs'), all.filter(j => !j.songId || !S.songs.some(x => x.id === j.songId)), 'lib'); rowJobs();
   draw1($('jobsE'), all.filter(j => j.id === cur ? !j.done : !j.done && !j.err), 'ed'); $('jobsE').hidden = !$('jobsE').children.length;
   const mine = S.song ? all.filter(j => j.songId === S.song.id) : []; draw1($('jobP'), mine, 'p'); $('jobP').hidden = !mine.length;
 }
@@ -5345,6 +5389,8 @@ $('list').onclick = e => {
   if (st){ const s = S.songs.find(x => x.id === st.dataset.star); if (s){ toggleFav(s); renderLib(); } return; }
   const b = e.target.closest('.song'); if (!b) return; const s = S.songs.find(x => x.id === b.dataset.id); if (s) openPlayer(s);
 };
+document.addEventListener('error', e => { const t = e.target; if (t && t.tagName === 'IMG' && t.parentNode && t.parentNode.classList.contains('th')) t.remove(); }, true);      // smámynd sem næst ekki: stafurinn sést
+$('resume').onclick = e => { const b = e.target.closest('[data-id]'), s = b && S.songs.find(x => x.id === b.dataset.id); if (s) openPlayer(s); };
 $('chips').onclick = e => {
   const c = e.target.closest('[data-f]'); if (!c) return;
   S.delFolderArm = false;
