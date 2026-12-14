@@ -2,10 +2,10 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-RGrp5Cku+KzRp0r0j35/zFHg87fSjyQWWlgxxxMmOA8=' 'sha256-/TsIiT/dAeFB0YAig9MBR/zmMGsil6hV8wkg31M50ho=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MyKfrV01PyLsYzIbPSFNXVrwUaFWay7jFTcNacv3PLc=' 'sha256-yQHtW6K08KJvS9IVFC2N1ANeUS9n2wly7mto7RRn+6c=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -511,6 +511,21 @@ svg text{font-family:var(--ui);text-anchor:middle}.gt{font-size:7px;font-weight:
 .star[aria-pressed="true"] svg{fill:currentColor}
 .folderact{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 
+
+/* Sími: hvað heyrist (4 kostir) og útgáfur í línum, engir fellilistar */
+.ctl .hear{display:flex;gap:4px;background:var(--raise);border-radius:11px;padding:3px}
+.ctl .hear button{flex:1 1 0;height:32px;padding:0 2px;border-radius:8px;background:none;font-size:12.5px;justify-content:center;color:var(--muted)}
+.ctl .hear button[aria-pressed="true"]{background:var(--panel);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.ctl .hear button:disabled{opacity:.35}
+.ctl .vers{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+.ctl .vers::-webkit-scrollbar{display:none}
+.ctl .vers button{flex:none;height:34px;padding:0 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:13px;scroll-snap-align:start}
+.ctl .vers button[aria-pressed="true"]:not(.mode){background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.ctl .vers .mode{background:var(--raise);border-color:transparent}.ctl .vers .mode[aria-pressed="true"]{background:var(--fg);color:var(--panel)}
+.ctl .vers .add{border-style:dashed;color:var(--accent)}
+.ctl .vers .dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:2px}
+/* Enginn aðdráttur við tvísmell (tabið sjálft stækkar með tveimur fingrum, #stage) */
+:where(*){touch-action:manipulation}
 /* „Ég spila á“ (#ctl .band) */
 #vPlay>#ctl:not([hidden]){flex-direction:column;align-items:stretch}
 .ctl .ctlrow{display:flex;gap:6px;align-items:center}
@@ -576,7 +591,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "aed8f46"; window.BASSATAB_BUILT = "14.12. kl. 12:26";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "664cdd5"; window.BASSATAB_BUILT = "14.12. kl. 13:53";</script>
 </head>
 <body>
 <div id="app">
@@ -3136,16 +3151,20 @@ function srcsRender(){
 }
 /* Ein lína í síma: hvað heyrist ▾, útgáfa ▾, Æfa, Texti. Valið opnast neðan frá (#srcs og #versB sjálf, svo allir hnappar virka eins og áður). */
 function ctlRender(){
-  const box = $('ctl'), sr = $('srcs'), vb = $('versB'), s = S.song; if (!box || !s) return;
-  const on = el => el && el.querySelector('[aria-pressed="true"]'), txt = b => b ? b.textContent.trim() : '';
-  const su = !sr.hidden && sr.children.length, vk = [...vb.querySelectorAll('button[data-v]')].filter(b => !['lrn', 'ly', 'up', 'make', 'gp', 'web'].includes(b.dataset.v)), vn = on(vb) && !on(vb).classList.contains('mode') ? on(vb) : vk[0];
-  const ex = [...vb.querySelectorAll('[data-v="up"],[data-v="make"]')].length, gk = s.id + '|' + s.ver + '|' + (s.raw || '').length, g = !s.ver || s.ver === 'mine' ? null : box._gk === gk ? box._g : (() => { try { return gradeOf(s); } catch(e){ return null; } })();
-  box._gk = gk; box._g = g; const cls = g && g.c ? 'g' + g.c : '', lrn = vb.querySelector('[data-v="lrn"]'), ly = vb.querySelector('[data-v="ly"]');
-  const sb = on(sr), h = (su ? '<button type="button" class="pick" data-c="s" aria-haspopup="dialog" aria-label="Hvað heyrist: ' + esc(txt(sb) || 'Tabið') + '"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><span>' + esc(txt(sb) || 'Tabið') + '</span><i>▾</i></button>' : '')
-    + (!vb.hidden && (vk.length > 1 || ex || STANDALONE) ? '<button type="button" class="pick" data-c="v" aria-haspopup="dialog" aria-label="Útgáfa af tabinu: ' + esc(txt(vn) || 'Mitt tab') + '"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 11h18M3 15h18M3 19h18"/></svg>' + (cls ? '<b class="dot ' + cls + '"></b>' : '') + '<span>' + esc(txt(vn) || 'Mitt tab') + '</span><i>▾</i></button>' : '')
-    + (lrn ? '<button type="button" class="mode" data-c="lrn" aria-pressed="' + lrn.getAttribute('aria-pressed') + '">Æfa</button>' : '') + (ly ? '<button type="button" class="mode" data-c="ly">Texti</button>' : '');
-  const bh = STANDALONE && vidOf(s) ? bandHTML(s) : '', all = bh + (h ? '<div class="ctlrow">' + h.replace('<span>' + esc(txt(sb) || 'Tabið') + '</span>', '<span>Fleiri hljóð</span>') + '</div>' : '');
-  box.hidden = !all; if (box._h !== all){ box.innerHTML = all; box._h = all; }
+  const box = $('ctl'), vb = $('versB'), s = S.song; if (!box || !s) return;
+  const k = S.auKinds || [], me = PREFS.me || 'bass', u = ME_UNDER[me], solo = { bass: 'bass', guitar: 'guitar', piano: 'piano', vocals: 'vocals', drums: 'drums' }[me], cur = S.yt && s.under === 'video' ? 'video' : effKind(s);
+  /* Hvað heyrist: fjórir kostir í einni línu, miðað við hljóðfærið þitt */
+  const hear = [['mix', 'Allt lagið', k.includes('mix')], [u, PREFS.me ? 'Án mín' : 'Án bassa', k.includes(u)], [solo, PREFS.me ? 'Bara ég' : 'Bara bassi', k.includes(solo)], ['none', 'Tabhljóð', true]];
+  if (vidOf(s) && !k.includes('mix')) hear[0] = ['video', 'Lagið', true];
+  const hh = STANDALONE && S.bars.length ? '<div class="hear" role="group" aria-label="Hvað heyrist">' + hear.map(([v, t, ok]) => '<button type="button" data-c="u:' + v + '" aria-pressed="' + (cur === v) + '"' + (ok ? '' : ' disabled') + '>' + t + '</button>').join('') + '</div>' : '';
+  /* Útgáfur af tabinu: allar sjáanlegar í einni línu sem rennur til hliðar */
+  const gk = s.id + '|' + s.ver + '|' + (s.raw || '').length, g = !s.ver || s.ver === 'mine' ? null : box._gk === gk ? box._g : null;
+  if (s.ver && s.ver !== 'mine' && box._gk !== gk && !box._gt){ box._gt = setTimeout(() => { box._gt = 0; if (S.song !== s || S.playing) return; try { box._g = gradeOf(s); } catch(e){ box._g = null; } box._gk = gk; ctlRender(); }, 600); }      // einkunnin er reiknuð á eftir, svo valið frjósi ekki
+  const vs = [...vb.querySelectorAll('button[data-v]')].filter(x => !['up', 'make', 'gp'].includes(x.dataset.v));
+  const vh = vs.length ? '<div class="vers" role="group" aria-label="Útgáfa af tabinu">' + vs.map(x => { const v = x.dataset.v, on = x.getAttribute('aria-pressed') === 'true', dot = on && g && g.c && !['lrn', 'ly', 'web'].includes(v) ? '<b class="dot g' + g.c + '"></b>' : '';
+    return '<button type="button" data-c="' + esc(v) + '" class="' + (['lrn', 'ly'].includes(v) ? 'mode' : v === 'web' ? 'add' : '') + '" aria-pressed="' + on + '">' + dot + esc(v === 'web' ? '+ Annað tab' : x.textContent.trim()) + '</button>'; }).join('') + '</div>' : '';
+  const bh = STANDALONE && vidOf(s) ? bandHTML(s) : '', all = bh + hh + vh;
+  box.hidden = !all; if (box._h !== all){ const sl = box.querySelector('.vers'), x0 = sl ? sl.scrollLeft : 0; box.innerHTML = all; box._h = all; const v2 = box.querySelector('.vers'), on = v2 && v2.querySelector('[aria-pressed="true"]:not(.mode)'); if (v2) v2.scrollLeft = x0 || (on ? Math.max(0, on.offsetLeft - 90) : 0); }
 }
 /* „Ég spila á“: tákn fyrir hvert hljóðfæri (í stað fellilista). Valið = lagið heyrist án þíns hljóðfæris og þínar nótur og grip eru sýnd (PREFS.me, meApply).
    „Án mín“/„Ég heyrist“ setur hljóðfærið þitt aftur inn í lagið. */
@@ -3159,18 +3178,23 @@ const BAND_IC = {
 function bandHTML(s){
   const k = S.auKinds || [], me = PREFS.me, u = ME_UNDER[me], ic = x => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + BAND_IC[x] + '</svg>';
   const hear = me && u && k.includes(u) && k.includes('mix'), heard = hear && s.under !== u;
-  return '<div class="band" role="group" aria-label="Ég spila á"><span class="bl">Ég spila á</span>' + Object.keys(BAND_IC).map(x => '<button type="button" data-c="me:' + x + '" aria-pressed="' + (me === x) + '">' + ic(x) + '<small>' + BAND_T[x] + '</small></button>').join('')
-    + (hear ? '<button type="button" class="hearme" data-c="hear" aria-pressed="' + heard + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/>' + (heard ? '<path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>' : '<path d="M17 9l5 5M22 9l-5 5"/>') + '</svg><small>' + (heard ? 'Ég heyrist' : 'Án mín') + '</small></button>' : '') + '</div>';
+  return '<div class="band" role="group" aria-label="Ég spila á"><span class="bl">Ég spila á</span>' + Object.keys(BAND_IC).map(x => '<button type="button" data-c="me:' + x + '" aria-pressed="' + (me === x) + '">' + ic(x) + '<small>' + BAND_T[x] + '</small></button>').join('') + '</div>';
 }
 async function bandPick(x){
-  const s = S.song; if (!s) return; if (S.playing) pause();
-  PREFS.me = PREFS.me === x ? '' : x; savePrefs(); $('meSel').value = PREFS.me; S.meDone = null; s.uw = false;
-  if (['bass', 'guitar', 'piano'].includes(PREFS.me)) setGrip(PREFS.me);
-  const u = ME_UNDER[PREFS.me], k = S.auKinds || [];
-  if (!PREFS.me && k.includes('mix') && s.under !== 'video') s.under = 'mix';
-  meApply(s); saveSong(); await loadUnder(); syncPlayerUI();
-  if (PREFS.me && u && !k.includes(u)) playerNote(vidOf(s) ? 'Lagið án ' + BAND_OF[PREFS.me] + ' kemur sjálft þegar Bassaeyrað er búið að hlusta. Staðan sést efst.' : 'Bassaeyrað þarf upptöku af laginu fyrst.');
-  else if (PREFS.me) playerNote('Lagið heyrist núna án ' + BAND_OF[PREFS.me] + '. Ýttu á „Án mín“ til að heyra það með.');
+  const s = S.song; if (!s || S.bandBusy) return; if (S.playing) pause();
+  S.bandBusy = true; PREFS.me = PREFS.me === x ? '' : x; $('meSel').value = PREFS.me; S.meDone = s.id; s.uw = false;
+  if (['bass', 'guitar', 'piano'].includes(PREFS.me)){ PREFS.grip = PREFS.me; PREFS.chordVoice = PREFS.me === 'piano' ? 'piano' : 'gitar'; } savePrefs();
+  $('ctl').querySelectorAll('[data-c^="me:"]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.c === 'me:' + PREFS.me)));
+  await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));             // táknið lýsist strax, þunga verkið á eftir
+  try {
+    const me = PREFS.me, k = S.auKinds || [], u = ME_UNDER[me], vs = s.vs || {};
+    const ver = ME_VER[me] && vs[ME_VER[me]] ? ME_VER[me] : ['gitar', 'piano', 'trommur'].includes(s.ver) ? ['mix', 'eyra', 'mine'].find(v => vs[v]) : null;      // þín útgáfa; bassi (eða ekkert) = aftur í bassatabið
+    if (ver && ver !== s.ver) await setVer(ver);
+    if (s.under !== 'video' || k.includes('mix')) s.under = me && u && k.includes(u) ? u : k.includes('mix') ? 'mix' : s.under;
+    saveSong(); await loadUnder(); render(); syncPlayerUI();
+    if (me && u && !k.includes(u)) playerNote(vidOf(s) ? 'Lagið án ' + BAND_OF[me] + ' kemur sjálft þegar Bassaeyrað er búið að hlusta. Staðan sést efst.' : 'Bassaeyrað þarf upptöku af laginu fyrst.');
+    else if (me && ME_VER[me] && !vs[ME_VER[me]]) playerNote((me === 'drums' ? 'Trommutabið' : me === 'piano' ? 'Píanónóturnar' : 'Gítarnóturnar') + ' koma sjálf þegar Bassaeyrað er búið að hlusta.');
+  } finally { S.bandBusy = false; }
 }
 function bandHear(){ const s = S.song, u = s && ME_UNDER[PREFS.me]; if (!u) return; setUnder(s.under === u ? 'mix' : u); }
 function ctlOpen(k){ const v = $('vPlay'); v.classList.toggle('pk-s', k === 's'); v.classList.toggle('pk-v', k === 'v'); $('ctlBg').hidden = !k; }
@@ -3941,7 +3965,7 @@ function openEditor(song){
   $('fFolder').innerHTML = '<option value="">Engin mappa</option>' + allFolders().map(f => '<option value="' + esc(f) + '"' + (f === cur ? ' selected' : '') + '>' + esc(f) + '</option>').join('') + '<option value="__new">+ Ný mappa…</option>';
   $('fFolderNew').hidden = true; $('fFolderNew').value = '';
   updateUrlNote(); fetchMsg(''); shotMsg(''); $('urlNote').hidden = true;
-  searchSeq++; $('fSearch').value = ''; $('sRes').textContent = ''; $('sMore').hidden = true; searchMsg(''); $('searchBtn').disabled = false; const swap = !!song && S.swapWeb === song.id; if (!swap) S.swapWeb = null; $('sFind').hidden = (!!song && !swap) || !STANDALONE; if (swap){ $('fSearch').value = ((song.artist || '') + ' ' + (song.title || '')).trim(); $('eHead').textContent = 'Annað tab: ' + (song.title || ''); }
+  searchSeq++; $('fSearch').value = ''; $('sRes').textContent = ''; $('sMore').hidden = true; searchMsg(''); $('searchBtn').disabled = false; const swap = !!song && S.swapWeb === song.id; if (!swap) S.swapWeb = null; $('sFind').hidden = !STANDALONE; $('sFind').querySelector('.shead').textContent = song ? 'Finna annað tab fyrir lagið' : 'Hvaða lag viltu spila?'; if (song && !swap) $('fSearch').value = ((song.artist || '') + ' ' + (song.title || '')).trim(); if (swap){ $('fSearch').value = ((song.artist || '') + ' ' + (song.title || '')).trim(); $('eHead').textContent = 'Annað tab: ' + (song.title || ''); }
   $('eMan').open = !!song || !STANDALONE; $('vEdit').classList.toggle('editing', !!song || !STANDALONE);      // nýtt tab: leitin fyrst, reitirnir samanbrotnir
   show('vEdit'); updateSum(); jobsRender();
   if (swap){ $('eMan').open = false; $('vEdit').classList.remove('editing'); searchTabs(); }
@@ -4181,7 +4205,7 @@ async function searchTabs(){
     else searchMsg(list.length + (list.length === 1 ? ' útgáfa fannst' : ' útgáfur fundust') + '. Ýttu á þá sem þú vilt.', 'ok');
     $('sRes').innerHTML = list.map((x, i) => '<button type="button" data-i="' + i + '"><span class="st"><b>' + esc(x.title || 'Án titils') + '</b><small>' + esc(x.artist || '') + ' · ' + esc(KIND_IS[x.type] || x.type || '') + (x.version ? ' · útg. ' + esc(+x.version || 0) : '') + (x.source ? ' · ' + esc(String(x.source)) : '') + '</small></span><span class="sr">' + (x.votes ? '★ ' + esc((+x.rating || 0).toFixed(1)) + '<br>' + esc(+x.votes || 0) : '') + '</span></button>').join('');
     $('sRes').querySelectorAll('button').forEach(b => b.onclick = () => {
-      const x = list[+b.dataset.i]; if (!x) return;
+      const x = list[+b.dataset.i]; if (!x) return; if (S.editing) S.swapWeb = S.editing.id;      // í „Breyta tabi“: valið tab kemur í stað tabsins (það gamla fer í eldri útgáfur)
       $('sRes').querySelectorAll('button').forEach(o => { o.disabled = o !== b; });
       $('sRes').querySelectorAll('button').forEach(o => o.setAttribute('aria-current', String(o === b)));
       if (x.title) $('fTitle').value = x.title; if (x.artist) $('fArtist').value = x.artist;
@@ -5456,6 +5480,15 @@ $('list').onclick = e => {
   if (st){ const s = S.songs.find(x => x.id === st.dataset.star); if (s){ toggleFav(s); renderLib(); } return; }
   const b = e.target.closest('.song'); if (!b) return; const s = S.songs.find(x => x.id === b.dataset.id); if (s) openPlayer(s);
 };
+/* Lyklaborðið í iPhone má aldrei fela reitinn sem verið er að skrifa í */
+(() => {
+  const keep = () => { const el = document.activeElement; if (!el || !/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.type === 'range' || el.type === 'checkbox') return;
+    const vv = window.visualViewport, r = el.getBoundingClientRect(), top = vv ? vv.offsetTop : 0, h = vv ? vv.height : innerHeight;
+    if (r.top < top + 8 || r.top > top + h - Math.min(r.height, h * 0.4) - 8) el.scrollIntoView({ block: el.tagName === 'TEXTAREA' ? 'start' : 'center', behavior: 'smooth' }); };
+  document.addEventListener('focusin', () => setTimeout(keep, 350));
+  if (window.visualViewport) visualViewport.addEventListener('resize', () => setTimeout(keep, 60));
+  document.addEventListener('gesturestart', e => e.preventDefault());            // engin síðuaðdráttur í Safari
+})();
 document.addEventListener('error', e => { const t = e.target; if (t && t.tagName === 'IMG' && t.parentNode && t.parentNode.classList.contains('th')) t.remove(); }, true);      // smámynd sem næst ekki: stafurinn sést
 $('resume').onclick = e => { const b = e.target.closest('[data-id]'), s = b && S.songs.find(x => x.id === b.dataset.id); if (s) openPlayer(s); };
 $('chips').onclick = e => {
@@ -5488,7 +5521,7 @@ function setVoice(v){
 $('voiceSel').onchange = () => setVoice($('voiceSel').value);
 $('versB').onclick = e => { const b = e.target.closest('[data-v]'), s = S.song; if (!b || !s) return; if (b.dataset.v === 'lrn'){ S.lrn ? lrnClose() : lrnOpen(); versRender(); } else if (b.dataset.v === 'ly') lyOpen(); else if (b.dataset.v === 'up') updTab(); else if (b.dataset.v === 'web'){ if (S.playing) pause(); S.swapWeb = s.id; openEditor(s); } else if (b.dataset.v === 'make' || b.dataset.v === 'gp'){ eyraListen(s, vidOf(s) + (b.dataset.v === 'gp' ? '.gp' : '')); syncPlayerUI(); } else setVer(b.dataset.v); };
 $('srcs').onclick = e => { const b = e.target.closest('[data-u]'); if (b) setUnder(b.dataset.u); };
-$('ctl').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; const c = b.dataset.c; if (c.startsWith('me:')){ bandPick(c.slice(3)); return; } if (c === 'hear'){ bandHear(); return; } if (c === 's' || c === 'v') ctlOpen(c); else { const t = $('versB').querySelector('[data-v="' + c + '"]'); if (t) t.click(); } };
+$('ctl').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; const c = b.dataset.c; if (c.startsWith('me:')){ bandPick(c.slice(3)); return; } if (c.startsWith('u:')){ setUnder(c.slice(2)); return; } if (c === 'web'){ const s = S.song; if (s){ if (S.playing) pause(); S.swapWeb = s.id; openEditor(s); } return; } if (c === 's' || c === 'v') ctlOpen(c); else { const t = $('versB').querySelector('[data-v="' + c + '"]'); if (t) t.click(); } };
 $('ctlBg').onclick = () => ctlOpen(null);
 for (const id of ['srcs', 'versB']) $(id).addEventListener('click', e => { if (e.target.closest('button')) setTimeout(() => { ctlOpen(null); ctlRender(); }, 0); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('ctlBg').hidden) ctlOpen(null); });
