@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ePh3/PySMduV/jLSrJcbx+NDcZi+j8ThKlejfhDCQmw=' 'sha256-rd/pAaA23jZ10GqEeOeMCLAxOSTU/7bLd3+6cdFqeUM=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-s63/G6Dobuq4MpdnAj56/DI8qR8p7xjhC1LAa5wDjOE=' 'sha256-ODi4zWbENZ5sChcPXeA12C6Z+6cz7a7jbIBxbxtHP7Y=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -601,7 +601,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "497b835"; window.BASSATAB_BUILT = "14.12. kl. 18:21";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "3c3b41f"; window.BASSATAB_BUILT = "14.12. kl. 18:27";</script>
 </head>
 <body>
 <div id="app">
@@ -1046,6 +1046,7 @@ function fixSlots(raw){
 function fixSet(raw){ Object.assign(S.fix, fixSlots(raw)); setSongRaw(raw); }
 /* Ýtt á tabið. Skilar true ef ýtt var á nótu (eða á reit þegar glugginn er opinn). */
 function fixTap(e){
+  if (mineCan(S.song)) return mineTap(e);
   const s = S.song; if (S.playing || S.lrn || !fixCan(s) || !$('octBar').hidden) return false;
   const F = S.fix || fixSlots(s.raw); if (!F) return false;
   const h = fixHit(e, F.T); if (!h || (!S.fix && (!h.on || h.d > 1.4))) return false;
@@ -1055,7 +1056,7 @@ function fixTap(e){
 function fixClose(){ pfClose(); if (!S.fix && $('fixBar').hidden) return; S.fix = null; $('fixBar').hidden = true; document.querySelectorAll('.fixsel').forEach(x => x.remove()); }
 function fixPlay(){ const F = S.fix, n = F && F.T.S.get(F.g); if (!n) return; ensureAudio(); pluck({ midi: n.p, str: 'fix', inst: 'bass', len: 0.9 }); }
 function fixShow(){
-  const F = S.fix; if (!F) return;
+  const F = S.fix; if (!F) return; if (F.mine) return mineShow();
   const first = $('fixBar').hidden, n = F.T.S.get(F.g), b = Math.floor(F.g / F.T.per); if (n) F.str = n.str;
   const nm = o => PC_NAME[o % 12]; clearTimeout(S.hintT); $('hint').hidden = true; $('fixBar').hidden = false;
   $('fixMsg').innerHTML = F.done ? esc('Lagaði líka ' + F.done + (F.done % 10 === 1 && F.done % 100 !== 11 ? ' annan eins takt.' : ' aðra eins takta.')) : 'Taktur ' + (b + 1) + ' · ' + (n ? '<b>' + esc(nm(F.open[n.str])) + '-strengur, band ' + n.fret + '</b> (' + esc(nm(n.p)) + ')' : '<b>engin nóta</b> (' + esc(nm(F.open[F.str])) + '-strengur)');
@@ -1078,7 +1079,7 @@ function fixWrite(){
   F.undo.push(s.raw); fixSet(raw); fixPlay();
 }
 function fixDo(k){
-  const F = S.fix, s = S.song; if (!F || !s) return; if (S.playing) pause();
+  const F = S.fix, s = S.song; if (!F || !s) return; if (F.mine) return mineDo(k); if (S.playing) pause();
   const n = F.T.S.get(F.g);
   if (k === 'L' || k === 'R'){ F.g = Math.max(0, Math.min(F.T.bars * F.T.per - 1, F.g + (k === 'L' ? -1 : 1))); fixShow(); fixPlay(); return; }
   if (k === 'SU' || k === 'SD'){ const z = F.str + (k === 'SU' ? -1 : 1), o = F.open[z]; if (o == null) return; if (!n){ F.str = z; fixShow(); return; } if (n.p - o < 0 || n.p - o > 24) return; F.T.S.set(F.g, { ...n, fret: n.p - o, str: z, tail: '' }); F.str = z; fixWrite(); return; }
@@ -1095,6 +1096,134 @@ function fixDo(k){
   if (F.done || !F.undo.length){ fixClose(); return; }
   const was = s.raw, m = learnNow(s); if (!m){ saveSong(); fixClose(); playerNote('Nótan er löguð.'); return; }
   F.undo = [was]; F.done = m; fixSet(s.raw);
+}
+/* ---------- Laga nótu í ÞÍNU tabi (og tabi af netinu) ----------
+   Aðeins talan sjálf í textanum er lagfærð: hljómar, kaflaheiti, x4 og bil haldast. Hver breyting er staðfest: tabið er lesið aftur og
+   allar aðrar nótur verða að vera á sama stað með sama tón; annars er hætt við og ekkert breytist. Appið breytir aldrei þessu tabi sjálft. */
+const mineCan = s => !!s && (!s.vs || /^(mine|old\d)$/.test(s.ver || 'mine'));
+function mineCtx(raw, bpb){
+  const st = []; parse(raw).forEach(items => items.forEach(it => { if (it.type === 'stave') st.push(it); }));
+  const bars = playOrder(st), tun = tuningOf(raw);
+  return { lines: clean(raw).split('\n'), st, bars, ev: eventsOf(st, bpb, tun), tun };
+}
+const mineTl = st => st.lines.filter(l => l.kind === 'tab');
+/* Nóturnar í röð (fyrsta skipti sem þær eru spilaðar): { si, s, col, w, fret, midi, B (taktur) } */
+function mineNotes(C){
+  const seen = new Set(), out = [];
+  for (const e of C.ev){ if (e.inst !== 'bass' && e.inst !== 'guitar') continue; const k = e.si + '|' + e.str + '|' + e.col; if (seen.has(k)) continue; seen.add(k);
+    const st = C.st[e.si], bi = st.bars.findIndex(b => e.col >= b.x0 - 0.01 && e.col < b.x1); out.push({ si: e.si, s: e.str, col: e.col, w: e.w, fret: e.fret, midi: e.midi, B: st.b0 + bi, beat: e.beat }); }
+  return out.sort((a, b) => a.beat - b.beat || a.s - b.s);
+}
+/* Fingurinn -> staður í textanum. Takturinn á skjánum og í textanum verða að vera stafrétt eins, annars er ekkert gert. */
+function mineHit(e, C){
+  const el = e.target.closest && e.target.closest('.stave'), ds = el && S.staves[+el.dataset.i]; if (!ds || ds.pno || isDrum(ds)) return null;
+  const x = (e.clientX - el.getBoundingClientRect().left) / (chR * S.fontPx) - 0.5;
+  const rows = [...el.querySelectorAll('.ln.k-tab')].map(q => { const z = q.getBoundingClientRect(); return (z.top + z.bottom) / 2; });
+  let s = -1, dy = 9; rows.forEach((y, i) => { const d = Math.abs(e.clientY - y) / (LH * S.fontPx); if (d < dy){ dy = d; s = i; } });
+  if (s < 0 || dy > 0.9) return null;
+  const bi = ds.bars.findIndex(b => x >= b.x0 - 0.6 && x < b.x1); if (bi < 0) return null;
+  const db = ds.bars[bi], B = ds.b0 + bi, rb = C.bars[B], dt = mineTl(ds)[s]; if (!rb || !dt) return null;
+  const rs = C.st[rb.si], rt = mineTl(rs)[s]; if (!rt || rs.nTab !== ds.nTab) return null;
+  const dTxt = dt.text.slice(db.x0, db.x1), rTxt = rt.text.slice(rb.x0, rb.x1); if (dTxt !== rTxt || !dTxt.length) return null;
+  let c = Math.max(0, Math.min(dTxt.length - 1, Math.round(x - db.x0)));
+  const dig = k => /\d/.test(dTxt[k] || '');
+  if (!dig(c)) { if (dig(c - 1)) c--; else if (dig(c + 1)) c++; }
+  const col = rb.x0 + c, n = C.ev.find(v => v.si === rb.si && v.str === s && col >= v.col && col < v.col + v.w && (v.inst === 'bass' || v.inst === 'guitar'));
+  if (n) return { si: rb.si, s, col: n.col, w: n.w, fret: n.fret, midi: n.midi, B, d: Math.min(Math.abs(x - (db.x0 + n.col - rb.x0)), Math.abs(x - (db.x0 + n.col - rb.x0 + n.w - 1))) + dy };
+  if (dTxt[c] !== '-') return null;
+  return { si: rb.si, s, col, w: 0, fret: -1, midi: null, B, d: dy, empty: true };
+}
+/* Skrifar band f á streng s í dálki c (í stað w0 stafa). Vanti pláss fyrir tveggja stafa tölu er bætt við striki aftan við hana og
+   jafn mörgum auðum dálkum hent síðar í sama takti, svo takturinn heldur breidd sinni. Skilar villu sem texta. */
+function mineWrite(L, st, bar, s, c, w0, f){
+  const tl = mineTl(st), li = tl.map(l => l.idx), v = String(f), w = v.length; let t = L[li[s]];
+  if (w <= w0){ L[li[s]] = t.slice(0, c) + v + '-'.repeat(w0 - w) + t.slice(c + w0); return ''; }
+  const need = w - w0;
+  if (t.slice(c + w0, c + w) === '-'.repeat(need) && !/\d/.test(t[c + w] || '')){ L[li[s]] = t.slice(0, c) + v + t.slice(c + w); return ''; }
+  for (let k = 0; k < need; k++){
+    let q = -1; for (let z = c + w0 + 1; z < bar.x1 - 1; z++){ if (li.every(i => L[i][z] === '-' && !(/\d/.test(L[i][z - 1] || '') && /\d/.test(L[i][z + 1] || '')))){ q = z; break; } }
+    if (q < 0) return 'Ekki pláss fyrir tveggja stafa tölu í þessum takti. Notaðu blýantinn.';
+    st.lines.forEach(l => { const u = L[l.idx]; if (l.kind === 'tab') L[l.idx] = u.slice(0, c + w0) + '-' + u.slice(c + w0, q) + u.slice(q + 1);
+      else if (u.length > q && u[q] === ' ') L[l.idx] = u.slice(0, c + w0) + ' ' + u.slice(c + w0, q) + u.slice(q + 1); });
+  }
+  t = L[li[s]]; L[li[s]] = t.slice(0, c) + v + t.slice(c + w); return '';
+}
+/* Ein breyting: op = { fret } (nýtt band eða ný nóta), { del: 1 } eða { str } (sami tónn á öðrum streng). Skilar { raw, sel } eða { err }. */
+function mineApply(raw, bpb, sel, op){
+  const C = mineCtx(raw, bpb), st = C.st[sel.si], bar = C.bars[sel.B], mid = st && stringMidis(st, C.tun); if (!st || !bar || !mid) return { err: 'Næ ekki að lesa þessa línu.' };
+  const L = C.lines.slice(), tl = mineTl(st), at = s => L[tl[s].idx], set = (s, t) => { L[tl[s].idx] = t; };
+  const free = (s, c, w) => { const t = at(s); for (let k = c; k < c + w; k++) if (t[k] !== '-') return false; return !/\d/.test(t[c - 1] || '') && !/\d/.test(t[c + w] || ''); };
+  const wipe = (s, c, w) => { let t = at(s); t = t.slice(0, c) + '-'.repeat(w) + t.slice(c + w); if (/[hpbrs\/\\~]/.test(t[c + w] || '')) t = t.slice(0, c + w) + '-' + t.slice(c + w + 1);
+    if (/[hps\/\\]/.test(t[c - 1] || '') && /\d/.test(t[c - 2] || '')) t = t.slice(0, c - 1) + '-' + t.slice(c); set(s, t); };
+  let out = { s: sel.s, col: sel.col, midi: null }, err = '';
+  if (op.del){ if (sel.empty) return { err: 'Engin nóta hér.' }; wipe(sel.s, sel.col, sel.w); }
+  else if (op.str != null){
+    const s2 = op.str, f2 = sel.midi - (mid[s2] ?? -99); if (sel.empty || s2 < 0 || s2 >= tl.length || f2 < 0 || f2 > 24) return { err: 'Þessi tónn er ekki til á þeim streng.' };
+    if (!free(s2, sel.col, String(f2).length)) return { err: 'Það er þegar nóta á hinum strengnum hér.' };
+    wipe(sel.s, sel.col, sel.w); err = mineWrite(L, st, bar, s2, sel.col, 0, f2); out = { s: s2, col: sel.col, midi: mid[s2] + f2 };
+  } else {
+    const f = op.fret; if (f < 0 || f > 24) return { err: 'Bandið verður að vera 0–24.' };
+    if (sel.empty && !free(sel.s, sel.col, 1)) return { err: 'Of þétt hér fyrir nýja nótu.' };
+    err = mineWrite(L, st, bar, sel.s, sel.col, sel.empty ? 0 : sel.w, f); out = { s: sel.s, col: sel.col, midi: mid[sel.s] + f };
+  }
+  if (err) return { err };
+  const nraw = L.join('\n'), ok = mineCheck(C, nraw, bpb, sel, out); if (!ok) return { err: 'Breytingin hefði hreyft aðrar nótur, svo hætt var við. Notaðu blýantinn.' };
+  return { raw: nraw, sel: { ...ok, B: sel.B } };
+}
+/* Staðfesting: allar aðrar nótur eins (tónn, strengur, staður; innan taktsins sem breyttist má staðurinn færast um þau strik sem bættust við) */
+function mineCheck(C, nraw, bpb, sel, out){
+  const D = mineCtx(nraw, bpb); if (D.bars.length !== C.bars.length || D.st.length !== C.st.length) return null;
+  const st = C.st[sel.si], bar = C.bars[sel.B], tol = 3 / Math.max(1, bar.x1 - bar.x0) * bpb, occ = (st.occ || [st.b0]).length;
+  const A = C.ev.filter(e => !(e.si === sel.si && e.str === sel.s && e.col === sel.col)), Bv = D.ev.filter(e => !(e.si === sel.si && e.str === out.s && e.col === out.col));
+  if (A.length !== Bv.length) return null;
+  const k = e => e.beat.toFixed(3) + '|' + e.str + '|' + e.midi, sa = A.slice().sort((a, b) => a.beat - b.beat || a.str - b.str), sb = Bv.slice().sort((a, b) => a.beat - b.beat || a.str - b.str);
+  for (let i = 0; i < sa.length; i++){ const a = sa[i], b = sb[i]; if (a.str !== b.str || a.midi !== b.midi || a.si !== b.si || Math.abs(a.beat - b.beat) > (a.si === sel.si ? tol : 1e-6)) return null; }
+  const mine = D.ev.filter(e => e.si === sel.si && e.str === out.s && e.col === out.col);
+  if (out.midi == null){ if (mine.length) return null; return { si: sel.si, s: sel.s, col: sel.col, w: 0, fret: -1, midi: null, empty: true }; }
+  if (mine.length !== occ || mine.some(e => e.midi !== out.midi)) return null;
+  return { si: sel.si, s: out.s, col: out.col, w: mine[0].w, fret: mine[0].fret, midi: out.midi };
+}
+function mineTap(e){
+  const s = S.song; if (S.playing || S.lrn || !mineCan(s) || !$('octBar').hidden) return false;
+  const C = mineCtx(s.raw, s.bpb), h = mineHit(e, C); if (!h || (!S.fix && (h.empty || h.d > 1.4))) return false;
+  if (!S.fix) S.fix = { mine: true, undo: [], raw: s.raw };
+  S.fix.sel = h; $('chPop').hidden = true; mineShow(); minePlay(); return true;
+}
+function minePlay(){ const n = S.fix && S.fix.sel; if (!n || n.midi == null) return; ensureAudio(); pluck({ midi: n.midi, str: 'fix', inst: 'bass', len: 0.9 }); }
+function mineShow(){
+  const F = S.fix, s = S.song; if (!F || !F.sel) return;
+  const C = mineCtx(s.raw, s.bpb), n = F.sel, st = C.st[n.si], mid = st && stringMidis(st, C.tun) || [], nm = o => PC_NAME[((o % 12) + 12) % 12], L = mineNotes(C);
+  clearTimeout(S.hintT); $('hint').hidden = true; $('fixBar').hidden = false;
+  $('fixMsg').innerHTML = 'Taktur ' + (n.B + 1) + ' · ' + (n.empty ? '<b>engin nóta</b> (' + esc(nm(mid[n.s])) + '-strengur)' : '<b>' + esc(nm(mid[n.s])) + '-strengur, band ' + n.fret + '</b> (' + esc(nm(n.midi)) + ')');
+  const i = L.findIndex(x => x.si === n.si && x.s === n.s && x.col === n.col), bt = i >= 0 ? L[i].beat : (C.bars[n.B] ? n.B * s.bpb : 0);
+  F.i = i; F.beat = bt;
+  const can = d => { const z = n.s + d, f = n.midi - (mid[z] ?? -99); return !n.empty && mid[z] != null && f >= 0 && f <= 24; };
+  $('fixA').hidden = false; $('fixA').style.display = ''; for (const k of ['fixSU', 'fixSD', 'fixDel']) $(k).hidden = false;
+  $('fixL').disabled = !L.some(x => x.beat < bt - 1e-9 || (x.beat <= bt + 1e-9 && x.s < n.s)); $('fixR').disabled = !L.some(x => x.beat > bt + 1e-9 || (x.beat >= bt - 1e-9 && x.s > n.s));
+  $('fixDn').disabled = n.empty || n.fret <= 0; $('fixUp').disabled = n.empty || n.fret >= 24; $('fixSU').disabled = !can(-1); $('fixSD').disabled = !can(1);
+  $('fixDel').textContent = n.empty ? 'Bæta við' : 'Eyða'; $('fixUndo').disabled = !F.undo.length; $('fixUndo').textContent = '↶'; $('fixDone').textContent = 'Búið';
+  document.querySelectorAll('.fixsel').forEach(x => x.remove());
+  const rb = C.bars[n.B], di = S.staves.findIndex(q => n.B >= q.b0 && n.B < q.b0 + q.bars.length && !q.pno), ds = S.staves[di]; if (!rb || !ds) return;
+  const db = ds.bars[n.B - ds.b0], dc = db.x0 + (n.col - rb.x0), d = document.createElement('span'); d.className = 'fixsel';
+  d.style.cssText = 'left:' + (dc - 0.35) + 'ch;width:' + (Math.max(1, n.w) + 0.7) + 'ch;top:' + (ds.firstTab + n.s) * LH + 'em;height:' + LH + 'em'; S.els[di].appendChild(d);
+  const z = d.getBoundingClientRect(), v = $('stage').getBoundingClientRect(); if (z.bottom > v.bottom - 8 || z.top < v.top + 8) $('stage').scrollTop += z.top - v.top - v.height / 2;
+}
+function mineDo(k){
+  const F = S.fix, s = S.song; if (!F || !s) return; if (S.playing) pause();
+  const n = F.sel, C = mineCtx(s.raw, s.bpb);
+  if (k === 'L' || k === 'R'){ const L = mineNotes(C), bt = F.beat, c = k === 'L' ? L.filter(x => x.beat < bt - 1e-9 || (Math.abs(x.beat - bt) <= 1e-9 && x.s < n.s)).pop() : L.find(x => x.beat > bt + 1e-9 || (Math.abs(x.beat - bt) <= 1e-9 && x.s > n.s)); if (c){ F.sel = c; mineShow(); minePlay(); } return; }
+  if (k === 'Undo'){ if (!F.undo.length) return; const u = F.undo.pop(); F.raw = u.raw; F.sel = u.sel; setSongRaw(u.raw); mineShow(); minePlay(); return; }
+  if (k === 'Done'){ const n0 = F.undo.length; fixClose(); if (n0) playerNote('Tabið þitt er lagað. Aðeins tölurnar sem þú breyttir eru öðruvísi; allt annað er eins og áður.'); return; }
+  let op = null;
+  if (k === 'Dn' || k === 'Up'){ if (n.empty) return; op = { fret: n.fret + (k === 'Up' ? 1 : -1) }; }
+  else if (k === 'SU' || k === 'SD') op = { str: n.s + (k === 'SU' ? -1 : 1) };
+  else if (k === 'Del'){
+    if (!n.empty) op = { del: 1 };
+    else { const near = mineNotes(C).filter(x => x.si === n.si && x.s === n.s).sort((a, b) => Math.abs(a.col - n.col) - Math.abs(b.col - n.col))[0]; op = { fret: near ? near.fret : 0 }; }
+  }
+  if (!op) return;
+  const r = mineApply(s.raw, s.bpb, n, op); if (r.err){ playerNote(r.err); return; }
+  F.undo.push({ raw: s.raw, sel: n }); F.raw = r.raw; F.sel = r.sel; setSongRaw(r.raw); mineShow(); minePlay();
 }
 /* „Uppfæra“: 1) læra af breytingum þínum, 2) hlusta einu sinni dýpra á hverja upptöku (.up), 3) leita að fleiri töbum og búa „Betrumbætt“ til aftur */
 const EAR_V = 18, GP_V = 8;      // sama og VERSION í run.py: „Uppfæra“ hlustar aftur á lög sem eldri útgáfa Bassaeyrans hlustaði á
@@ -3918,7 +4047,7 @@ function openPlayer(song){
   $('pTitle').textContent = song.title || 'Án titils'; $('pArtist').textContent = song.artist || '';
   show('vPlay'); $('stage').scrollTop = 0; $('octBar').hidden = true;
   S.mk = ''; render(); syncPlayerUI(); wake(true); eyraResume(song); lyFetch(song); autoNext(song); ytAuto(song);
-  const h = $('hint'); h.classList.remove('note'); h.textContent = fixCan(song) || pnoCan(song) ? 'Ýttu á takt til að byrja þar, eða á nótu til að laga hana' : 'Ýttu á takt til að byrja þar'; h.style.opacity = 1; h.hidden = false; clearTimeout(S.hintT); S.hintT = setTimeout(hideHint, 4000);
+  const h = $('hint'); h.classList.remove('note'); h.textContent = fixCan(song) || pnoCan(song) || mineCan(song) ? 'Ýttu á takt til að byrja þar, eða á nótu til að laga hana' : 'Ýttu á takt til að byrja þar'; h.style.opacity = 1; h.hidden = false; clearTimeout(S.hintT); S.hintT = setTimeout(hideHint, 4000);
 }
 function hideHint(){ $('hint').style.opacity = 0; }
 
@@ -5742,7 +5871,7 @@ $('lrnMic').onclick = () => lrnMic(!LM.on);
 $('lrnOk').onclick = () => lrnOk();
 $('lrnX').onclick = () => lrnClose();
 for (const k of ['L', 'R', 'Dn', 'Up', 'OD', 'OU', 'Del', 'Undo', 'Done']) $('pf' + k).onclick = () => pnoDo(k);
-$('fixEar').onclick = () => { const F = S.fix; if (F) earAt(F.g / F.T.per * S.song.bpb, ['bass', 'mix']); };
+$('fixEar').onclick = () => { const F = S.fix; if (F) earAt(F.mine ? F.beat : F.g / F.T.per * S.song.bpb, ['bass', 'mix']); };
 $('pfEar').onclick = () => { const F = S.pf, B = F && F.P.bars[F.b]; if (B) earAt((F.b + F.k / B.g) * S.song.bpb, ['piano', 'mix']); };
 $('sheet').addEventListener('click', e => {
   const el = e.target.closest('.stave'); if (!el) return;
