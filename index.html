@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-kUtRJUkKpS5ZnUqn7Su/D05yTU52SjsDriSPNUfW/4c=' 'sha256-yQHtW6K08KJvS9IVFC2N1ANeUS9n2wly7mto7RRn+6c=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-kyaPQedD0pdL07gzxNC/ZUdiagxxYE5tUyQwzBOASzw=' 'sha256-nAEGJLGG74SedCLDg4sSLJYFb/kZCEsD88ZoKQV5SEM=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -591,7 +591,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "664cdd5"; window.BASSATAB_BUILT = "14.12. kl. 15:19";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "61a3042"; window.BASSATAB_BUILT = "14.12. kl. 17:41";</script>
 </head>
 <body>
 <div id="app">
@@ -1118,7 +1118,7 @@ function verForget(s){
   Object.assign(s, { raw: s.vs[s.ver].raw, bpm: s.vs[s.ver].bpm, bpb: s.vs[s.ver].bpb });
 }
 /* Talan fremst hækkar þegar mixTab batnar: betrumbætt tab er þá búið til aftur næst þegar það er valið */
-const mineHash = s => textHash('4|' + s.vs.mine.raw + '|' + s.vs.mine.bpb);
+const mineHash = s => textHash('5|' + s.vs.mine.raw + '|' + s.vs.mine.bpb);
 /* Betrumbætta tabið búið til (aftur) úr tabinu þínu. Skilar { st, help } ef það varð til. */
 async function verBuild(s, others, up){
   verSave(s); const m = s.vs && s.vs.mine, x = s.vs && s.vs.mix;
@@ -2740,6 +2740,7 @@ const VOTE = {
   n: [[-4.054, 0, -0.302, 0.861, 1.431, 0.302, 0.201, 0, 0, 0, 0, 0.819, 0, 2.7, 0.038, 0.098, 0, 0], [-4.228, 0, 0.692, -0.517, 5.335, 0.071, 0.081, 0, 0, 0, 0, -0.197, 0, 1.141, 0.216, -0.117, 0, 0], [0.314, 0, -0.62, 0, -0.114, -0.022, -0.038, 0, 0, 0, 0, 0.58, 0, 0, 0.568, 0.059, -0.114, 0]],
   all: 0.5, min: 0.4
 };
+const OCT = { ear: 1, margin: 1 };
 /* Mælingar á bassarásinni, 8 stafir á hvern reit grindarinnar: 12 tónar (3 bitar hver, 2 í staf), styrkur og áhersla */
 const EC_ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 const cleanEc = v => typeof v === 'string' && v.length <= 200000 && v.length % 8 === 0 && /^[A-Za-z0-9_-]*$/.test(v) ? v : '';
@@ -2834,8 +2835,10 @@ function mixTab(raw, bpb, nt, beats, maps, add = 0, known = null, M = M44, ec = 
   N.forEach(x => { const q = x.tb.get(0), on = best.get(x.c) === x; if (q){ li = q.i; (on ? kept : best.has(x.c) ? fixed : gone).add(q.i); } else if (on && (cv.get(x.c) || none).has(0) && !here(x.c).some(y => y.tb.has(0))) more.add(li + '|' + x.p % 12); });
   kept.forEach(i => { fixed.delete(i); gone.delete(i); }); fixed.forEach(i => gone.delete(i));
   const st = { fixed: fixed.size, added: more.size, dropped: gone.size, kept: kept.size };
+  // Áttundin: tabið þitt, hin töbin og bassinn úr upptökunni greiða atkvæði. Tabið þitt ræður nema meirihlutinn sé greinilega annar (OCT).
+  const octVote = (x, base) => { const c = new Map(), add1 = (p, w) => c.set(p, (c.get(p) || 0) + w); x.tb.forEach(y => add1(y.p, 1)); if (x.ear) add1(x.p, OCT.ear); let b = base; c.forEach((w, p) => { if (w > (c.get(b) || 0)) b = p; }); return b !== base && c.get(b) >= (c.get(base) || 0) + OCT.margin ? b - base : 0; };
   const out = [...best.values()].map(x => {
-    const q = x.tb.get(0); if (q) return { g: x.c + add, p: T[q.i].midi + sh, fret: own ? T[q.i].fret : -1, t: x.t, i: own ? q.i : -1 };
+    const q = x.tb.get(0), d = q ? octVote(x, q.p) : 0; if (q) return { g: x.c + add, p: T[q.i].midi + sh + d, fret: own && !d ? T[q.i].fret : -1, t: x.t, i: own ? q.i : -1 };
     const o = [...x.tb.values()].map(y => y.p).concat(x.ear ? [x.p] : []).sort((a, b) => a - b), n = p => o.filter(y => y === p).length; return { g: x.c + add, p: o.reduce((a, b) => n(b) > n(a) ? b : a) + (r.sh ? 0 : up), fret: -1, t: x.t, i: -1 };
   }).filter(x => x.g >= 0).sort((a, b) => a.g - b.g);
   // h, p, / og \\ fylgja með ef næsta nóta í tabinu er líka næsta nótan hér og á sama streng; b og ~ eiga við eina nótu
