@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9Y/oOJt8rAHeyIHNmFC9vw0qUGjvEpahZD0l14Mztts=' 'sha256-fC4J0ZQc2vSHULDCW1hhQH558dCyNUtAkj5nIcnGWQE=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-X4RivYGyuVeXmKuC8hZXEDaYWxqDVAgqea0ClKYCzzU=' 'sha256-+KPfIfTu86k+s1hWUQmqnalPrR8ep6+/8ow+JBn1yjg=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -149,6 +149,28 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .way svg{width:22px;height:22px;color:var(--accent);flex:none}
 .way b{font-weight:600;min-width:0}
 .way,.field label.way{font-size:14px;color:var(--fg);font-weight:600}
+
+/* „Nýtt tab“: leitin fyrst og stór, aðrar leiðir í einni línu, handvirku reitirnir samanbrotnir (#eMan) */
+.sfind{padding:16px}
+.sfind .shead{font-size:19px!important;font-weight:750!important;color:var(--fg)!important;margin-bottom:4px}
+.sfind input{height:50px!important;font-size:17px!important;border-radius:12px!important}
+.sfind .urlrow .btn{height:50px;padding:0 18px;border-radius:12px}
+.ways{grid-template-columns:repeat(4,1fr)!important;gap:8px}
+.way{flex-direction:column;justify-content:center;gap:6px!important;min-height:74px!important;padding:10px 4px!important;text-align:center!important;font-size:13px!important}
+.way svg{width:24px!important;height:24px!important}
+#capBtn{flex-direction:row;min-height:52px!important}
+.fetchmsg.tip{font-size:12px;color:var(--muted);margin:2px 0 0}
+#searchMsg:empty,#sRes:empty{display:none}
+.eman{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:0}
+.eman>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 16px;min-height:56px}
+.eman>summary::-webkit-details-marker{display:none}
+.eman>summary span{flex:1;display:flex;flex-direction:column;gap:2px}
+.eman>summary b{font-size:15px}.eman>summary small{font-size:12.5px;color:var(--muted)}
+.eman>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:-4px 4px 0;transition:transform .15s}
+.eman[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.eman>.form{padding:0 14px 14px}
+.editing .eman>summary{display:none}.editing .eman{border:0;background:transparent}.editing .eman>.form{padding:0}
+@media (max-width:360px){.way{font-size:12px!important;min-height:68px!important}.ways{gap:6px}}
 .way[aria-disabled="true"]{opacity:.6;pointer-events:none}
 .shot{display:flex;align-items:center;gap:14px;border:1px dashed var(--line);border-radius:12px;padding:12px 14px;background:var(--panel)}
 .shot>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
@@ -518,7 +540,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "6fcdc43"; window.BASSATAB_BUILT = "14.12. kl. 11:14";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "db82595"; window.BASSATAB_BUILT = "14.12. kl. 11:56";</script>
 </head>
 <body>
 <div id="app">
@@ -545,13 +567,13 @@ html.vv{height:var(--vvh)}
   <section id="vEdit" class="view" hidden>
     <header class="bar top">
       <button class="ib" id="eBack" aria-label="Til baka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <div class="ttl"><b id="eHead">Nýtt tab</b><span>Límdu tab af netinu, hljómar fylgja með</span></div>
+      <div class="ttl"><b id="eHead">Nýtt tab</b><span>Leitaðu, límdu eða taktu mynd</span></div>
       <button class="btn primary" id="eSave"><span class="lbl-long">Vista og spila</span><span class="lbl-short">Vista</span></button>
     </header>
     <div class="scroll"><div class="wrap">
       <div class="form">
         <div class="field full sfind" id="sFind">
-          <label for="fSearch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="color:var(--accent)"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Leita að tabi</label>
+          <label for="fSearch" class="shead">Hvaða lag viltu spila?</label>
           <div class="urlrow"><input id="fSearch" type="search" enterkeyhint="search" placeholder="Lag, flytjandi eða YouTube-hlekkur" autocomplete="off" autocorrect="off" spellcheck="false"><button class="btn primary" id="searchBtn" type="button">Leita</button></div>
           <div class="skinds" id="sKinds" role="group" aria-label="Tegund"><button type="button" data-kind="bass" aria-pressed="true">Bassi</button><button type="button" data-kind="guitar" aria-pressed="false">Gítar</button><button type="button" data-kind="chords" aria-pressed="false">Hljómar</button></div>
           <div class="fetchmsg" id="searchMsg" role="status"></div>
@@ -559,17 +581,17 @@ html.vv{height:var(--vvh)}
           <div class="smore" id="sMore" hidden></div>
         </div>
         <div class="field full">
-          <label>Eða settu það inn sjálfur</label>
+          <label>Eða settu tabið inn</label>
           <div class="ways" id="dropZone">
-            <button type="button" class="way" id="wPaste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6"/></svg><b>Líma texta</b></button>
-            <label class="way" for="shotFile" id="shotBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg><b>Mynd eða upptaka</b></label>
-            <label class="way" for="docFile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg><b>Skrá eða PDF</b></label>
-            <button type="button" class="way" id="wLink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><b>Hlekkur af síðu</b></button>
+            <button type="button" class="way" id="wPaste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6"/></svg><b>Líma</b></button>
+            <label class="way" for="shotFile" id="shotBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg><b>Mynd</b></label>
+            <label class="way" for="docFile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg><b>Skrá/PDF</b></label>
+            <button type="button" class="way" id="wLink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><b>Hlekkur</b></button>
             <button type="button" class="way" id="capBtn" style="grid-column:1/-1" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8"/><circle cx="12" cy="10.5" r="2.5" fill="currentColor"/></svg><b>Taka upp skjáinn og lesa tabið</b></button>
           </div>
           <input type="file" id="shotFile" accept="image/*,video/*" multiple hidden>
           <input type="file" id="docFile" accept=".txt,.text,.tab,.md,.pdf,text/plain,application/pdf" multiple hidden>
-          <p class="fetchmsg">Langt tab á vefsíðu? Taktu upp skjáinn og skrunaðu rólega frá fyrsta takti til þess síðasta, eða vistaðu alla síðuna sem PDF. Ein skrá dugar fyrir allt lagið.</p>
+          <p class="fetchmsg tip">Mynd = skjáskot eða skjáupptaka af tabi. Langt tab: taktu upp skjáinn og skrunaðu rólega, eða vistaðu síðuna sem PDF.</p>
           <div class="fetchmsg" id="shotMsg" role="status"></div>
         </div>
         <div class="field full jobs" id="jobsE"></div>
@@ -577,6 +599,7 @@ html.vv{height:var(--vvh)}
           <div class="prevbox" id="prevBox"><div class="ph"><b id="prevT"></b><small id="prevS"></small></div><div class="pv"><div class="sheet drawn" id="prevV"></div></div>
           <div class="pf"><button type="button" class="btn" id="prevAll">Sýna allt lagið</button><button type="button" class="btn" id="eyraAlt" hidden>Nota tab Bassaeyrans</button><button type="button" class="btn primary" id="prevSave">Vista og spila</button></div></div>
         </div>
+        <details class="field full eman" id="eMan"><summary><span><b>Skrifa eða laga sjálf(ur)</b><small>Heiti, tempó, mappa og tabið sjálft</small></span></summary><div class="form">
         <div class="field"><label for="fTitle">Heiti lags</label><input id="fTitle" autocomplete="off"></div>
         <div class="field"><label for="fArtist">Flytjandi</label><input id="fArtist" autocomplete="off"></div>
         <div class="field full"><label for="fUrl">Hlekkur á tabið</label>
@@ -597,6 +620,7 @@ A|-0--0-3-0---|------------|
 E|------------|-1--1-1-3---|"></textarea>
           <div class="sum" id="sum"></div>
         </div>
+        </div></details>
       </div>
       <div class="actions">
         <button class="btn danger" id="eDel" hidden>Eyða tabi</button>
@@ -3831,6 +3855,7 @@ function openEditor(song){
   $('fFolderNew').hidden = true; $('fFolderNew').value = '';
   updateUrlNote(); fetchMsg(''); shotMsg(''); $('urlNote').hidden = true;
   searchSeq++; $('fSearch').value = ''; $('sRes').textContent = ''; $('sMore').hidden = true; searchMsg(''); $('searchBtn').disabled = false; $('sFind').hidden = !!song || !STANDALONE;
+  $('eMan').open = !!song || !STANDALONE; $('vEdit').classList.toggle('editing', !!song || !STANDALONE);      // nýtt tab: leitin fyrst, reitirnir samanbrotnir
   show('vEdit'); updateSum(); jobsRender();
   if (!song) setTimeout(() => (STANDALONE ? $('fSearch') : $('fUrl')).focus(), 50);
 }
@@ -3995,7 +4020,7 @@ function titleFromPage(text){
   return b ? { title: niceCase(b[1].replace(/\s+(bass|tabs?)$/i, '')), artist: b[2].trim() } : null;
 }
 let pvT; const prevSoon = () => { clearTimeout(pvT); pvT = setTimeout(prevRender, 60); };
-function fetchMsg(t, cls){ prevSoon(); const el = $('fetchMsg'); el.textContent = t; el.className = 'fetchmsg' + (cls ? ' ' + cls : ''); }
+function fetchMsg(t, cls){ prevSoon(); if (t) $('eMan').open = true; const el = $('fetchMsg'); el.textContent = t; el.className = 'fetchmsg' + (cls ? ' ' + cls : ''); }
 /* Our own tab reader (tablesari/api/tab.js, runs on the user's Mac mini): link in → tab text out */
 const TAB_API = 'https://eythors-mac-mini.tail295d9f.ts.net/api/tab';   // tab-lesarinn á Mac mini (tablesari/server.mjs + Tailscale Funnel)
 const SEARCH_API = TAB_API.replace(/\/tab$/, '/search');
@@ -4289,7 +4314,7 @@ function humanMsg(c, extra){
   return 'Tabið er komið inn: „' + String(x.title || '') + '“ eftir ' + String(x.artist || '?') + ', bassatab skrifað af fólki'
     + (x.votes ? ' (★ ' + (+x.rating || 0).toFixed(1) + ', ' + (+x.votes || 0) + ' atkv.)' : '') + '. ' + extra;
 }
-function eyraSt(t){ const el = $('eyraSt'); el.textContent = t || ''; el.hidden = !t; }
+function eyraSt(t){ if (t) $('eMan').open = true; const el = $('eyraSt'); el.textContent = t || ''; el.hidden = !t; }
 
 /* Bassaeyrað sem er enn að vinna fyrir lag sem búið er að vista (lykillinn er bara geymdur í símanum, aldrei samstilltur) */
 const EYRA_LS = 'bassatab.eyra';
@@ -5231,7 +5256,7 @@ async function readShots(files){
     $('fRaw').dispatchEvent(new Event('input'));
     updateSum();
     shotMsg('Tabið er komið inn' + (r.truncated ? ', en svarið var stytt. Lestu það yfir og bættu við því sem vantar' : '') + '. Berðu það saman við síðuna og ýttu á „Vista og spila“.', r.truncated ? 'err' : 'ok');
-    $('fRaw').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('eMan').open = true; $('fRaw').scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch(e){
     const c = e && e.code;
     if (c === 'not_granted') shotMsg('Bassatab fékk ekki leyfi til að nota Claude. Þú getur leyft það í Heimildum (Permissions) síðunnar.', 'err');
@@ -5411,13 +5436,13 @@ document.addEventListener('paste', e => {
   if ($('vLib').hidden || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
   const t = e.clipboardData && e.clipboardData.getData('text/plain');
   if (t && (t.includes('@@BASSATAB@@') || parse(t).some(it => it.some(x => x.type === 'stave')))){
-    e.preventDefault(); openEditor(null); $('fRaw').value = t; $('fRaw').dispatchEvent(new Event('input'));
+    e.preventDefault(); openEditor(null); $('eMan').open = true; $('fRaw').value = t; $('fRaw').dispatchEvent(new Event('input'));
   }
 });
 $('shotFile').onchange = () => importFiles($('shotFile').files);
 $('docFile').onchange = () => { importFiles($('docFile').files).finally(() => { $('docFile').value = ''; }); };
-$('wPaste').onclick = () => { $('fRaw').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('fRaw').focus(); shotMsg('Haltu fingri í stóra reitnum og veldu Líma (á tölvu: Cmd+V).', 'ok'); };
-$('wLink').onclick = () => { $('fUrl').focus(); fetchMsg('Límdu hlekkinn á tab-síðuna í reitinn. Tabið sækist sjálfkrafa.', 'ok'); };
+$('wPaste').onclick = () => { $('eMan').open = true; $('fRaw').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('fRaw').focus(); shotMsg('Haltu fingri í stóra reitnum og veldu Líma (á tölvu: Cmd+V).', 'ok'); };
+$('wLink').onclick = () => { $('eMan').open = true; $('fUrl').focus(); fetchMsg('Límdu hlekkinn á tab-síðuna í reitinn. Tabið sækist sjálfkrafa.', 'ok'); };
 $('libSet').onclick = () => { syncGeneral(); $('gsetBg').hidden = false; };
 $('gsetClose').onclick = () => { $('gsetBg').hidden = true; };
 $('gsetBg').onclick = e => { if (e.target === $('gsetBg')) $('gsetBg').hidden = true; };
