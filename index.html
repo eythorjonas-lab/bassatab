@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-NZer+NcD+9Hr5v0tDCiUFZjWL5vk6j7Q4rtdgaXyiLQ=' 'sha256-a04/KjyY6jV1eXEZY92zHHKdLJbJV1XnvVsVlrXVqs4=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-amBg1imn8Rsb65d91pvs8b/dHAimLUXyOxDdRH/VQBM=' 'sha256-ex6PPxWdYMQBibL1ShhQl7GhtfqzNWVgvo53MVmCt+g=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -604,7 +604,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "e386cc8"; window.BASSATAB_BUILT = "17.12. kl. 14:54";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "c652fc1"; window.BASSATAB_BUILT = "17.12. kl. 15:31";</script>
 </head>
 <body>
 <div id="app">
@@ -1968,7 +1968,7 @@ function waitSet(on){
   else if (S.waitUnder && S.waitUnder !== s.under){ s.under = S.waitUnder; S.waitUnder = null; loadUnder().then(syncPlayerUI); }
   keysRender();
 }
-function waitNext(){ S.waitDone = S.waitAt; S.waitFor = null; S.last = performance.now(); }
+function waitNext(){ if (S.lrn && S.lrn.wait) return lrnWaitJump(); S.waitDone = S.waitAt; S.waitFor = null; S.last = performance.now(); }
 function waitCheck(p0){
   if (S.waitFor && S.waitFor.size){ S.pos = S.waitAt; return; }
   const lw = S.lrn && S.lrn.wait, ok = lw ? () => true : waitMine;
@@ -3637,7 +3637,7 @@ async function lrnStep(k){
   else if (k === 2) under = has('mix') ? 'mix' : 'none';
   else if (has(minus)) under = minus;
   else { under = 'none'; S.lrMute = true; s.click = true; note = m && !rec ? note + ' Þú spilar við taktmæli.' : rec ? 'Lagið án ' + ({ bass: 'bassans', piano: 'píanósins', guitar: 'gítarsins', drums: 'trommanna' })[L.inst] + ' er ekki til fyrir þetta lag (ýttu á „Uppfæra“ eða „+ Gítar og píanó“). Þú spilar við taktmæli á meðan.' : 'Þú spilar við taktmælinn einan.'; }
-  if (L.wait){ under = 'none'; S.lrMute = false; s.speed = 1; s.climb = false; note = ''; }
+  if (L.wait){ under = 'none'; S.lrMute = false; s.speed = 1; s.climb = false; s.click = false; note = ''; }
   s.under = under; L.note = note; await loadUnder(); if (S.lrn !== L || S.song !== s) return;
   lrnRange(); S.pos = S.lr[0]; lrnShow(); play();
 }
@@ -3656,7 +3656,7 @@ async function lrnAll(){
   const L = S.lrn, s = S.song; if (!L) return; if (S.playing) pause();
   const minus = ME_UNDER[L.inst], ok = mapOf(s) && (S.auKinds || []).includes(minus);
   s.speed = 1; s.climb = false; s.under = ok ? minus : 'none'; S.lrMute = !ok; s.click = ok ? L.saved.click : true; L.step = 4; L.go = true; L.res = null; lrnMarks();
-  if (L.wait){ s.under = 'none'; S.lrMute = false; }
+  if (L.wait){ s.under = 'none'; S.lrMute = false; s.click = false; }
   await loadUnder(); S.lr = null; S.loop = null; S.pos = 0; S.mt = 0; syncPlayerUI(); lrnShow(); play();
 }
 function lrnShow(){
@@ -3744,6 +3744,7 @@ function lrnHear(){
   if (loud && S.lrn && S.lrn.inst !== 'drums'){ if (bass){ const p = lmYin(x, S.ac.sampleRate); if (p && p.m >= 26 && p.m <= 70) d.m = p.m; } else { d.s = lmBands();
     // djúpir tónar (undir ~E3) eru of þéttir fyrir tíðnigreininguna: tónhæðin er fundin eins og í bassanum, á sama merki undir 300 Hz
     const y = LM.yb || (LM.yb = new Float32Array(4096)); LM.ab.getFloatTimeDomainData(y); const p = lmYin(y, S.ac.sampleRate); if (p && p.m >= 26 && p.m <= 62) d.y = p.m; } }
+  lmOnset(d, loud, now);
   lmNow(d, loud);
   if (S.lrn && S.lrn.wait && S.waitFor && S.waitFor.size && S.playing) lmWaitHear(d, loud);
   if (!S.playing || S.pre < 0) return;
@@ -3768,7 +3769,7 @@ const lmBtn = () => !LM.on ? 'Hlusta á mig' : LM.nm != null && S.lrn && S.lrn.i
    Tónninn verður að heyrast í 3 mælingar í röð (75 ms). Sama nóta aftur þarf nýjan áslátt (styrkurinn rís), annars teldist nótan sem hljómar enn. */
 async function lrnWait(on){
   const L = S.lrn, s = S.song; if (!L || !s) return; if (S.playing) pause();
-  L.wait = !!on; S.wait = !!on; S.waitFor = null; S.waitDone = -1; LM.wlast = null;
+  L.wait = !!on; S.wait = !!on; S.waitFor = null; S.waitDone = -1; LM.acc = 0; LM.ont = 0;
   document.querySelectorAll('.lmk.wt').forEach(x => x.remove());
   if (on){ if (L.inst === 'drums'){ L.wait = S.wait = false; playerNote('Nóta fyrir nótu er fyrir bassa, gítar og píanó.'); lrnShow(); return; }
     L.wn = 0; if (!LM.on) await lrnMic(true); if (S.lrn !== L || !L.wait) return;
@@ -3786,24 +3787,48 @@ function lrnWaitShow(W){
   $('lrnMsg').textContent = 'Spilaðu: ' + t + (S.lrn.wn ? '  ✓ ' + S.lrn.wn : ''); $('lrnMsg').classList.add('big');
   const el = document.querySelector('.lmk.wt'); if (el){ const z = el.getBoundingClientRect(), v = $('stage').getBoundingClientRect(); if (z.bottom > v.bottom - 20 || z.top < v.top + 20) $('stage').scrollTop += z.top - v.top - v.height / 3; }
 }
+/* Ásláttur (hver nóta er slegin): styrkur síðustu 11 ms rís 1,5× yfir það minnsta síðustu 125 ms, tónn kemur eftir þögn, eða tónninn skiptir um nótu (legato).
+   Óháð hljóðfæri; án þessa gat nóta sem hljómar enn (eða yfirtónn hennar) talist sem næsta nóta, og sama nóta tvisvar heyrðist ekki. */
+function lmOnset(d, loud, now){
+  const o = LM.ob || (LM.ob = new Float32Array(4096)); LM.an.getFloatTimeDomainData(o); let e = 0; for (let i = o.length - 2048; i < o.length; i++) e += o[i] * o[i]; const rs = Math.sqrt(e / 2048);      // 43 ms: minnst tvær sveiflur djúpustu nótna, annars flöktir styrkurinn
+  const R = LM.rr || (LM.rr = []), lo = R.length ? Math.min(...R) : 0, p = d.m != null ? Math.round(d.m) : d.y != null ? Math.round(d.y) : null, pc = v => ((v % 12) + 12) % 12;
+  if (loud && ((R.length >= 4 && rs > 1.18 * lo && rs > 0.0005) || LM.quiet >= 2)) LM.ont = now;
+  // Tónninn skiptir um nótu: borið við síðasta stöðuga tón (rammar án tóns á milli skipta ekki máli)
+  if (p != null){ LM.pq = LM.pp != null && pc(p) === pc(LM.pp) ? (LM.pq || 0) + 1 : 1;
+    if (LM.pq >= 2 && (LM.ps == null || pc(p) !== LM.ps)){ if (LM.ps != null) LM.ont = Math.max(LM.ont || 0, now - 25); LM.ps = pc(p); } }
+  LM.pp = p; LM.quiet = loud ? 0 : (LM.quiet || 0) + 1; if (LM.quiet >= 4) LM.ps = null;
+  R.push(rs); if (R.length > 8) R.shift();
+}
 function lmWaitHear(d, loud){
-  const W = S.waitFor, L = S.lrn, pc = m => ((Math.round(m) % 12) + 12) % 12;
-  if (LM.wk !== S.waitAt){ LM.wk = S.waitAt; LM.wmin = d.r; LM.wn = 0; LM.watt = false; }
-  LM.wmin = Math.min(LM.wmin, d.r); if (d.r > Math.max(1.6 * LM.wmin, 0.0003)) LM.watt = true;
-  const need = [...W], again = LM.wlast != null && need.some(m => pc(m) === LM.wlast);
-  let hit = false;
+  const W = S.waitFor, L = S.lrn, pc = m => ((Math.round(m) % 12) + 12) % 12, now = performance.now();
+  if (LM.wk !== S.waitAt){ LM.wk = S.waitAt; LM.wn = 0; LM.wo = 0; }
+  const on = LM.ont || 0; if (on <= (LM.acc || 0) || now - on > 600) return;        // aðeins nóta sem var slegin eftir síðustu nótu (og nýlega)
+  if (on - (LM.wo || 0) > 150){ LM.wo = on; LM.wn = 0; }        // nýr ásláttur (sá sami getur greinst nokkrum sinnum á fyrstu 150 ms)
+  const need = [...W]; let hit = false;
   if (loud){
     if (L.inst === 'bass') hit = d.m != null && need.some(m => pc(m) === pc(d.m));
     else if (d.s){ const lo = Math.min(...need), low = need.filter(m => m < 52);
       hit = (!low.length || (d.y != null && pc(d.y) === pc(lo))) && need.every(m => m < 52 || [m, m - 12, m + 12].some(x => (L.inst === 'piano' ? x === m : true) && lmCon(d, x) >= 1.5)); }
   }
-  LM.wn = hit ? LM.wn + 1 : 0;
-  if (LM.wn >= 3 && (!again || LM.watt)){
-    LM.wlast = pc(need[0]); L.wn = (L.wn || 0) + 1;
+  if (hit) LM.wn++;
+  if (LM.wn >= 2){
+    LM.acc = now; L.wn = (L.wn || 0) + 1;
     const W2 = (S.wEv || []).filter(e => Math.abs(e.beat - S.waitAt) < 0.02);
     document.querySelectorAll('.lmk.wt').forEach(x => x.remove()); lrnMarkAdd(W2.map(e => ({ e, v: 'ok' })));
     waitNext();
   }
+}
+/* Á þínum hraða: um leið og nótan heyrist hoppar bendillinn á þá næstu (enginn tími á milli, svo þú getur spilað eins hratt eða hægt og þú vilt).
+   Í lok kaflans byrjar hann aftur (lykkja), í lok lagsins er stoppað. */
+function lrnWaitJump(){
+  const L = S.lrn, EV = S.wEv || [], a = S.lr ? S.lr[0] : 0, z = S.lr ? S.lr[1] : S.total;
+  let e = EV.find(x => x.beat > S.waitAt + 0.02 && x.beat < z - 1e-6), wrap = false;
+  if (!e && S.lr){ e = EV.find(x => x.beat >= a - 1e-6 && x.beat < z - 1e-6); wrap = true; }
+  if (!e){ S.waitFor = null; pause(); playerNote('Búið! ' + L.wn + ' nótur.'); return; }
+  if (wrap){ L.rounds = (L.rounds || 0) + 1; document.querySelectorAll('.lmk.ok').forEach(x => x.remove()); }
+  const b = e.beat, W = EV.filter(x => Math.abs(x.beat - b) < 0.02);
+  S.waitAt = b; S.waitDone = b - 1e-3; S.pos = S.tpos = S.sb = b; S.waitFor = new Set(W.map(x => x.midi)); S.last = performance.now();
+  lrnWaitShow(W); draw(true);
 }
 function lrnBps(){ const s = S.song, m = mapOf(s); return auActive() && m && m.spb ? s.speed / m.spb : s.bpm / 60 * s.speed; }
 /* Ein umferð búin (lykkjan byrjar aftur eða spilun stöðvuð): hver nóta í umferðinni fær rétt, röng eða vantar */
