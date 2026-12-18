@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-oImThUeaffualFjPkEGgZynqovy5q8l5ZvUPa3feuUc=' 'sha256-KliH/k/BUq629sFN9EIxI0uoFW5hw1+PPOYKJfP//do=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-D0nRD82WHn5EnkcEpLT/gkloqVFfwWfmbq7w7yLtYF0=' 'sha256-J5Fo1kfuKDIoSZMXBXb2p0M/Smb7legxxPaXu8TN1EQ=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -478,6 +478,7 @@ svg text{font-family:var(--ui);text-anchor:middle}.gt{font-size:7px;font-weight:
 @media (max-height:500px){.hasvid .dochead{display:none}}
 
 /* Sheet dialogs */
+.calpad{width:100%;height:180px;border-radius:18px;border:2px solid var(--accent);background:var(--raise);color:var(--fg);font:700 18px var(--ui);touch-action:manipulation;-webkit-user-select:none;user-select:none}.calpad:disabled{opacity:.5}.calpad.hit{background:var(--accent);color:var(--accent-ink)}
 .sheetbg{position:fixed;inset:0;overflow-y:auto;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 .sheetp{width:100%;max-width:520px;background:var(--panel);border-radius:18px 18px 0 0;padding-block:18px max(18px, env(safe-area-inset-bottom, 0px));padding-left:var(--gx);padding-right:var(--gy);display:flex;flex-direction:column;gap:4px;max-height:88%;max-height:88vh;max-height:88dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border:1px solid var(--line);border-bottom:0}
 @media (min-width:700px){.sheetbg{align-items:center}.sheetp{border-radius:18px;border-bottom:1px solid var(--line)}}
@@ -644,7 +645,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "93599ba"; window.BASSATAB_BUILT = "18.12. kl. 16:04";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "d1d2219"; window.BASSATAB_BUILT = "18.12. kl. 17:26";</script>
 </head>
 <body>
 <div id="app">
@@ -829,6 +830,7 @@ E|------------|-1--1-1-3---|"></textarea>
     <label class="row" for="spd"><span>Æfingahraði <small id="spdOut">100% af tempói lagsins</small></span><input type="range" id="spd" min="40" max="150" step="5" value="100"></label>
     <div class="row"><span>Laga áttund<small>Ef nótur í takti eru áttund of hátt eða lágt: veldu taktinn og færðu hann upp eða niður</small></span><button class="btn" id="octOpen">Laga</button></div>
     <div class="row"><span>Slög á milli |<small>Oftast 4. Breyttu ef bendillinn fer of hratt eða hægt yfir takt.</small></span><div class="stepper"><button id="bpbDn" aria-label="Færri slög">−</button><b id="bpbVal">4</b><button id="bpbUp" aria-label="Fleiri slög">+</button></div></div>
+    <div class="row"><span>Bluetooth: mæla seinkun<small id="calNote">Þráðlaus heyrnartól og hátalarar spila hljóðið aðeins seinna. Mældu það einu sinni fyrir hvert tæki og bendillinn fylgir því sem þú heyrir.</small></span><button class="btn" id="calOpen">Mæla</button></div>
     <div class="row"><span>Fínstilla bendil<small>Er bendillinn á undan hljóðinu, t.d. í þráðlausum heyrnartólum? Ýttu á +. Á eftir því? Ýttu á −. (1000 = 1 sekúnda)</small></span><div class="stepper"><button id="lagDn" aria-label="Bendill fyrr">−</button><b id="lagVal">0</b><button id="lagUp" aria-label="Bendill seinna">+</button></div></div>
     <label class="row" for="optClick"><span>Metrónóm<small>Smellur á hverju slagi</small></span><input type="checkbox" id="optClick" class="sw"></label>
     <label class="row" for="optCount"><span>Talning inn<small>Einn taktur áður en byrjar</small></span><input type="checkbox" id="optCount" class="sw"></label>
@@ -839,6 +841,16 @@ E|------------|-1--1-1-3---|"></textarea>
 </div>
 
 <!-- YouTube-myndband fyrir lagið -->
+<div class="sheetbg" id="calBg" hidden>
+  <div class="sheetp" role="dialog" aria-label="Mæla seinkun">
+    <h3>Mæla seinkun</h3>
+    <p class="msg" id="calTxt" style="margin:0 0 10px">Tengdu heyrnartólin eða hátalarann fyrst (Stillingar í símanum → Bluetooth). Ýttu svo á „Byrja“ og bankaðu á stóra reitinn í hvert sinn sem þú heyrir smell.</p>
+    <button type="button" id="calPad" class="calpad" disabled>Bankaðu hér á smellinn</button>
+    <p class="msg" id="calRes" role="status" style="margin:8px 0"></p>
+    <div class="lyrow"><button class="btn primary" id="calGo">Byrja</button><button class="btn" id="calUse" hidden>Nota</button><button class="btn" id="calNo">Loka</button></div>
+  </div>
+</div>
+
 <div class="sheetbg" id="lyBg" hidden>
   <div class="sheetp" role="dialog" aria-label="Texti lagsins">
     <h3>Texti</h3>
@@ -5889,6 +5901,47 @@ $('meSel').onchange = async () => {
 $('optDrawn').onchange = () => { PREFS.drawn = $('optDrawn').checked; savePrefs(); render(); syncPlayerUI(); };
 const setLag = d => { PREFS.lag = Math.max(-200, Math.min(500, PREFS.lag + d)); savePrefs(); syncPlayerUI(); };
 $('lagDn').onclick = () => setLag(-20); $('lagUp').onclick = () => setLag(20);
+/* Bluetooth-seinkun: appið spilar smelli á þekktum tíma og þú bankar þegar þú heyrir þá. Miðgildi muninum = hve miklu seinna tækið spilar (PREFS.lag).
+   Engin vefsíða getur séð Bluetooth-tækið sjálft á iPhone, svo þetta er mælt eins og þú heyrir það. */
+const CAL = { on: false, clicks: [], taps: [], v: null };
+function calOpen(){ $('setBg').hidden = true; $('calBg').hidden = false; $('calRes').textContent = PREFS.lag ? 'Núna: ' + PREFS.lag + ' ms.' : ''; $('calUse').hidden = true; $('calGo').textContent = 'Byrja'; $('calPad').disabled = true; }
+function calClose(){ CAL.on = false; $('calBg').hidden = true; $('calGo').disabled = false; if (!$('vPlay').hidden) openSet(); }
+function calStart(){
+  ensureAudio(); const ac = S.ac; if (!ac) { $('calRes').textContent = 'Hljóðið fór ekki í gang. Reyndu aftur.'; return; }
+  CAL.on = true; CAL.taps = []; CAL.clicks = []; CAL.v = null; $('calUse').hidden = true; $('calPad').disabled = false; $('calGo').disabled = true;
+  const t0 = ac.currentTime + 1.2, gap = 0.75, N = 14;
+  for (let i = 0; i < N; i++){ const t = t0 + i * gap, o = ac.createOscillator(), g = ac.createGain(); o.type = 'square'; o.frequency.value = 1500;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.3, t + 0.002); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + 0.07); CAL.clicks.push(t); }
+  $('calRes').textContent = 'Hlustaðu… bankaðu á hvern smell.';
+  setTimeout(calEnd, (1.2 + N * gap + 0.6) * 1000);
+}
+function calTap(e){
+  if (!CAL.on || !S.ac) return; e.preventDefault();
+  const t = S.ac.currentTime - Math.max(0, (performance.now() - e.timeStamp) / 1000); CAL.taps.push(t);
+  const p = $('calPad'); p.classList.add('hit'); setTimeout(() => p.classList.remove('hit'), 90);
+}
+function calEnd(){
+  if (!CAL.on) return; CAL.on = false; $('calPad').disabled = true; $('calGo').disabled = false; $('calGo').textContent = 'Reyna aftur';
+  const C = CAL.clicks.slice(3), d = [];      // fyrstu 3 smellirnir eru til að ná taktinum
+  C.forEach(c => { let best = null; CAL.taps.forEach(t => { const x = t - c; if (x > -0.2 && x < 0.55 && (best == null || Math.abs(x - 0.1) < Math.abs(best - 0.1))) best = x; }); if (best != null) d.push(best * 1000); });
+  if (d.length < 7){ $('calRes').textContent = 'Of fá bönk náðust (' + d.length + ' af ' + C.length + '). Bankaðu á hvern smell og reyndu aftur.'; return; }
+  d.sort((a, b) => a - b); const med = d[d.length >> 1], mad = d.map(x => Math.abs(x - med)).sort((a, b) => a - b)[d.length >> 1];
+  if (mad > 45){ $('calRes').textContent = 'Bönkin voru of ójöfn (±' + Math.round(mad) + ' ms). Reyndu aftur og bankaðu jafnt á smellinn.'; return; }
+  CAL.v = Math.max(-200, Math.min(500, Math.round(med / 10) * 10));
+  $('calRes').textContent = 'Seinkun: ' + CAL.v + ' ms (óvissa um ±' + Math.max(10, Math.round(mad / 10) * 10) + ' ms). ' + (CAL.v > 80 ? 'Þetta er venjulegt fyrir Bluetooth.' : 'Lítil seinkun.') + ' Ýttu á „Nota“.';
+  $('calUse').hidden = false;
+}
+$('calOpen').onclick = calOpen; $('calGo').onclick = calStart; $('calNo').onclick = calClose;
+$('calPad').addEventListener('pointerdown', calTap);
+$('calBg').onclick = e => { if (e.target === $('calBg')) calClose(); };
+$('calUse').onclick = () => { if (CAL.v == null) return; PREFS.lag = CAL.v; savePrefs(); syncPlayerUI(); $('lagVal').textContent = PREFS.lag; $('calRes').textContent = 'Komið: bendillinn miðast nú við ' + PREFS.lag + ' ms seinkun.'; $('calUse').hidden = true; };
+/* Takkarnir á Bluetooth-heyrnartólum (og á lásskjánum): spila/hlé, næsta/fyrri lína */
+if ('mediaSession' in navigator){
+  const ms = (a, f) => { try { navigator.mediaSession.setActionHandler(a, () => { if (!$('vPlay').hidden) f(); }); } catch(e){} };
+  ms('play', () => { if (!S.playing) play(); }); ms('pause', () => { if (S.playing) pause(); });
+  ms('nexttrack', () => seekStave(1)); ms('previoustrack', () => seekStave(-1));
+}
 ['fTitle', 'fArtist', 'fBpm', 'fBpb'].forEach(i => $(i).addEventListener('input', prevSoon));
 $('prevSave').onclick = () => saveEditor();
 $('prevAll').onclick = () => { S.prevAll = !S.prevAll; prevRender(); };
@@ -6157,8 +6210,9 @@ $('bkDo').onclick = () => receiveText($('bkText').value);
 document.addEventListener('keydown', e => {
   if ($('vPlay').hidden || !$('setBg').hidden || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
   if (e.code === 'Space'){ e.preventDefault(); S.playing ? pause() : play(); }
-  else if (e.key === 'ArrowDown' || e.key === 'ArrowRight'){ e.preventDefault(); seekStave(1); }
-  else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft'){ e.preventDefault(); seekStave(-1); }
+  else if (e.key === 'MediaPlayPause'){ e.preventDefault(); S.playing ? pause() : play(); }
+  else if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === 'MediaTrackNext'){ e.preventDefault(); seekStave(1); }      // Bluetooth-pedalar senda örvar eða PageUp/PageDown
+  else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'MediaTrackPrevious'){ e.preventDefault(); seekStave(-1); }
   else if (e.key === '+' || e.key === '='){ setBpm(S.song.bpm + (e.shiftKey ? 5 : 1)); syncPlayerUI(); }
   else if (e.key === '-' || e.key === '_'){ setBpm(S.song.bpm - (e.shiftKey ? 5 : 1)); syncPlayerUI(); }
   else if (e.key === 'f'){ (S.mode === 'fit' ? $('mFollow') : $('mFit')).click(); }
