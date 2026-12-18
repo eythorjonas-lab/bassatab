@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZsAVFBks71jOQY1dz2yCXNsGaPzuWKL6CK9RlddjCG4=' 'sha256-92kZEDp0MKdu2oIuQAboJj6Bc17CbCHsN042YbIhyRg=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-nQnnw2hck/F2nDVWHHI3/bmWZdUzmLU13Z0ZhkKgz38=' 'sha256-h5E+WMFWUEiBEA5WzQeHNG7HKtOuyPZSzKY0gfpVr0c=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -479,6 +479,7 @@ svg text{font-family:var(--ui);text-anchor:middle}.gt{font-size:7px;font-weight:
 
 /* Sheet dialogs */
 .ctl .ctlap{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;height:34px;border-radius:12px;background:var(--raise);color:var(--fg);font:600 13.5px var(--ui)}.ctl .ctlap svg{width:18px;height:18px}
+.castol{margin:0 0 10px;padding-left:22px;font-size:14.5px;line-height:1.45}.castol li{margin:0 0 6px}
 .calpad{width:100%;height:180px;border-radius:18px;border:2px solid var(--accent);background:var(--raise);color:var(--fg);font:700 18px var(--ui);touch-action:manipulation;-webkit-user-select:none;user-select:none}.calpad:disabled{opacity:.5}.calpad.hit{background:var(--accent);color:var(--accent-ink)}
 .sheetbg{position:fixed;inset:0;overflow-y:auto;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 .sheetp{width:100%;max-width:520px;background:var(--panel);border-radius:18px 18px 0 0;padding-block:18px max(18px, env(safe-area-inset-bottom, 0px));padding-left:var(--gx);padding-right:var(--gy);display:flex;flex-direction:column;gap:4px;max-height:88%;max-height:88vh;max-height:88dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border:1px solid var(--line);border-bottom:0}
@@ -646,7 +647,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "934ae74"; window.BASSATAB_BUILT = "18.12. kl. 17:49";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "c8a93dd"; window.BASSATAB_BUILT = "18.12. kl. 17:59";</script>
 </head>
 <body>
 <div id="app">
@@ -842,6 +843,22 @@ E|------------|-1--1-1-3---|"></textarea>
 </div>
 
 <!-- YouTube-myndband fyrir lagið -->
+<div class="sheetbg" id="castBg" hidden>
+  <div class="sheetp" role="dialog" aria-label="Spila á öðru tæki">
+    <h3>Spila á öðru tæki</h3>
+    <ol class="castol">
+      <li>Strjúktu niður frá <b>horninu efst til hægri</b> á skjánum (stjórnstöðin).</li>
+      <li>Ýttu á <b>AirPlay-táknið</b> í hljóðreitnum (þar sem lagið sést).</li>
+      <li>Veldu tækið: <b>Apple TV, Sonos, MacBook</b> eða Bluetooth-tæki.</li>
+      <li>Komdu aftur hingað og ýttu á ▶. Allt hljóð appsins fer þá í tækið.</li>
+    </ol>
+    <p class="msg" id="castYt" hidden>Myndband frá YouTube (hljóðið „Lagið“ í myndbandinu) fer sína leið: ýttu á AirPlay-táknið í myndbandinu sjálfu.</p>
+    <p class="msg"><b>MacBook nær ekki sambandi?</b> Á Mac-tölvunni: Kerfisstillingar → Almennt → AirDrop og Handoff → kveikja á <b>AirPlay-móttakara</b> og velja „Allir á sama neti“. Bæði tækin á sama Wi-Fi og Mac-tölvan opin (ekki í dvala).</p>
+    <p class="msg">AirPlay spilar 1–2 sek. seinna en síminn. Mældu það einu sinni svo bendillinn fylgi því sem þú heyrir.</p>
+    <div class="lyrow"><button class="btn primary" id="castCal">Mæla seinkun</button><button class="btn" id="castNo">Loka</button></div>
+  </div>
+</div>
+
 <div class="sheetbg" id="calBg" hidden>
   <div class="sheetp" role="dialog" aria-label="Mæla seinkun">
     <h3>Mæla seinkun tækisins</h3>
@@ -2784,7 +2801,7 @@ async function wake(on){
 }
 function setPlayingUI(){
   $('icPlay').toggleAttribute('hidden', S.playing); $('icPause').toggleAttribute('hidden', !S.playing);
-  const vp = $('vPlay'); vp.classList.toggle('isplay', !!S.playing); if (S.playing) vp.classList.remove('ctlopen'); ctlSum();
+  nowPlaying(); const vp = $('vPlay'); vp.classList.toggle('isplay', !!S.playing); if (S.playing) vp.classList.remove('ctlopen'); ctlSum();
   $('bPlay').setAttribute('aria-label', S.playing ? 'Gera hlé' : 'Spila');
 }
 /* ---------- undirspil: alvöru hljóð lagsins (bassinn, lagið eða lagið án bassa) ----------
@@ -3383,7 +3400,7 @@ function ctlRender(){
     return '<button type="button" data-c="' + v + '" aria-pressed="' + on + '">' + (v === 'lrn' ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>' + (on ? 'Hætta að æfa' : 'Æfa') : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 11h16M4 16h10"/></svg>' + 'Texti') + '</button>'; }).join('') + '</div>' : '';
   const vh = (vv.length ? '<p class="ch">Útgáfa af tabinu</p><div class="vers" role="group" aria-label="Útgáfa af tabinu">' + vv.map(x => { const v = x.dataset.v, on = x.getAttribute('aria-pressed') === 'true', dot = on && g && g.c && !['lrn', 'ly', 'web'].includes(v) ? '<b class="dot g' + g.c + '"></b>' : '';
     return '<button type="button" data-c="' + esc(v) + '" class="' + (['lrn', 'ly'].includes(v) ? 'mode' : v === 'web' ? 'add' : '') + '" aria-pressed="' + on + '">' + dot + esc(v === 'web' ? '+ Annað tab' : x.textContent.trim()) + '</button>'; }).join('') + '</div>' : '');
-  const bh = STANDALONE && vidOf(s) ? bandHTML(s) : '', all = (bh ? '<p class="ch">Ég spila á</p>' + bh : '') + (hh ? '<p class="ch">Hvað heyrist</p>' + hh : '') + '<button type="button" class="ctlap" data-c="cast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"/><path d="M12 15l5 6H7z"/></svg>Spila á öðru tæki' + (S.cast ? ' · tengt' : '') + '</button>' + vh + '<button type="button" class="ctlx" data-c="close">Loka</button>'; box._mh = mh;
+  const bh = STANDALONE && vidOf(s) ? bandHTML(s) : '', all = (bh ? '<p class="ch">Ég spila á</p>' + bh : '') + (hh ? '<p class="ch">Hvað heyrist</p>' + hh : '') + '<button type="button" class="ctlap" data-c="cast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"/><path d="M12 15l5 6H7z"/></svg>Spila á öðru tæki (AirPlay)</button>' + vh + '<button type="button" class="ctlx" data-c="close">Loka</button>'; box._mh = mh;
   box.hidden = !all; if (box._h !== all){ const sl = box.querySelector('.vers'), x0 = sl ? sl.scrollLeft : 0; box.innerHTML = all; box._h = all; const v2 = box.querySelector('.vers'), on = v2 && v2.querySelector('[aria-pressed="true"]:not(.mode)'); if (v2) v2.scrollLeft = x0 || (on ? Math.max(0, on.offsetLeft - 90) : 0); }
   ctlSum();
 }
@@ -5903,16 +5920,24 @@ $('optDrawn').onchange = () => { PREFS.drawn = $('optDrawn').checked; savePrefs(
 const setLag = d => { PREFS.lag = Math.max(-200, Math.min(3000, PREFS.lag + d)); savePrefs(); syncPlayerUI(); };
 $('lagDn').onclick = () => setLag(PREFS.lag > 600 ? -100 : -20); $('lagUp').onclick = () => setLag(PREFS.lag >= 600 ? 100 : 20);
 /* Spila á öðru tæki: AirPlay-valið í Safari (Apple TV, Sonos, Mac, AirPlay-hátalarar). Bluetooth velur iOS sjálft. */
+/* iPhone: lagið verður „Now Playing“ (heiti, flytjandi, mynd) svo AirPlay og lásskjárinn vita hvað er að spilast */
+function nowPlaying(){
+  const s = S.song; if (!s || !('mediaSession' in navigator)) return;
+  try { const v = vidOf(s), k = s.id + '|' + s.title + '|' + s.artist;
+    if (S.npK !== k && window.MediaMetadata){ S.npK = k; navigator.mediaSession.metadata = new MediaMetadata({ title: s.title || 'Lag', artist: s.artist || '', album: 'Bassatab', artwork: /^[\w-]{11}$/.test(v) ? [{ src: 'https://i.ytimg.com/vi/' + v + '/mqdefault.jpg', sizes: '320x180', type: 'image/jpeg' }] : [] }); }
+    navigator.mediaSession.playbackState = S.playing ? 'playing' : 'paused'; } catch(e){}
+}
 function castWatch(el){
-  try { el.addEventListener('webkitcurrentplaybacktargetiswirelesschanged', () => { S.cast = !!el.webkitCurrentPlaybackTargetIsWireless; ctlRender();
+  /* Hljóðið er blob-slóð í símanum: AirPlay á spilaranum sjálfum sendir tækinu SLÓÐINA og tækið getur ekki sótt hana („Unable to Connect“).
+     Því er það bannað: hljóðið fylgir þá hljóðleið símans (stjórnstöð -> AirPlay) og síminn streymir því sjálfur, eins og öll önnur hljóð í appinu. */
+  try { el.disableRemotePlayback = true; } catch(e){} try { el.setAttribute('x-webkit-airplay', 'deny'); el.addEventListener('webkitcurrentplaybacktargetiswirelesschanged', () => { S.cast = !!el.webkitCurrentPlaybackTargetIsWireless; ctlRender();
     if (S.cast) playerNote('Hljóðið fer núna í annað tæki. AirPlay-tæki spila oft 1–2 sek. seinna: mældu það í ⚙ → „Mæla seinkun“ svo bendillinn fylgi því sem þú heyrir.' + (PREFS.lag ? ' Núna: ' + PREFS.lag + ' ms.' : '')); }); } catch(e){}
   return el;
 }
 function castOpen(){
   const s = S.song, el = S.audEl, yt = S.yt && s && s.under === 'video';
   const how = 'Apple TV, Sonos, Mac: strjúktu niður frá horninu efst til hægri, haltu fingri á hljóðreitnum og ýttu á AirPlay-táknið. Bluetooth-heyrnartól og hátalarar: Stillingar → Bluetooth. Mældu svo seinkunina í ⚙ → „Mæla seinkun“.';
-  if (!yt && el && el.webkitShowPlaybackTargetPicker){ try { el.webkitShowPlaybackTargetPicker(); return; } catch(e){} }
-  playerNote((yt ? 'Myndbandið frá YouTube velur tækið sjálft (AirPlay-táknið í myndbandinu). ' : '') + how);
+  nowPlaying(); void how; void el; $('castYt').hidden = !yt; $('castBg').hidden = false;
 }
 /* Bluetooth-seinkun: appið spilar smelli á þekktum tíma og þú bankar þegar þú heyrir þá. Miðgildi muninum = hve miklu seinna tækið spilar (PREFS.lag).
    Engin vefsíða getur séð Bluetooth-tækið sjálft á iPhone, svo þetta er mælt eins og þú heyrir það. */
@@ -5946,7 +5971,7 @@ function calEnd(){
   $('calRes').textContent = 'Seinkun: ' + CAL.v + ' ms (óvissa um ±' + Math.max(10, Math.round(mad / 10) * 10) + ' ms). ' + (CAL.v > 700 ? 'Þetta er venjulegt fyrir AirPlay.' : CAL.v > 80 ? 'Þetta er venjulegt fyrir Bluetooth.' : 'Lítil seinkun.') + ' Ýttu á „Nota“.';
   $('calUse').hidden = false;
 }
-$('calOpen').onclick = calOpen; $('calGo').onclick = calStart; $('calNo').onclick = calClose;
+$('calOpen').onclick = calOpen; $('castNo').onclick = () => { $('castBg').hidden = true; }; $('castBg').onclick = e => { if (e.target === $('castBg')) $('castBg').hidden = true; }; $('castCal').onclick = () => { $('castBg').hidden = true; calOpen(); }; $('calGo').onclick = calStart; $('calNo').onclick = calClose;
 $('calPad').addEventListener('pointerdown', calTap);
 $('calBg').onclick = e => { if (e.target === $('calBg')) calClose(); };
 $('calUse').onclick = () => { if (CAL.v == null) return; PREFS.lag = CAL.v; savePrefs(); syncPlayerUI(); $('lagVal').textContent = PREFS.lag; $('calRes').textContent = 'Komið: bendillinn miðast nú við ' + PREFS.lag + ' ms seinkun.'; $('calUse').hidden = true; };
