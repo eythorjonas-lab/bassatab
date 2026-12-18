@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-KMwz83cRXmKDk5mcqnAIZ0LvyXmp393jpjgHnZYSQkY=' 'sha256-gy64/QVcIfNwWTah32kL9Z97El2cX3uqKQORUjTzrqo=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-nBFEi9fst0rkQ93jdMnc2hmzou5ZsdpS7rP+M1k2VVo=' 'sha256-leR9uy4Rf/D4AUWwcZH9qfE9Dtp9PuGW0GVZ6Dynv3Q=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob:; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -555,24 +555,42 @@ svg text{font-family:var(--ui);text-anchor:middle}.gt{font-size:7px;font-weight:
 @media (max-width:360px){.band .bl{display:none}.ctl .band button{min-width:42px;flex-basis:42px;padding:4px 0}.band button small{font-size:9.5px}}
 
 
-@media (max-width:700px){#sheet .grips{flex-wrap:wrap;overflow:visible}}      /* gripin raðast í línur, ekkert hliðarskrun */
-/* Nýtt útlit í síma: stillingarnar í flokkum með fyrirsögn; faldar á meðan lagið spilast (#ctlSum í staðinn) */
+/* Nýtt útlit í síma: dökkt stjórnborð efst (haus, spilastika, myndband, tækjalína), ljóst tab fyrir neðan.
+   Tækjalínan (#ctlSum) = valið + Æfa + Texti; stillingarnar (#ctl) opnast aðeins þegar ýtt er á valið. */
 #ctlSum{display:none}
 @media (max-width:700px){
-  #vPlay>#ctl:not([hidden]){gap:5px!important;padding:4px var(--gy) 10px var(--gx)!important;box-shadow:0 6px 14px -12px rgba(0,0,0,.5)}
-  .ctl .ch{margin:4px 0 -1px;font:700 10.5px/1.2 var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-  .ctl .ch:first-child{margin-top:2px}
+  #vPlay>header,#vPlay>footer.bar,#vPlay>#ctlSum,#vPlay>#ctl,#vPlay>#vid,#vPlay #vid{
+    --panel:#15191e; --raise:#232a32; --line:#2d363f; --fg:#eef2f5; --muted:#93a0ac; --dim:#566270; color-scheme:dark;
+    background:var(--panel); color:var(--fg)}
+  #vPlay.vsmall.hasvid{background:#15191e}
+  #vPlay>header{border-bottom:0!important}
+  #vPlay>footer.bar{border-bottom:0!important;border-top:0!important}
+  #vPlay #pTitle{font-size:17px}
+  #vPlay>#ctl:not([hidden]){gap:5px!important;padding:2px var(--gy) 12px var(--gx)!important;border-bottom:0!important}
+  #vPlay:not(.ctlopen)>#ctl{display:none!important}
+  .ctl .ch{margin:6px 0 -1px;font:700 10.5px/1.2 var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
   .ctl .band button{height:46px!important}
-  .ctl .modes{margin-top:4px}
-  .ctl .modes button{height:42px!important;border-radius:12px!important}
-  #vPlay.isplay:not(.ctlopen)>#ctl{display:none!important}
-  #vPlay.isplay:not(.ctlopen)>#ctlSum:not([hidden]){display:flex;order:2;flex:none;align-items:center;gap:8px;width:100%;height:36px;padding:0 var(--gy) 0 var(--gx);background:var(--panel);border:0;border-bottom:1px solid var(--line);color:var(--fg);font:600 13px var(--ui);text-align:left}
-  .vsmall.hasvid>#ctlSum{grid-area:s}
-  #ctlSum svg{width:18px;height:18px;flex:none;color:var(--accent)}
-  #ctlSum span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  #ctlSum i{flex:none;font-style:normal;font-size:12px;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:3px 10px}
-  #vPlay.isplay:has(#lrnBar:not([hidden]))>#ctlSum{display:none!important}
+  .ctl .vers button{background:var(--raise)!important;border-color:transparent!important;color:var(--fg)}
+  .ctl .vers button[aria-pressed="true"]:not(.mode){background:var(--accent)!important;color:var(--accent-ink)!important}
+  .ctl .vers .add{border:1px dashed var(--accent)!important;color:var(--accent)!important;background:transparent!important}
+  .ctl .ctlx{margin-top:8px;height:40px;border-radius:12px;background:var(--raise);color:var(--fg);font:650 14px var(--ui);justify-content:center}
+  #vPlay>#ctlSum:not([hidden]){display:flex;order:2;flex:none;gap:6px;align-items:center;padding:4px var(--gy) 10px var(--gx);border-radius:0 0 18px 18px;box-shadow:0 8px 16px -12px rgba(0,0,0,.6);position:relative;z-index:2}
+  #vPlay.ctlopen>#ctlSum{border-radius:0;box-shadow:none}
+  #vPlay.ctlopen>#ctl{border-radius:0 0 18px 18px;box-shadow:0 8px 16px -12px rgba(0,0,0,.6)}
+  .vsmall.hasvid>#ctlSum{grid-area:s}.vsmall.hasvid>#ctl{grid-area:t}
+  #ctlSum button{height:40px;border-radius:12px;border:0;display:flex;align-items:center;gap:6px;font:650 13.5px var(--ui);padding:0 11px;background:var(--raise);color:var(--fg);flex:none}
+  #ctlSum .cs{flex:1 1 auto;min-width:0;text-align:left}
+  #ctlSum .cs span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #ctlSum .cs svg{width:19px;height:19px;flex:none;color:var(--accent)}
+  #ctlSum .cs[aria-expanded="true"]{outline:2px solid var(--accent);outline-offset:-2px}
+  #ctlSum [data-k] svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+  #ctlSum [data-k="lrn"],#ctlSum [data-k="ly"]{color:var(--accent)}
+  #ctlSum [aria-pressed="true"]{background:var(--accent)!important;color:var(--accent-ink)!important}
+  #vPlay .hint{display:none!important}
+  .vinfo:not(.open)>p.grade{font-size:0}.vinfo:not(.open)>p.grade b{font-size:11px}.vinfo:not(.open)>p.grade::after{content:"Ýttu til að sjá";font-size:12px;color:var(--s-muted);margin-left:6px}
+  #sheet .grips{flex-wrap:wrap;overflow:visible}
 }
+@media (max-width:360px){#ctlSum button{padding:0 8px;font-size:12.5px;gap:4px}#ctlSum [data-k] svg{display:none}#ctlSum .cs svg.mi{display:block}}
 /* Forsíðan */
 .song{gap:12px!important;padding:10px 12px!important}
 .th{position:relative;flex:none;width:72px;height:48px;border-radius:10px;overflow:hidden;display:grid;place-items:center;background:hsl(var(--h) 45% 42%);color:#fff}
@@ -623,7 +641,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "1e10b5f"; window.BASSATAB_BUILT = "18.12. kl. 00:40";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "aa6c4ca"; window.BASSATAB_BUILT = "18.12. kl. 00:52";</script>
 </head>
 <body>
 <div id="app">
@@ -733,7 +751,7 @@ E|------------|-1--1-1-3---|"></textarea>
     <div class="srcs" id="srcs" role="group" aria-label="Hvað spilast með tabinu" hidden></div>
     <div class="vers" id="versB" role="group" aria-label="Útgáfa af tabinu" hidden></div>
     <div class="ctl" id="ctl" role="toolbar" aria-label="Hljóð og útgáfa" hidden></div>
-    <button type="button" id="ctlSum" aria-label="Sýna stillingar lagsins" hidden></button>
+    <div id="ctlSum" role="toolbar" aria-label="Lagið" hidden></div>
     <div id="ctlBg" hidden></div>
     <button type="button" id="lyNow" aria-label="Texti lagsins" hidden></button>
     <div id="jobP" hidden></div>
@@ -2750,7 +2768,7 @@ async function wake(on){
 }
 function setPlayingUI(){
   $('icPlay').toggleAttribute('hidden', S.playing); $('icPause').toggleAttribute('hidden', !S.playing);
-  const vp = $('vPlay'); vp.classList.toggle('isplay', !!S.playing); if (!S.playing) vp.classList.remove('ctlopen'); ctlSum();
+  const vp = $('vPlay'); vp.classList.toggle('isplay', !!S.playing); if (S.playing) vp.classList.remove('ctlopen'); ctlSum();
   $('bPlay').setAttribute('aria-label', S.playing ? 'Gera hlé' : 'Spila');
 }
 /* ---------- undirspil: alvöru hljóð lagsins (bassinn, lagið eða lagið án bassa) ----------
@@ -3321,13 +3339,15 @@ function srcsRender(){
   ctlRender();
 }
 /* Ein lína í síma: hvað heyrist ▾, útgáfa ▾, Æfa, Texti. Valið opnast neðan frá (#srcs og #versB sjálf, svo allir hnappar virka eins og áður). */
-/* Sími: á meðan lagið spilast eru stillingarnar (#ctl) faldar og ein mjó lína segir hvað er valið, svo tabið fái skjáinn. Ýtt á línuna = stillingarnar sjást aftur. */
+/* Sími: tækjalínan (#ctlSum) er alltaf efst: valið (hljóðfæri · hljóð · útgáfa) + Æfa + Texti. Stillingarnar (#ctl) opnast aðeins þegar ýtt er á valið, svo tabið fái skjáinn frá byrjun. */
 function ctlSum(){
   const b = $('ctlSum'), box = $('ctl'); if (!b || !box) return;
   const t = q => { const x = box.querySelector(q); return x ? x.textContent.trim() : ''; };
   const me = PREFS.me && BAND_T[PREFS.me], parts = [me, t('.hear [aria-pressed="true"]'), t('.vers [aria-pressed="true"]:not(.mode)')].filter(Boolean);
-  b.hidden = box.hidden || !parts.length;
-  const h = (me ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + BAND_IC[PREFS.me] + '</svg>' : '') + '<span>' + parts.map(esc).join(' · ') + '</span><i>Stillingar</i>';
+  b.hidden = !box.innerHTML; const open = $('vPlay').classList.contains('ctlopen');
+  const gear = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>';
+  const h = '<button type="button" class="cs" data-k="open" aria-expanded="' + open + '">' + (me ? '<svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + BAND_IC[PREFS.me] + '</svg>' : gear)
+    + '<span>' + esc(parts.join(' · ') || 'Stillingar') + '</span>' + (me ? gear : '') + '</button>' + (box._mh || '').replace(/^<div class="modes"[^>]*>|<\/div>$/g, '').replace(/data-c="/g, 'data-k="').replace('Hætta að æfa', 'Æfa');
   if (b._h !== h){ b.innerHTML = h; b._h = h; }
 }
 function ctlRender(){
@@ -3344,9 +3364,9 @@ function ctlRender(){
   const md = vs.filter(x => ['lrn', 'ly'].includes(x.dataset.v)), vv = vs.filter(x => !['lrn', 'ly'].includes(x.dataset.v));
   const mh = md.length ? '<div class="modes" role="group" aria-label="Æfa og texti">' + md.map(x => { const v = x.dataset.v, on = x.getAttribute('aria-pressed') === 'true';
     return '<button type="button" data-c="' + v + '" aria-pressed="' + on + '">' + (v === 'lrn' ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>' + (on ? 'Hætta að æfa' : 'Æfa') : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 11h16M4 16h10"/></svg>' + 'Texti') + '</button>'; }).join('') + '</div>' : '';
-  const vh = mh + (vv.length ? '<p class="ch">Útgáfa af tabinu</p><div class="vers" role="group" aria-label="Útgáfa af tabinu">' + vv.map(x => { const v = x.dataset.v, on = x.getAttribute('aria-pressed') === 'true', dot = on && g && g.c && !['lrn', 'ly', 'web'].includes(v) ? '<b class="dot g' + g.c + '"></b>' : '';
+  const vh = (vv.length ? '<p class="ch">Útgáfa af tabinu</p><div class="vers" role="group" aria-label="Útgáfa af tabinu">' + vv.map(x => { const v = x.dataset.v, on = x.getAttribute('aria-pressed') === 'true', dot = on && g && g.c && !['lrn', 'ly', 'web'].includes(v) ? '<b class="dot g' + g.c + '"></b>' : '';
     return '<button type="button" data-c="' + esc(v) + '" class="' + (['lrn', 'ly'].includes(v) ? 'mode' : v === 'web' ? 'add' : '') + '" aria-pressed="' + on + '">' + dot + esc(v === 'web' ? '+ Annað tab' : x.textContent.trim()) + '</button>'; }).join('') + '</div>' : '');
-  const bh = STANDALONE && vidOf(s) ? bandHTML(s) : '', all = (bh ? '<p class="ch">Ég spila á</p>' + bh : '') + (hh ? '<p class="ch">Hvað heyrist</p>' + hh : '') + vh;
+  const bh = STANDALONE && vidOf(s) ? bandHTML(s) : '', all = (bh ? '<p class="ch">Ég spila á</p>' + bh : '') + (hh ? '<p class="ch">Hvað heyrist</p>' + hh : '') + vh + '<button type="button" class="ctlx" data-c="close">Loka stillingum</button>'; box._mh = mh;
   box.hidden = !all; if (box._h !== all){ const sl = box.querySelector('.vers'), x0 = sl ? sl.scrollLeft : 0; box.innerHTML = all; box._h = all; const v2 = box.querySelector('.vers'), on = v2 && v2.querySelector('[aria-pressed="true"]:not(.mode)'); if (v2) v2.scrollLeft = x0 || (on ? Math.max(0, on.offsetLeft - 90) : 0); }
   ctlSum();
 }
@@ -3452,7 +3472,7 @@ function unloadUnder(){ S.luSeq = (S.luSeq || 0) + 1; closeVid(); closeAu(); }
 async function loadUnder(){
   const s = S.song, my = S.luSeq = (S.luSeq || 0) + 1; if (!s){ closeVid(); closeAu(); return; }
   const map = mapOf(s), lead = S.playing && S.yt && ytLead(), kind = lead ? 'video' : effKind(s);       // aldrei skipta um hljóð í miðju lagi
-  const vid = STANDALONE && kind !== 'none' && (s.pic || kind === 'video') ? vidOf(s) : '';
+  const vid = STANDALONE && kind !== 'none' && (s.pic || kind === 'video' || matchMedia('(max-width:700px)').matches) ? vidOf(s) : '';      // í síma sést myndbandið alltaf (enginn hnappur til að kveikja á því aftur)
   if (!vid) closeVid();
   else if (!S.yt || S.yt.vid !== vid){ closeVid(); $('vid').hidden = false; $('vPlay').classList.add('hasvid'); vidSize(); S.yt = ytOpen(vid); }
   S.upg = lead && effKind(s) !== 'video';                                                                // hljóðið úr símanum tekur við í næstu pásu
@@ -5833,9 +5853,9 @@ function setVoice(v){
 $('voiceSel').onchange = () => setVoice($('voiceSel').value);
 $('versB').onclick = e => { const b = e.target.closest('[data-v]'), s = S.song; if (!b || !s) return; if (b.dataset.v === 'lrn'){ S.lrn ? lrnClose() : lrnOpen(); versRender(); } else if (b.dataset.v === 'ly') lyOpen(); else if (b.dataset.v === 'up') updTab(); else if (b.dataset.v === 'web'){ if (S.playing) pause(); S.swapWeb = s.id; openEditor(s); } else if (b.dataset.v === 'make' || b.dataset.v === 'gp'){ eyraListen(s, vidOf(s) + (b.dataset.v === 'gp' ? '.gp' : '')); syncPlayerUI(); } else setVer(b.dataset.v); };
 $('srcs').onclick = e => { const b = e.target.closest('[data-u]'); if (b) setUnder(b.dataset.u); };
-$('ctl').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; const c = b.dataset.c; if (c.startsWith('me:')){ bandPick(c.slice(3)); return; } if (c.startsWith('u:')){ setUnder(c.slice(2)); return; } if (c === 'web'){ const s = S.song; if (s){ if (S.playing) pause(); S.swapWeb = s.id; openEditor(s); } return; } if (c === 's' || c === 'v') ctlOpen(c); else { const t = $('versB').querySelector('[data-v="' + c + '"]'); if (t) t.click(); } };
+$('ctl').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; const c = b.dataset.c; if (c === 'close'){ $('vPlay').classList.remove('ctlopen'); ctlSum(); return; } if (c.startsWith('me:')){ bandPick(c.slice(3)); return; } if (c.startsWith('u:')){ setUnder(c.slice(2)); return; } if (c === 'web'){ const s = S.song; if (s){ if (S.playing) pause(); S.swapWeb = s.id; openEditor(s); } return; } if (c === 's' || c === 'v') ctlOpen(c); else { const t = $('versB').querySelector('[data-v="' + c + '"]'); if (t) t.click(); } };
 $('ctlBg').onclick = () => ctlOpen(null);
-$('ctlSum').onclick = () => $('vPlay').classList.add('ctlopen');
+$('ctlSum').onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k; if (k === 'open'){ $('vPlay').classList.toggle('ctlopen'); ctlSum(); return; } const x = $('ctl').querySelector('[data-c="' + k + '"]') || $('versB').querySelector('[data-v="' + k + '"]'); if (x) x.click(); };
 for (const id of ['srcs', 'versB']) $(id).addEventListener('click', e => { if (e.target.closest('button')) setTimeout(() => { ctlOpen(null); ctlRender(); }, 0); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('ctlBg').hidden) ctlOpen(null); });
 $('vidMin').onclick = $('vidMax').onclick = () => vidSize(true);
