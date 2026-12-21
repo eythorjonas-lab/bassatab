@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VA2iWWljLBgPFak5kCwvCTCj67xflc550iYPalcYp8c=' 'sha256-yJ70BSUWzdKCDcdUxQ1FiERncI0Z2nqJ9Qdb/pGHwSY=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OB0Aa2RGdCqH8qCrbgSvDRutjAN0F6Qs2wo4rmj1jv8=' 'sha256-ZZmSxhlQsGiynAUQyBj4vQDHmdxMZZuQHcX2WmO83hc=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -65,9 +65,6 @@ html,body{height:100%}
 /* iOS 26+ blurar toppinn í heimaskjásappi nema fast (fixed) element í fullri breidd sé efst. Hausarnir eru í venjulegu flæði, svo hér er 8 px rönd í lit haussins
    (ofan á efstu 10 px fyllingu haussins, því ósýnileg). iPhone tekur lit hennar og blurar ekki. Sjá github.com/rexdotsh/ios-pwa-top-blur. */
 #botEdge{position:fixed;bottom:0;left:0;right:0;height:env(safe-area-inset-bottom,0px);background:var(--bg);z-index:2147483000;pointer-events:none}
-html.sf{padding-top:var(--st,0px)!important}
-html.sf #vPlay>header{padding-top:max(8px, var(--pt0,0px))!important}
-html.sf #topEdge{height:calc(var(--st,0px) + 7px)}
 #topEdge{position:fixed;top:0;left:0;right:0;height:max(8px, env(safe-area-inset-top,0px));background:var(--tint,#fff);z-index:2147483000;pointer-events:none}
 body{background:var(--bg);color:var(--fg);font-family:var(--ui);font-size:15px;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 *{box-sizing:border-box}
@@ -676,7 +673,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "d05f0ad"; window.BASSATAB_BUILT = "21.12. kl. 17:47";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "0bdd677"; window.BASSATAB_BUILT = "21.12. kl. 17:51";</script>
 </head>
 <body>
 <div id="app">
@@ -1413,7 +1410,7 @@ function safeFix(){
     const R = document.documentElement; R.style.setProperty('--st', Math.max(0, Math.round(it - gap)) + 'px'); R.style.setProperty('--sb', Math.round(ib) + 'px'); R.classList.add('sf');
   } catch(e){}
 }
-safeFix(); addEventListener('resize', safeFix); addEventListener('orientationchange', () => setTimeout(safeFix, 300));
+/* safeFix EKKI notað: mæling 17:50 sýndi að síðan byrjar í raun UNDIR klukkunni (haus á y=0 faldist), svo bilið efst (59) er rétt. */
 function layoutSend(where){
   if (!STANDALONE || !matchMedia('(max-width:700px)').matches) return;
   try {
