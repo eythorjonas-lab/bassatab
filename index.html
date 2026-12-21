@@ -2,13 +2,13 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-5OR+LvMPR0zMDuAWoCuMKJNsnC44Gc+G5ufR9jE1jHs=' 'sha256-XTED0p3r9J9uDO+e1I1r3uGQqqd/EwaLWRvK5vtkPxw=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-3RTW8XjWY44jYzfWB68wwXMrCRBeVhKnswKCkcN1gKE=' 'sha256-+jzE5ogqNLLNOSfonc7GvCoeZNuJzrWjHLG46EyMnt4=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Bassatab">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="robots" content="noindex, nofollow, noarchive">
@@ -60,6 +60,7 @@
 }
 [hidden]{display:none!important}
 html,body{height:100%}
+body::before{content:'';position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--tint,#15191e);z-index:2147483000;pointer-events:none}
 body{background:var(--bg);color:var(--fg);font-family:var(--ui);font-size:15px;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 *{box-sizing:border-box}
 button,input,textarea,select{font:inherit;color:inherit}
@@ -541,6 +542,16 @@ svg text{font-family:var(--ui);text-anchor:middle}.gt{font-size:7px;font-weight:
 .ctl .hear button{flex:1 1 0;height:32px;padding:0 2px;border-radius:8px;background:none;font-size:12.5px;justify-content:center;color:var(--muted)}
 .ctl .hear button[aria-pressed="true"]{background:var(--panel);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.18)}
 .ctl .hear button:disabled{opacity:.35}
+.ctl .ch small{font-weight:400;text-transform:none;letter-spacing:0;color:var(--dim);margin-left:6px}
+.ctl .mxr{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
+.ctl .mxc{background:var(--raise);border-radius:12px;padding:6px 8px 4px;display:flex;flex-direction:column;gap:2px;opacity:.55;transition:opacity .15s}
+.ctl .mxc.on{opacity:1;box-shadow:inset 0 0 0 1.5px var(--accent)}
+.ctl .mxc button{display:flex;align-items:center;gap:6px;height:30px;padding:0;background:none;color:var(--fg);font-size:13px;font-weight:600;justify-content:flex-start}
+.ctl .mxc button svg{width:20px;height:20px;flex:none}
+.ctl .mxc button span{flex:1;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctl .mxc button i{width:9px;height:9px;border-radius:50%;background:var(--dim);flex:none}
+.ctl .mxc.on button i{background:var(--accent)}
+.ctl .mxc input{width:100%;height:24px;margin:0;accent-color:var(--accent)}
 .ctl .vers{display:flex;gap:6px;flex-wrap:wrap}
 .ctl .modes{display:flex;gap:6px}.ctl .modes button{flex:1 1 0;height:40px;border-radius:11px;border:1px solid var(--accent);background:var(--panel);color:var(--accent);font-size:14.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:7px}
 .ctl .modes svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2}.ctl .modes button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
@@ -657,7 +668,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "cf69709"; window.BASSATAB_BUILT = "21.12. kl. 17:04";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "af8a575"; window.BASSATAB_BUILT = "21.12. kl. 17:11";</script>
 </head>
 <body>
 <div id="app">
@@ -1008,6 +1019,8 @@ function cleanLrn(v){
   for (const t of ['k', 'b']) if (v[t] && typeof v[t] === 'object') for (const [key, x] of Object.entries(v[t])){ if (n++ > 400 || !/^[a-z0-9]{1,16}$/.test(key)) continue; const y = Math.round(+x); if (Number.isFinite(y)) o[t][key] = Math.max(0, Math.min(t === 'k' ? 4 : 100, y)); }
   return Object.keys(o.k).length || Object.keys(o.b).length ? o : null;
 }
+/* Blandan: aðeins þekkt hljóðfæri, styrkur 0–1 */
+function cleanMx(m){ const r = {}; if (m && typeof m === 'object') ['bass', 'guitar', 'piano', 'vocals', 'drums', 'other'].forEach(x => { const v = +m[x]; if (isFinite(v)) r[x] = Math.max(0, Math.min(1, Math.round(v * 20) / 20)); }); return r; }
 function cleanSong(o){
   const str = (v, n) => typeof v === 'string' ? v.slice(0, n) : '';
   const num = (v, lo, hi, d) => { v = Number(v); return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; };
@@ -1021,7 +1034,7 @@ function cleanSong(o){
     speed: num(o.speed, 0.25, 2, 1), click: !!o.click, countIn: o.countIn !== false, climb: !!o.climb, labels: !!o.labels, compact: !!o.compact,
     fav: !!o.fav, bass: o.bass !== false, folder: str(o.folder, 40), pending: !!o.pending, fetchError: str(o.fetchError, 300),
     example: !!o.example, synced: !!o.synced,
-    deep: /^[A-Za-z0-9_-]{11}$/.test(String(o.deep || '')) ? String(o.deep) : '', dv: Math.max(0, Math.min(999, Math.round(+o.dv) || 0)), gv: Math.max(0, Math.min(999, Math.round(+o.gv) || 0)), beats: cleanBeats(o.beats), al: cleanNotes(o.al), ec: cleanEc(o.ec), alh: typeof o.alh === 'string' && /^[a-z0-9]{1,16}$/.test(o.alh) ? o.alh : '', yt: typeof o.yt === 'string' && /^[A-Za-z0-9_-]{11}$/.test(o.yt) ? o.yt : '', under:['bass', 'mix', 'nobass', 'vocals', 'drums', 'guitar', 'piano', 'novocals', 'nodrums', 'noguitar', 'nopiano', 'none', 'video'].includes(o.under) ? o.under : 'bass', uw: !!o.uw, pic: !!o.pic || o.under === 'video', ch: cleanChords(o.ch), va: cleanVa(o.va), ly: cleanLy(o.ly), wd: cleanWd(o.wd), lrn: cleanLrn(o.lrn), wq: Math.max(0, +o.wq || 0), uq: Math.max(0, +o.uq || 0), uqv: Math.max(0, Math.min(999, Math.round(+o.uqv) || 0)), ytq: Math.max(0, +o.ytq || 0), gq: Math.max(0, +o.gq || 0), ev: Math.max(0, Math.min(999, Math.round(+o.ev) || 0)),
+    deep: /^[A-Za-z0-9_-]{11}$/.test(String(o.deep || '')) ? String(o.deep) : '', dv: Math.max(0, Math.min(999, Math.round(+o.dv) || 0)), gv: Math.max(0, Math.min(999, Math.round(+o.gv) || 0)), beats: cleanBeats(o.beats), al: cleanNotes(o.al), ec: cleanEc(o.ec), alh: typeof o.alh === 'string' && /^[a-z0-9]{1,16}$/.test(o.alh) ? o.alh : '', yt: typeof o.yt === 'string' && /^[A-Za-z0-9_-]{11}$/.test(o.yt) ? o.yt : '', under:['bass', 'mix', 'nobass', 'vocals', 'drums', 'guitar', 'piano', 'novocals', 'nodrums', 'noguitar', 'nopiano', 'none', 'video', 'cmix'].includes(o.under) ? o.under : 'bass', uw: !!o.uw, mx: cleanMx(o.mx), mxv: cleanMx(o.mxv), pic: !!o.pic || o.under === 'video', ch: cleanChords(o.ch), va: cleanVa(o.va), ly: cleanLy(o.ly), wd: cleanWd(o.wd), lrn: cleanLrn(o.lrn), wq: Math.max(0, +o.wq || 0), uq: Math.max(0, +o.uq || 0), uqv: Math.max(0, Math.min(999, Math.round(+o.uqv) || 0)), ytq: Math.max(0, +o.ytq || 0), gq: Math.max(0, +o.gq || 0), ev: Math.max(0, Math.min(999, Math.round(+o.ev) || 0)),
     ...cleanVers(o),
     created: num(o.created, 0, 9e15, Date.now()), updated: num(o.updated, 0, 9e15, Date.now())
   };
@@ -1452,8 +1465,10 @@ function applyLook(){
   topTint(true);
 }
 /* Litur stöðustikunnar á iPhone = litur haussins sem sést. Spilarinn í síma er dökkur efst en stikan var hvít, og iPhone lét hana renna mjúkt yfir í dökkt („fade“). */
+/* Í símaappinu (black-translucent) er stöðustikan gegnsæ með hvítum stöfum: fast, einlitt dökkt band (body::before) er undir henni, svo ekkert rennur undir klukkuna og ekkert „fade“ sést */
 function topTint(force){
   const dark = PREFS.look === 'dark', play = !$('vPlay').hidden && matchMedia('(max-width:700px)').matches, c = play ? '#15191e' : dark ? '#161c22' : '#ffffff';
+  document.documentElement.style.setProperty('--tint', play || dark ? c : '#15191e');
   if (!force && c === S.tint) return; S.tint = c;
   document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.content = c; m.removeAttribute('media'); });
   document.documentElement.style.backgroundColor = c;
@@ -2898,6 +2913,59 @@ const AUD = (() => {
   };
 })();
 function dropSongAudio(id){ AUD.del(id); }
+/* Blanda (s.under === 'cmix', s.mx = { drums: 1, piano: 0.6, … }): þú velur hljóðfærin sem heyrast og styrk hvers. Hljóðin úr Bassaeyranu eru lögð saman í símanum
+   (32 kHz víðóma WAV, eitt í einu svo minnið dugi) og spiluð í sama spilara, svo bendillinn og allt annað er óbreytt. „Annað“ = lagið − öll einangruðu hljóðfærin (orgel, strengir…). */
+const MX_SR = 32000, MX_T = { bass: 'Bassi', guitar: 'Gítar', piano: 'Píanó', vocals: 'Söngur', drums: 'Trommur', other: 'Annað' }, MX_STEMS = ['bass', 'guitar', 'piano', 'vocals', 'drums'];
+const MX_OTHER_IC = '<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>';
+function mxParts(k){ k = k || S.auKinds || []; const p = MX_STEMS.filter(x => k.includes(x)); if (k.includes('mix') && ['bass', 'vocals', 'drums'].every(x => k.includes(x))) p.push('other'); return p; }
+/* Hvað heyrist núna, sem blanda (til að sýna og til að byrja nýja blöndu þaðan) */
+function mxNow(s){
+  const P = mxParts(), cur = effKind(s), g = {};
+  if (cur === 'cmix'){ P.forEach(x => g[x] = s.mx && s.mx[x] != null ? s.mx[x] : 1); return g; }
+  const solo = MX_STEMS.includes(cur) ? cur : '', wo = (Object.entries(ME_UNDER).find(([x, u]) => u === cur) || [])[0];
+  P.forEach(x => g[x] = cur === 'none' ? 0 : solo ? +(x === solo) : wo ? +(x !== wo) : 1); return g;
+}
+const mxKey = s => mxParts().filter(x => s.mx && s.mx[x] > 0).map(x => x.slice(0, 2) + Math.round(s.mx[x] * 10)).join('');
+function mxLabel(s){ const g = mxNow(s), on = mxParts().filter(x => g[x] > 0); return !on.length ? 'Ekkert' : on.length === mxParts().length && on.every(x => g[x] >= 1) ? 'Allt lagið' : on.map(x => MX_T[x]).join(' + '); }
+async function mxRender(s){
+  const key = mxKey(s); if (!key) return null;
+  if (S.mxc && S.mxc.id === s.id && S.mxc.key === key) return S.mxc.blob;
+  const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!OAC) return null;
+  const k = S.auKinds || [], g = s.mx, go = g.other > 0 && mxParts().includes('other') ? g.other : 0, co = {};
+  MX_STEMS.forEach(x => { if (k.includes(x)){ const c = (g[x] || 0) - go; if (Math.abs(c) > 1e-3) co[x] = c; } });      // „Annað“ = lagið − hljóðfærin, svo hvert hljóðfæri fær (styrkur − styrkur annars)
+  if (go) co.mix = go;
+  let acc = null, n = 0;
+  for (const [kind, c] of Object.entries(co)){
+    const b = await AUD.get(s.id, kind); if (!b || S.song !== s) continue;
+    const d = new OAC(2, MX_SR, MX_SR), ab = await b.arrayBuffer();
+    const buf = await new Promise((ok, no) => { const q = d.decodeAudioData(ab, ok, no); if (q && q.then) q.then(ok, no); });
+    if (!acc){ n = buf.length; acc = [new Float32Array(n), new Float32Array(n)]; }
+    for (let ch = 0; ch < 2; ch++){ const y = buf.getChannelData(Math.min(ch, buf.numberOfChannels - 1)), a = acc[ch], m = Math.min(n, y.length); for (let i = 0; i < m; i++) a[i] += c * y[i]; }
+  }
+  if (!acc || S.song !== s) return null;
+  let pk = 0; for (const a of acc) for (let i = 0; i < n; i++){ const v = a[i] < 0 ? -a[i] : a[i]; if (v > pk) pk = v; }
+  const sc = pk > 0.98 ? 0.98 / pk : 1;
+  const bb = new ArrayBuffer(44 + n * 4), v = new DataView(bb), w = (o, t) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
+  w(0, 'RIFF'); v.setUint32(4, 36 + n * 4, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 2, true);
+  v.setUint32(24, MX_SR, true); v.setUint32(28, MX_SR * 4, true); v.setUint16(32, 4, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 4, true);
+  const L = acc[0], R = acc[1]; for (let i = 0, o = 44; i < n; i++, o += 4){ v.setInt16(o, Math.max(-32767, Math.min(32767, Math.round(L[i] * sc * 32767))), true); v.setInt16(o + 2, Math.max(-32767, Math.min(32767, Math.round(R[i] * sc * 32767))), true); }
+  const blob = new Blob([bb], { type: 'audio/wav' }); S.mxc = { id: s.id, key, blob }; return blob;
+}
+/* Hljóð til að senda í annað tæki: blandan er ekki í geymslunni */
+const audBlob = (s, kind) => /^cmix/.test(kind) ? Promise.resolve(S.mxc && S.mxc.id === s.id && kind === 'cmix-' + S.mxc.key ? S.mxc.blob : null) : AUD.get(s.id, kind);
+async function mxSet(x, val){
+  const s = S.song; if (!s) return;
+  const g = mxNow(s); if (val == null) val = g[x] > 0 ? 0 : (s.mxv && s.mxv[x]) || 1;
+  if (g[x] > 0) (s.mxv || (s.mxv = {}))[x] = g[x];
+  g[x] = val; s.mx = g;
+  const P = mxParts(), on = P.filter(y => g[y] > 0);
+  /* Einfalt val verður venjulega hljóðið (fljótlegra, ekkert að reikna) */
+  const all = on.length === P.length && on.every(y => g[y] >= 1), one = on.length === 1 && g[on[0]] >= 1 && on[0] !== 'other' ? on[0] : '';
+  const k = S.auKinds || [], wo = on.length === P.length - 1 && on.every(y => g[y] >= 1) ? P.find(y => !(g[y] > 0)) : '', u = wo && ME_UNDER[wo];
+  const to = !on.length ? 'none' : all && k.includes('mix') ? 'mix' : one ? one : u && k.includes(u) ? u : 'cmix';
+  if (to === 'cmix' && !(S.mxc && S.mxc.id === s.id && S.mxc.key === mxKey(s))) playerNote('Blanda hljóðfærin saman…');
+  await setUnder(to); if (to === 'cmix' && S.au && S.au.kind === 'cmix') hideHint();
+}
 /* Einangraði bassinn í símahátalara: hátalarinn nær varla undir 250 Hz, svo hreinn bassi heyrðist um 27–30 dB lægra en lagið (nánast þögn).
    Yfirtónum (tvöfaldri og þrefaldri tíðni) er bætt við svo eyrað heyri tónana sem hátalarinn nær ekki, og styrkurinn jafnaður. Reiknað einu sinni í símanum
    og geymt ('bassx'); nýr bassi eyðir því. Sama lengd og upprunalega hljóðið, svo bendillinn er óbreyttur. PREFS.bx = false: upprunalegi bassinn. */
@@ -3446,7 +3514,7 @@ function srcsRender(){
 function ctlSum(){
   const b = $('ctlSum'), box = $('ctl'); if (!b || !box) return;
   const t = q => { const x = box.querySelector(q); return x ? x.textContent.trim() : ''; };
-  const on = box.querySelector('.band [aria-pressed="true"]'), mk = on ? on.dataset.c.slice(3) : PREFS.me, me = mk && BAND_T[mk], parts = [me, (t('.hear:not(.one) [aria-pressed="true"]') || (t('.hear.one [aria-pressed="true"]') ? 'Bara ' + t('.hear.one [aria-pressed="true"]').toLowerCase() : '')), t('.vers [aria-pressed="true"]:not(.mode)')].filter(Boolean);
+  const on = box.querySelector('.band [aria-pressed="true"]'), mk = on ? on.dataset.c.slice(3) : PREFS.me, me = mk && BAND_T[mk], parts = [me, (t('.hear [aria-pressed="true"]') || (S.song && S.song.under === 'cmix' ? mxLabel(S.song) : '')), t('.vers [aria-pressed="true"]:not(.mode)')].filter(Boolean);
   b.hidden = !box.innerHTML; const open = $('vPlay').classList.contains('ctlopen');
   const gear = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>';
   const h = '<button type="button" class="cs" data-k="open" aria-expanded="' + open + '">' + (me ? '<svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + BAND_IC[mk] + '</svg>' : gear)
@@ -3459,10 +3527,13 @@ function ctlRender(){
   /* Hvað heyrist: fjórir kostir í einni línu, miðað við hljóðfærið þitt */
   const hear = [['mix', 'Allt lagið', k.includes('mix')], [u, PREFS.me ? 'Án mín' : 'Án bassa', k.includes(u)], [solo, PREFS.me ? 'Bara ég' : 'Bara bassi', k.includes(solo)], ['none', 'Tabhljóð', true]];
   if (vidOf(s) && !k.includes('mix')) hear[0] = ['video', 'Lagið', true];
-  /* Bara eitt hljóðfæri úr upptökunni (t.d. píanóið) á meðan þitt tab sést: tabið breytist ekki */
-  const one = [['bass', 'Bassi'], ['guitar', 'Gítar'], ['piano', 'Píanó'], ['vocals', 'Söngur'], ['drums', 'Trommur']].filter(([v]) => v !== solo && k.includes(v));
+  /* Hljóðfærin: hvert hljóðfæri í upptökunni sem reitur (kveikja/slökkva) með styrk. Hvaða samsetning sem er (t.d. trommur + píanó); tabið sem sést breytist ekki */
+  const P = mxParts(k), G = mxNow(s);
+  const one = P.length >= 2 ? '<p class="ch">Hljóðfærin <small>ýttu til að kveikja eða slökkva</small></p><div class="mxr" role="group" aria-label="Hljóðfærin">' + P.map(x => { const on = G[x] > 0, pc = Math.round((on ? G[x] : (s.mxv && s.mxv[x]) || 1) * 100);
+    return '<div class="mxc' + (on ? ' on' : '') + '"><button type="button" data-c="mx:' + x + '" aria-pressed="' + on + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (BAND_IC[x] || MX_OTHER_IC) + '</svg><span>' + MX_T[x] + '</span><i aria-hidden="true"></i></button>'
+      + '<input type="range" min="0" max="100" step="5" value="' + pc + '" data-mx="' + x + '" aria-label="Styrkur: ' + MX_T[x] + '"' + (on ? '' : ' disabled') + '></div>'; }).join('') + '</div>' : '';
   const hh = STANDALONE && S.bars.length ? '<div class="hear" role="group" aria-label="Hvað heyrist">' + hear.filter(([v, t, ok]) => ok).map(([v, t, ok]) => '<button type="button" data-c="u:' + v + '" aria-pressed="' + (cur === v) + '"' + (ok ? '' : ' disabled') + '>' + t + '</button>').join('') + '</div>'
-    + (one.length ? '<p class="ch">Bara eitt hljóðfæri</p><div class="hear one" role="group" aria-label="Bara eitt hljóðfæri">' + one.map(([v, t]) => '<button type="button" data-c="u:' + v + '" aria-pressed="' + (cur === v) + '">' + t + '</button>').join('') + '</div>' : '') : '';
+    + one : '';
   /* Útgáfur af tabinu: allar sjáanlegar í einni línu sem rennur til hliðar */
   const gk = s.id + '|' + s.ver + '|' + (s.raw || '').length, g = !s.ver || s.ver === 'mine' ? null : box._gk === gk ? box._g : null;
   if (s.ver && s.ver !== 'mine' && box._gk !== gk && !box._gt){ box._gt = setTimeout(() => { box._gt = 0; if (S.song !== s || S.playing) return; try { box._g = gradeOf(s); } catch(e){ box._g = null; } box._gk = gk; ctlRender(); }, 600); }      // einkunnin er reiknuð á eftir, svo valið frjósi ekki
@@ -3511,7 +3582,7 @@ async function bandPick(x){
 function bandHear(){ const s = S.song, u = s && ME_UNDER[PREFS.me]; if (!u) return; setUnder(s.under === u ? 'mix' : u); }
 function ctlOpen(k){ const v = $('vPlay'); v.classList.toggle('pk-s', k === 's'); v.classList.toggle('pk-v', k === 'v'); $('ctlBg').hidden = !k; }
 /* Hvað heyrist: tabið (none), bassinn, lagið, án bassa, eða YouTube sjálft (video) á meðan hljóðið úr laginu er ekki komið í símann */
-function effKind(s){ const k = S.auKinds || []; return s.under === 'video' ? (k.includes('mix') ? 'mix' : vidOf(s) ? 'video' : 'none') : k.includes(s.under) ? s.under : 'none'; }
+function effKind(s){ const k = S.auKinds || []; if (s.under === 'cmix') return s.mx && mxKey(s) ? 'cmix' : 'none'; return s.under === 'video' ? (k.includes('mix') ? 'mix' : vidOf(s) ? 'video' : 'none') : k.includes(s.under) ? s.under : 'none'; }
 async function setUnder(v){
   const s = S.song; if (!s) return;
   if (v === 'pick' || (v === 'pic' && !vidOf(s))){ openVidPick(); return; }
@@ -3588,19 +3659,19 @@ async function loadUnder(){
   if (kind === 'video'){ useYt(); return; }
   if (kind === 'none' || !map){ closeAu(); return; }
   if (S.yt) S.yt.mute(true);
-  if (S.au && S.au.kind === kind && S.au.id === s.id){ vidMsg(''); return; }
+  if (S.au && S.au.kind === kind && S.au.id === s.id && (kind !== 'cmix' || S.au.mk === mxKey(s))){ vidMsg(''); return; }
   closeAu();
-  let blob = await AUD.get(s.id, kind);
+  let blob = kind === 'cmix' ? await mxRender(s).catch(() => null) : await AUD.get(s.id, kind);
   if (blob && kind === 'bass' && PREFS.bx){ const first = !(await AUD.kinds(s.id)).includes('bassx2'); if (first) playerNote('Geri bassann heyranlegan í símanum (bara í fyrsta sinn)…'); blob = await bassAudible(s.id, blob); if (first) hideHint(); }
   if (S.song !== s || my !== S.luSeq) return;
   if (!blob){ if (S.yt){ useYt(); return; } playerNote('Hljóðið fannst ekki í tækinu. Spila tabið í staðinn.'); return; }
   // Alltaf sami spilarinn: iPhone man að notandinn hefur sett hann í gang og leyfir að skipta um hljóð í miðju lagi
   const el = S.audEl || (S.audEl = castWatch(new Audio())); el.preload = 'auto'; el.preservesPitch = true; el.webkitPreservesPitch = true;
   let url = URL.createObjectURL(blob);
-  if (S.cast){ try { const u = await castUrl(s, kind); if (S.song !== s || my !== S.luSeq) return; URL.revokeObjectURL(url); url = u; } catch(e){ playerNote('Náði ekki að senda þetta hljóð í tækið: ' + (e.message || e)); } }      // tengt við annað tæki: nýja hljóðið fer þangað líka
+  if (S.cast && kind !== 'cmix'){ try { const u = await castUrl(s, kind); if (S.song !== s || my !== S.luSeq) return; URL.revokeObjectURL(url); url = u; } catch(e){ playerNote('Náði ekki að senda þetta hljóð í tækið: ' + (e.message || e)); } }      // tengt við annað tæki: nýja hljóðið fer þangað líka
   el.src = url;
   el.onended = () => { if (S.au && S.au.el === el && S.playing) pause(); };
-  S.au = { el, url, kind, id: s.id }; if (S.yt && !S.yt.dead) vidMsg('');
+  S.au = { el, url, kind, id: s.id, mk: kind === 'cmix' ? mxKey(s) : '' }; if (S.yt && !S.yt.dead) vidMsg('');
 }
 async function refreshUnder(){
   const s = S.song; if (!s) return;
@@ -5964,7 +6035,8 @@ function setVoice(v){
 $('voiceSel').onchange = () => setVoice($('voiceSel').value);
 $('versB').onclick = e => { const b = e.target.closest('[data-v]'), s = S.song; if (!b || !s) return; if (b.dataset.v === 'lrn'){ S.lrn ? lrnClose() : lrnOpen(); versRender(); } else if (b.dataset.v === 'ly') lyOpen(); else if (b.dataset.v === 'up') updTab(); else if (b.dataset.v === 'web'){ if (S.playing) pause(); S.swapWeb = s.id; openEditor(s); } else if (b.dataset.v === 'make' || b.dataset.v === 'gp'){ eyraListen(s, vidOf(s) + (b.dataset.v === 'gp' ? '.gp' : '')); syncPlayerUI(); } else setVer(b.dataset.v); };
 $('srcs').onclick = e => { const b = e.target.closest('[data-u]'); if (b) setUnder(b.dataset.u); };
-$('ctl').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; const c = b.dataset.c; if (c === 'close'){ $('vPlay').classList.remove('ctlopen'); ctlSum(); return; } if (c.startsWith('me:')){ bandPick(c.slice(3)); return; } if (c.startsWith('u:')){ setUnder(c.slice(2)); return; } if (c === 'cast'){ castOpen(); return; } if (c === 'web'){ const s = S.song; if (s){ if (S.playing) pause(); S.swapWeb = s.id; openEditor(s); } return; } if (c === 's' || c === 'v') ctlOpen(c); else { const t = $('versB').querySelector('[data-v="' + c + '"]'); if (t) t.click(); } };
+$('ctl').addEventListener('change', e => { const r = e.target.closest && e.target.closest('[data-mx]'); if (r) mxSet(r.dataset.mx, Math.max(0.05, +r.value / 100)); });
+$('ctl').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; const c = b.dataset.c; if (c === 'close'){ $('vPlay').classList.remove('ctlopen'); ctlSum(); return; } if (c.startsWith('me:')){ bandPick(c.slice(3)); return; } if (c.startsWith('mx:')){ mxSet(c.slice(3)); return; } if (c.startsWith('u:')){ setUnder(c.slice(2)); return; } if (c === 'cast'){ castOpen(); return; } if (c === 'web'){ const s = S.song; if (s){ if (S.playing) pause(); S.swapWeb = s.id; openEditor(s); } return; } if (c === 's' || c === 'v') ctlOpen(c); else { const t = $('versB').querySelector('[data-v="' + c + '"]'); if (t) t.click(); } };
 $('ctlBg').onclick = () => ctlOpen(null);
 document.addEventListener('click', e => { const b = e.target.closest('.gmore'); if (!b) return; e.stopPropagation(); const r = b.closest('.griprow'), a = r.classList.toggle('all'); b.innerHTML = a ? '▲<small>færri</small>' : b.dataset.n + '<small>öll grip</small>'; b.setAttribute('aria-label', a ? 'Færri grip' : 'Sýna öll grip'); }, true);
 $('ctlSum').onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k; if (k === 'open'){ $('vPlay').classList.toggle('ctlopen'); ctlSum(); return; } const x = $('ctl').querySelector('[data-c="' + k + '"]') || $('versB').querySelector('[data-v="' + k + '"]'); if (x) x.click(); };
@@ -6144,7 +6216,7 @@ function dcSend(s, kind, urgent){
   const fk = s.id + '|' + kind; if (DC.sent[fk]) return DC.sent[fk];
   const job = async () => {
     const ch = DC.ch; if (!DC.open) throw new Error('lokað');
-    const blob = await AUD.get(s.id, kind); if (!blob) throw new Error('Hljóðið fannst ekki í símanum.');
+    const blob = await audBlob(s, kind); if (!blob) throw new Error('Hljóðið fannst ekki í símanum.');
     const buf = await blob.arrayBuffer(), N = 64 * 1024; ch.bufferedAmountLowThreshold = 1 << 20;
     ch.send(JSON.stringify({ t: 'file', fk, size: buf.byteLength }));
     for (let o = 0; o < buf.byteLength; o += N){
@@ -6183,11 +6255,13 @@ async function rxSend(){
   if (RX.busy){ RX.again = true; return; }
   const s = S.song, a = S.au; if (!RX.on || !s || !a || a.yt) return;
   RX.busy = true;
+  const ak = a.kind === 'cmix' ? 'cmix-' + a.mk : a.kind;
   try {
-    if (RX.kind !== a.kind || RX.sid !== s.id){ if (DC.ready) await DC.ready; RX.kind = a.kind; RX.sid = s.id; RX.fk = ''; RX.url = '';
-      if (DC.open){ try { RX.fk = await dcSend(s, a.kind, true); } catch(e){ RX.fk = ''; } }
+    if (RX.kind !== ak || RX.sid !== s.id){ if (DC.ready) await DC.ready; RX.kind = ak; RX.sid = s.id; RX.fk = ''; RX.url = '';
+      if (DC.open){ try { RX.fk = await dcSend(s, ak, true); } catch(e){ RX.fk = ''; } }
+      if (!RX.fk && a.kind === 'cmix'){ playerNote('Blandan fer aðeins beint í hitt tækið (sama net). Veldu „Allt lagið“ eða eitt hljóðfæri.'); }
       if (!RX.fk){ playerNote('Sendi lagið í ' + RX.name + '…');
-      try { RX.url = (await castUrl(s, a.kind)).replace(/^https?:\/\/[^/]+/, ''); playerNote('Lagið er komið í ' + RX.name + '.'); } catch(e){ RX.url = ''; playerNote('Náði ekki að senda hljóðið í ' + RX.name + ': ' + (e.message || e)); } } }
+      try { RX.url = (await castUrl(s, ak)).replace(/^https?:\/\/[^/]+/, ''); playerNote('Lagið er komið í ' + RX.name + '.'); } catch(e){ RX.url = ''; playerNote('Náði ekki að senda hljóðið í ' + RX.name + ': ' + (e.message || e)); } } }
     const el = a.el; a.el.muted = true;
     const st = { url: RX.url, title: s.title || '', artist: s.artist || '', play: S.playing && !el.paused, pos: el.currentTime || 0, at: Date.now() + RX.off, rate: el.playbackRate || 1, n: RX.n, fk: RX.fk || '' };
     const j = await rxPost('set', { c: RX.c, k: RX.k, st });
