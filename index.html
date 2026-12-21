@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qUn96gt5agVEn6JwYQCrLL/ytcDhlLOywsmTwdpB0eI=' 'sha256-FINACAQZpOPhmrRdolzuJ6pTo7YKXQe0fXHGNtsETBU=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cPMKmC5ju7ebJk81u+uMqnTofCQXEexyqAO9LcRZUO4=' 'sha256-xZ5U93KP0HFdFZF+lqZqclKiThtLRr1y68A1YGmvOTQ=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -651,7 +651,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "1d1fe99"; window.BASSATAB_BUILT = "21.12. kl. 16:30";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "477c8d6"; window.BASSATAB_BUILT = "21.12. kl. 16:39";</script>
 </head>
 <body>
 <div id="app">
@@ -5984,7 +5984,7 @@ async function castUrl(s, kind){
 async function rxPre(s){
   if (RX.preId === s.id) return; RX.preId = s.id;
   const ks = (await AUD.kinds(s.id).catch(() => [])).filter(k => !/^bassx/.test(k));
-  for (const k of ks){ if (!RX.on || S.song !== s) return; try { await castUrl(s, k); } catch(e){} }
+  for (const k of ks){ if (!RX.on || S.song !== s) return; try { if (DC.open) await dcSend(s, k); else await castUrl(s, k); } catch(e){} }
 }
 function castShow(){
   const st = S.castSt || {}, b = $('castGo'); if (!b) return;
@@ -6024,6 +6024,7 @@ async function castPrep(s){
     await setUnder(to); for (let i = 0; i < 30 && !(S.au && !S.au.yt); i++) await new Promise(r => setTimeout(r, 100));
     if (!(S.au && !S.au.yt)){ set('Náði ekki í hljóðið. Reyndu aftur.', false); return; }
   }
+  await new Promise(r => setTimeout(r, 1500)); if (RX.on || S.rxJoining){ set('Tengt við hátalara.', true); return; }      /* bein tenging sendir hljóðið, ekki eyða línunni í þetta */
   set('Sendi hljóðið á þjóninn svo tækið geti sótt það…', false);
   try { const url = await castUrl(s, S.au.kind); if (S.song !== s) return; S.castSt = { msg: air ? 'Tilbúið. Ýttu á „Velja tæki“ og veldu Mac, Apple TV, Sonos eða Bluetooth-tæki.' : 'AirPlay-listinn virkar aðeins í Bassatab á heimaskjá iPhone. Notaðu kóðann hér fyrir ofan.', ready: air, air, ok: true, url, kind: S.au.kind, id: s.id }; castShow(); }
   catch(e){ set('Tókst ekki: ' + (e.message || e) + ' Athugaðu netið og reyndu aftur.', false); }
@@ -6043,7 +6044,7 @@ function castPick(){
    Síminn spilar sama hljóð ÞEGJANDI (bendillinn fylgir því eins og áður) og sendir stöðuna á þjóninn; hátalarinn eltir hana eftir klukku þjónsins
    (seinkun netsins skiptir ekki máli): >0,3 sek. frá = hoppar, minna = hraðinn breytist um mest 6% þar til þau eru samstiga. ---- */
 const RX = { on: false, c: '', k: '', off: 0, name: '', kind: '', sid: '', url: '', iv: 0, busy: false, again: false, hooked: null, warned: false, n: 0, selfAt: -1e9, look: false, fix: 0 };
-const RV = { on: false, c: '', k: '', seq: 0, st: null, off: 0, el: null, url: '', blob: '', ready: false, iv: 0, linked: false, lock: null, pend: false, blocked: false, seekAt: 0, check: false, lead: 0.15, n: -1, apply: false, rep: 0 };
+const RV = { on: false, c: '', k: '', seq: 0, st: null, off: 0, el: null, url: '', blob: '', ready: false, iv: 0, linked: false, lock: null, pend: false, blocked: false, seekAt: 0, check: false, lead: 0.15, n: -1, apply: false, rep: 0, pc: null, files: {}, recv: null };
 async function rxClock(){
   let best = null;
   for (let i = 0; i < 5; i++){ const t0 = Date.now();
@@ -6060,18 +6061,53 @@ async function rxJoin(){
   if (code.length !== 4){ $('rxMsg').textContent = 'Kóðinn er 4 tölustafir. Hann sést á hinu tækinu.'; return; }
   $('rxGo').disabled = true; $('rxMsg').textContent = 'Tengist…';
   try {
-    if (S.castP) await S.castP;
-    if (!(S.castSt && S.castSt.ok && S.au && !S.au.yt)) throw new Error((S.castSt && (S.castSt.m || S.castSt.msg)) || 'Lagið á enga upptöku enn.');
-    const j = await rxPost('join', { c: code }); RX.off = await rxClock();
+    S.rxJoining = true;
+    /* Aðeins beðið eftir að upptakan sé valin, ekki eftir að hún sé komin á þjóninn (það tók 7 sek.): hljóðið fer beint í hátalarann */
+    for (let i = 0; i < 60 && !(S.au && !S.au.yt && S.au.id === s.id); i++){ if (S.castSt && !S.castSt.ok && /enga upptöku|Náði ekki/.test(S.castSt.m || '')) break; await new Promise(r => setTimeout(r, 100)); }
+    if (!(S.au && !S.au.yt)) throw new Error((S.castSt && (S.castSt.m || S.castSt.msg)) || 'Lagið á enga upptöku enn.');
+    const [j, off] = await Promise.all([rxPost('join', { c: code }), rxClock()]); RX.off = off;
     if (RX.on && RX.c !== code) rxPost('bye', { c: RX.c, k: RX.k }).catch(() => {});
     Object.assign(RX, { on: true, c: code, k: j.k, name: j.name || 'hátalarinn', kind: '', sid: '', url: '', warned: false });
     if (S.playing) pause();
     S.castMode = true; if (S.yt) closeVid(); $('castOff').hidden = false;
     S.rxOn = true; const el = S.audEl; el.muted = true; rxHook(el);
-    await rxSend();
+    /* Ekki beðið eftir beinu tengingunni: hljóðið fer af stað um leið og hún opnast, annars um þjóninn eftir mest ~3 sek. */
+    const my = RX.c; DC.ready = dcStart(); DC.ready.then(() => { if (RX.on && RX.c === my) rxSend(); });
     $('castBg').hidden = true; ctlRender(); playerNote('Tengt við ' + RX.name + '. Ýttu á ▶: hljóðið kemur úr ' + RX.name + ' og tabið fylgir í símanum.');
   } catch(e){ $('rxMsg').textContent = e.message || String(e); }
-  $('rxGo').disabled = false;
+  S.rxJoining = false; $('rxGo').disabled = false;
+}
+/* Bein tenging (WebRTC, aðeins innan netsins heima, engin ytri þjónusta): hljóðin fara beint úr símanum í hátalarann.
+   Í gegnum þjóninn (Tailscale Funnel) komust aðeins ~0,45 MB/s, svo píanóhljóð (6,5 MB) tók 15 sek. Næst ekki samband: gamla leiðin um þjóninn. */
+const DC = { pc: null, ch: null, open: false, sent: {}, q: Promise.resolve() };
+const iceDone = pc => new Promise(ok => { if (pc.iceGatheringState === 'complete') return ok(); pc.addEventListener('icegatheringstatechange', () => { if (pc.iceGatheringState === 'complete') ok(); }); setTimeout(ok, 2500); });
+function dcStop(){ try { DC.pc && DC.pc.close(); } catch(e){} Object.assign(DC, { pc: null, ch: null, open: false, sent: {}, q: Promise.resolve() }); }
+async function dcStart(){
+  dcStop(); if (!window.RTCPeerConnection) return;
+  try {
+    const pc = new RTCPeerConnection({ iceServers: [] }), ch = pc.createDataChannel('a', { ordered: true }); ch.binaryType = 'arraybuffer'; Object.assign(DC, { pc, ch });
+    ch.onopen = () => { if (DC.ch !== ch) return; DC.open = true; RX.preId = ''; }; ch.onclose = () => { if (DC.ch === ch){ DC.open = false; DC.sent = {}; } };
+    await pc.setLocalDescription(await pc.createOffer()); await iceDone(pc);
+    await rxPost('sig', { c: RX.c, k: RX.k, m: { t: 'offer', sdp: pc.localDescription.sdp } });
+    for (let i = 0; i < 12 && !DC.open && DC.pc === pc; i++){ await rxLook(true); await new Promise(r => setTimeout(r, 200)); }      /* bíður mest ~3 sek. */
+  } catch(e){}
+}
+function dcSig(m){ if (m && m.t === 'answer' && DC.pc && !DC.pc.currentRemoteDescription) DC.pc.setRemoteDescription({ type: 'answer', sdp: m.sdp }).catch(() => {}); }
+function dcSend(s, kind, urgent){
+  const fk = s.id + '|' + kind; if (DC.sent[fk]) return DC.sent[fk];
+  const job = async () => {
+    const ch = DC.ch; if (!DC.open) throw new Error('lokað');
+    const blob = await AUD.get(s.id, kind); if (!blob) throw new Error('Hljóðið fannst ekki í símanum.');
+    const buf = await blob.arrayBuffer(), N = 64 * 1024; ch.bufferedAmountLowThreshold = 1 << 20;
+    ch.send(JSON.stringify({ t: 'file', fk, size: buf.byteLength }));
+    for (let o = 0; o < buf.byteLength; o += N){
+      if (!DC.open || DC.ch !== ch) throw new Error('lokað');
+      if (ch.bufferedAmount > 4 << 20) await new Promise(r => { ch.onbufferedamountlow = () => { ch.onbufferedamountlow = null; r(); }; setTimeout(r, 3000); });
+      ch.send(buf.slice(o, o + N));
+    }
+    ch.send(JSON.stringify({ t: 'end', fk })); return fk;
+  };
+  const p = DC.q = DC.q.catch(() => {}).then(job); DC.sent[fk] = p; p.catch(() => { if (DC.sent[fk] === p) delete DC.sent[fk]; }); return p;
 }
 function rxHook(el){
   /* Aðeins það sem notandinn gerir (spila, hlé, hopp, hraði) fer til hátalarans sem skipun (RX.n). Síminn leiðréttir sig sjálfur þegjandi eftir hátalaranum (rxLook). */
@@ -6080,14 +6116,15 @@ function rxHook(el){
     RX.n++; rxSend(); }); }
   if (!RX.iv) RX.iv = setInterval(rxLook, 1000);
 }
-async function rxLook(){
+async function rxLook(setup){
   const a = S.au; if (!RX.on || RX.look || !a || a.yt || !a.el) return;
-  if (S.song && (RX.sid !== S.song.id || RX.kind !== a.kind) && !RX.busy){ rxSend(); return; }      /* nýtt lag: sent strax, ekki fyrst við ▶ */
-  if (S.song && RX.preId !== S.song.id && !RX.busy) rxPre(S.song);
+  if (!setup && S.song && (RX.sid !== S.song.id || RX.kind !== a.kind) && !RX.busy){ rxSend(); return; }      /* nýtt lag: sent strax, ekki fyrst við ▶ */
+  if (!setup && S.song && RX.preId !== S.song.id && !RX.busy) rxPre(S.song);
   RX.look = true;
   try {
     const j = await (await fetch(CAST_API + '/rx/look?c=' + RX.c + '&k=' + RX.k, { credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' })).json();
     if (j && j.ok === false && /ekki lengur|Ekki leyft/.test(j.error || '')){ rxEnd(); playerNote('Hátalarinn hætti. Hljóðið kemur aftur úr símanum.'); return; }
+    if (j && j.msgs) j.msgs.forEach(dcSig);
     const r = j && j.rep, el = a.el;
     if (j && !j.alive && !RX.warned){ RX.warned = true; playerNote(RX.name + ' svarar ekki. Er Bassatab-hátalarinn enn opinn þar?'); } else if (j && j.alive) RX.warned = false;
     if (!r || r.n !== RX.n || !r.play || el.paused || !S.playing) return;
@@ -6100,10 +6137,12 @@ async function rxSend(){
   const s = S.song, a = S.au; if (!RX.on || !s || !a || a.yt) return;
   RX.busy = true;
   try {
-    if (RX.kind !== a.kind || RX.sid !== s.id){ RX.kind = a.kind; RX.sid = s.id; playerNote('Sendi lagið í ' + RX.name + '…');
-      try { RX.url = (await castUrl(s, a.kind)).replace(/^https?:\/\/[^/]+/, ''); playerNote('Lagið er komið í ' + RX.name + '.'); } catch(e){ RX.url = ''; playerNote('Náði ekki að senda hljóðið í ' + RX.name + ': ' + (e.message || e)); } }
+    if (RX.kind !== a.kind || RX.sid !== s.id){ if (DC.ready) await DC.ready; RX.kind = a.kind; RX.sid = s.id; RX.fk = ''; RX.url = '';
+      if (DC.open){ try { RX.fk = await dcSend(s, a.kind, true); } catch(e){ RX.fk = ''; } }
+      if (!RX.fk){ playerNote('Sendi lagið í ' + RX.name + '…');
+      try { RX.url = (await castUrl(s, a.kind)).replace(/^https?:\/\/[^/]+/, ''); playerNote('Lagið er komið í ' + RX.name + '.'); } catch(e){ RX.url = ''; playerNote('Náði ekki að senda hljóðið í ' + RX.name + ': ' + (e.message || e)); } } }
     const el = a.el; a.el.muted = true;
-    const st = { url: RX.url, title: s.title || '', artist: s.artist || '', play: S.playing && !el.paused, pos: el.currentTime || 0, at: Date.now() + RX.off, rate: el.playbackRate || 1, n: RX.n };
+    const st = { url: RX.url, title: s.title || '', artist: s.artist || '', play: S.playing && !el.paused, pos: el.currentTime || 0, at: Date.now() + RX.off, rate: el.playbackRate || 1, n: RX.n, fk: RX.fk || '' };
     const j = await rxPost('set', { c: RX.c, k: RX.k, st });
     if (!j.alive && !RX.warned){ RX.warned = true; playerNote(RX.name + ' svarar ekki. Er Bassatab-hátalarinn enn opinn þar?'); } else if (j.alive) RX.warned = false;
   } catch(e){ if (/ekki lengur|Ekki leyft/.test(e.message || '')){ rxEnd(); playerNote('Hátalarinn hætti. Hljóðið kemur aftur úr símanum.'); } }
@@ -6111,7 +6150,7 @@ async function rxSend(){
 }
 function rxEnd(){
   if (RX.on) rxPost('bye', { c: RX.c, k: RX.k }).catch(() => {});
-  RX.on = false; S.rxOn = false; RX.preId = ""; clearInterval(RX.iv); RX.iv = 0; if (S.audEl) S.audEl.muted = false; ctlRender();
+  RX.on = false; S.rxOn = false; RX.preId = ""; dcStop(); clearInterval(RX.iv); RX.iv = 0; if (S.audEl) S.audEl.muted = false; ctlRender();
 }
 /* Hátalarinn */
 function rvName(){ const u = navigator.userAgent; return /iPad/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? 'iPad' : /Macintosh/.test(u) ? 'Mac' : /Windows/.test(u) ? 'Windows-tölva' : /SMART-TV|Tizen|Web0S|CrKey|BRAVIA|TV/.test(u) ? 'Sjónvarp' : /Android/.test(u) ? 'Android' : /iPhone/.test(u) ? 'iPhone' : 'Vafri'; }
@@ -6131,7 +6170,7 @@ function rvOpen(){      // verður að gerast í smellinum: vafrinn leyfir þá 
 }
 async function rvStart(){
   $('rxCodeShow').textContent = '····'; $('rxNow').textContent = ''; rvSt('Tengist þjóninum…'); RV.c = ''; RV.st = null; RV.linked = false;
-  try { const j = await rxPost('new', { name: rvName(), v: 4 }); if (!RV.on) { rxPost('bye', { c: j.code, k: j.k }).catch(() => {}); return; }
+  try { const j = await rxPost('new', { name: rvName(), v: 5 }); if (!RV.on) { rxPost('bye', { c: j.code, k: j.k }).catch(() => {}); return; }
     Object.assign(RV, { c: j.code, k: j.k, seq: 0 }); RV.off = await rxClock(); $('rxCodeShow').textContent = j.code; rvSt('Bíður eftir síma…'); }
   catch(e){ rvSt('Náði ekki í þjóninn: ' + (e.message || e) + ' Reyni aftur…'); if (RV.on) setTimeout(() => { if (RV.on && !RV.c) rvStart(); }, 3000); return; }
   if (!RV.iv) RV.iv = setInterval(rvSync, 200);
@@ -6144,7 +6183,7 @@ async function rvLoop(c){
       const r = await fetch(CAST_API + '/rx/wait?c=' + c + '&k=' + RV.k + '&s=' + RV.seq, { credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' });
       if (r.status === 404 || r.status === 403){ if (RV.on && RV.c === c) rvStart(); return; }
       const j = await r.json(); fails = 0; if (!j || !j.ok || RV.c !== c) continue;
-      RV.seq = j.seq; RV.linked = j.linked; rvState(j.st);
+      RV.seq = j.seq; RV.linked = j.linked; if (j.msgs) j.msgs.forEach(rvSig); rvState(j.st);
       if (Math.random() < 0.1) rxClock().then(o => { RV.off = o; });      // klukkan leitar smám saman
     } catch(e){ if (++fails > 2) rvSt('Netið datt út. Reyni aftur…'); await new Promise(r => setTimeout(r, 2000)); }
   }
@@ -6154,18 +6193,46 @@ function rvState(st){
   if (!RV.linked){ $('rxNow').textContent = ''; rvSt('Bíður eftir síma…'); if (RV.el && !RV.el.paused) RV.el.pause(); return; }
   if (!st){ if (RV.el && !RV.el.paused) RV.el.pause(); $('rxNow').textContent = ''; rvSt('Sími tengdur. Ýttu á ▶ í símanum.'); return; }
   $('rxNow').textContent = (st.title || '') + (st.artist ? ' · ' + st.artist : '');
-  if (!st.url){ rvSt('Síminn sendi ekkert hljóð. Veldu upptöku í laginu.'); return; }
   if (st.n !== RV.n){ RV.n = st.n; RV.apply = true; RV.blocked = false; }
-  if (st.url !== RV.url) rvLoad(st.url); else rvSync();
+  /* Hljóð sem kom beint úr símanum (RV.files) fyrst; ef það er á leiðinni er beðið eftir því; annars um þjóninn */
+  const src = st.fk && RV.files[st.fk] ? RV.files[st.fk] : st.fk && RV.recv && RV.recv.fk === st.fk ? null : st.url ? CAST_API.replace(/\/api\/cast$/, '') + st.url : null;
+  if (!src){ rvSt(st.fk && RV.recv && RV.recv.fk === st.fk ? 'Tek við hljóðinu beint úr símanum…' : 'Síminn sendi ekkert hljóð. Veldu upptöku í laginu.'); return; }
+  if (src !== RV.url) rvLoad(src); else rvSync();
+}
+/* Bein tenging: síminn býður, hátalarinn svarar; hljóðin koma sem skrár yfir rásina */
+function rvSig(m){ if (m && m.t === 'offer') rvAnswer(m.sdp); }
+async function rvAnswer(sdp){
+  try { RV.pc && RV.pc.close(); } catch(e){} RV.recv = null;
+  if (!window.RTCPeerConnection){ rvTell('vafrinn styður ekki beina tengingu'); return; }
+  try {
+    const pc = new RTCPeerConnection({ iceServers: [] }); RV.pc = pc;
+    pc.ondatachannel = e => { const ch = e.channel; ch.binaryType = 'arraybuffer'; ch.onopen = () => rvTell('bein tenging opin'); ch.onmessage = rvMsg; ch.onclose = () => { if (RV.pc === pc) rvTell('bein tenging lokaðist'); }; };
+    pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed') rvTell('bein tenging náðist ekki'); };
+    await pc.setRemoteDescription({ type: 'offer', sdp }); await pc.setLocalDescription(await pc.createAnswer()); await iceDone(pc);
+    await rxPost('sig', { c: RV.c, k: RV.k, m: { t: 'answer', sdp: pc.localDescription.sdp } });
+  } catch(e){ rvTell('bein tenging villa: ' + (e.message || e)); }
+}
+function rvMsg(e){
+  if (typeof e.data === 'string'){
+    let m; try { m = JSON.parse(e.data); } catch(x){ return; }
+    if (m.t === 'file'){ RV.recv = { fk: String(m.fk).slice(0, 80), parts: [], size: +m.size || 0, got: 0, t0: performance.now() }; if (RV.st && RV.st.fk === RV.recv.fk) rvSt('Tek við hljóðinu beint úr símanum…'); }
+    else if (m.t === 'end' && RV.recv && RV.recv.fk === m.fk){
+      const r = RV.recv; RV.recv = null; const b = new Blob(r.parts, { type: 'audio/mp4' });
+      if (b.size === r.size){ const old = RV.files[r.fk]; RV.files[r.fk] = URL.createObjectURL(b); if (old && old !== RV.url) URL.revokeObjectURL(old);
+        rvTell('fékk hljóð beint: ' + (b.size / 1e6).toFixed(1) + ' MB á ' + Math.round(performance.now() - r.t0) + ' ms'); if (RV.st && RV.st.fk === r.fk) rvState(RV.st); }
+    }
+    return;
+  }
+  if (RV.recv){ RV.recv.parts.push(e.data); RV.recv.got += e.data.byteLength; }
 }
 async function rvLoad(path){
-  RV.url = path; RV.ready = false; rvSt('Sæki hljóðið…');
+  RV.url = path; RV.ready = false; rvSt(/^blob:/.test(path) ? 'Opna hljóðið…' : 'Sæki hljóðið…');
   try {
     /* Streymt beint (Range), ekki sótt allt fyrst: 10 MB lag tók 13 sek. að sækja og þögn á meðan */
-    const el = RV.el, old = RV.blob; RV.blob = ''; el.src = CAST_API.replace(/\/api\/cast$/, '') + path; if (old) URL.revokeObjectURL(old); 
+    const el = RV.el, old = RV.blob; RV.blob = ''; el.src = path; if (old) URL.revokeObjectURL(old);
     const t0 = performance.now(); let meta = false;
     await new Promise(ok => { el.addEventListener('loadedmetadata', () => { meta = true; ok(); }, { once: true }); el.addEventListener('error', ok, { once: true }); setTimeout(ok, 5000); });
-    rvTell('hljóð streymt, ' + (meta ? 'lengd ' + Math.round(el.duration) + ' sek' : 'les ekki: ' + (el.error ? 'villa ' + el.error.code : 'ekkert svar á 5 sek')) + ', ' + Math.round(performance.now() - t0) + ' ms');
+    rvTell((/^blob:/.test(path) ? 'hljóð úr símanum, ' : 'hljóð streymt um þjóninn, ') + (meta ? 'lengd ' + Math.round(el.duration) + ' sek' : 'les ekki: ' + (el.error ? 'villa ' + el.error.code : 'ekkert svar á 5 sek')) + ', ' + Math.round(performance.now() - t0) + ' ms');
     if (RV.url === path){ RV.ready = true; rvSync(); }
   } catch(e){ rvSt('Náði ekki í hljóðið: ' + (e.message || e) + '. Ýttu á ▶ í símanum til að reyna aftur.'); RV.url = ''; }
 }
@@ -6173,7 +6240,7 @@ const rvFmt = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStar
 function rvSync(){
   /* Hátalarinn spilar ÓHINDRAÐ: hann hoppar aðeins þegar síminn sendir nýja skipun (spila, hlé, hopp, hraði), aldrei til að elta. Allar leiðréttingar heyrast sem hökt,
      svo síminn (sem er þögull) eltir hátalarann í staðinn (rxLook). Safari er allt að sekúndu að ræsa hljóð: RV.lead lærir hve lengi og byrjar svo fyrr. */
-  const el = RV.el, st = RV.st; if (!RV.on || !el || !st || !RV.ready || !st.url || !RV.linked) return;
+  const el = RV.el, st = RV.st; if (!RV.on || !el || !st || !RV.ready || !RV.url || !RV.linked) return;
   const now = performance.now(), target = st.play ? st.pos + Math.max(0, Date.now() + RV.off - st.at) / 1000 * st.rate : st.pos;
   if (!st.play){ if (RV.apply){ RV.apply = false; if (!el.paused) el.pause(); el.playbackRate = st.rate; try { el.currentTime = target; } catch(e){} } rvSt('Hlé · ' + rvFmt(el.currentTime || target)); return; }
   if (el.duration && el.ended){ rvSt('Lagið búið.'); return; }
@@ -6194,7 +6261,7 @@ function rvSync(){
     rxPost('rep', { c: RV.c, k: RV.k, r: { n: RV.n, pos: el.currentTime, at: Date.now() + RV.off, play: true, rate: el.playbackRate } }).catch(() => {}); }
 }
 function rvStop(){
-  RV.on = false; clearInterval(RV.iv); RV.iv = 0; if (RV.c) rxPost('bye', { c: RV.c, k: RV.k }).catch(() => {}); RV.c = '';
+  RV.on = false; try { RV.pc && RV.pc.close(); } catch(e){} RV.pc = null; clearInterval(RV.iv); RV.iv = 0; if (RV.c) rxPost('bye', { c: RV.c, k: RV.k }).catch(() => {}); RV.c = '';
   if (RV.el){ try { RV.el.pause(); } catch(e){} } if (RV.lock){ RV.lock.release().catch(() => {}); RV.lock = null; } $('rxBg').hidden = true;
 }
 /* Bluetooth-seinkun: appið spilar smelli á þekktum tíma og þú bankar þegar þú heyrir þá. Miðgildi muninum = hve miklu seinna tækið spilar (PREFS.lag).
