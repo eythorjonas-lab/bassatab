@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-WIcn+9TbS/Kbmk73JOe2Mai+USq1+lu4D3jsvGwVy64=' 'sha256-n7rVGlxuXwZ50GceHuSgPqJrw5ZknsAUblaUaeHYcq0=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Z0c1BjBUolHShNZyGAWxbUJyx+R2s15Lmf/Y04uTlM0=' 'sha256-sXqQ4genhvPwv9yiM+Lj3fWaZp6sbxQEOZfUu9RzCjc=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -651,7 +651,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "ceebbae"; window.BASSATAB_BUILT = "21.12. kl. 16:11";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "6cf24c0"; window.BASSATAB_BUILT = "21.12. kl. 16:13";</script>
 </head>
 <body>
 <div id="app">
@@ -876,6 +876,7 @@ E|------------|-1--1-1-3---|"></textarea>
     <p class="msg" id="rxSt" role="status"></p>
     <p class="msg">Hljóðið kemur úr þessu tæki og síminn stýrir (▶, hlé, hraði, staður). Hafðu þennan glugga opinn.</p>
     <button type="button" class="btn wide" id="rxStop">Hætta</button>
+    <p class="appver"></p>
   </div>
 </div>
 
@@ -6115,7 +6116,7 @@ function rvOpen(){      // verður að gerast í smellinum: vafrinn leyfir þá 
 }
 async function rvStart(){
   $('rxCodeShow').textContent = '····'; $('rxNow').textContent = ''; rvSt('Tengist þjóninum…'); RV.c = ''; RV.st = null; RV.linked = false;
-  try { const j = await rxPost('new', { name: rvName() }); if (!RV.on) { rxPost('bye', { c: j.code, k: j.k }).catch(() => {}); return; }
+  try { const j = await rxPost('new', { name: rvName(), v: 3 }); if (!RV.on) { rxPost('bye', { c: j.code, k: j.k }).catch(() => {}); return; }
     Object.assign(RV, { c: j.code, k: j.k, seq: 0 }); RV.off = await rxClock(); $('rxCodeShow').textContent = j.code; rvSt('Bíður eftir síma…'); }
   catch(e){ rvSt('Náði ekki í þjóninn: ' + (e.message || e) + ' Reyni aftur…'); if (RV.on) setTimeout(() => { if (RV.on && !RV.c) rvStart(); }, 3000); return; }
   if (!RV.iv) RV.iv = setInterval(rvSync, 200);
