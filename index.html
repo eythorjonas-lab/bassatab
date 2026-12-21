@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LaVq8om49pEkGI9eM6dEvJmGQLSssn7gmm75rt6ksRU=' 'sha256-wBtM1PO9nnqbd2rpIs6tI7JtKz/0bfWtoblcVRZVauc=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-e/f3G9Z4V18+kjh7EvYTj6UwKTa4E3ab/jq3yE7uIns=' 'sha256-S7stoXifAXVkWfGCrrZsh88lQw3sDBxqHPAHj4Cekgw=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -61,6 +61,9 @@
 [hidden]{display:none!important}
 html,body{height:100%}
 .view{background:var(--bg)}
+/* iOS 26+ blurar toppinn í heimaskjásappi nema fast (fixed) element í fullri breidd sé efst. Hausarnir eru í venjulegu flæði, svo hér er 8 px rönd í lit haussins
+   (ofan á efstu 10 px fyllingu haussins, því ósýnileg). iPhone tekur lit hennar og blurar ekki. Sjá github.com/rexdotsh/ios-pwa-top-blur. */
+#topEdge{position:fixed;top:0;left:0;right:0;height:8px;background:var(--tint,#fff);z-index:2147483000;pointer-events:none}
 body{background:var(--bg);color:var(--fg);font-family:var(--ui);font-size:15px;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 *{box-sizing:border-box}
 button,input,textarea,select{font:inherit;color:inherit}
@@ -668,7 +671,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "1619d80"; window.BASSATAB_BUILT = "21.12. kl. 17:16";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "a6e8ae5"; window.BASSATAB_BUILT = "21.12. kl. 17:21";</script>
 </head>
 <body>
 <div id="app">
@@ -1468,7 +1471,8 @@ function applyLook(){
 /* iPhone dregur „fade“ efst í lit síðunnar sjálfrar (html/body). Síðan sjálf fær því lit haussins sem sést (dökkt í spilaranum í síma), og hver skjár (.view) málar sinn ljósa bakgrunn sjálfur */
 function topTint(force){
   const dark = PREFS.look === 'dark', play = !$('vPlay').hidden && matchMedia('(max-width:700px)').matches, c = play ? '#15191e' : dark ? '#161c22' : '#ffffff';
-  document.body.style.backgroundColor = c;
+  document.body.style.backgroundColor = c; document.documentElement.style.setProperty('--tint', c);
+  if (!$('topEdge')){ const e = document.createElement('div'); e.id = 'topEdge'; e.setAttribute('aria-hidden', 'true'); document.body.prepend(e); }
   if (!force && c === S.tint) return; S.tint = c;
   document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.content = c; m.removeAttribute('media'); });
   document.documentElement.style.backgroundColor = c;
