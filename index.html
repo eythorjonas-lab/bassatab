@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-oTQu/51DPGHWr1xOuIDN+yYH16pfD/W4HXDFSCczSIQ=' 'sha256-pYmLBJR5+pAGeiKnW5CiGja/YLyY38pkEY6woLx7MOI=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-TEhkNVL2weWV/3MMni0k5WGPuHwcI6gXkWQJkxUGEPw=' 'sha256-r/iOPwMQyrf5GKkjelAOX1NUt+of20dZ78GKsDEVcvI=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -61,6 +61,9 @@
 [hidden]{display:none!important}
 html,body{height:100%}
 .view{background:var(--bg)}
+html.sf{padding-top:var(--st,0px)!important;padding-bottom:0!important}
+html.sf .scroll,html.sf #vPlay #stage{padding-bottom:calc(6px + var(--sb,0px))!important}
+html.sf #vPlay>#keys{padding-bottom:max(4px,var(--sb,0px))}
 /* iOS 26+ blurar toppinn í heimaskjásappi nema fast (fixed) element í fullri breidd sé efst. Hausarnir eru í venjulegu flæði, svo hér er 8 px rönd í lit haussins
    (ofan á efstu 10 px fyllingu haussins, því ósýnileg). iPhone tekur lit hennar og blurar ekki. Sjá github.com/rexdotsh/ios-pwa-top-blur. */
 #topEdge{position:fixed;top:0;left:0;right:0;height:8px;background:var(--tint,#fff);z-index:2147483000;pointer-events:none}
@@ -671,7 +674,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "8c031d5"; window.BASSATAB_BUILT = "21.12. kl. 17:26";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "aa65de3"; window.BASSATAB_BUILT = "21.12. kl. 17:29";</script>
 </head>
 <body>
 <div id="app">
@@ -1396,6 +1399,18 @@ async function verBuild(s, others, up){
 let errN = 0;
 function errSend(m){ if (!STANDALONE || errN++ > 20) return; try { fetch(EYRA_API + '/err?m=' + encodeURIComponent(String(m).slice(0, 380) + ' | ' + (window.BASSATAB_VERSION || '')), EOPTS).catch(() => {}); } catch(e){} }
 /* Mæling á skjánum í símaappinu (aðeins tölur, ekkert um lög): send í logg þjónsins svo hægt sé að sjá tómt rými neðst / blur efst án skjáskots */
+/* Bil efst og neðst í símaappinu. Mælt á iPhone (iOS 26, 430x932): appið byrjar fyrir neðan klukkuna (innerHeight 873 = 932 − 59) en safe-area-inset-top segir samt 59,
+   svo bilið kom tvisvar (tómt band efst = „fade“) og 34 px neðst voru tómt, grátt rými. Nú: efst aðeins það sem appið nær í raun undir klukkuna, og neðst er bilið inni í tabinu/listanum (hvítt, skrunast). */
+function safeFix(){
+  if (!STANDALONE) return;
+  try {
+    const pr = document.createElement('div'); pr.style.cssText = 'position:fixed;visibility:hidden;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)'; document.body.appendChild(pr);
+    const cs = getComputedStyle(pr), it = parseFloat(cs.paddingTop) || 0, ib = parseFloat(cs.paddingBottom) || 0; pr.remove();
+    const H = matchMedia('(orientation: portrait)').matches ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height), gap = Math.max(0, H - innerHeight);
+    const R = document.documentElement; R.style.setProperty('--st', Math.max(0, Math.round(it - gap)) + 'px'); R.style.setProperty('--sb', Math.round(ib) + 'px'); R.classList.add('sf');
+  } catch(e){}
+}
+safeFix(); addEventListener('resize', safeFix); addEventListener('orientationchange', () => setTimeout(safeFix, 300));
 function layoutSend(where){
   if (!STANDALONE || !matchMedia('(max-width:700px)').matches) return;
   try {
