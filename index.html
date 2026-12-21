@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vrFDv6Rde9aBJuj0WlfH6LRrmMRsF0gNla8KDr6ttH4=' 'sha256-0IvYnwMPeYu3YIru4eyxpX21rMnc9XdCDCMcHXBo8SM=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-pB0xLFOqBAAWEqIjeEHCyvn4dwVAdKAV21UCl+Q9S1I=' 'sha256-kOwu/FY5vuTTvuUGxoVUUE7+FalXXjTFnqEOxCwKG18=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -651,7 +651,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "d61e225"; window.BASSATAB_BUILT = "21.12. kl. 13:08";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "b45f87b"; window.BASSATAB_BUILT = "21.12. kl. 13:23";</script>
 </head>
 <body>
 <div id="app">
@@ -2760,7 +2760,7 @@ function eventsOf(staves, bpb, tuning){
    pos er staðurinn núna; í lykkju (a..z) halda bókanir áfram yfir samskeytin. */
 function schedule(pos, bps, ts, a, z){
   const ac = S.ac, E = S.events; if (!ac || S.song.bass === false || S.lrMute || !E || !E.length) return;
-  const lag = PREFS.lag / 1000, now = ac.currentTime - Math.max(0, Math.min(0.1, (performance.now() - ts) / 1000)), end = pos + (0.12 + Math.max(0, lag)) * bps;
+  const lag = LAG() / 1000, now = ac.currentTime - Math.max(0, Math.min(0.1, (performance.now() - ts) / 1000)), end = pos + (0.12 + Math.max(0, lag)) * bps;
   const part = (x, y, sh) => {
     let lo = 0, hi = E.length; while (lo < hi){ const m = (lo + hi) >> 1; if (E[m].beat < x - 1e-9) lo = m + 1; else hi = m; }
     for (let i = lo; i < E.length && E[i].beat < y - 1e-9; i++){ const t = now + (E[i].beat + sh - pos) / bps - lag; if (t < now - 0.05) continue; pluck(Object.assign({}, E[i], { len: E[i].dur / bps }), t); }
@@ -3364,7 +3364,7 @@ function ytFollow(p){
   if (S.yt !== p || S.playing || !S.bars.length || performance.now() - (p.stopAt || -1e9) < 1200) return;
   if (S.au && !S.au.yt){ play(Math.max(0, p.t)); return; }                  // hljóðið úr símanum fer af stað með myndbandinu
   if (!auActive()){ S.playing = S.free = true; setPlayingUI(); hideHint(); requestAnimationFrame(tick); return; }
-  const at = timeToBeat(p.el.currentTime - PREFS.lag / 1000); if (at.over > 4) return;
+  const at = timeToBeat(p.el.currentTime - LAG() / 1000); if (at.over > 4) return;
   ensureAudio(); S.playing = true; S.pre = 0; S.lastClick = null; S.last = performance.now();
   S.pos = S.apos = at.b; S.auT0 = -1e9; S.cur = -1; draw(true); setPlayingUI(); hideHint(); requestAnimationFrame(tick);
 }
@@ -3593,7 +3593,7 @@ function play(at){
     const cont = typeof at === 'number', T0 = S.auT0 = beatToTime(S.pos), intro = !cont && S.pos < 0.01 && S.mt < 1 && S.song.under !== 'bass' && T0 < 90;
     if (cont || intro){ S.pre = 0; S.auT0 = -1e9; }
     el.playbackRate = Math.max(0.5, S.song.speed); el.volume = Math.max(0, Math.min(1, PREFS.bassVol));
-    try { S.mt = Math.max(0, (cont ? at : intro ? 0 : T0 + S.pre * spb) + PREFS.lag / 1000); el.currentTime = S.mt; } catch(e){}
+    try { S.mt = Math.max(0, (cont ? at : intro ? 0 : T0 + S.pre * spb) + LAG() / 1000); el.currentTime = S.mt; } catch(e){}
     const au = S.au; el.play().catch(e => {
       if (S.au !== au || !S.playing || (e && e.name === 'AbortError')) return;
       if (e && e.name === 'NotAllowedError'){ pause(); playerNote('Ýttu á play til að halda áfram.'); return; }
@@ -3637,7 +3637,7 @@ function waitNote(sec){
 }
 function tickAudio(){
   vidSlave();
-  const el = S.au.el, bpb = S.song.bpb, lag = PREFS.lag / 1000, go = t => { S.mt = t; try { el.currentTime = Math.max(0, t + lag); } catch(e){} };
+  const el = S.au.el, bpb = S.song.bpb, lag = LAG() / 1000, go = t => { S.mt = t; try { el.currentTime = Math.max(0, t + lag); } catch(e){} };
   if (Math.abs(S.pos - S.apos) > 1e-6){                          // notandinn færði bendilinn á meðan spilað er
     go(beatToTime(S.pos)); S.auT0 = -1e9; S.pre = 0; $('countBadge').hidden = true;
   }
@@ -3846,7 +3846,7 @@ function lmPos(T){
    sem uppfærist bara þegar skjárinn er teiknaður og stóð stundum kyrr í sekúndur); annars úr ferli bendilsins. */
 function lmBeat(now, T){
   const el = S.au && S.au.el, m = auActive() && el && !el.paused && mapOf(S.song);
-  if (m && m.segs){ const t = el.currentTime - PREFS.lag / 1000 - (now - T) / 1000 * el.playbackRate, at = timeToBeat(t); return at.wait > 0.05 || at.over > 0 ? null : at.b; }
+  if (m && m.segs){ const t = el.currentTime - LAG() / 1000 - (now - T) / 1000 * el.playbackRate, at = timeToBeat(t); return at.wait > 0.05 || at.over > 0 ? null : at.b; }
   return lmPos(T);
 }
 function lrnHear(){
@@ -4061,7 +4061,7 @@ function tick(ts){
   if (!S.playing) return;
   if (S.free){
     if (!auActive()){ requestAnimationFrame(tick); return; }
-    S.free = false; S.pre = 0; S.auT0 = -1e9; S.lastClick = null; S.pos = S.apos = timeToBeat(S.au.el.currentTime - PREFS.lag / 1000).b; S.cur = -1;
+    S.free = false; S.pre = 0; S.auT0 = -1e9; S.lastClick = null; S.pos = S.apos = timeToBeat(S.au.el.currentTime - LAG() / 1000).b; S.cur = -1;
   }
   if (auActive()){ S.last = ts; if (tickAudio()){ draw(true); requestAnimationFrame(tick); } return; }
   const dt = Math.min(0.1, Math.max(0, (ts - S.last) / 1000)); S.last = ts;
@@ -5945,6 +5945,8 @@ $('meSel').onchange = async () => {
   else if (u && !(S.auKinds || []).includes(u) && vidOf(s)) playerNote(PREFS.me === 'bass' ? 'Hljóðið án bassans kemur þegar Bassaeyrað hefur hlustað á lagið.' : PREFS.me === 'guitar' || PREFS.me === 'piano' ? 'Ýttu á „+ Gítar og píanó“ til að fá nóturnar þínar og lagið án ' + (PREFS.me === 'guitar' ? 'gítarsins.' : 'píanósins.') : 'Lagið án ' + (PREFS.me === 'vocals' ? 'söngsins' : 'trommanna') + ' fylgir lögum sem Bassaeyrað hlustar á héðan í frá. Eldri lög: ýttu á „Uppfæra“.');
 };
 $('optDrawn').onchange = () => { PREFS.drawn = $('optDrawn').checked; savePrefs(); render(); syncPlayerUI(); };
+/* Seinkunin (AirPlay/Bluetooth) gildir ekki þegar Bassatab-hátalarinn spilar: þar eltir síminn hljóðið sem heyrist (S.rxOn) */
+function LAG(){ return S.rxOn ? 0 : PREFS.lag; }
 const setLag = d => { PREFS.lag = Math.max(-200, Math.min(3000, PREFS.lag + d)); savePrefs(); syncPlayerUI(); };
 $('lagDn').onclick = () => setLag(PREFS.lag > 600 ? -100 : -20); $('lagUp').onclick = () => setLag(PREFS.lag >= 600 ? 100 : 20);
 /* Spila á öðru tæki: AirPlay-valið í Safari (Apple TV, Sonos, Mac, AirPlay-hátalarar). Bluetooth velur iOS sjálft. */
@@ -6052,7 +6054,7 @@ async function rxJoin(){
     Object.assign(RX, { on: true, c: code, k: j.k, name: j.name || 'hátalarinn', kind: '', sid: '', url: '', warned: false });
     if (S.playing) pause();
     S.castMode = true; if (S.yt) closeVid(); $('castOff').hidden = false;
-    const el = S.audEl; el.muted = true; rxHook(el);
+    S.rxOn = true; const el = S.audEl; el.muted = true; rxHook(el);
     await rxSend();
     $('castBg').hidden = true; ctlRender(); playerNote('Tengt við ' + RX.name + '. Ýttu á ▶: hljóðið kemur úr ' + RX.name + ' og tabið fylgir í símanum.');
   } catch(e){ $('rxMsg').textContent = e.message || String(e); }
@@ -6093,7 +6095,7 @@ async function rxSend(){
 }
 function rxEnd(){
   if (RX.on) rxPost('bye', { c: RX.c, k: RX.k }).catch(() => {});
-  RX.on = false; clearInterval(RX.iv); RX.iv = 0; if (S.audEl) S.audEl.muted = false; ctlRender();
+  RX.on = false; S.rxOn = false; clearInterval(RX.iv); RX.iv = 0; if (S.audEl) S.audEl.muted = false; ctlRender();
 }
 /* Hátalarinn */
 function rvName(){ const u = navigator.userAgent; return /iPad/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? 'iPad' : /Macintosh/.test(u) ? 'Mac' : /Windows/.test(u) ? 'Windows-tölva' : /SMART-TV|Tizen|Web0S|CrKey|BRAVIA|TV/.test(u) ? 'Sjónvarp' : /Android/.test(u) ? 'Android' : /iPhone/.test(u) ? 'iPhone' : 'Vafri'; }
