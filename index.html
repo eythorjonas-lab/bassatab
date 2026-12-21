@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-IUzUFl5WhU6FFYImIW273iHbd6VjNidmw2axYUET2uk=' 'sha256-49Hmfr6AuZflj7Ue9Vd9rrvwgyf8VqipMGv2sVBg+To=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qUn96gt5agVEn6JwYQCrLL/ytcDhlLOywsmTwdpB0eI=' 'sha256-FINACAQZpOPhmrRdolzuJ6pTo7YKXQe0fXHGNtsETBU=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -651,7 +651,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "aad36fe"; window.BASSATAB_BUILT = "21.12. kl. 16:27";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "1d1fe99"; window.BASSATAB_BUILT = "21.12. kl. 16:30";</script>
 </head>
 <body>
 <div id="app">
@@ -5968,11 +5968,23 @@ function castWatch(el){
   return el;
 }
 async function castUrl(s, kind){
-  const k = s.id + '|' + kind, U = S.castUs || (S.castUs = {}); if (U[k] && Date.now() - U[k].t < 2.5 * 3600000) return U[k].url;      /* hvert lag sent einu sinni */
-  const blob = await AUD.get(s.id, kind); if (!blob) throw new Error('Hljóðið fannst ekki í símanum.');
-  const r = await fetch(CAST_API + '/put', { method: 'POST', body: blob, headers: { 'Content-Type': 'audio/mp4' }, credentials: 'omit', referrerPolicy: 'no-referrer' });
-  const j = await r.json().catch(() => null); if (!r.ok || !j || !j.ok) throw new Error((j && j.error) || 'Þjónninn svaraði ekki.');
-  U[k] = S.castU = { k, url: CAST_API.replace(/\/api\/cast$/, '') + j.url, t: Date.now() }; return U[k].url;
+  /* Hvert hljóð sent einu sinni; sama hljóð sem er á leiðinni er ekki sent aftur (forsending í bakgrunni, rxPre) */
+  const k = s.id + '|' + kind, U = S.castUs || (S.castUs = {});
+  if (U[k] && (U[k].p || Date.now() - U[k].t < 2.5 * 3600000)) return U[k].p || U[k].url;
+  const p = (async () => {
+    const blob = await AUD.get(s.id, kind); if (!blob) throw new Error('Hljóðið fannst ekki í símanum.');
+    const r = await fetch(CAST_API + '/put', { method: 'POST', body: blob, headers: { 'Content-Type': 'audio/mp4' }, credentials: 'omit', referrerPolicy: 'no-referrer' });
+    const j = await r.json().catch(() => null); if (!r.ok || !j || !j.ok) throw new Error((j && j.error) || 'Þjónninn svaraði ekki.');
+    return CAST_API.replace(/\/api\/cast$/, '') + j.url;
+  })();
+  U[k] = { p };
+  try { const url = await p; U[k] = S.castU = { k, url, t: Date.now() }; return url; } catch(e){ delete U[k]; throw e; }
+}
+/* Á meðan hátalarinn er tengdur fara öll hljóð lagsins á þjóninn í bakgrunni, svo skipti í stillingunum (Án mín, Bara ég …) gerist strax */
+async function rxPre(s){
+  if (RX.preId === s.id) return; RX.preId = s.id;
+  const ks = (await AUD.kinds(s.id).catch(() => [])).filter(k => !/^bassx/.test(k));
+  for (const k of ks){ if (!RX.on || S.song !== s) return; try { await castUrl(s, k); } catch(e){} }
 }
 function castShow(){
   const st = S.castSt || {}, b = $('castGo'); if (!b) return;
@@ -6071,6 +6083,7 @@ function rxHook(el){
 async function rxLook(){
   const a = S.au; if (!RX.on || RX.look || !a || a.yt || !a.el) return;
   if (S.song && (RX.sid !== S.song.id || RX.kind !== a.kind) && !RX.busy){ rxSend(); return; }      /* nýtt lag: sent strax, ekki fyrst við ▶ */
+  if (S.song && RX.preId !== S.song.id && !RX.busy) rxPre(S.song);
   RX.look = true;
   try {
     const j = await (await fetch(CAST_API + '/rx/look?c=' + RX.c + '&k=' + RX.k, { credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' })).json();
@@ -6098,7 +6111,7 @@ async function rxSend(){
 }
 function rxEnd(){
   if (RX.on) rxPost('bye', { c: RX.c, k: RX.k }).catch(() => {});
-  RX.on = false; S.rxOn = false; clearInterval(RX.iv); RX.iv = 0; if (S.audEl) S.audEl.muted = false; ctlRender();
+  RX.on = false; S.rxOn = false; RX.preId = ""; clearInterval(RX.iv); RX.iv = 0; if (S.audEl) S.audEl.muted = false; ctlRender();
 }
 /* Hátalarinn */
 function rvName(){ const u = navigator.userAgent; return /iPad/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? 'iPad' : /Macintosh/.test(u) ? 'Mac' : /Windows/.test(u) ? 'Windows-tölva' : /SMART-TV|Tizen|Web0S|CrKey|BRAVIA|TV/.test(u) ? 'Sjónvarp' : /Android/.test(u) ? 'Android' : /iPhone/.test(u) ? 'iPhone' : 'Vafri'; }
@@ -6118,7 +6131,7 @@ function rvOpen(){      // verður að gerast í smellinum: vafrinn leyfir þá 
 }
 async function rvStart(){
   $('rxCodeShow').textContent = '····'; $('rxNow').textContent = ''; rvSt('Tengist þjóninum…'); RV.c = ''; RV.st = null; RV.linked = false;
-  try { const j = await rxPost('new', { name: rvName(), v: 3 }); if (!RV.on) { rxPost('bye', { c: j.code, k: j.k }).catch(() => {}); return; }
+  try { const j = await rxPost('new', { name: rvName(), v: 4 }); if (!RV.on) { rxPost('bye', { c: j.code, k: j.k }).catch(() => {}); return; }
     Object.assign(RV, { c: j.code, k: j.k, seq: 0 }); RV.off = await rxClock(); $('rxCodeShow').textContent = j.code; rvSt('Bíður eftir síma…'); }
   catch(e){ rvSt('Náði ekki í þjóninn: ' + (e.message || e) + ' Reyni aftur…'); if (RV.on) setTimeout(() => { if (RV.on && !RV.c) rvStart(); }, 3000); return; }
   if (!RV.iv) RV.iv = setInterval(rvSync, 200);
