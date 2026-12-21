@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-6yHGTSFDZoAw2VgmdGSns8qPdFZ3lptkinrCzbpxloQ=' 'sha256-fSY1kmDz0ibP59rjpnbr9REvlkg1Dsbup3Mv9Eydqkw=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-JdFytxOrzRXI/D8hjaIAmKPt6KXKmybzJggLnG/vtpA=' 'sha256-UyzDw5qWzTOvT9AfUj8fPvHJGOTW1OxfzufrClg0BVE=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -657,7 +657,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "6e69298"; window.BASSATAB_BUILT = "21.12. kl. 16:45";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "e1f42de"; window.BASSATAB_BUILT = "21.12. kl. 16:50";</script>
 </head>
 <body>
 <div id="app">
@@ -3438,7 +3438,7 @@ function srcsRender(){
 function ctlSum(){
   const b = $('ctlSum'), box = $('ctl'); if (!b || !box) return;
   const t = q => { const x = box.querySelector(q); return x ? x.textContent.trim() : ''; };
-  const on = box.querySelector('.band [aria-pressed="true"]'), mk = on ? on.dataset.c.slice(3) : PREFS.me, me = mk && BAND_T[mk], parts = [me, t('.hear [aria-pressed="true"]'), t('.vers [aria-pressed="true"]:not(.mode)')].filter(Boolean);
+  const on = box.querySelector('.band [aria-pressed="true"]'), mk = on ? on.dataset.c.slice(3) : PREFS.me, me = mk && BAND_T[mk], parts = [me, (t('.hear:not(.one) [aria-pressed="true"]') || (t('.hear.one [aria-pressed="true"]') ? 'Bara ' + t('.hear.one [aria-pressed="true"]').toLowerCase() : '')), t('.vers [aria-pressed="true"]:not(.mode)')].filter(Boolean);
   b.hidden = !box.innerHTML; const open = $('vPlay').classList.contains('ctlopen');
   const gear = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>';
   const h = '<button type="button" class="cs" data-k="open" aria-expanded="' + open + '">' + (me ? '<svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + BAND_IC[mk] + '</svg>' : gear)
@@ -3451,7 +3451,10 @@ function ctlRender(){
   /* Hvað heyrist: fjórir kostir í einni línu, miðað við hljóðfærið þitt */
   const hear = [['mix', 'Allt lagið', k.includes('mix')], [u, PREFS.me ? 'Án mín' : 'Án bassa', k.includes(u)], [solo, PREFS.me ? 'Bara ég' : 'Bara bassi', k.includes(solo)], ['none', 'Tabhljóð', true]];
   if (vidOf(s) && !k.includes('mix')) hear[0] = ['video', 'Lagið', true];
-  const hh = STANDALONE && S.bars.length ? '<div class="hear" role="group" aria-label="Hvað heyrist">' + hear.filter(([v, t, ok]) => ok).map(([v, t, ok]) => '<button type="button" data-c="u:' + v + '" aria-pressed="' + (cur === v) + '"' + (ok ? '' : ' disabled') + '>' + t + '</button>').join('') + '</div>' : '';
+  /* Bara eitt hljóðfæri úr upptökunni (t.d. píanóið) á meðan þitt tab sést: tabið breytist ekki */
+  const one = [['bass', 'Bassi'], ['guitar', 'Gítar'], ['piano', 'Píanó'], ['vocals', 'Söngur'], ['drums', 'Trommur']].filter(([v]) => v !== solo && k.includes(v));
+  const hh = STANDALONE && S.bars.length ? '<div class="hear" role="group" aria-label="Hvað heyrist">' + hear.filter(([v, t, ok]) => ok).map(([v, t, ok]) => '<button type="button" data-c="u:' + v + '" aria-pressed="' + (cur === v) + '"' + (ok ? '' : ' disabled') + '>' + t + '</button>').join('') + '</div>'
+    + (one.length ? '<p class="ch">Bara eitt hljóðfæri</p><div class="hear one" role="group" aria-label="Bara eitt hljóðfæri">' + one.map(([v, t]) => '<button type="button" data-c="u:' + v + '" aria-pressed="' + (cur === v) + '">' + t + '</button>').join('') + '</div>' : '') : '';
   /* Útgáfur af tabinu: allar sjáanlegar í einni línu sem rennur til hliðar */
   const gk = s.id + '|' + s.ver + '|' + (s.raw || '').length, g = !s.ver || s.ver === 'mine' ? null : box._gk === gk ? box._g : null;
   if (s.ver && s.ver !== 'mine' && box._gk !== gk && !box._gt){ box._gt = setTimeout(() => { box._gt = 0; if (S.song !== s || S.playing) return; try { box._g = gradeOf(s); } catch(e){ box._g = null; } box._gk = gk; ctlRender(); }, 600); }      // einkunnin er reiknuð á eftir, svo valið frjósi ekki
