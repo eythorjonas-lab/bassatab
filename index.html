@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rf8Db6Dle95wEqF5rzSdh/+AKJdxWbmNHzNiMne5oLk=' 'sha256-sXqQ4genhvPwv9yiM+Lj3fWaZp6sbxQEOZfUu9RzCjc=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-IUzUFl5WhU6FFYImIW273iHbd6VjNidmw2axYUET2uk=' 'sha256-49Hmfr6AuZflj7Ue9Vd9rrvwgyf8VqipMGv2sVBg+To=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -651,7 +651,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "6cf24c0"; window.BASSATAB_BUILT = "21.12. kl. 16:14";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "aad36fe"; window.BASSATAB_BUILT = "21.12. kl. 16:27";</script>
 </head>
 <body>
 <div id="app">
@@ -5968,11 +5968,11 @@ function castWatch(el){
   return el;
 }
 async function castUrl(s, kind){
-  const k = s.id + '|' + kind; if (S.castU && S.castU.k === k && Date.now() - S.castU.t < 2.5 * 3600000) return S.castU.url;
+  const k = s.id + '|' + kind, U = S.castUs || (S.castUs = {}); if (U[k] && Date.now() - U[k].t < 2.5 * 3600000) return U[k].url;      /* hvert lag sent einu sinni */
   const blob = await AUD.get(s.id, kind); if (!blob) throw new Error('Hljóðið fannst ekki í símanum.');
   const r = await fetch(CAST_API + '/put', { method: 'POST', body: blob, headers: { 'Content-Type': 'audio/mp4' }, credentials: 'omit', referrerPolicy: 'no-referrer' });
   const j = await r.json().catch(() => null); if (!r.ok || !j || !j.ok) throw new Error((j && j.error) || 'Þjónninn svaraði ekki.');
-  S.castU = { k, url: CAST_API.replace(/\/api\/cast$/, '') + j.url, t: Date.now() }; return S.castU.url;
+  U[k] = S.castU = { k, url: CAST_API.replace(/\/api\/cast$/, '') + j.url, t: Date.now() }; return U[k].url;
 }
 function castShow(){
   const st = S.castSt || {}, b = $('castGo'); if (!b) return;
@@ -6069,7 +6069,9 @@ function rxHook(el){
   if (!RX.iv) RX.iv = setInterval(rxLook, 1000);
 }
 async function rxLook(){
-  const a = S.au; if (!RX.on || RX.look || !a || a.yt || !a.el) return; RX.look = true;
+  const a = S.au; if (!RX.on || RX.look || !a || a.yt || !a.el) return;
+  if (S.song && (RX.sid !== S.song.id || RX.kind !== a.kind) && !RX.busy){ rxSend(); return; }      /* nýtt lag: sent strax, ekki fyrst við ▶ */
+  RX.look = true;
   try {
     const j = await (await fetch(CAST_API + '/rx/look?c=' + RX.c + '&k=' + RX.k, { credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' })).json();
     if (j && j.ok === false && /ekki lengur|Ekki leyft/.test(j.error || '')){ rxEnd(); playerNote('Hátalarinn hætti. Hljóðið kemur aftur úr símanum.'); return; }
@@ -6085,8 +6087,8 @@ async function rxSend(){
   const s = S.song, a = S.au; if (!RX.on || !s || !a || a.yt) return;
   RX.busy = true;
   try {
-    if (RX.kind !== a.kind || RX.sid !== s.id){ RX.kind = a.kind; RX.sid = s.id;
-      try { RX.url = (await castUrl(s, a.kind)).replace(/^https?:\/\/[^/]+/, ''); } catch(e){ RX.url = ''; playerNote('Náði ekki að senda hljóðið í ' + RX.name + ': ' + (e.message || e)); } }
+    if (RX.kind !== a.kind || RX.sid !== s.id){ RX.kind = a.kind; RX.sid = s.id; playerNote('Sendi lagið í ' + RX.name + '…');
+      try { RX.url = (await castUrl(s, a.kind)).replace(/^https?:\/\/[^/]+/, ''); playerNote('Lagið er komið í ' + RX.name + '.'); } catch(e){ RX.url = ''; playerNote('Náði ekki að senda hljóðið í ' + RX.name + ': ' + (e.message || e)); } }
     const el = a.el; a.el.muted = true;
     const st = { url: RX.url, title: s.title || '', artist: s.artist || '', play: S.playing && !el.paused, pos: el.currentTime || 0, at: Date.now() + RX.off, rate: el.playbackRate || 1, n: RX.n };
     const j = await rxPost('set', { c: RX.c, k: RX.k, st });
@@ -6146,12 +6148,11 @@ function rvState(st){
 async function rvLoad(path){
   RV.url = path; RV.ready = false; rvSt('Sæki hljóðið…');
   try {
-    const r = await fetch(CAST_API.replace(/\/api\/cast$/, '') + path, { credentials: 'omit', referrerPolicy: 'no-referrer' });
-    if (!r.ok) throw new Error('fannst ekki (' + r.status + ')'); const b = await r.blob(); if (RV.url !== path || !RV.on) return;
-    const el = RV.el, old = RV.blob; RV.blob = URL.createObjectURL(b); el.src = RV.blob; if (old) URL.revokeObjectURL(old);
+    /* Streymt beint (Range), ekki sótt allt fyrst: 10 MB lag tók 13 sek. að sækja og þögn á meðan */
+    const el = RV.el, old = RV.blob; RV.blob = ''; el.src = CAST_API.replace(/\/api\/cast$/, '') + path; if (old) URL.revokeObjectURL(old); 
     const t0 = performance.now(); let meta = false;
     await new Promise(ok => { el.addEventListener('loadedmetadata', () => { meta = true; ok(); }, { once: true }); el.addEventListener('error', ok, { once: true }); setTimeout(ok, 5000); });
-    rvTell('hljóð sótt ' + b.size + ' bæti (' + (b.type || 'engin tegund') + '), ' + (meta ? 'lengd ' + Math.round(el.duration) + ' sek' : 'les ekki: ' + (el.error ? 'villa ' + el.error.code : 'ekkert svar á 5 sek')) + ', ' + Math.round(performance.now() - t0) + ' ms');
+    rvTell('hljóð streymt, ' + (meta ? 'lengd ' + Math.round(el.duration) + ' sek' : 'les ekki: ' + (el.error ? 'villa ' + el.error.code : 'ekkert svar á 5 sek')) + ', ' + Math.round(performance.now() - t0) + ' ms');
     if (RV.url === path){ RV.ready = true; rvSync(); }
   } catch(e){ rvSt('Náði ekki í hljóðið: ' + (e.message || e) + '. Ýttu á ▶ í símanum til að reyna aftur.'); RV.url = ''; }
 }
