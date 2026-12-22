@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-P0IfR4eaatHsqm9t3JJN3cET0FnVEO6KncMNKLyvzqo=' 'sha256-JJHf7+t1pShGWF5kyDdBdiLq7FWsVUvPhvaLNUMEgwA=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VvS67GakAWFP1JalHSI6vYXrDWzt8Q63XMFpit9nCuw=' 'sha256-0NEeKN3mWZOfsIBdyRTkj67Ex+69BRak6n6qZxKzzb8=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -221,7 +221,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .sheet{font-family:var(--mono);line-height:1.32;font-variant-ligatures:none}
 .sheet.follow{max-width:100%}
 .sheet.follow.wide{width:fit-content;margin-inline:auto}
-.sheet.follow .col.tcols{display:grid;grid-template-columns:repeat(var(--tc),minmax(0,1fr));column-gap:28px;align-items:start;max-width:none}
+.sheet.follow .col.tcols{display:grid;grid-template-columns:repeat(var(--tc),minmax(0,1fr));column-gap:16px;align-items:start;max-width:none}
 .sheet.follow.wide:has(.tcols){width:auto}
 .sheet.follow .col.tcols>.unit:not(:has(.stave)){grid-column:1/-1}
 #bCols{display:none;position:relative}#bCols small{position:absolute;right:0;bottom:-1px;font:800 11px var(--ui);color:var(--accent)}#bCols.auto small::after{content:'A';font-size:8px;margin-left:1px;opacity:.7}
@@ -712,7 +712,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "8b2db1f"; window.BASSATAB_BUILT = "22.12. kl. 13:11";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "5832a4c"; window.BASSATAB_BUILT = "22.12. kl. 13:13";</script>
 </head>
 <body>
 <div id="app">
@@ -1538,7 +1538,7 @@ function textHash(s){ let h = 5381; s = String(s); for (let i = 0; i < s.length;
 /* Real bass sounds (FluidR3 GM soundfont, MIT): one recorded note every 3 semitones, loaded when first needed */
 const VOICE_FILES = { fingur: 'sounds/bassi-fingur.json', nogl: 'sounds/bassi-nogl.json', kontra: 'sounds/kontrabassi.json' };
 const SOUND_FILES = Object.assign({ gitar: 'sounds/gitar.json', piano: 'sounds/piano.json' }, VOICE_FILES);
-const PREFS = (() => { try { const v = JSON.parse(localStorage.getItem('bassatab.prefs') || '{}'); return { look: v.look === 'dark' ? 'dark' : 'paper', drawn: v.drawn !== false, lag: Math.max(-200, Math.min(3000, Math.round(+v.lag || 0))), lagBy: Object.fromEntries(Object.entries(v.lagBy && typeof v.lagBy === 'object' ? v.lagBy : {}).slice(0, 30).filter(([k, x]) => typeof k === 'string' && k.length <= 80 && Number.isFinite(+x)).map(([k, x]) => [k, Math.max(-200, Math.min(3000, Math.round(+x)))])), vidS: v.vidS !== false, tcols: [0, 1, 2, 3].includes(+v.tcols) ? +v.tcols : 0, chords: v.chords !== false, lyr: v.lyr !== false, trust: v.trust !== false, grip: ['bass', 'guitar', 'piano', 'off'].includes(v.grip) ? v.grip : 'bass', bassVol: Number.isFinite(+v.bassVol) ? Math.min(1, Math.max(0, +v.bassVol)) : 0.8, voice: VOICE_FILES[v.voice] || v.voice === 'synth' ? v.voice : 'fingur', chordVoice: v.chordVoice === 'piano' ? 'piano' : 'gitar', me: ['bass', 'guitar', 'piano', 'vocals', 'drums'].includes(v.me) ? v.me : '', hand: ['h', 'v'].includes(v.hand) ? v.hand : 'b', pv: v.pv === 'staff' ? 'staff' : 'fall', bx: v.bx !== false }; } catch(e){ return { bx: true, trust: true, hand: 'b', look: 'paper', drawn: true, lag: 0, lagBy: {}, vidS: true, chords: true, grip: 'bass', bassVol: 0.8, voice: 'fingur', chordVoice: 'gitar' }; } })();
+const PREFS = (() => { try { const v = JSON.parse(localStorage.getItem('bassatab.prefs') || '{}'); return { look: v.look === 'dark' ? 'dark' : 'paper', drawn: v.drawn !== false, lag: Math.max(-200, Math.min(3000, Math.round(+v.lag || 0))), lagBy: Object.fromEntries(Object.entries(v.lagBy && typeof v.lagBy === 'object' ? v.lagBy : {}).slice(0, 30).filter(([k, x]) => typeof k === 'string' && k.length <= 80 && Number.isFinite(+x)).map(([k, x]) => [k, Math.max(-200, Math.min(3000, Math.round(+x)))])), vidS: v.vidS !== false, tcols: [0, 1, 2, 3, 4].includes(+v.tcols) ? +v.tcols : 0, chords: v.chords !== false, lyr: v.lyr !== false, trust: v.trust !== false, grip: ['bass', 'guitar', 'piano', 'off'].includes(v.grip) ? v.grip : 'bass', bassVol: Number.isFinite(+v.bassVol) ? Math.min(1, Math.max(0, +v.bassVol)) : 0.8, voice: VOICE_FILES[v.voice] || v.voice === 'synth' ? v.voice : 'fingur', chordVoice: v.chordVoice === 'piano' ? 'piano' : 'gitar', me: ['bass', 'guitar', 'piano', 'vocals', 'drums'].includes(v.me) ? v.me : '', hand: ['h', 'v'].includes(v.hand) ? v.hand : 'b', pv: v.pv === 'staff' ? 'staff' : 'fall', bx: v.bx !== false }; } catch(e){ return { bx: true, trust: true, hand: 'b', look: 'paper', drawn: true, lag: 0, lagBy: {}, vidS: true, chords: true, grip: 'bass', bassVol: 0.8, voice: 'fingur', chordVoice: 'gitar' }; } })();
 const STAR_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
 /* Folders: names are synced through one 'meta' document beside the songs */
 const FMETA = (() => { try { const v = JSON.parse(localStorage.getItem('bassatab.folders') || '{}'); return { folders: Array.isArray(v.folders) ? v.folders.filter(x => typeof x === 'string').map(x => x.slice(0, 40)) : [], updated: Number(v.updated) || 0 }; } catch(e){ return { folders: [], updated: 0 }; } })();
@@ -2621,17 +2621,22 @@ function render(){
     S.fontPx = Math.max(5, Math.floor(r.px * 10) / 10);
     html = r.cols.map((c, i) => '<div class="col" style="width:' + r.widths[i] + 'ch">' + c.map(unitHTML).join('') + '</div>').join('');
   } else {
-    const s = S.song, wide = aw >= 700;
-    const land = wide && matchMedia('(orientation:landscape) and (max-height:500px)').matches;          // sími á hlið: fleiri taktar í línu (minna letur) svo meira af laginu sést í einu
+    /* Sími á hlið: alltaf breitt útlit. iPhone tekur pláss beggja vegna fyrir hakið (safe-area ~59 px hvoru megin), svo tabið varð < 700 px og dálkarnir komu aldrei */
+    const land = aw >= 400 && matchMedia('(orientation:landscape) and (max-height:500px)').matches, s = S.song, wide = aw >= 700 || land;          // sími á hlið: fleiri taktar í línu (minna letur) svo meira af laginu sést í einu
     S.fontPx = s.font || (wide ? (land ? 12 : aw < 1000 ? 17 : 22) : defFont());
     let W = Math.max(16, Math.floor((aw + 2) / (chR * S.fontPx))), doc = S.parsed;
     if (wide){
-      sheet.classList.add('wide'); doc = pianoDoc(joinStaves(doc)); W = wideW(doc, W); doc = lyDoc(chordDoc(doc, s), s);
-      const w = Math.max(0, ...layout(doc, W).filter(u => u.items.some(i => i.type === 'stave')).map(u => u.w));
-      /* Dálkar (PREFS.tcols, 0 = sjálft): línurnar hlið við hlið svo tóma plássið nýtist; lesið frá vinstri til hægri, svo niður. Sjálft: eins margir og komast með ≥ 9 px letri á síma á hlið */
-      const GAP = 28, N = !w ? 1 : PREFS.tcols || (land ? Math.max(1, Math.min(3, Math.floor((aw + GAP) / (w * chR * 9 + GAP)))) : 1);
-      S.tcols = N;
-      if (!s.font) S.fontPx = w ? Math.max(N > 1 ? 7 : land ? 11 : 14, Math.min(land ? 20 : 28, Math.floor((aw - (N - 1) * GAP) / (N * w * chR) * 10) / 10)) : defFont();
+      sheet.classList.add('wide'); const d0 = pianoDoc(joinStaves(doc)), GAP = 16;
+      /* Dálkar (PREFS.tcols, 0 = sjálft): línurnar hlið við hlið svo tóma plássið nýtist; lesið frá vinstri til hægri, svo niður.
+         Hver dálkur er lagður út á sína breidd (wideW sameinar takta upp í hana). Sjálft á síma á hlið: flestir dálkar (4, 3, 2) þar sem letrið er ≥ 10 px, annars 1 */
+      const try1 = n => { const cw = (aw - (n - 1) * GAP) / n, f0 = land ? 12 : aw < 1000 ? 17 : 22, Wn = wideW(d0, Math.max(16, Math.floor((cw + 2) / (chR * f0)))), dn = lyDoc(chordDoc(d0, s), s),
+        w = Math.max(0, ...layout(dn, Wn).filter(u => u.items.some(i => i.type === 'stave')).map(u => u.w)); return { n, W: Wn, doc: dn, w, px: w ? Math.floor(cw / (w * chR) * 10) / 10 : 0 }; };
+      let r = null;
+      if (PREFS.tcols) r = try1(PREFS.tcols);
+      else if (land){ for (const n of [4, 3, 2]){ const t = try1(n); if (t.w && t.px >= 10){ r = t; break; } } }
+      r = r || try1(1);
+      doc = r.doc; W = r.W; S.tcols = r.w ? r.n : 1;
+      if (!s.font) S.fontPx = r.w ? Math.max(r.n > 1 ? 7 : land ? 11 : 14, Math.min(land ? 20 : 28, r.px)) : defFont();
     }
     if (!wide){ doc = lyDoc(chordDoc(pianoDoc(doc), s), s); S.tcols = 1; }
     if (!wide && !s.font){                                                   // heill taktur á alltaf að komast á skjáinn í síma: letrið minnkar aðeins ef þarf
@@ -6874,7 +6879,7 @@ const openSet = () => { syncPlayerUI(); $('setBg').hidden = false; };
 $('bSet').onclick = openSet;
 /* Dálkar á breiðum skjá: Sjálft → 1 → 2 → 3 → Sjálft */
 function colsShow(){ const b = $('bCols'); if (!b) return; const v = PREFS.tcols; b.querySelector('small').textContent = String(v || S.tcols || 1); b.classList.toggle('auto', !v); b.setAttribute('aria-label', 'Dálkar: ' + (v ? v : 'sjálft (' + (S.tcols || 1) + ')')); }
-$('bCols').onclick = () => { PREFS.tcols = (PREFS.tcols + 1) % 4; savePrefs(); render(); colsShow(); if (S.playing) draw(true); const t = $('colsTip'); if (t){ t.textContent = PREFS.tcols ? PREFS.tcols + (PREFS.tcols > 1 ? ' línur hlið við hlið' : ' lína') : 'Sjálft: ' + S.tcols + (S.tcols > 1 ? ' línur hlið við hlið' : ' lína'); const br = $('bCols').getBoundingClientRect(); t.style.top = (br.top + br.height / 2) + 'px'; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => { t.hidden = true; }, 1800); } };
+$('bCols').onclick = () => { PREFS.tcols = (PREFS.tcols + 1) % 5; savePrefs(); render(); colsShow(); if (S.playing) draw(true); const t = $('colsTip'); if (t){ t.textContent = PREFS.tcols ? PREFS.tcols + (PREFS.tcols > 1 ? ' línur hlið við hlið' : ' lína') : 'Sjálft: ' + S.tcols + (S.tcols > 1 ? ' línur hlið við hlið' : ' lína'); const br = $('bCols').getBoundingClientRect(); t.style.top = (br.top + br.height / 2) + 'px'; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => { t.hidden = true; }, 1800); } };
 colsShow();
 $('octOpen').onclick = () => octShow(true);
 $('octDone').onclick = () => octShow(false);
