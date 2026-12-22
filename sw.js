@@ -1,5 +1,5 @@
 // Bassatab offline: keep the app on the phone, refresh it in the background when online.
-const CACHE = 'bassatab-db46431';
+const CACHE = 'bassatab-9f348d0';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
@@ -14,8 +14,9 @@ self.addEventListener('fetch', e => {
   if (!ours && !libs) return;
   if (req.mode === 'navigate' && ours){
     e.respondWith(caches.open(CACHE).then(async c => {
-      try { const r = await Promise.race([fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }), new Promise((_, no) => setTimeout(no, 3500))]); if (r && r.ok){ c.put('./index.html', r.clone()); return r; } } catch(err){}
-      return (await c.match('./index.html')) || (await c.match(req)) || Response.error();
+      // Strax úr símanum (áður beið appið eftir netinu, allt að 3,5 sek.). Ný útgáfa er nýtt sw.js með eigin geymslu: hún sækir sig í bakgrunni og síðan endurhleðst sjálf.
+      const hit = await c.match('./index.html'); if (hit) return hit;
+      try { const r = await fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }); if (r && r.ok) c.put('./index.html', r.clone()); return r; } catch(err){ return Response.error(); }
     }));
     return;
   }
