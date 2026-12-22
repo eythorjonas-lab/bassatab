@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VvS67GakAWFP1JalHSI6vYXrDWzt8Q63XMFpit9nCuw=' 'sha256-0NEeKN3mWZOfsIBdyRTkj67Ex+69BRak6n6qZxKzzb8=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Nl4Pfp2UNymrk0ADN9LqSYIZgMnXdlEvKoIZe+7ljTI=' 'sha256-xqyAE2zG1jvtXEWTofzZkl/zN7VanmvmLT+0l72hflA=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -224,7 +224,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .sheet.follow .col.tcols{display:grid;grid-template-columns:repeat(var(--tc),minmax(0,1fr));column-gap:16px;align-items:start;max-width:none}
 .sheet.follow.wide:has(.tcols){width:auto}
 .sheet.follow .col.tcols>.unit:not(:has(.stave)){grid-column:1/-1}
-#bCols{display:none;position:relative}#bCols small{position:absolute;right:0;bottom:-1px;font:800 11px var(--ui);color:var(--accent)}#bCols.auto small::after{content:'A';font-size:8px;margin-left:1px;opacity:.7}
+#bCols{display:none;position:relative}#bCols small{position:absolute;right:0;bottom:-1px;font:800 11px var(--ui);color:var(--accent)}#bCols.auto small::after{content:'A';font-size:8px;margin-left:1px;opacity:.7}#bCols.fitm small{font-size:9px;right:-2px}
 #colsTip{position:fixed;left:calc(70px + env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%);z-index:40;background:#15191e;color:#fff;font:600 14px var(--ui);padding:8px 12px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.3);pointer-events:none}
 .sheet.wide .dochead{font-size:18px;max-width:none}
 .sheet.wide .unit.g-small{margin-top:.9em}
@@ -712,7 +712,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "5832a4c"; window.BASSATAB_BUILT = "22.12. kl. 13:13";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "d795707"; window.BASSATAB_BUILT = "22.12. kl. 13:20";</script>
 </head>
 <body>
 <div id="app">
@@ -6878,8 +6878,17 @@ holdRepeat($('bpmUp'), () => { setBpm(S.song.bpm + 1); syncPlayerUI(); });
 const openSet = () => { syncPlayerUI(); $('setBg').hidden = false; };
 $('bSet').onclick = openSet;
 /* Dálkar á breiðum skjá: Sjálft → 1 → 2 → 3 → Sjálft */
-function colsShow(){ const b = $('bCols'); if (!b) return; const v = PREFS.tcols; b.querySelector('small').textContent = String(v || S.tcols || 1); b.classList.toggle('auto', !v); b.setAttribute('aria-label', 'Dálkar: ' + (v ? v : 'sjálft (' + (S.tcols || 1) + ')')); }
-$('bCols').onclick = () => { PREFS.tcols = (PREFS.tcols + 1) % 5; savePrefs(); render(); colsShow(); if (S.playing) draw(true); const t = $('colsTip'); if (t){ t.textContent = PREFS.tcols ? PREFS.tcols + (PREFS.tcols > 1 ? ' línur hlið við hlið' : ' lína') : 'Sjálft: ' + S.tcols + (S.tcols > 1 ? ' línur hlið við hlið' : ' lína'); const br = $('bCols').getBoundingClientRect(); t.style.top = (br.top + br.height / 2) + 'px'; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => { t.hidden = true; }, 1800); } };
+function colsShow(){ const b = $('bCols'); if (!b) return; const v = PREFS.tcols, fit = S.mode === 'fit'; b.querySelector('small').textContent = fit ? 'Allt' : String(v || S.tcols || 1); b.classList.toggle('auto', !v && !fit); b.classList.toggle('fitm', fit); b.setAttribute('aria-label', 'Dálkar: ' + (v ? v : 'sjálft (' + (S.tcols || 1) + ')')); }
+/* Hringur: Sjálft → Allt (allt lagið á einum skjá, ekkert skrun) → 1 → 2 → 3 → 4 → Sjálft */
+$('bCols').onclick = () => {
+  const s = S.song; if (!s) return;
+  if (S.mode === 'fit'){ S.mode = s.mode = 'follow'; PREFS.tcols = 1; }
+  else if (!PREFS.tcols){ S.mode = s.mode = 'fit'; $('stage').scrollTop = 0; }
+  else PREFS.tcols = (PREFS.tcols + 1) % 5;
+  savePrefs(); saveSong(); render(); syncPlayerUI(); colsShow(); if (S.playing) draw(true); else if (S.mode === 'follow' && S.els[S.cur]) followTo(S.els[S.cur]);
+  const t = $('colsTip'); if (t){ t.textContent = S.mode === 'fit' ? 'Allt lagið á einum skjá' : PREFS.tcols ? PREFS.tcols + (PREFS.tcols > 1 ? ' línur hlið við hlið' : ' lína') : 'Sjálft: ' + S.tcols + (S.tcols > 1 ? ' línur hlið við hlið' : ' lína');
+    const br = $('bCols').getBoundingClientRect(); t.style.top = (br.top + br.height / 2) + 'px'; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => { t.hidden = true; }, 1800); }
+};
 colsShow();
 $('octOpen').onclick = () => octShow(true);
 $('octDone').onclick = () => octShow(false);
