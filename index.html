@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-71nABOUu0PHzG0kyk+bqCDpFwbra2NhfSZhIv+FnRmY=' 'sha256-kQNgI3d+PUNlviUa+CDrXHHSAGdJE5wMN7oLb6HnJgM=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-m96SO9RgOUgKCBKALG5CeVqhwR+Ivl9GI+w5lsu6v1U=' 'sha256-oedbIxsxhAgVFkkjBQIlmErjow1MGSKEUx7U3k+ZxwA=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -648,7 +648,7 @@ svg text{font-family:var(--ui);text-anchor:middle}.gt{font-size:7px;font-weight:
 /* Nýtt útlit í síma: dökkt stjórnborð efst (haus, spilastika, myndband, tækjalína), ljóst tab fyrir neðan.
    Tækjalínan (#ctlSum) = valið + Æfa + Texti; stillingarnar (#ctl) opnast aðeins þegar ýtt er á valið. */
 #ctlSum{display:none}
-#sRes .gpgo{display:flex;flex-direction:column;gap:2px;width:100%;padding:12px 14px;margin:6px 0 0;border-radius:14px;border:2px solid var(--accent);background:var(--panel);color:var(--fg);text-decoration:none;text-align:left;font:inherit}#sRes .gpgo b{font-size:15.5px;color:var(--accent)}#sRes .gpgo small{color:var(--muted);font-size:12.5px}#sRes .gpgo.ear{background:var(--accent);border-color:var(--accent)}#sRes .gpgo.ear b,#sRes .gpgo.ear small{color:var(--accent-ink)}
+#sRes .gpgo{display:flex;flex-direction:column;gap:2px;width:100%;padding:12px 14px;margin:6px 0 0;border-radius:14px;border:2px solid var(--accent);background:var(--panel);color:var(--fg);text-decoration:none;text-align:left;font:inherit}#sRes .gpgo b{font-size:15.5px;color:var(--accent)}#sRes .gpgo small{color:var(--muted);font-size:12.5px}#sRes .gpgo.ear{background:var(--accent);border-color:var(--accent)}#sRes .gpgo.ear b,#sRes .gpgo.ear small{color:var(--accent-ink)}#sRes .gpgo.pulse{animation:gpP .8s ease-in-out 3}@keyframes gpP{50%{transform:scale(1.03);box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 30%,transparent)}}
 #bCtl{display:none}
 @media (max-width:700px){
   #vLib>header,#vEdit>header,#vPlay>header,#vPlay>footer.bar,#vPlay>#ctlSum,#vPlay>#ctl,#vPlay>#vid,#vPlay #vid{
@@ -736,7 +736,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "a304db1"; window.BASSATAB_BUILT = "22.12. kl. 13:39";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "37aa6dd"; window.BASSATAB_BUILT = "22.12. kl. 13:56";</script>
 </head>
 <body>
 <div id="app">
@@ -4978,7 +4978,9 @@ async function searchTabs(){
     const list = Array.isArray(j.results) ? j.results.filter(x => x && /^https:\/\/(tabs\.ultimate-guitar\.com\/tab\/|www\.bigbasstabs\.com\/)/.test(String(x.url))) : [];
     if (!list.length){
       searchMsg('Ekkert tab fannst á Ultimate Guitar og BigBassTabs (þar leitar appið sjálft). Íslensk lög eru oft á Guitarparty: opnaðu það hér, afritaðu hljómana og textann og ýttu á „Líma“. Eða ýttu á „Skrifa bassatabið fyrir mig“ hér fyrir neðan.', 'err');
-      $('sRes').innerHTML = '<a class="gpgo" href="' + esc('https://www.google.com/search?q=' + encodeURIComponent('site:guitarparty.com ' + q)) + '" target="_blank" rel="noopener noreferrer"><b>Opna á Guitarparty ↗</b><small>„' + esc(q) + '“</small></a>';
+      $('sRes').innerHTML = '<a class="gpgo" href="' + esc('https://www.google.com/search?q=' + encodeURIComponent('site:guitarparty.com ' + q)) + '" target="_blank" rel="noopener noreferrer"><b>Opna á Guitarparty ↗</b><small>„' + esc(q) + '“</small></a>'
+        + '<button type="button" class="gpgo ear" id="gpPaste"><b>Líma lagið af Guitarparty</b><small>Afritaðu hljómana og textann þar, komdu aftur og ýttu hér</small></button>';
+      S.gpQ = q; $('gpPaste').onclick = () => gpPaste(q);
       return;
     }
     if (j.fallback === 'chords' && $('earBtn') && list[0].artist && list[0].title) $('earBtn').onclick = () => earFind(list[0].artist + ' ' + list[0].title);
@@ -5002,6 +5004,21 @@ async function searchTabs(){
   } catch(e){ if (my === searchSeq) searchMsg('Næ ekki í tab-lesarann. Athugaðu netsambandið.', 'err'); }
   finally { if (my === searchSeq) $('searchBtn').disabled = false; }
 }
+/* Guitarparty leyfir ekki sjálfvirka sókn: notandinn afritar lagið sjálfur, þetta límir það, vistar og opnar í einu skrefi. */
+async function gpPaste(q){
+  let t = '';
+  try { t = await navigator.clipboard.readText(); } catch(e){ searchMsg('Síminn leyfði ekki að líma beint. Haltu fingri í stóra reitnum fyrir neðan og veldu „Líma“.', 'err'); $('eMan').open = true; $('fRaw').focus(); return; }
+  t = String(t || '').replace(/^\s*(?:guitarparty(?:\.com)?|hljómar|texti|prenta|deila|transpose|tónhæð)\s*$/gim, '');
+  const ic = inlineChords(t), body = ic ? ic.text : t, ok = parse(clean(body)).some(c => c.some(i => i.type === 'stave' || i.kind === 'chord'));
+  if (!ok){ searchMsg('Engir hljómar fundust í því sem var afritað. Opnaðu lagið á Guitarparty, veldu allan textann með hljómunum, afritaðu og ýttu aftur.', 'err'); return; }
+  $('fRaw').value = t; $('fRaw').dispatchEvent(new Event('input'));
+  if (!$('fTitle').value.trim()) $('fTitle').value = q.charAt(0).toUpperCase() + q.slice(1);
+  S.gpQ = null; saveEditor();
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible' || !S.gpQ || $('vEdit').hidden) return;
+  const b = $('gpPaste'); if (!b) return; b.scrollIntoView({ behavior: 'smooth', block: 'center' }); b.classList.add('pulse'); setTimeout(() => b.classList.remove('pulse'), 2400);
+});
 async function readerFetch(url){
   const r = await fetch(TAB_API + '?url=' + encodeURIComponent(url), { credentials: 'omit', referrerPolicy: 'no-referrer' });
   const j = await r.json().catch(() => ({ ok: false, error: 'Tab-lesarinn svaraði ekki rétt.' }));
