@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OB0Aa2RGdCqH8qCrbgSvDRutjAN0F6Qs2wo4rmj1jv8=' 'sha256-ZZmSxhlQsGiynAUQyBj4vQDHmdxMZZuQHcX2WmO83hc=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VKxU4AVBlxeDdkRF2GBLnLiNgUaxqcbj7kjH0YwX9Gc=' 'sha256-PF79uhtk+gJ67041Jwv1lSEsf4NF6lIsgK3IcExX6F8=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -673,7 +673,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "0bdd677"; window.BASSATAB_BUILT = "21.12. kl. 17:51";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "0e59d5e"; window.BASSATAB_BUILT = "22.12. kl. 12:07";</script>
 </head>
 <body>
 <div id="app">
@@ -1502,12 +1502,14 @@ function applyLook(){
 /* iPhone dregur „fade“ efst í lit síðunnar sjálfrar (html/body). Síðan sjálf fær því lit haussins sem sést (dökkt í spilaranum í síma), og hver skjár (.view) málar sinn ljósa bakgrunn sjálfur */
 function topTint(force){
   const dark = PREFS.look === 'dark', play = !$('vPlay').hidden && matchMedia('(max-width:700px)').matches, c = play ? '#15191e' : dark ? '#161c22' : '#ffffff';
-  document.documentElement.style.setProperty('--tint', c);
+  /* Skjáskot (22.12.): klukkan er svört („default“) og iPhone leggur ljósa slæðu yfir svo hún sjáist; yfir dökka hausnum varð það grátt fade. Svæðið undir klukkunni er því
+     alltaf ljóst (nema dökkt útlit sé valið), svo slæðan sést ekki. */
+  const top = dark ? c : '#ffffff'; document.documentElement.style.setProperty('--tint', top);
   if (!$('topEdge')){ const e = document.createElement('div'); e.id = 'topEdge'; e.setAttribute('aria-hidden', 'true'); document.body.prepend(e); const b = document.createElement('div'); b.id = 'botEdge'; b.setAttribute('aria-hidden', 'true'); document.body.prepend(b); }
   /* Neðst (bilið fyrir heimastikuna): sami litur og það sem er rétt fyrir ofan, svo ekkert tómt grátt band sést */
-  try { const be = $('botEdge'), h = be.offsetHeight; if (h){ let x = document.elementFromPoint(innerWidth / 2, innerHeight - h - 3), col = ''; while (x && x !== document.documentElement){ const c = getComputedStyle(x).backgroundColor; if (c && c !== 'rgba(0, 0, 0, 0)' && x.id !== 'botEdge'){ col = c; break; } x = x.parentElement; } if (col && be.style.backgroundColor !== col) be.style.backgroundColor = col; } } catch(e){}
-  if (!force && c === S.tint) return; S.tint = c;
-  document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.content = c; m.removeAttribute('media'); });
+  try { const be = $('botEdge'), h = be.offsetHeight; if (h){ let x = document.elementFromPoint(innerWidth / 2, Math.min(innerHeight, document.documentElement.clientHeight || 1e9) - h - 3), col = ''; while (x && x !== document.documentElement){ const c = getComputedStyle(x).backgroundColor; if (c && c !== 'rgba(0, 0, 0, 0)' && x.id !== 'botEdge'){ col = c; break; } x = x.parentElement; } if (col && be.style.backgroundColor !== col){ be.style.backgroundColor = col; document.documentElement.style.backgroundColor = col; } } } catch(e){}
+  if (!force && top === S.tint) return; S.tint = top;
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.content = top; m.removeAttribute('media'); });
 }
 applyLook(); setInterval(topTint, 400); addEventListener('resize', () => topTint());
 /* Útgáfa appsins efst í stillingum, svo notandinn sjái að hann sé með nýjustu útgáfuna */
