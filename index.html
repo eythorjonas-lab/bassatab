@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Y31egHd2RNdgvKgc+U2W94MkyKaVH3DwbZmky3MfniE=' 'sha256-41K+iiWyH2K0LtUODA5+D283wRIJvqNzrbnU3JpT2aQ=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-P0IfR4eaatHsqm9t3JJN3cET0FnVEO6KncMNKLyvzqo=' 'sha256-JJHf7+t1pShGWF5kyDdBdiLq7FWsVUvPhvaLNUMEgwA=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -712,7 +712,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "f05d8ca"; window.BASSATAB_BUILT = "22.12. kl. 13:09";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "8b2db1f"; window.BASSATAB_BUILT = "22.12. kl. 13:11";</script>
 </head>
 <body>
 <div id="app">
@@ -1452,6 +1452,16 @@ function safeFix(){
   } catch(e){}
 }
 /* safeFix EKKI notað: mæling 17:50 sýndi að síðan byrjar í raun UNDIR klukkunni (haus á y=0 faldist), svo bilið efst (59) er rétt. */
+/* Mæling á hlið (einu sinni á hverja opnun spilarans): hvort hliðar-útlitið og dálkarnir virka í símanum. Aðeins tölur og heiti. */
+function landSend(){
+  if (!STANDALONE || S.landSent || $('vPlay').hidden || !(innerWidth > innerHeight)) return; S.landSent = true;
+  setTimeout(() => { try {
+    const b = $('bCols'), br = b && b.getBoundingClientRect(), st = $('stage'), col = document.querySelector('#sheet .col');
+    errSend('skjár á hlið: inner ' + innerWidth + 'x' + innerHeight + ' mq ' + matchMedia('(orientation:landscape) and (max-height:500px)').matches + ' bCols ' + (b ? getComputedStyle(b).display + ' ' + Math.round(br.top) + '-' + Math.round(br.bottom) : 'vantar')
+      + ' tcols ' + PREFS.tcols + '/' + S.tcols + ' letur ' + S.fontPx + ' stage ' + (st ? st.clientWidth : '-') + ' col ' + (col ? col.className + ' ' + Math.round(col.getBoundingClientRect().width) : '-') + ' sheet ' + $('sheet').className + ' mode ' + S.mode);
+  } catch(e){} }, 1500);
+}
+addEventListener('resize', () => { if (innerWidth > innerHeight) landSend(); });
 function layoutSend(where){
   if (!STANDALONE || !matchMedia('(max-width:700px)').matches) return;
   try {
@@ -4610,6 +4620,7 @@ function rowJobs(){
 function toggleFav(s){ s.fav = !s.fav; s.updated = Date.now(); persist(); pushSong(s); }
 function openPlayer(song){
   if (!S.lsPlay){ S.lsPlay = 1; setTimeout(() => layoutSend('spilari'), 3000); }
+  S.landSent = false; setTimeout(landSend, 500);
   recentSet(song.id);
   lrnClose(); fixClose(); S.meDone = null; S.earB = null; S.song = song; S.tuning = tuningOf(song.raw); S.parsed = prepare(song); S.mode = song.mode || 'follow';
   S.pos = 0; S.mt = 0; S.loopT = S.loopA = null; S.loop = null; S.cur = -1; S.auKinds = []; unloadUnder(); refreshUnder();
