@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Wfa6K6upEsr/4AC8xDfYe550qIHamiZiJGKyugszu2I=' 'sha256-Mkw8vms4M0uyAOildPbEDvQvI24GIFrfnjV8gCnQQU8=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4diFZORVatm3BY7ilxW0XIToIpjA8Basf3Cf8de1JFA=' 'sha256-13CECr6Qd/DgnsZMPBVb9vghMFPNgc2N16iorJMTt2c=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -782,9 +782,20 @@ html.vv{height:var(--vvh)}
   @keyframes stp{50%{box-shadow:0 0 0 4px rgba(176,111,0,.25)}}
   @media (max-width:700px){#stbar{display:none}}
   @media (orientation:landscape) and (max-height:500px){#stbar{display:none}}
+  /* Tölva: spilatakkarnir eru í efstu stikunni (dtop, `deskBar`), svo neðri stikan skyggir ekki á tabið. Síminn óbreyttur. */
+  #vPlay.dtop>footer.bar{display:none}
+  #vPlay.dtop>header .tgroup{display:flex;align-items:center;gap:4px;margin-left:6px}
+  #vPlay.dtop>header .tgroup .play{width:42px;height:42px}
+  #vPlay.dtop>header .tgroup .play svg{width:20px;height:20px}
+  #vPlay.dtop>header .bpm{height:40px;margin:0 6px}
+  #vPlay.dtop>header .bpm .v b{font-size:17px}
+  #vPlay.dtop>header .ttl{flex:0 1 auto;max-width:28%}
+  #vPlay.dtop>header .dsp{flex:1}
+  #vPlay.dtop>header .ttl{min-width:130px}
+  @media (max-width:1250px){#vPlay.dtop>header #vidSwap{display:none!important}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "670a3a1"; window.BASSATAB_BUILT = "22.12. kl. 18:36"; window.BASSATAB_STAMP = 1797964591;</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "6847895"; window.BASSATAB_BUILT = "22.12. kl. 18:40"; window.BASSATAB_STAMP = 1797964837;</script>
 </head>
 <body>
 <div id="app">
@@ -6940,6 +6951,21 @@ async function snSend(){
     window.webkit.messageHandlers.bassatab.postMessage({ cmd: 'sonos', a: { url: SN.url, pos: T, play, title: ((s.artist ? s.artist + ' – ' : '') + (s.title || 'Bassatab')).slice(0, 120) } });
   } catch(e){} finally { SN.busy = false; if (SN.again){ SN.again = false; setTimeout(snSend, 0); } }
 }
+/* ---- Tölva: spilatakkarnir í efstu stikunni (notandinn: neðri stikan skyggði á tabið). Sömu hnappar færðir, svo allt virkar eins. ---- */
+const DESK_IDS = ['.tgroup', '.bpm', '#vidMax', '#vidSwap', '#bCtl', '#bSet'];
+function deskBar(){
+  const v = $('vPlay'), hd = v && v.querySelector(':scope>header'), ft = v && v.querySelector(':scope>footer.bar'); if (!hd || !ft) return;
+  const on = matchMedia('(min-width:701px) and (min-height:501px)').matches;
+  if (on === v.classList.contains('dtop')) return;
+  const els = DESK_IDS.map(q => (q[0] === '#' ? $(q.slice(1)) : v.querySelector(q))).filter(Boolean);
+  if (on){
+    let sp = hd.querySelector('.dsp'); if (!sp){ sp = document.createElement('span'); sp.className = 'dsp'; }
+    const after = hd.querySelector('.ttl'); after.after(...els.slice(0, 2), sp);
+    const seg = hd.querySelector('.seg'); els.slice(2).forEach(e => hd.insertBefore(e, seg));
+  } else { els.forEach(e => ft.appendChild(e)); const sp = hd.querySelector('.dsp'); if (sp) sp.remove(); }
+  v.classList.toggle('dtop', on);
+}
+deskBar(); addEventListener('resize', deskBar);
 /* ---- Stöðustikan neðst (tölva og Mac-appið) ---- */
 const ST = { net: null, dl: null, web: '', app: '', pct: -1, msg: '' };
 window.bassatabStatus = o => { if (!o || typeof o !== 'object') return;
