@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ggbIxvujm9RrTin9be9a5bnky9nj4G1/BlyJ8Te1AvE=' 'sha256-sxYpZ+ipoI0WSLvePPWasKNfj31lOgOBT2hSvI70UDQ=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-JH0KWlDshUe9aIyqlh8TMavY7URHyjgzZ+nkweWzO6g=' 'sha256-xmQU2LkuK1qA/HNNzYvRFhpGTHmEmNDRxrWOxtqc5ws=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -749,7 +749,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "dbdcab8"; window.BASSATAB_BUILT = "22.12. kl. 17:29";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "5f1ebe5"; window.BASSATAB_BUILT = "22.12. kl. 17:47";</script>
 </head>
 <body>
 <div id="app">
@@ -3161,7 +3161,7 @@ function mxBuf(s, x){
     if (!OAC) return null;
     if (x === 'other'){
       const k = S.auKinds || [], mix = await mxBuf(s, 'mix'); if (!mix) return null;
-      const st = []; for (const y of MX_STEMS) if (k.includes(y)){ const b = await mxBuf(s, y); if (b) st.push(b); }
+      const st = []; for (const y of MX_STEMS) if (k.includes(y)){ const b = await mxBuf(s, y); if (!b) throw new Error(y + ' vantar, annars heyrist það í „Annað“'); st.push(b); }      // hljóðfæri sem næst ekki má ekki leka inn í „Annað“
       const o = new OAC(2, mix.length, MX_SR).createBuffer(2, mix.length, MX_SR);
       for (let ch = 0; ch < 2; ch++){ const a = o.getChannelData(ch); a.set(mix.getChannelData(Math.min(ch, mix.numberOfChannels - 1)));
         for (const b of st){ const y = b.getChannelData(Math.min(ch, b.numberOfChannels - 1)), m = Math.min(a.length, y.length); for (let i = 0; i < m; i++) a[i] -= y[i]; } }
@@ -3270,6 +3270,7 @@ async function mxSet(x, val){
 }
 /* Blandan breyttist (hljóðfæri, styrkur, tónjafnari): í lifandi blöndu strax án þess að stoppa; annars er skipt yfir í hana einu sinni */
 async function mxApply(s){
+  try { const g = s.mx || {}; errSend('blanda stillt: ' + (S.au ? S.au.kind + (S.au.live ? ' lifandi' : '') : '-') + ' á: ' + Object.keys(g).filter(x => g[x] > 0).join(',') + ' af: ' + Object.keys(g).filter(x => !(g[x] > 0)).join(',') + ' myndband ' + (S.yt ? (S.yt.muted ? 'þaggað' : 'MEÐ HLJÓÐI') : '-') + ' bt ' + auLat()); } catch(e){}
   const L = S.au && S.au.live;
   if (L && S.au.id === s.id){ s.under = 'cmix'; s.uw = true; saveSong(); L.apply(); ctlRender(); ctlSum(); return; }
   if (mxLiveOk(s)){ if (S.playing) playerNote('Undirbý hljóðfærin…'); await mxPrep(s); }
@@ -3292,21 +3293,23 @@ function auStall(){
   const t = +el.currentTime || 0;
   if (!S.stl || S.stl.el !== el || Math.abs(t - S.stl.t) > 0.05){ S.stl = { el, t, n: 0 }; return; }
   S.stl.n++;
-  if (S.stl.n === 5 && au.live && !S.mxSw){
+  const pad = Math.ceil(Math.min(3, (S.ac && ((S.ac.outputLatency || 0) + (S.ac.baseLatency || 0))) || 0) / 0.4);      // tækið spilar seinna: tíminn má standa kyrr á meðan
+  if (S.stl.n <= pad) return;
+  if (S.stl.n === 5 + pad && au.live && !S.mxSw){
     errSend('hljóð fast: lifandi blanda t ' + t.toFixed(1) + ' ac ' + (S.ac ? S.ac.state : '-') + ' -> reiknuð blanda');
     S.noLive = true; S.stl = null; playerNote('Skipti yfir í reiknaða blöndu svo hljóðið haldi áfram…'); mxSwap(true); return;
   }
-  if (S.stl.n === 5){
+  if (S.stl.n === 5 + pad){
     errSend('hljóð fast: ' + au.kind + (au.live ? ' lifandi' : '') + ' t ' + t.toFixed(1) + ' ac ' + (S.ac ? S.ac.state : '-') + ' paused ' + el.paused + ' ready ' + (el.readyState != null ? el.readyState : '-') + ' net ' + (el.networkState != null ? el.networkState : '-') + ' err ' + (el.error ? el.error.code : '-') + ' yt ' + !!S.yt + ' bt ' + auLat());
     if (S.ac && S.ac.state !== 'running') S.ac.resume().catch(() => {});
     /* iPhone + Bluetooth: spilarinn getur staðið kyrr þótt hann sé ekki á pásu (hljóðleiðin skipti um tæki). el.play() eitt vekur hann ekki: stoppa, setja á sama stað og spila aftur */
     try { el.pause(); el.currentTime = t; const p = el.play(); if (p && p.catch) p.catch(() => {}); } catch(e){}
   }
-  if (S.stl.n === 10){
+  if (S.stl.n === 10 + pad){
     errSend('hljóð fast aftur: ' + au.kind + ' t ' + t.toFixed(1) + ' -> hlaðið aftur');
     try { el.addEventListener('loadedmetadata', () => { try { el.currentTime = t; const p = el.play(); if (p && p.catch) p.catch(() => {}); } catch(e){} }, { once: true }); el.load(); } catch(e){}
   }
-  if (S.stl.n >= 20){ S.stl = null; pause(); playerNote('Hljóðið festist. Ýttu á ▶ til að reyna aftur. Ef það gerist aftur: veldu „Allt lagið“.'); }
+  if (S.stl.n >= 20 + pad){ S.stl = null; pause(); playerNote('Hljóðið festist. Ýttu á ▶ til að reyna aftur. Ef það gerist aftur: veldu „Allt lagið“.'); }
 }
 function mxWatch(){
   clearTimeout(S.mxW); S.mxW = setTimeout(() => {
@@ -3783,7 +3786,7 @@ function ytOpen(vid, quiet){
   const p = { vid, f, st: -1, t: 0, at: 0, r: 1, ready: false, dead: false, want: null, wantAt: 0, rate: 0, vol: -1, muted: !!quiet };
   const post = o => { try { f.contentWindow.postMessage(JSON.stringify(Object.assign({ id: 1, channel: 'widget' }, o)), YT_HOST); } catch(e){} };
   const q = [], cmd = (func, ...args) => { if (p.ok || func === 'addEventListener') post({ event: 'command', func, args }); else q.push([func, args]); };
-  const open = () => { if (p.ok) return; p.ok = true; q.splice(0).forEach(x => cmd(x[0], ...x[1])); if (p.go) p.el.play(); };
+  const open = () => { if (p.ok) return; p.ok = true; q.splice(0).forEach(x => cmd(x[0], ...x[1])); if (p.muted){ cmd('mute'); cmd('setVolume', 0); } if (p.go) p.el.play(); };
   const setState = n => {
     const was = p.st; p.st = n;
     if (n === 1 && was !== 1){ p.at = now(); clearTimeout(p.tapT); vidNote(); ytFollow(p); }
@@ -3832,7 +3835,7 @@ function ytOpen(vid, quiet){
     },
     pause(){ p.go = false; p.stopAt = now(); clearTimeout(p.tapT); cmd('pauseVideo'); }
   };
-  p.mute = on => { if (p.muted === on) return; p.muted = on; cmd(on ? 'mute' : 'unMute'); };
+  p.mute = on => { const was = p.muted; p.muted = on; if (on){ cmd('mute'); cmd('setVolume', 0); } else if (was){ cmd('unMute'); cmd('setVolume', Math.round(Math.max(0, Math.min(1, PREFS.bassVol)) * 100)); } };      // alltaf sent: myndband sem á að þegja má aldrei spila lagið undir
   $('vidF').replaceChildren(f);
   return p;
 }
@@ -4059,7 +4062,9 @@ async function loadUnder(){
   let blob = kind === 'cmix' ? await mxRender(s).catch(() => null) : await AUD.get(s.id, kind);
   if (blob && kind === 'bass' && PREFS.bx){ const first = !(await AUD.kinds(s.id)).includes('bassx2'); if (first) playerNote('Geri bassann heyranlegan í símanum (bara í fyrsta sinn)…'); blob = await bassAudible(s.id, blob); if (first) hideHint(); }
   if (S.song !== s || my !== S.luSeq) return;
-  if (!blob){ if (S.yt){ useYt(); return; } playerNote('Hljóðið fannst ekki í tækinu. Spila tabið í staðinn.'); return; }
+  if (!blob){ errSend('hljóð vantar: ' + kind + ' -> ' + (S.yt ? 'myndband' : 'tab'));
+    if (S.yt){ useYt(); playerNote(kind === 'cmix' ? 'Náði ekki að blanda hljóðfærin, svo allt lagið heyrist úr myndbandinu (líka það sem þú slökktir á). Reyndu aftur eða veldu annað í „Hvað heyrist“.' : 'Þetta hljóð fannst ekki í símanum, svo allt lagið heyrist úr myndbandinu.'); return; }
+    playerNote('Hljóðið fannst ekki í tækinu. Spila tabið í staðinn.'); return; }
   // Alltaf sami spilarinn: iPhone man að notandinn hefur sett hann í gang og leyfir að skipta um hljóð í miðju lagi
   const el = S.audEl || (S.audEl = castWatch(new Audio())); el.preload = 'auto'; el.preservesPitch = true; el.webkitPreservesPitch = true;
   let url = URL.createObjectURL(blob);
