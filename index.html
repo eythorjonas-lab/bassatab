@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Nl4Pfp2UNymrk0ADN9LqSYIZgMnXdlEvKoIZe+7ljTI=' 'sha256-xqyAE2zG1jvtXEWTofzZkl/zN7VanmvmLT+0l72hflA=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-dBpquA0iWnwg7uPPfIO6+o/uTxBtHQDVJStIYStpfeI=' 'sha256-+MJ2DG2qQbCOKUwMx2WzG0GAHBc8V6jG0pr4lBC0RxU=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -712,7 +712,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "d795707"; window.BASSATAB_BUILT = "22.12. kl. 13:20";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "eace025"; window.BASSATAB_BUILT = "22.12. kl. 13:26";</script>
 </head>
 <body>
 <div id="app">
@@ -1629,6 +1629,29 @@ function isTab(t){
   }
   if (d < 3 || d / body.length < 0.3) return false;
   return ok >= 0.85;
+}
+/* Hljómar inni í texta ([Am]orð, ChordPro, t.d. afritað af Guitarparty) -> hljómalína fyrir ofan textann, sömu dálkar. null ef engir slíkir hljómar. */
+function inlineChords(t){
+  t = String(t || ''); const ONE = /\[([^\]\s]{1,12})\]/, ALL = /\[([^\]\s]{1,12})\]/g, meta = {};
+  if ((t.match(ALL) || []).filter(m => CHORD_RE.test(m.slice(1, -1))).length < 2) return null;
+  const out = [];
+  for (const l of t.replace(/\r\n?/g, '\n').split('\n')){
+    const d = l.match(/^\s*\{\s*([a-z_]+)\s*(?::\s*(.*?))?\s*\}\s*$/i);
+    if (d){ const k = d[1].toLowerCase(), v = (d[2] || '').trim();
+      if ((k === 'title' || k === 't') && v) meta.title = v; else if ((k === 'artist' || k === 'subtitle' || k === 'st') && v) meta.artist = meta.artist || v;
+      else if (/^(c|comment|ci|start_of_chorus|soc)$/.test(k)) out.push(v || 'Viðlag'); continue; }
+    if (!ONE.test(l)){ out.push(l); continue; }
+    let ch = '', ly = '', i = 0, m, any = false; ALL.lastIndex = 0;
+    while ((m = ALL.exec(l))){
+      if (!CHORD_RE.test(m[1])) continue;
+      ly += l.slice(i, m.index); i = m.index + m[0].length; any = true;
+      const col = Math.max(ly.length, ch.length ? ch.length + 1 : 0); ch = ch.padEnd(col) + m[1];
+    }
+    if (!any){ out.push(l); continue; }
+    ly = (ly + l.slice(i)).replace(/\s+$/, '');
+    out.push(ch); if (ly.trim()) out.push(ly);
+  }
+  return { text: out.join('\n'), meta };
 }
 function isChord(t){
   const toks = t.trim().split(/\s+/); let c = 0;
@@ -4880,7 +4903,8 @@ const KIND_Q = { bass: ' bass tab', guitar: ' guitar tab', chords: ' chords' };
 function showMore(q){
   const e = encodeURIComponent, a = (name, url) => '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(name) + ' ↗</a>';
   const ear = searchKind === 'bass' ? '<p><b>Finnurðu ekki rétta tabið?</b> Appið finnur lagið á YouTube og Bassaeyrað skrifar bassatabið eftir eyranu (um 2 mín.).</p><div><button type="button" class="btn primary" id="earBtn">Skrifa bassatabið fyrir mig</button></div>' : '';
-  $('sMore').innerHTML = ear + '<p><b>Leita á fleiri síðum.</b> Afritaðu tabið þar og ýttu á „Líma texta“ hér fyrir neðan.</p><div>'
+  $('sMore').innerHTML = ear + '<p><b>Leita á fleiri síðum.</b> Afritaðu tabið þar og ýttu á „Líma texta“ hér fyrir neðan. Íslensk lög eru oft á Guitarparty: afritaðu hljómana og textann, appið finnur upptökuna og Bassaeyrað skrifar bassann.</p><div>'
+    + a('Guitarparty', 'https://www.google.com/search?q=' + e('site:guitarparty.com ' + q))
     + a('Songsterr', 'https://www.songsterr.com/?pattern=' + e(q))
     + a('GuitareTab', 'https://www.guitaretab.com/fetch/?type=tab&query=' + e(q))
     + a('LaCuerda', 'https://acordes.lacuerda.net/busca.php?exp=' + e(q))
@@ -5273,8 +5297,11 @@ async function eyraAttach(song, p, j){
     }
     if (!worse){ song.al = nt; song.beats = cleanBeats(j.beats); song.ec = cleanEc(j.ec); }
     const dt = clean(String(j.dt || '')); if (!worse && dt.split('\n').some(l => DRUM_RE.test(l.trim())) && song.beats.length >= 8) verPut(song, 'trommur', { raw: dt, bpm: j.tempo, b: song.beats });   // trommurnar á sömu slögum og bassinn
+    const chordsOnly = !!(song.vs && song.vs.mine && song.ver === 'mine' && !parse(song.raw).some(c => c.some(i => i.type === 'stave')));
+    if (chordsOnly) fits = false;
     if (!worse && eyra.trim() && verKeep(song, 'eyra', { raw: eyra, bpm: j.tempo }) && song.ver !== 'eyra' && (!fits || S.wantEyra === song.id)){
-      if (!fits) tell('Tabið af netinu passaði illa við upptökuna, svo tabið úr bassanum er valið. ');
+      if (chordsOnly) tell('Bassatabið úr upptökunni er komið og valið. Hljómarnir og textinn eru áfram í „' + verName(song, 'mine') + '“. ');
+      else if (!fits) tell('Tabið af netinu passaði illa við upptökuna, svo tabið úr bassanum er valið. ');
       verSave(song); song.ver = 'eyra'; Object.assign(song, { raw: song.vs.eyra.raw, bpm: song.vs.eyra.bpm, bpb: song.vs.eyra.bpb });
     }
     if (S.wantEyra === song.id) S.wantEyra = null;
@@ -6703,7 +6730,7 @@ $('bmCopy').onclick = async () => {
 document.addEventListener('paste', e => {
   if ($('vLib').hidden || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
   const t = e.clipboardData && e.clipboardData.getData('text/plain');
-  if (t && (t.includes('@@BASSATAB@@') || parse(t).some(it => it.some(x => x.type === 'stave')))){
+  if (t && (t.includes('@@BASSATAB@@') || inlineChords(t) || parse(t).some(it => it.some(x => x.type === 'stave' || x.kind === 'chord')))){
     e.preventDefault(); openEditor(null); $('eMan').open = true; $('fRaw').value = t; $('fRaw').dispatchEvent(new Event('input'));
   }
 });
@@ -6817,6 +6844,10 @@ let sumT; $('fRaw').oninput = () => {
     try { const r = importBackup(pv); if (r.added + r.upd){ $('fRaw').value = ''; show('vLib'); renderLib(); return; } } catch(e){}
   }
   takeBookmarkletPaste();
+  const ic = inlineChords($('fRaw').value);
+  if (ic){ $('fRaw').value = ic.text;
+    if (ic.meta.title && !$('fTitle').value.trim()) $('fTitle').value = ic.meta.title;
+    if (ic.meta.artist && !$('fArtist').value.trim()) $('fArtist').value = ic.meta.artist; }
   const v = $('fRaw').value.trim();
   if (!S.editing && !$('fBpm').dataset.touched){ const t = tempoOf(v); $('fBpm').value = t || 80; }
   if (!S.editing && !$('fBpb').dataset.touched){ const m = meterOf(v); $('fBpb').value = m ? m.bpb : 4; }
