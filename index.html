@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-seSEkE96wIwyjpMbLSJvDaaeotOisZx7PDAnBeWDzgA=' 'sha256-8/xApC2sVPBOpuQfsrTCgJ/MXoUJ1/3p5ZpRQk7hlAQ=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-dDJccRfpbdbEYdcISR4pUKeu02HbY3g01ySfErTbZeU=' 'sha256-T0pjU2SpMPeoK/tCeF2AACXXPfeL+3y0w/n1ovx3Fws=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -737,7 +737,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "ebb5e67"; window.BASSATAB_BUILT = "22.12. kl. 13:59";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "010cfc1"; window.BASSATAB_BUILT = "22.12. kl. 14:03";</script>
 </head>
 <body>
 <div id="app">
@@ -1586,7 +1586,7 @@ function topTint(force){
   if (!force && top === S.tint) return; S.tint = top;
   document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.content = top; m.removeAttribute('media'); });
 }
-applyLook(); setInterval(() => { topTint(); $('vPlay').classList.toggle('vsrc', !!(S.yt && !S.yt.dead && ((S.au && S.au.yt) || S.free))); }, 400); addEventListener('resize', () => topTint());
+applyLook(); setInterval(() => { mxGuard(); topTint(); $('vPlay').classList.toggle('vsrc', !!(S.yt && !S.yt.dead && ((S.au && S.au.yt) || S.free))); }, 400); addEventListener('resize', () => topTint());
 /* Útgáfa appsins efst í stillingum, svo notandinn sjái að hann sé með nýjustu útgáfuna */
 function appVer(){ return window.BASSATAB_VERSION ? 'Útgáfa ' + (window.BASSATAB_BUILT ? window.BASSATAB_BUILT + ' · ' : '') + window.BASSATAB_VERSION + ' · Bassaeyrað ' + EAR_V : 'Útgáfan í Claude · Bassaeyrað ' + EAR_V; }
 function savePrefs(){ try { localStorage.setItem('bassatab.prefs', JSON.stringify(PREFS)); } catch(e){} }
@@ -2763,7 +2763,7 @@ function ensureAudio(){
       S.master = S.ac.createDynamicsCompressor(); S.master.threshold.value = -14; S.master.ratio.value = 4;
       S.master.connect(S.ac.destination);
     }
-    if (S.ac.state === 'suspended') S.ac.resume();
+    if (S.ac.state !== 'running' && S.ac.state !== 'closed') S.ac.resume().catch(() => {});      // iPhone: 'interrupted' líka
     if (PREFS.voice !== 'synth') loadVoice(PREFS.voice);
     if (S.events) for (const [i, v] of [['guitar', 'gitar'], ['piano', 'piano']]) if (S.events.some(e => e.inst === i)) loadVoice(v);
     if (S.chordSheet || (S.song && /class="c"/.test($('sheet').innerHTML))) loadVoice(PREFS.chordVoice);
@@ -3126,7 +3126,6 @@ function mxBuf(s, x){
 async function mxPrep(s){
   const P = mxParts(), g = s.mx || {}, on = P.filter(x => g[x] > 0);
   for (const x of on) await mxBuf(s, x);
-  setTimeout(async () => { for (const x of P) if (S.song === s) await mxBuf(s, x); }, 400);
 }
 function mxChain(ac, out, s, x){
   const f = MX_EQ.map((e, i) => { const b = ac.createBiquadFilter(); b.type = e.t; b.frequency.value = e.f; if (e.q) b.Q.value = e.q; b.gain.value = mxEq(s, x)[i]; return b; });
@@ -3160,7 +3159,7 @@ function mxLive(s){
     _go(){ this._stop(); const when = S.ac.currentTime + 0.03; this._off = this.currentTime; this._t0 = when; this._tok++; P.forEach(x => this._start(x, when)); },
     play(){
       ensureAudio(); if (!S.ac) return Promise.reject(new Error('WebAudio'));
-      this._graph(); if (!this.paused) return Promise.resolve();
+      this._graph(); if (S.ac.state !== 'running') S.ac.resume().catch(() => {}); if (!this.paused) return Promise.resolve();
       this.paused = false; this._t0 = S.ac.currentTime; this._go(); return Promise.resolve();
     },
     pause(){ if (this.paused) return; this._off = this.currentTime; this.paused = true; this._stop(); },
@@ -3207,6 +3206,7 @@ async function mxSwap(go){
 }
 async function mxSet(x, val){
   const s = S.song; if (!s) return;
+  ensureAudio();      // í snertingunni sjálfri: iPhone leyfir aðeins að vekja hljóðið þar
   const g = mxNow(s); if (val == null) val = g[x] > 0 ? 0 : (s.mxv && s.mxv[x]) || 1;
   if (g[x] > 0) (s.mxv || (s.mxv = {}))[x] = g[x];
   g[x] = val; s.mx = g;
@@ -3219,7 +3219,21 @@ async function mxApply(s){
   if (mxLiveOk(s)){ if (S.playing) playerNote('Undirbý hljóðfærin…'); await mxPrep(s); }
   else if (!(S.mxc && S.mxc.id === s.id && S.mxc.key === mxKey(s))){ playerNote('Blanda hljóðfærin saman…'); await mxRender(s).catch(() => null); }      // reiknað á meðan gamla hljóðið spilar áfram, svo skiptin taka bara augnablik
   if (S.song !== s) return;
-  await setUnder('cmix'); hideHint();
+  await setUnder('cmix'); hideHint(); mxWatch();
+}
+/* Ef síminn stöðvar hljóðkerfið (WebAudio) stendur tíminn kyrr og allt virðist frosið: þá er stoppað og sagt frá, svo ▶ (snerting) vekur það aftur */
+/* Á 400 ms fresti: ef hljóðkerfið hættir að ganga á meðan blandan spilar (iPhone: 'interrupted', síminn læstur, símtal) er reynt að vekja það, og eftir 1,2 sek. er stoppað og sagt frá */
+function mxGuard(){
+  const L = S.au && S.au.live;
+  if (!L || !S.playing || !S.ac || S.ac.state === 'running'){ S.mxBad = 0; return; }
+  S.ac.resume().catch(() => {});
+  if (++S.mxBad >= 3){ S.mxBad = 0; pause(); playerNote('Síminn stöðvaði hljóðið. Ýttu á ▶ til að halda áfram.'); }
+}
+function mxWatch(){
+  clearTimeout(S.mxW); S.mxW = setTimeout(() => {
+    const L = S.au && S.au.live; if (!L || !S.playing || !S.ac) return;
+    if (S.ac.state !== 'running'){ S.ac.resume().catch(() => {}); setTimeout(() => { if (S.au && S.au.live === L && S.playing && S.ac.state !== 'running'){ pause(); playerNote('Síminn stöðvaði hljóðið. Ýttu á ▶ til að halda áfram.'); } }, 700); }
+  }, 900);
 }
 /* Einangraði bassinn í símahátalara: hátalarinn nær varla undir 250 Hz, svo hreinn bassi heyrðist um 27–30 dB lægra en lagið (nánast þögn).
    Yfirtónum (tvöfaldri og þrefaldri tíðni) er bætt við svo eyrað heyri tónana sem hátalarinn nær ekki, og styrkurinn jafnaður. Reiknað einu sinni í símanum
@@ -3782,6 +3796,7 @@ function ctlRender(){
   /* Hvað heyrist: fjórir kostir í einni línu, miðað við hljóðfærið þitt */
   const hear = [['mix', 'Allt lagið', k.includes('mix')], [u, PREFS.me ? 'Án mín' : 'Án bassa', k.includes(u)], [solo, PREFS.me ? 'Bara ég' : 'Bara bassi', k.includes(solo)], ['none', 'Tabhljóð', true]];
   if (vidOf(s) && !k.includes('mix')) hear[0] = ['video', 'Lagið', true];
+  if (cur === 'cmix') hear.push(['cmix', 'Mín blanda', true]);
   /* Hljóðfærin: hvert hljóðfæri í upptökunni sem reitur (kveikja/slökkva) með styrk. Hvaða samsetning sem er (t.d. trommur + píanó); tabið sem sést breytist ekki */
   const P = mxParts(k), G = mxNow(s);
   const one = P.length >= 2 ? '<p class="ch">Hljóðfærin <small>ýttu til að kveikja eða slökkva</small></p><div class="mxr" role="group" aria-label="Hljóðfærin">' + P.map(x => { const on = G[x] > 0, pc = Math.round((on ? G[x] : (s.mxv && s.mxv[x]) || 1) * 100);
@@ -3975,7 +3990,7 @@ function play(at){
     if (cont || intro){ S.pre = 0; S.auT0 = -1e9; }
     el.playbackRate = Math.max(0.5, S.song.speed); el.volume = Math.max(0, Math.min(1, PREFS.bassVol));
     try { S.mt = Math.max(0, (cont ? at : intro ? 0 : T0 + S.pre * spb) + LAG() / 1000); el.currentTime = S.mt; } catch(e){}
-    const au = S.au; el.play().catch(e => {
+    const au = S.au; if (au.live) mxWatch(); el.play().catch(e => {
       if (S.au !== au || !S.playing || (e && e.name === 'AbortError')) return;
       if (e && e.name === 'NotAllowedError'){ pause(); playerNote('Ýttu á play til að halda áfram.'); return; }
       fetchMsgP('Náði ekki að spila hljóðið. Spila tabið í staðinn.'); S.song.pic ? loadUnder() : unloadUnder(); });
