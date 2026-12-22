@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4diFZORVatm3BY7ilxW0XIToIpjA8Basf3Cf8de1JFA=' 'sha256-13CECr6Qd/DgnsZMPBVb9vghMFPNgc2N16iorJMTt2c=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VbK2ThabkoY4YAtj5DjOW1H9mQNx4mjuDAnIbe2Cd4I=' 'sha256-XP5xsi8bBSyi603GodVFAOA5a6ODqfwhMA7P5fue2xk=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -792,10 +792,23 @@ html.vv{height:var(--vvh)}
   #vPlay.dtop>header .ttl{flex:0 1 auto;max-width:28%}
   #vPlay.dtop>header .dsp{flex:1}
   #vPlay.dtop>header .ttl{min-width:130px}
-  @media (max-width:1250px){#vPlay.dtop>header #vidSwap{display:none!important}}
+  @media (max-width:1440px){#vPlay.dtop>header #vidSwap{display:none!important}}
+  @media (max-width:1100px){#vPlay.dtop>header .seg button{padding:0 8px}#vPlay.dtop>header #pFav{display:none}#vwBar .zg,#vwBar .cg{padding:0}#vPlay.dtop>header .ttl{min-width:70px}#vPlay.dtop>header .bpm button{width:24px}#vwBar{gap:3px}}
+  #vwBar{display:none}
+  #vPlay.dtop>header #vwBar{display:flex;align-items:center;gap:6px;margin-left:4px}
+  #vwBar .zg,#vwBar .cg{display:flex;align-items:center;background:var(--chip,rgba(127,127,127,.12));border-radius:10px;height:36px;padding:0 2px}
+  #vwBar button{border:0;background:none;color:inherit;font:600 13px var(--ui);height:30px;min-width:28px;border-radius:8px;cursor:pointer;padding:0 6px}
+  #vwBar button:hover{background:rgba(127,127,127,.18)}
+  #vwBar .zv{min-width:52px;font-variant-numeric:tabular-nums}
+  #vwBar .cg button[aria-pressed="true"]{background:var(--acc,#b8730a);color:#fff}
+  #vwBar .cg small{font:600 10px var(--ui);opacity:.6;padding:0 4px 0 6px;text-transform:uppercase;letter-spacing:.04em}
+  @media (max-width:1500px){#vwBar .cg small{display:none}}
+  #vPlay.dtop>header{flex-wrap:wrap;row-gap:4px}
+  @media (max-width:1440px){#vPlay.dtop>header{gap:4px}#vPlay.dtop>header .ttl{min-width:96px}#vPlay.dtop>header .ib{width:34px}#vPlay.dtop>header .bpm button{width:28px}#vPlay.dtop>header .bpm .v{min-width:44px}
+    #vwBar button{min-width:24px;padding:0 4px}#vwBar .zv{min-width:44px}#vPlay.dtop>header .tgroup{gap:2px;margin-left:2px}#vPlay.dtop>header #vidMax{padding:0 8px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "6847895"; window.BASSATAB_BUILT = "22.12. kl. 18:40"; window.BASSATAB_STAMP = 1797964837;</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "d40d95c"; window.BASSATAB_BUILT = "22.12. kl. 18:46"; window.BASSATAB_STAMP = 1797965202;</script>
 </head>
 <body>
 <div id="app">
@@ -1173,7 +1186,7 @@ function cleanSong(o){
     url: typeof o.url === 'string' && /^https?:\/\/[^\s"'<>]+$/i.test(o.url) ? o.url.slice(0, 2000) : '',
     raw: str(o.raw, 500000),
     bpm: Math.round(num(o.bpm, 20, 320, 80)), bpb: Math.round(num(o.bpb, 1, 16, 4)),
-    font: o.font == null ? null : num(o.font, 7, 40, null), mode: o.mode === 'fit' ? 'fit' : 'follow',
+    font: o.font == null ? null : num(o.font, 7, 40, null), fitZ: num(o.fitZ, 0.4, 4, 1), fitN: Math.round(num(o.fitN, 0, 6, 0)), mode: o.mode === 'fit' ? 'fit' : 'follow',
     speed: num(o.speed, 0.25, 2, 1), click: !!o.click, countIn: o.countIn !== false, climb: !!o.climb, labels: !!o.labels, compact: !!o.compact,
     fav: !!o.fav, bass: o.bass !== false, folder: str(o.folder, 40), pending: !!o.pending, fetchError: str(o.fetchError, 300),
     example: !!o.example, synced: !!o.synced,
@@ -2680,14 +2693,14 @@ function pack(units, H){
   if (col.length) cols.push(col);
   return cols;
 }
-function solveFit(chunks, aw, ah){
+function solveFit(chunks, aw, ah, N){
   let best = null;
   for (const W of [0, 96, 80, 66, 54, 44, 36, 30]){
     const units = layout(chunks, W || null);
     if (!units.length) continue;
     const total = units.reduce((s, u, i) => s + unitH(u, i === 0), 0);
     const maxU = Math.max(...units.map(u => unitH(u, true)));
-    for (let n = 1; n <= Math.min(7, units.length); n++){
+    for (let n = N ? Math.min(N, units.length) : 1; n <= (N ? Math.min(N, units.length) : Math.min(7, units.length)); n++){
       let lo = Math.max(maxU, total / n), hi = total;
       for (let it = 0; it < 28; it++){ const mid = (lo + hi) / 2; if (pack(units, mid).length <= n) hi = mid; else lo = mid; }
       const cols = pack(units, hi);
@@ -2762,9 +2775,10 @@ function render(){
   S.staves = []; barNo = 0;
   let html = '';
   if (S.mode === 'fit'){
-    const r = solveFit(lyDoc(chordDoc(pianoDoc(S.parsed), S.song), S.song), aw, ah);
+    /* Aðdráttur í „Allt“ (song.fitZ): > 1 = lagið má ná yfir z skjáhæðir (stærra letur, skrunað niður), < 1 = minna letur. song.fitN = fastur fjöldi dálka (0 = sjálft) */
+    const z = S.song.fitZ || 1, r = solveFit(lyDoc(chordDoc(pianoDoc(S.parsed), S.song), S.song), aw, ah * Math.max(1, z), S.song.fitN || 0);
     if (!r){ sheet.innerHTML = ''; return; }
-    S.fontPx = Math.max(5, Math.floor(r.px * 10) / 10);
+    S.fontPx = Math.max(4, Math.floor(r.px * Math.min(1, z) * 10) / 10);
     html = r.cols.map((c, i) => '<div class="col" style="width:' + r.widths[i] + 'ch">' + c.map(unitHTML).join('') + '</div>').join('');
   } else {
     /* Sími á hlið: alltaf breitt útlit. iPhone tekur pláss beggja vegna fyrir hakið (safe-area ~59 px hvoru megin), svo tabið varð < 700 px og dálkarnir komu aldrei */
@@ -2775,7 +2789,7 @@ function render(){
       sheet.classList.add('wide'); const d0 = pianoDoc(joinStaves(doc)), GAP = 16;
       /* Dálkar (PREFS.tcols, 0 = sjálft): línurnar hlið við hlið svo tóma plássið nýtist; lesið frá vinstri til hægri, svo niður.
          Hver dálkur er lagður út á sína breidd (wideW sameinar takta upp í hana). Sjálft á síma á hlið: flestir dálkar (4, 3, 2) þar sem letrið er ≥ 10 px, annars 1 */
-      const try1 = n => { const cw = (aw - (n - 1) * GAP) / n, f0 = land ? 12 : aw < 1000 ? 17 : 22, Wn = wideW(d0, Math.max(16, Math.floor((cw + 2) / (chR * f0)))), dn = lyDoc(chordDoc(d0, s), s),
+      const try1 = n => { const cw = (aw - (n - 1) * GAP) / n, f0 = s.font || (land ? 12 : n > 1 ? 14 : aw < 1000 ? 17 : 22), Wn = wideW(d0, Math.max(16, Math.floor((cw + 2) / (chR * f0)))), dn = lyDoc(chordDoc(d0, s), s),
         w = Math.max(0, ...layout(dn, Wn).filter(u => u.items.some(i => i.type === 'stave')).map(u => u.w)); return { n, W: Wn, doc: dn, w, px: w ? Math.floor(cw / (w * chR) * 10) / 10 : 0 }; };
       let r = null;
       if (PREFS.tcols) r = try1(PREFS.tcols);
@@ -2794,7 +2808,7 @@ function render(){
          + infoHTML(s) + gripsHTML(doc) + '<div class="col' + (S.tcols > 1 ? ' tcols" style="--tc:' + S.tcols : '') + '">' + layout(doc, W).map(unitHTML).join('') + '</div>';
   }
   sheet.style.fontSize = S.fontPx + 'px';
-  colsShow();
+  colsShow(); try { vwShow(); } catch(e){}
   if (!S.song.raw.trim()) html = S.song.pending
     ? '<div class="empty" style="font-family:var(--ui)">Tabið vantar í þetta lag.<br>Ýttu á blýantinn og settu tabið inn: líma, skrá, mynd eða „Senda í Bassatab“.</div>'
     : S.song.fetchError ? '<div class="empty" style="font-family:var(--ui)"><b>Ekki tókst að sækja tabið.</b><br>' + esc(String(S.song.fetchError)) + '<br><br>Ýttu á blýantinn og límdu tabið eða notaðu skjáskot.</div>'
@@ -6951,6 +6965,29 @@ async function snSend(){
     window.webkit.messageHandlers.bassatab.postMessage({ cmd: 'sonos', a: { url: SN.url, pos: T, play, title: ((s.artist ? s.artist + ' – ' : '') + (s.title || 'Bassatab')).slice(0, 120) } });
   } catch(e){} finally { SN.busy = false; if (SN.again){ SN.again = false; setTimeout(snSend, 0); } }
 }
+/* Tölva: stækka/minnka og dálkar í hausnum (#vwBar). „Allt“: aðdráttur (song.fitZ) og fastur dálkafjöldi (song.fitN). „Fylgja“: leturstærð (song.font) og dálkar (PREFS.tcols). */
+function vwZoomTo(z){ const s = S.song; if (!s) return; z = Math.max(0.4, Math.min(4, Math.round(z * 100) / 100)); if (Math.abs(z - 1) < 0.04) z = 1; if (z === s.fitZ) return; s.fitZ = z; saveSong(); rerender(); }
+function vwZoom(d){ if (!S.song) return; if (S.mode === 'fit') vwZoomTo((S.song.fitZ || 1) * (d > 0 ? 1.2 : 1 / 1.2)); else setFontPx(S.fontPx * (d > 0 ? 1.1 : 1 / 1.1)); }
+function vwShow(){
+  const b = $('vwBar'), s = S.song; if (!b || !s) return; const fit = S.mode === 'fit';
+  b.querySelector('.zv').textContent = fit ? Math.round((s.fitZ || 1) * 100) + '%' : Math.round(S.fontPx) + ' px';
+  b.querySelector('.zv').title = fit ? 'Aðdráttur. Smelltu til að fá allt lagið aftur á einn skjá' : 'Leturstærð. Smelltu til að fá sjálfvirka stærð';
+  const n = fit ? (s.fitN || 0) : (PREFS.tcols || 0);
+  b.querySelectorAll('.cg button').forEach(x => x.setAttribute('aria-pressed', +x.dataset.n === n));
+}
+function vwMake(){
+  if ($('vwBar')) return $('vwBar');
+  const b = document.createElement('div'); b.id = 'vwBar'; b.setAttribute('role', 'group'); b.setAttribute('aria-label', 'Útlit tabsins');
+  b.innerHTML = '<div class="zg"><button type="button" data-z="-1" aria-label="Minnka" title="Minnka ( [ )">−</button><button type="button" class="zv" data-z="0"></button><button type="button" data-z="1" aria-label="Stækka" title="Stækka ( ] )">+</button></div>'
+    + '<div class="cg"><small>Dálkar</small>' + [0, 1, 2, 3, 4].map(n => '<button type="button" data-n="' + n + '" aria-label="' + (n ? n + ' dálkar' : 'Dálkar sjálfvirkt') + '" title="' + (n ? n + (n > 1 ? ' dálkar hlið við hlið' : ' dálkur') : 'Sjálft') + '">' + (n || 'A') + '</button>').join('') + '</div>';
+  b.onclick = e => {
+    const x = e.target.closest('button'), s = S.song; if (!x || !s) return;
+    if (x.dataset.z != null){ const d = +x.dataset.z; if (d) vwZoom(d); else if (S.mode === 'fit') vwZoomTo(1); else { s.font = null; saveSong(); rerender(); } }
+    else { const n = +x.dataset.n; if (S.mode === 'fit'){ s.fitN = n; saveSong(); } else { PREFS.tcols = n; savePrefs(); s.font = null; saveSong(); } rerender(); }
+    setTimeout(vwShow, 60);
+  };
+  return b;
+}
 /* ---- Tölva: spilatakkarnir í efstu stikunni (notandinn: neðri stikan skyggði á tabið). Sömu hnappar færðir, svo allt virkar eins. ---- */
 const DESK_IDS = ['.tgroup', '.bpm', '#vidMax', '#vidSwap', '#bCtl', '#bSet'];
 function deskBar(){
@@ -6960,7 +6997,7 @@ function deskBar(){
   const els = DESK_IDS.map(q => (q[0] === '#' ? $(q.slice(1)) : v.querySelector(q))).filter(Boolean);
   if (on){
     let sp = hd.querySelector('.dsp'); if (!sp){ sp = document.createElement('span'); sp.className = 'dsp'; }
-    const after = hd.querySelector('.ttl'); after.after(...els.slice(0, 2), sp);
+    const after = hd.querySelector('.ttl'); after.after(...els.slice(0, 2), vwMake(), sp); vwShow();
     const seg = hd.querySelector('.seg'); els.slice(2).forEach(e => hd.insertBefore(e, seg));
   } else { els.forEach(e => ft.appendChild(e)); const sp = hd.querySelector('.dsp'); if (sp) sp.remove(); }
   v.classList.toggle('dtop', on);
@@ -7442,7 +7479,7 @@ $('lkPaper').onclick = () => setLook('paper'); $('lkDark').onclick = () => setLo
     e.preventDefault(); setFontPx(pinch.f * dist(e) / pinch.d, false);
   }, { passive: false });
   stage.addEventListener('touchend', e => { if (pinch && e.touches.length < 2){ pinch = null; saveSong(); hideHint(); } });
-  stage.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); setFontPx(S.fontPx * Math.exp(-e.deltaY * 0.01)); }, { passive: false });
+  stage.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); if (S.mode === 'fit') vwZoomTo((S.song.fitZ || 1) * Math.exp(-e.deltaY * 0.01)); else setFontPx(S.fontPx * Math.exp(-e.deltaY * 0.01)); }, { passive: false });
 })();
 $('optClick').onchange = () => { S.song.click = $('optClick').checked; if (S.song.click) ensureAudio(); saveSong(); syncPlayerUI(); };
 $('bClick').onclick = () => { const s = S.song; if (!s) return; s.click = !s.click; if (s.click) ensureAudio(); if (S.lrn && S.lrn.saved) S.lrn.saved.click = s.click; saveSong(); syncPlayerUI(); $('optClick').checked = s.click; playerNote(s.click ? 'Taktmælirinn er á.' : 'Taktmælirinn er af.'); };
@@ -7474,8 +7511,8 @@ document.addEventListener('keydown', e => {
   else if (e.key === '-' || e.key === '_'){ setBpm(S.song.bpm - (e.shiftKey ? 5 : 1)); syncPlayerUI(); }
   else if (e.key === 'f'){ (S.mode === 'fit' ? $('mFollow') : $('mFit')).click(); }
   else if (e.key === 'l'){ $('bLoop').click(); }
-  else if (e.key === ']'){ setFont(1); }
-  else if (e.key === '['){ setFont(-1); }
+  else if (e.key === ']'){ vwZoom(1); }
+  else if (e.key === '['){ vwZoom(-1); }
   else if (e.key === 'Home'){ $('bStart').click(); }
 });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('vPlay').hidden) wake(true); });
