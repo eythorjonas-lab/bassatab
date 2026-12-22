@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OjnF6IOFOA/f/eh45vMWTKEZEQLgb+p//e8cm77nqBc=' 'sha256-kQNgI3d+PUNlviUa+CDrXHHSAGdJE5wMN7oLb6HnJgM=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-71nABOUu0PHzG0kyk+bqCDpFwbra2NhfSZhIv+FnRmY=' 'sha256-kQNgI3d+PUNlviUa+CDrXHHSAGdJE5wMN7oLb6HnJgM=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -502,11 +502,27 @@ svg text{font-family:var(--ui);text-anchor:middle}.gt{font-size:7px;font-weight:
   #vPlay>footer .bpm{height:auto;min-width:0;flex:none}
   #vPlay>footer #bCols,#vPlay>footer #bCtl{display:grid;place-items:center}
   #vPlay>footer #bCtl[aria-pressed="true"]{color:var(--accent)}
-  #vPlay.lctl>#ctl{display:flex!important;flex-direction:column;position:fixed;z-index:29;left:calc(60px + env(safe-area-inset-left,0px));top:0;bottom:0;width:min(400px,calc(100vw - 80px));overflow-y:auto;
+  #vPlay.lctl.lctl>#ctl{display:flex!important;flex-direction:column;position:fixed;z-index:29;left:calc(60px + env(safe-area-inset-left,0px));top:0;bottom:0;width:min(400px,calc(100vw - 80px));overflow-y:auto;
     padding:max(8px,env(safe-area-inset-top,0px)) 12px max(10px,env(safe-area-inset-bottom,0px))!important;gap:5px;border-radius:0 14px 14px 0;box-shadow:8px 0 24px rgba(0,0,0,.35);
     --panel:#15191e; --raise:#232a32; --line:#2d363f; --fg:#eef2f5; --muted:#93a0ac; --dim:#566270; color-scheme:dark; background:var(--panel); color:var(--fg)}
-  #vPlay.lctl>#ctl .ch{margin:4px 0 -2px;font:700 10.5px/1.2 var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-  #vPlay.lctl>#ctl .ctlx{display:flex;align-items:center;margin-top:4px;height:34px;border-radius:12px;background:var(--raise);color:var(--fg);font:650 14px var(--ui);justify-content:center;border:0}
+  #vPlay.lctl.lctl>#ctl>*{flex-shrink:0;margin-left:0;margin-right:0}
+  #vPlay.lctl.lctl>#ctl .band{gap:6px;padding:0}
+  #vPlay.lctl.lctl>#ctl .band .bl{display:none}
+  #vPlay.lctl.lctl>#ctl .band button{flex:1 1 0;min-width:0;height:50px;border-radius:12px;background:var(--raise);border:0;color:var(--fg)}
+  #vPlay.lctl.lctl>#ctl .band button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+  #vPlay.lctl.lctl>#ctl .band button svg{width:20px;height:20px}
+  #vPlay.lctl.lctl>#ctl .band button small{font-size:11px}
+  #vPlay.lctl.lctl>#ctl .hear button{height:34px;font-size:13px;color:var(--fg)}
+  #vPlay.lctl.lctl>#ctl .hear button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+  #vPlay.lctl.lctl>#ctl .mxr{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #vPlay.lctl.lctl>#ctl .ctlap{height:36px;margin-top:6px}
+  #vPlay.lctl.lctl>#ctl .vers{padding:0;border:0;background:none;justify-content:flex-start;gap:6px;flex-wrap:wrap;overflow:visible}
+  #vPlay.lctl.lctl>#ctl .vers button{height:34px;padding:0 14px;border-radius:999px;background:var(--raise);border:1px solid transparent;color:var(--fg);font-size:13px}
+  #vPlay.lctl.lctl>#ctl .vers button[aria-pressed="true"]:not(.mode){background:var(--accent);color:var(--accent-ink)}
+  #vPlay.lctl.lctl>#ctl .vers .add{border:1px dashed var(--accent);color:var(--accent);background:none}
+  #vPlay.lctl.lctl>#ctl .ctlx{flex-shrink:0;min-height:38px;margin-top:8px}
+  #vPlay.lctl.lctl>#ctl .ch{margin:4px 0 -2px;font:700 10.5px/1.2 var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  #vPlay.lctl.lctl>#ctl .ctlx{display:flex;align-items:center;margin-top:4px;height:34px;border-radius:12px;background:var(--raise);color:var(--fg);font:650 14px var(--ui);justify-content:center;border:0}
   #vPlay>footer .bpm .v{min-width:48px!important;height:34px;padding:0 2px}
   #vPlay>footer .bpm .v b{font-size:14px}
   #vPlay #pmid{flex:1 1 auto;min-height:0}
@@ -720,7 +736,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "54a229a"; window.BASSATAB_BUILT = "22.12. kl. 13:36";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "a304db1"; window.BASSATAB_BUILT = "22.12. kl. 13:39";</script>
 </head>
 <body>
 <div id="app">
