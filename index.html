@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YqgYQpo6N5eD5/jRF4Clx9pvrRNYvNfPGw7XAcYNFDg=' 'sha256-1w1RZAfu+43sa9RB6nHesecvdTybXQP76l2dbxNOKTw=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wQkW0GQAlNWiQCiezXjug0NpokVDYWZRvgpx/CL0Pik=' 'sha256-z48P0RjU5Jz+rWWwPkxN+88Y1LLj1CqA39ZacIqmntA=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -772,7 +772,7 @@ html.vv{height:var(--vvh)}
   #vPlay.dctl.dctl>#ctl .ctlx{display:flex;align-items:center;margin-top:4px;height:34px;border-radius:12px;background:var(--raise);color:var(--fg);font:650 14px var(--ui);justify-content:center;border:0}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "c9db780"; window.BASSATAB_BUILT = "22.12. kl. 18:09"; window.BASSATAB_STAMP = 1797962944;</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "5974d06"; window.BASSATAB_BUILT = "22.12. kl. 18:22"; window.BASSATAB_STAMP = 1797963735;</script>
 </head>
 <body>
 <div id="app">
@@ -3177,7 +3177,7 @@ function mxEqSet(x, e, done){
 /* Lifandi blanda á 100% hraða (WebAudio breytir tónhæð með hraðanum; á öðrum hraða er blandan reiknuð í WAV og spiluð í S.audEl, sem heldur tónhæðinni) */
 /* Hátalari/heyrnartól með seinkun (Bluetooth, AirPlay í stjórnstöð): lifandi WebAudio-blandan fraus þar aftur og aftur (loggurinn 22.12.), svo reiknuð blanda (<audio>) er notuð */
 const farOut = () => { const a = S.ac; if (S.cast || (a && ((a.outputLatency || 0) + (a.baseLatency || 0)) > 0.12)){ if (!S.noLive){ S.noLive = true; errSend('hljóð: tæki með seinkun (' + auLat() + (S.cast ? ', AirPlay' : '') + ') -> reiknuð blanda'); } return true; } return false; };
-const mxLiveOk = s => !farOut() && !S.noLive && !!(window.AudioContext || window.webkitAudioContext) && Math.abs((s.speed || 1) - 1) < 1e-3;      // S.noLive: lifandi blandan festist í þessu tæki, reiknuð blanda í staðinn
+const mxLiveOk = s => !SN.on && !farOut() && !S.noLive && !!(window.AudioContext || window.webkitAudioContext) && Math.abs((s.speed || 1) - 1) < 1e-3;      // S.noLive: lifandi blandan festist í þessu tæki, reiknuð blanda í staðinn
 /* Hljóðin afkóðuð einu sinni á lag (S.mxb) og geymd í minni á meðan lagið er opið. „Annað“ = lagið − öll hljóðfærin */
 const MX_NAME = { bass: 'Bassinn', guitar: 'Gítarinn', piano: 'Píanóið', vocals: 'Söngurinn', drums: 'Trommurnar', other: 'Annað' };
 function mxBuf(s, x){
@@ -6642,7 +6642,9 @@ $('meSel').onchange = async () => {
 };
 $('optDrawn').onchange = () => { PREFS.drawn = $('optDrawn').checked; savePrefs(); render(); syncPlayerUI(); };
 /* Seinkunin (AirPlay/Bluetooth) gildir ekki þegar Bassatab-hátalarinn spilar: þar eltir síminn hljóðið sem heyrist (S.rxOn) */
-function LAG(){ return S.rxOn ? 0 : PREFS.lag; }
+/* Sonos í Mac-appinu (sjá snOn) */
+const SN = { on: false, name: '', lag: 700, hooked: null, iv: 0, sid: '', kind: '', url: '', busy: false, again: false, self: 0, wait: false };
+function LAG(){ return SN.on ? SN.lag : S.rxOn ? 0 : PREFS.lag; }
 const setLag = d => { PREFS.lag = Math.max(-200, Math.min(3000, PREFS.lag + d)); savePrefs(); syncPlayerUI(); };
 $('lagDn').onclick = () => setLag(PREFS.lag > 600 ? -100 : -20); $('lagUp').onclick = () => setLag(PREFS.lag >= 600 ? 100 : 20);
 /* Spila á öðru tæki: AirPlay-valið í Safari (Apple TV, Sonos, Mac, AirPlay-hátalarar). Bluetooth velur iOS sjálft. */
@@ -6848,6 +6850,68 @@ async function rxSend(){
 function rxEnd(){
   if (RX.on) rxPost('bye', { c: RX.c, k: RX.k }).catch(() => {});
   RX.on = false; S.rxOn = false; RX.preId = ""; dcStop(); clearInterval(RX.iv); RX.iv = 0; if (S.audEl) S.audEl.muted = false; ctlRender();
+}
+/* ---- Sonos í Mac-appinu: appið finnur Sonos á heimanetinu og stýrir honum beint (UPnP, enginn Sonos-aðgangur). Sonos sækir hljóðið á þjóninn (castUrl).
+   Tölvan spilar sama hljóð ÞEGJANDI og bendillinn fylgir því; Sonos fær heila sekúndu (hann tekur ekki brot) og tölvan hoppar á sömu sekúndu.
+   Seinkun Sonos er mæld sjálfkrafa við hverja spilun (Mac-appið bíður eftir að staðurinn hjá Sonos hækki um sekúndu). ---- */
+window.bassatabSonos = m => {
+  if (!m || typeof m !== 'object') return;
+  if (m.err){ playerNote(String(m.err).slice(0, 200)); return; }
+  if (m.on){ snOn(String(m.name || 'Sonos').slice(0, 80)); return; }
+  if (m.off){ snOff(); playerNote('Hætt að spila á Sonos. Hljóðið kemur aftur úr tölvunni.'); return; }
+  if (m.tick != null && SN.on){
+    const el = S.au && S.au.el; if (!el || el.paused) return;
+    const d = el.currentTime - (+m.tick);
+    if (d > -0.3 && d < 5){ SN.lag = Math.max(0, Math.round(d * 100) * 10); PREFS.lagBy['Sonos: ' + SN.name] = SN.lag; savePrefs(); errSend('sonos seinkun ' + SN.lag + ' ms'); }
+  }
+};
+async function snOn(name){
+  const s = S.song; if (!s){ playerNote('Opnaðu lag fyrst og veldu svo Sonos.'); nat('sonosoff'); return; }
+  if (RX.on) rxEnd();
+  Object.assign(SN, { on: true, name, sid: '', kind: '', url: '', lag: PREFS.lagBy['Sonos: ' + name] != null ? PREFS.lagBy['Sonos: ' + name] : 700 });
+  if (S.playing) pause();
+  playerNote('Tengi við ' + name + '…');
+  if (!(S.au && !S.au.yt && S.au.id === s.id) || S.au.live || S.au.kind === 'cmix'){
+    const k = S.auKinds || [], to = k.includes(s.under) && s.under !== 'cmix' ? s.under : k.includes('mix') ? 'mix' : k.find(x => ME_UNDER[PREFS.me] === x) || null;
+    if (!to){ snOff(); playerNote('Lagið á enga upptöku enn (Bassaeyrað hefur ekki hlustað), svo það getur ekki farið í Sonos. Tabhljóð og YouTube fara ekki þangað.'); return; }
+    await setUnder(to); for (let i = 0; i < 40 && !(S.au && !S.au.yt && !S.au.live); i++) await new Promise(r => setTimeout(r, 100));
+    if (!(S.au && !S.au.yt && !S.au.live)){ snOff(); playerNote('Náði ekki í hljóðið. Reyndu aftur.'); return; }
+  }
+  snHook(S.au.el); S.au.el.muted = true; ctlRender();
+  snSend();
+}
+function snOff(){
+  if (!SN.on) return; SN.on = false; clearInterval(SN.iv); SN.iv = 0;
+  if (S.au && S.au.el) S.au.el.muted = false; if (S.audEl) S.audEl.muted = false; ctlRender();
+}
+function snHook(el){
+  if (SN.hooked !== el){ SN.hooked = el; for (const ev of ['play', 'pause', 'seeked', 'ratechange']) el.addEventListener(ev, () => {
+    if (!SN.on) return; if (ev === 'seeked' && performance.now() - SN.self < 800) return;
+    if (ev === 'ratechange' && Math.abs((el.playbackRate || 1) - 1) > 1e-3){ playerNote('Sonos spilar aðeins á 100% hraða. Veldu 100% til að heyra lagið í Sonos.'); }
+    snSend(); }); }
+  /* Nýtt lag eða annað hljóð (Án mín, Bara bassi…) fer strax í Sonos; tölvan heldur sér þögul */
+  if (!SN.iv) SN.iv = setInterval(() => { const a = S.au; if (!SN.on || !a || a.yt || !a.el) return; if (!a.el.muted) a.el.muted = true;
+    if (S.song && (SN.sid !== S.song.id || SN.kind !== a.kind) && !SN.busy) snSend(); }, 1000);
+}
+async function snSend(){
+  if (SN.busy){ SN.again = true; return; }
+  const s = S.song, a = S.au; if (!SN.on || !s || !a || a.yt || !a.el) return;
+  if (a.live || a.kind === 'cmix'){ playerNote('Þín eigin blanda getur ekki farið í Sonos. Veldu „Allt lagið“, „Án mín“ eða eitt hljóðfæri.'); return; }
+  SN.busy = true;
+  try {
+    const el = a.el;
+    if (SN.sid !== s.id || SN.kind !== a.kind || !SN.url){
+      const was = !el.paused; if (was){ SN.wait = true; el.pause(); }
+      playerNote('Sendi lagið í ' + SN.name + '…');
+      try { SN.url = await castUrl(s, a.kind); SN.sid = s.id; SN.kind = a.kind; }
+      catch(e){ SN.wait = false; playerNote('Náði ekki að senda lagið í ' + SN.name + ': ' + (e.message || e)); return; }
+      playerNote('Lagið er komið í ' + SN.name + '. ' + (was || SN.wait ? '' : 'Ýttu á ▶.'));
+      if (SN.wait){ SN.wait = false; SN.busy = false; el.play().catch(() => {}); return; }
+    }
+    const play = !el.paused && Math.abs((el.playbackRate || 1) - 1) < 1e-3, T = Math.max(0, Math.round(el.currentTime || 0));
+    if (Math.abs(el.currentTime - T) > 0.02){ SN.self = performance.now(); el.currentTime = T; }
+    window.webkit.messageHandlers.bassatab.postMessage({ cmd: 'sonos', a: { url: SN.url, pos: T, play, title: ((s.artist ? s.artist + ' – ' : '') + (s.title || 'Bassatab')).slice(0, 120) } });
+  } catch(e){} finally { SN.busy = false; if (SN.again){ SN.again = false; setTimeout(snSend, 0); } }
 }
 /* Hátalarinn */
 function rvName(){ const u = navigator.userAgent; return /iPad/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? 'iPad' : /Macintosh/.test(u) ? 'Mac' : /Windows/.test(u) ? 'Windows-tölva' : /SMART-TV|Tizen|Web0S|CrKey|BRAVIA|TV/.test(u) ? 'Sjónvarp' : /Android/.test(u) ? 'Android' : /iPhone/.test(u) ? 'iPhone' : 'Vafri'; }
