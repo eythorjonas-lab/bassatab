@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VbK2ThabkoY4YAtj5DjOW1H9mQNx4mjuDAnIbe2Cd4I=' 'sha256-XP5xsi8bBSyi603GodVFAOA5a6ODqfwhMA7P5fue2xk=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zDtdvB7p+55Cey1u59Z0HfLfifeYqzA7fSB+JuqSirY=' 'sha256-klxH4v5hznHyhes1lt4KfdEkDPSL5mjwZ1RIEjFYOz8=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -808,7 +808,7 @@ html.vv{height:var(--vvh)}
     #vwBar button{min-width:24px;padding:0 4px}#vwBar .zv{min-width:44px}#vPlay.dtop>header .tgroup{gap:2px;margin-left:2px}#vPlay.dtop>header #vidMax{padding:0 8px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "d40d95c"; window.BASSATAB_BUILT = "22.12. kl. 18:46"; window.BASSATAB_STAMP = 1797965202;</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "ab4c795"; window.BASSATAB_BUILT = "22.12. kl. 18:51"; window.BASSATAB_STAMP = 1797965483;</script>
 </head>
 <body>
 <div id="app">
@@ -7479,7 +7479,12 @@ $('lkPaper').onclick = () => setLook('paper'); $('lkDark').onclick = () => setLo
     e.preventDefault(); setFontPx(pinch.f * dist(e) / pinch.d, false);
   }, { passive: false });
   stage.addEventListener('touchend', e => { if (pinch && e.touches.length < 2){ pinch = null; saveSong(); hideHint(); } });
-  stage.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); if (S.mode === 'fit') vwZoomTo((S.song.fitZ || 1) * Math.exp(-e.deltaY * 0.01)); else setFontPx(S.fontPx * Math.exp(-e.deltaY * 0.01)); }, { passive: false });
+  /* Snertiflötur í tölvu (Safari, Mac-appið): klípa = gesture-atburðir með e.scale. Stækkar tabið sjálft, ekki síðuna. Chrome sendir í staðinn Ctrl + skrun (hér fyrir neðan). */
+  let gz = null;
+  document.addEventListener('gesturestart', e => { if ($('vPlay').hidden || !S.song) return; e.preventDefault(); gz = { f: S.fontPx, z: S.song.fitZ || 1 }; });
+  document.addEventListener('gesturechange', e => { if (!gz || !S.song) return; e.preventDefault(); if (S.mode === 'fit') vwZoomTo(gz.z * e.scale); else setFontPx(gz.f * e.scale, false); });
+  document.addEventListener('gestureend', e => { if (!gz) return; e.preventDefault(); gz = null; if (S.song) saveSong(); });
+  stage.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); if (gz) return; if (S.mode === 'fit') vwZoomTo((S.song.fitZ || 1) * Math.exp(-e.deltaY * 0.01)); else setFontPx(S.fontPx * Math.exp(-e.deltaY * 0.01)); }, { passive: false });
 })();
 $('optClick').onchange = () => { S.song.click = $('optClick').checked; if (S.song.click) ensureAudio(); saveSong(); syncPlayerUI(); };
 $('bClick').onclick = () => { const s = S.song; if (!s) return; s.click = !s.click; if (s.click) ensureAudio(); if (S.lrn && S.lrn.saved) S.lrn.saved.click = s.click; saveSong(); syncPlayerUI(); $('optClick').checked = s.click; playerNote(s.click ? 'Taktmælirinn er á.' : 'Taktmælirinn er af.'); };
