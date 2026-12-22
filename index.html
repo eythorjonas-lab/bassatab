@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-dDJccRfpbdbEYdcISR4pUKeu02HbY3g01ySfErTbZeU=' 'sha256-T0pjU2SpMPeoK/tCeF2AACXXPfeL+3y0w/n1ovx3Fws=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-AplWxr+BqTGAqAN7cUxSnBSpaBgu8Peoie10wVbiJ/I=' 'sha256-vEbZBxO22HCHWwcWUosfjrx11uMapel7cr71fx9voW0=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -648,7 +648,8 @@ svg text{font-family:var(--ui);text-anchor:middle}.gt{font-size:7px;font-weight:
 /* Nýtt útlit í síma: dökkt stjórnborð efst (haus, spilastika, myndband, tækjalína), ljóst tab fyrir neðan.
    Tækjalínan (#ctlSum) = valið + Æfa + Texti; stillingarnar (#ctl) opnast aðeins þegar ýtt er á valið. */
 #ctlSum{display:none}
-#sYt{margin-top:12px}#sYt .smh{margin:0 0 6px;font:700 13px var(--ui);color:var(--muted)}#sYt button{display:flex;gap:10px;align-items:center;width:100%;padding:6px;margin:0 0 6px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--fg);text-align:left;font:inherit}#sYt img{width:96px;height:54px;flex:none;border-radius:8px;object-fit:cover;background:var(--raise)}#sYt .yt{min-width:0;display:flex;flex-direction:column;gap:2px}#sYt .yt b{font-size:13.5px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#sYt .yt small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sYt{margin-top:4px}.sstep{display:flex;align-items:center;gap:8px;margin:14px 0 6px;font:750 14.5px var(--ui);color:var(--fg)}.sstep span{white-space:nowrap}.sstep b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-size:13px;flex:none}.sstep.done b{background:#1c9a4b;color:#fff;font-size:0}.sstep.done b::after{content:'✓';font-size:14px}.sstep small{font-weight:600;color:var(--muted);font-size:12.5px;margin-left:auto;text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:55%}#sYt button[aria-current="true"],#sRes button[aria-current="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}.sdone{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,#1c9a4b 14%,var(--panel));border:1px solid #1c9a4b;font:650 14px var(--ui);color:var(--fg);display:flex;align-items:center;gap:10px}.sdone button{margin-left:auto;flex:none}
+#sYt .smh{margin:0 0 6px;font:700 13px var(--ui);color:var(--muted)}#sYt button{display:flex;gap:10px;align-items:center;width:100%;padding:6px;margin:0 0 6px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--fg);text-align:left;font:inherit}#sYt img{width:96px;height:54px;flex:none;border-radius:8px;object-fit:cover;background:var(--raise)}#sYt .yt{min-width:0;display:flex;flex-direction:column;gap:2px}#sYt .yt b{font-size:13.5px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#sYt .yt small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #sRes .gpgo{display:flex;flex-direction:column;gap:2px;width:100%;padding:12px 14px;margin:6px 0 0;border-radius:14px;border:2px solid var(--accent);background:var(--panel);color:var(--fg);text-decoration:none;text-align:left;font:inherit}#sRes .gpgo b{font-size:15.5px;color:var(--accent)}#sRes .gpgo small{color:var(--muted);font-size:12.5px}#sRes .gpgo.ear{background:var(--accent);border-color:var(--accent)}#sRes .gpgo.ear b,#sRes .gpgo.ear small{color:var(--accent-ink)}#sRes .gpgo.pulse{animation:gpP .8s ease-in-out 3}@keyframes gpP{50%{transform:scale(1.03);box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 30%,transparent)}}
 #bCtl{display:none}
 @media (max-width:700px){
@@ -737,7 +738,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "010cfc1"; window.BASSATAB_BUILT = "22.12. kl. 14:03";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "93d28be"; window.BASSATAB_BUILT = "22.12. kl. 14:12";</script>
 </head>
 <body>
 <div id="app">
@@ -774,9 +775,9 @@ html.vv{height:var(--vvh)}
         <div class="field full sfind" id="sFind">
           <label for="fSearch" class="shead">Hvaða lag viltu spila?</label>
           <div class="urlrow"><input id="fSearch" type="search" enterkeyhint="search" placeholder="Lag, flytjandi eða YouTube-hlekkur" autocomplete="off" autocorrect="off" spellcheck="false"><button class="btn primary" id="searchBtn" type="button">Leita</button></div>
-          <div class="skinds" id="sKinds" role="group" aria-label="Tegund"><button type="button" data-kind="bass" aria-pressed="true">Bassi</button><button type="button" data-kind="guitar" aria-pressed="false">Gítar</button><button type="button" data-kind="chords" aria-pressed="false">Hljómar</button></div>
+          <p class="sstep" id="ss1"><b>1</b><span>Hljóðfæri</span></p><div class="skinds" id="sKinds" role="group" aria-label="Tegund"><button type="button" data-kind="bass" aria-pressed="true">Bassi</button><button type="button" data-kind="guitar" aria-pressed="false">Gítar</button><button type="button" data-kind="chords" aria-pressed="false">Hljómar</button></div>
           <div class="fetchmsg" id="searchMsg" role="status"></div>
-          <div class="sres" id="sRes"></div><div class="syt" id="sYt" hidden></div>
+          <p class="sstep" id="ss2" hidden><b>2</b><span>Veldu tab</span></p><div class="sres" id="sRes"></div><p class="sstep" id="ss3" hidden><b>3</b><span>Veldu upptöku</span></p><div class="syt" id="sYt" hidden></div><div class="sdone" id="sDone" hidden></div>
           <div class="smore" id="sMore" hidden></div>
         </div>
         <div class="field full" id="waysF">
@@ -3102,6 +3103,7 @@ function mxEqSet(x, e, done){
 /* Lifandi blanda á 100% hraða (WebAudio breytir tónhæð með hraðanum; á öðrum hraða er blandan reiknuð í WAV og spiluð í S.audEl, sem heldur tónhæðinni) */
 const mxLiveOk = s => !!(window.AudioContext || window.webkitAudioContext) && Math.abs((s.speed || 1) - 1) < 1e-3;
 /* Hljóðin afkóðuð einu sinni á lag (S.mxb) og geymd í minni á meðan lagið er opið. „Annað“ = lagið − öll hljóðfærin */
+const MX_NAME = { bass: 'Bassinn', guitar: 'Gítarinn', piano: 'Píanóið', vocals: 'Söngurinn', drums: 'Trommurnar', other: 'Annað' };
 function mxBuf(s, x){
   if (!S.mxb || S.mxb.id !== s.id) S.mxb = { id: s.id, p: {} };
   const B = S.mxb.p; if (B[x]) return B[x];
@@ -3116,10 +3118,14 @@ function mxBuf(s, x){
         for (const b of st){ const y = b.getChannelData(Math.min(ch, b.numberOfChannels - 1)), m = Math.min(a.length, y.length); for (let i = 0; i < m; i++) a[i] -= y[i]; } }
       return o;
     }
-    const blob = await AUD.get(s.id, x); if (!blob) return null;
+    const blob = await Promise.race([AUD.get(s.id, x), new Promise(r => setTimeout(() => r('t'), 15000))]);
+    if (blob === 't') throw new Error('geymslan svaraði ekki');
+    if (!blob) throw new Error('vantar í símann');
     const d = new OAC(2, MX_SR, MX_SR), ab = await blob.arrayBuffer();
-    return await new Promise((ok, no) => { const q = d.decodeAudioData(ab, ok, no); if (q && q.then) q.then(ok, no); });
-  })().catch(() => { delete B[x]; return null; });
+    return await Promise.race([new Promise((ok, no) => { const q = d.decodeAudioData(ab, ok, no); if (q && q.then) q.then(ok, no); }), new Promise((ok, no) => setTimeout(() => no(new Error('afkóðun tók of langan tíma')), 25000))]);
+  })().catch(e => { delete B[x]; const m = (e && e.message) || 'villa';
+    errSend('blanda: ' + x + ' ' + m); if (S.song === s) playerNote((MX_NAME[x] || x) + ' heyrist ekki: ' + (m === 'vantar í símann' ? 'hljóðið vantar í símann. Ýttu á „Uppfæra“ til að sækja það aftur.' : 'síminn náði ekki að lesa hljóðið (' + m + ').'));
+    return null; });
   pr.then(b => { pr.v = b; }); return pr;
 }
 /* Hljóðfærin sem heyrast afkóðuð fyrst (svo blandan byrji fljótt), hin á eftir í bakgrunni svo þau kvikni strax þegar ýtt er á þau */
@@ -3224,10 +3230,25 @@ async function mxApply(s){
 /* Ef síminn stöðvar hljóðkerfið (WebAudio) stendur tíminn kyrr og allt virðist frosið: þá er stoppað og sagt frá, svo ▶ (snerting) vekur það aftur */
 /* Á 400 ms fresti: ef hljóðkerfið hættir að ganga á meðan blandan spilar (iPhone: 'interrupted', síminn læstur, símtal) er reynt að vekja það, og eftir 1,2 sek. er stoppað og sagt frá */
 function mxGuard(){
+  auStall();
   const L = S.au && S.au.live;
   if (!L || !S.playing || !S.ac || S.ac.state === 'running'){ S.mxBad = 0; return; }
   S.ac.resume().catch(() => {});
   if (++S.mxBad >= 3){ S.mxBad = 0; pause(); playerNote('Síminn stöðvaði hljóðið. Ýttu á ▶ til að halda áfram.'); }
+}
+/* Hljóðið festist (spilar en tíminn stendur kyrr): reynt aftur, staðan send í logginn, og eftir ~5 sek. stoppað og sagt frá. Aldrei þögn án skýringar. */
+function auStall(){
+  const au = S.au, el = au && au.el;
+  if (!S.playing || !el || !auActive() || S.mxSw){ S.stl = null; return; }
+  const t = +el.currentTime || 0;
+  if (!S.stl || S.stl.el !== el || Math.abs(t - S.stl.t) > 0.05){ S.stl = { el, t, n: 0 }; return; }
+  S.stl.n++;
+  if (S.stl.n === 5){
+    errSend('hljóð fast: ' + au.kind + (au.live ? ' lifandi' : '') + ' t ' + t.toFixed(1) + ' ac ' + (S.ac ? S.ac.state : '-') + ' paused ' + el.paused + ' ready ' + (el.readyState != null ? el.readyState : '-') + ' net ' + (el.networkState != null ? el.networkState : '-') + ' err ' + (el.error ? el.error.code : '-') + ' yt ' + !!S.yt);
+    if (S.ac && S.ac.state !== 'running') S.ac.resume().catch(() => {});
+    try { const p = el.play(); if (p && p.catch) p.catch(() => {}); } catch(e){}
+  }
+  if (S.stl.n >= 12){ S.stl = null; pause(); playerNote('Hljóðið festist. Ýttu á ▶ til að reyna aftur. Ef það gerist aftur: veldu „Allt lagið“.'); }
 }
 function mxWatch(){
   clearTimeout(S.mxW); S.mxW = setTimeout(() => {
@@ -4968,15 +4989,34 @@ async function earFind(q){
   earPick(list, 0);
 }
 /* YouTube-niðurstöður við hliðina á töbunum: ýtt = Bassaeyrað skrifar bassatabið eftir þeirri upptöku */
+/* Leitin í skrefum: 1 hljóðfæri, 2 tab, 3 upptaka. Hvert skref fær ✓ og það sem var valið; „Vista og spila“ þegar eitthvað er valið */
+function stepSet(n, done, what){ const e = $('ss' + n); if (!e) return; e.hidden = false; e.classList.toggle('done', !!done); let sm = e.querySelector('small'); if (!sm){ sm = document.createElement('small'); e.appendChild(sm); } sm.textContent = what || ''; stepDone(); }
+function stepDone(){
+  const t = $('ss2') && $('ss2').classList.contains('done'), y = $('ss3') && $('ss3').classList.contains('done'), d = $('sDone'); if (!d) return;
+  d.hidden = !(t || y); if (d.hidden) return; $('sMore').hidden = true;
+  d.innerHTML = '<span>' + (t && y ? 'Tab og upptaka valin.' : t ? 'Tab valið. Veldu upptöku (eða vistaðu án hennar).' : 'Upptaka valin: Bassaeyrað skrifar tabið.') + '</span><button type="button" class="btn primary" id="sGo">Vista og spila</button>';
+  $('sGo').onclick = () => $('eSave').click();
+}
+function stepKind(){ const b = $('sKinds').querySelector('[aria-pressed="true"]'); stepSet(1, true, b ? b.textContent : ''); }
+function stepReset(){ stepKind(); ['ss2', 'ss3'].forEach(i => { const e = $(i); if (e){ e.hidden = true; e.classList.remove('done'); const sm = e.querySelector('small'); if (sm) sm.textContent = ''; } }); if ($('sDone')) $('sDone').hidden = true; S.tabPick = null; }
+/* Upptaka valin í skrefi 3: tabið sem var valið heldur sér (fetchYouTube fyllir ekki annað tab inn), Bassaeyrað hlustar */
+function ytChoose(list, i){
+  const x = list[i]; if (!x) return;
+  $('sYt').querySelectorAll('button').forEach(b => b.setAttribute('aria-current', String(+b.dataset.i === i)));
+  stepSet(3, true, String(x.title || ''));
+  $('fUrl').value = 'https://www.youtube.com/watch?v=' + x.id; updateUrlNote(); fetchFromUrl();
+}
 async function ytSearch(q, my){
-  const box = $('sYt'); box.hidden = false; box.innerHTML = '<p class="smh">Leita á YouTube…</p>';
-  const j = await fetch(EYRA_API + '/find?q=' + encodeURIComponent(q), EOPTS).then(r => r.json()).catch(() => null);
-  if (my !== searchSeq) return null;
+  const box = $('sYt'); box.hidden = false; box.innerHTML = '<p class="smh">Leita á YouTube…</p>'; stepSet(3, false, '');
+  const get = () => fetch(EYRA_API + '/find?q=' + encodeURIComponent(q), EOPTS).then(r => r.json()).catch(() => null);
+  let j = await get(); if (my !== searchSeq) return null;
+  if (!j || !j.ok){ await new Promise(r => setTimeout(r, 1500)); if (my !== searchSeq) return null; j = await get(); if (my !== searchSeq) return null; }
+  if (!j || !j.ok) errSend('youtube-leit: ' + (j ? j.error : 'ekkert svar'));
   const list = j && j.ok && Array.isArray(j.results) ? j.results.filter(x => x && /^[A-Za-z0-9_-]{11}$/.test(String(x.id))).slice(0, 6) : [];
   const len = d => Math.floor((+d || 0) / 60) + ':' + String(Math.round(+d || 0) % 60).padStart(2, '0');
-  box.innerHTML = list.length ? '<p class="smh">YouTube · ýttu á myndband og Bassaeyrað skrifar bassatabið</p>' + list.map((x, i) => '<button type="button" data-i="' + i + '"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + x.id + '/mqdefault.jpg"><span class="yt"><b>' + esc(String(x.title || 'Án titils')) + '</b><small>' + esc(String(x.channel || 'YouTube')) + (x.dur ? ' · ' + len(x.dur) : '') + '</small></span></button>').join('')
-    : '<p class="smh">' + (j ? 'Ekkert fannst á YouTube.' : 'Næ ekki í YouTube-leitina núna.') + '</p>';
-  box.querySelectorAll('button').forEach(b => b.onclick = () => earPick(list, +b.dataset.i));
+  stepSet(3, false, ''); box.innerHTML = list.length ? list.map((x, i) => '<button type="button" data-i="' + i + '"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + x.id + '/mqdefault.jpg"><span class="yt"><b>' + esc(String(x.title || 'Án titils')) + '</b><small>' + esc(String(x.channel || 'YouTube')) + (x.dur ? ' · ' + len(x.dur) : '') + '</small></span></button>').join('')
+    : '<p class="smh">' + (j && j.ok ? 'Ekkert fannst á YouTube.' : 'YouTube-leitin svaraði ekki (' + esc(String((j && j.error) || 'ekkert samband')) + '). Ýttu aftur á Leita.') + '</p>';
+  box.querySelectorAll('button').forEach(b => b.onclick = () => ytChoose(list, +b.dataset.i));
   return list;
 }
 function earPick(list, n){
@@ -4998,7 +5038,7 @@ async function searchTabs(){
   if (isYouTube(q)){ $('sMore').hidden = true; $('fUrl').value = q; $('fSearch').value = ''; searchMsg(''); updateUrlNote(); fetchFromUrl(); $('fetchMsg').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
   if (q.length < 2){ searchMsg('Skrifaðu nafn lags eða flytjanda.', 'err'); $('fSearch').focus(); return; }
   const my = ++searchSeq; $('fSearch').blur();
-  $('searchBtn').disabled = true; $('sRes').textContent = ''; searchMsg('Leita…'); showMore(q);
+  $('searchBtn').disabled = true; $('sRes').textContent = ''; stepReset(); searchMsg('Leita…'); showMore(q);
   const ytP = STANDALONE ? ytSearch(q, my) : Promise.resolve(null);
   try {
     const r = await fetch(SEARCH_API + '?kind=' + encodeURIComponent(searchKind) + '&q=' + encodeURIComponent(q), { credentials: 'omit', referrerPolicy: 'no-referrer' });
@@ -5008,7 +5048,7 @@ async function searchTabs(){
     const list = Array.isArray(j.results) ? j.results.filter(x => x && /^https:\/\/(tabs\.ultimate-guitar\.com\/tab\/|www\.bigbasstabs\.com\/)/.test(String(x.url))) : [];
     if (!list.length){
       const yl = searchKind === 'bass' ? await ytP : null; if (my !== searchSeq) return;
-      if (yl && yl.length){ earPick(yl, 0); searchMsg('Ekkert bassatab fannst á netinu, svo Bassaeyrað skrifar það eftir upptökunni: „' + String(yl[0].title || '').slice(0, 70) + '“ (um 1 mín.). Rangt lag? Veldu aðra upptöku hér fyrir neðan.', 'ok'); return; }
+      if (yl && yl.length){ $('sMore').hidden = true; ytChoose(yl, 0); searchMsg('Ekkert bassatab fannst á netinu, svo Bassaeyrað skrifar það eftir upptökunni: „' + String(yl[0].title || '').slice(0, 70) + '“ (um 1 mín.). Rangt lag? Veldu aðra upptöku í skrefi 3.', 'ok'); stepSet(2, false, 'ekkert tab fannst'); return; }
       searchMsg('Ekkert tab fannst á Ultimate Guitar og BigBassTabs. Ýttu á „Skrifa bassatabið fyrir mig“ hér fyrir neðan.', 'err');
       return;
     }
@@ -5016,6 +5056,7 @@ async function searchTabs(){
     if (j.fallback === 'chords') searchMsg('Ekkert bassatab fannst á Ultimate Guitar og BigBassTabs. Hér eru hljómar og gítartab. Neðar getur appið skrifað bassatabið fyrir þig.', 'err');
     else if (j.fallback === 'few'){ const nb = list.filter(x => /bass/i.test(x.type || '')).length; searchMsg((nb === 1 ? 'Aðeins 1 bassatab' : 'Aðeins ' + nb + ' bassatöb') + ' fannst á Ultimate Guitar og BigBassTabs. Fyrir neðan eru líka gítar- og hljómaútgáfur af sama lagi, og neðst getur þú leitað á fleiri síðum.', 'ok'); }
     else searchMsg(list.length + (list.length === 1 ? ' útgáfa fannst' : ' útgáfur fundust') + '. Ýttu á þá sem þú vilt.', 'ok');
+    stepSet(2, false, '');
     $('sRes').innerHTML = list.map((x, i) => '<button type="button" data-i="' + i + '"><span class="st"><b>' + esc(x.title || 'Án titils') + '</b><small>' + esc(x.artist || '') + ' · ' + esc(KIND_IS[x.type] || x.type || '') + (x.version ? ' · útg. ' + esc(+x.version || 0) : '') + (x.source ? ' · ' + esc(String(x.source)) : '') + '</small></span><span class="sr">' + (x.votes ? '★ ' + esc((+x.rating || 0).toFixed(1)) + '<br>' + esc(+x.votes || 0) : '') + '</span></button>').join('');
     $('sRes').querySelectorAll('button').forEach(b => b.onclick = () => {
       const x = list[+b.dataset.i]; if (!x) return; if (S.editing) S.swapWeb = S.editing.id;      // í „Breyta tabi“: valið tab kemur í stað tabsins (það gamla fer í eldri útgáfur)
@@ -5026,7 +5067,7 @@ async function searchTabs(){
       searchMsg('Sæki „' + (x.title || '') + '“…');
       fetchFromUrl().then(() => {
         $('sRes').querySelectorAll('button').forEach(o => { o.disabled = false; });
-        if ($('fetchMsg').classList.contains('ok')){ searchMsg('Komið inn: ' + (x.title || '') + '. Skoðaðu tabið hér fyrir neðan, eða veldu aðra útgáfu.', 'ok'); $('prevF').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        if ($('fetchMsg').classList.contains('ok')){ S.tabPick = clean($('fRaw').value); stepSet(2, true, (x.title || '') + (x.version ? ' · útg. ' + x.version : '')); searchMsg('Tab valið: ' + (x.title || '') + '. Veldu nú upptöku í skrefi 3.', 'ok'); const y = $('ss3'); if (y && !y.hidden) y.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
         else searchMsg($('fetchMsg').textContent || 'Ekki tókst að sækja þessa útgáfu. Prófaðu aðra.', 'err');
       });
     });
@@ -5429,7 +5470,9 @@ async function fetchYouTube(url){
     const meta = await fetch(EYRA_API + '/meta?yt=' + encodeURIComponent(url), EOPTS).then(r => r.json()).catch(() => null);
     if (meta && meta.ok && jobOf(vid)) jobPut(vid, { title: String(meta.title || '').slice(0, 200), artist: String(meta.artist || '').slice(0, 200) });
     if (!live()) return;
-    if (meta && meta.ok){
+    const keep = !!(S.tabPick && clean($('fRaw').value) === S.tabPick);      // tab sem notandinn valdi í skrefi 2 heldur sér
+    if (keep){ fetchMsg('Tabið sem þú valdir heldur sér. Bassaeyrað hlustar á upptökuna og lætur bendilinn fylgja henni. Ýttu á „Vista og spila“.', 'ok'); }
+    else if (meta && meta.ok){
       if (meta.title) $('fTitle').value = String(meta.title).slice(0, 120);
       if (meta.artist) $('fArtist').value = String(meta.artist).slice(0, 120);
       fetchMsg('Leita að bassatabi fyrir „' + String(meta.title || '') + '“…');
@@ -5442,7 +5485,8 @@ async function fetchYouTube(url){
         if (h.cands.length) ctx.more = h.more().then(m => { ctx.cands = ctx.cands.concat(m); if (ctx.pend && ctx.songId != null) ctx.pend(); }).catch(() => {});
       }
     }
-    if (ctx.cands.length){
+    if (keep){}
+    else if (ctx.cands.length){
       const c = ctx.cands[0];
       fillFromReader({ title: meta.title, artist: meta.artist, type: 'Bass Tabs', tab: c.raw }, url);
       if (meta.title) $('fTitle').value = String(meta.title).slice(0, 120);
