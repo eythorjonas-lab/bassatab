@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wQkW0GQAlNWiQCiezXjug0NpokVDYWZRvgpx/CL0Pik=' 'sha256-z48P0RjU5Jz+rWWwPkxN+88Y1LLj1CqA39ZacIqmntA=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vyiZ6XZ1knN7anz67y8RXVO8AeFovZqaJPb7Y4UBj+I=' 'sha256-Irs+BvhwtVaLeOr1kpN+lBAxZEWt0z1e0XVA6R0VyyU=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -772,7 +772,7 @@ html.vv{height:var(--vvh)}
   #vPlay.dctl.dctl>#ctl .ctlx{display:flex;align-items:center;margin-top:4px;height:34px;border-radius:12px;background:var(--raise);color:var(--fg);font:650 14px var(--ui);justify-content:center;border:0}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "5974d06"; window.BASSATAB_BUILT = "22.12. kl. 18:22"; window.BASSATAB_STAMP = 1797963735;</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "3a3447f"; window.BASSATAB_BUILT = "22.12. kl. 18:25"; window.BASSATAB_STAMP = 1797963957;</script>
 </head>
 <body>
 <div id="app">
@@ -5556,11 +5556,20 @@ function autoNext(song){
   const vid = song && vidOf(song), now = Date.now(), wait = t => t && now - t < 3 * 86400000;
   if (!STANDALONE || !song || song.example || !vid || !(song.al || []).length || eyraPend()[song.id] || !S.songs.includes(song)) return;
   const busy = JOBS.some(j => !j.done && !j.err && !j.id.endsWith('.tx'));
+  /* Lag sem kom úr öðru tæki (Senda lögin) hefur nóturnar en ekki hljóðin: sótt aftur á þjóninn (hann svarar strax ef hann á þau enn) */
+  if (!busy && !(S.audFill || {})[song.id]){ audFill(song, vid).then(st => { if (!st) autoNext(song); }); return; }
   if (!busy && Math.max(song.ev || 0, song.dv || 0) < LISTEN_MIN && !(song.vs && song.vs.trommur) && !wait(song.uq)){ song.uq = now; persist(); eyraListen(song, vid + '.up'); jobsRender(); return; }
   /* Ný útgáfa Bassaeyrans (EAR_V) hlustar sjálfkrafa aftur á lagið þegar það er opnað, einu sinni á hverja útgáfu: notandinn á aldrei að þurfa að ýta á „Uppfæra“ */
   if (!busy && (song.deep !== vid.slice(0, 11) || (song.dv || 0) < EAR_V) && (!wait(song.uq) || (song.uqv || 0) < EAR_V)){ song.uq = now; song.uqv = EAR_V; persist(); eyraListen(song, vid + '.up'); jobsRender(); return; }      // betri hlustun á bassann fyrst (bassi 80 -> 83 rétt), svo gítar og píanó
   if (!busy && (song.gv || 0) < GP_V && !wait(song.gq)){ song.gq = now; persist(); eyraListen(song, vid + '.gp'); jobsRender(); return; }
   txMaybe(song);
+}
+async function audFill(song, vid){
+  (S.audFill || (S.audFill = {}))[song.id] = 1;
+  const have = await AUD.kinds(song.id).catch(() => []), vs = song.vs || {};
+  if (song.deep && !have.includes('bass')){ eyraListen(song, vid + '.up'); jobsRender(); playerNote('Sæki hljóðin fyrir þetta lag (bassann, lagið, trommurnar…).'); errSend('hljóð sótt aftur: up'); return true; }
+  if ((song.gv || 0) > 0 && ((vs.piano && !have.includes('piano')) || (vs.gitar && !have.includes('guitar')))){ eyraListen(song, vid + '.gp'); jobsRender(); playerNote('Sæki píanó- og gítarhljóðin fyrir þetta lag.'); errSend('hljóð sótt aftur: gp'); return true; }
+  return false;
 }
 /* Textinn úr söngnum: hvert orð fær sinn tíma (verk .tx). Byrjar sjálft þegar lag með upptöku er opnað eða Bassaeyrað klárar, einu sinni á 3 daga fresti. */
 function txMaybe(song){
