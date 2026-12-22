@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-HsMORNxg5WJEr+b3Zb8KJsSy28xMYMDoWfEtHsjJQ2E=' 'sha256-/IXEDW5Ie4bQgs3182Gf9Rx38YPfL8Q+Ritbo8eoYKA=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-XxoQ0QjCMB5jH+yuZCAqRPuzYPwElMjx9cU3OhnkmuM=' 'sha256-9XSSVK1VA42T9iXzxWwwGbpUxWclJ4K1iipOw8FGB/U=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -485,6 +485,26 @@ svg text{font-family:var(--ui);text-anchor:middle}.gt{font-size:7px;font-weight:
 
 @media (min-width:701px) and (min-height:501px){#repBadge{bottom:calc(92px + env(safe-area-inset-bottom,0px))}}
 @media (max-height:500px){.hasvid .dochead{display:none}}
+/* Sími á hlið: tabið (eða píanóið) fær allan skjáinn. Spilatakkarnir eru í mjórri stiku vinstra megin; annað er falið (snúa símanum aftur til að sjá það).
+   Myndbandið sést aðeins ef það er hljóðið sjálft (.vsrc), þá lítið niðri í horni. */
+@media (orientation:landscape) and (max-height:500px){
+  #vPlay{padding-left:calc(60px + env(safe-area-inset-left,0px))}
+  #vPlay>header,#vPlay>#srcs,#vPlay>#versB,#vPlay>#ctlSum,#vPlay>#ctl,#vPlay>#jobP,#vPlay>#lyNow,#vPlay>#hint,#vPlay #vidMsg,#vPlay #sheet>.dochead,#vPlay #sheet>.vinfo,#vPlay #sheet>.griprow,#vPlay>footer .prog,#vPlay>footer #vidMax,#vPlay>footer #vidSwap,#vPlay>footer #bpmDn,#vPlay>footer #bpmUp{display:none!important}
+  #vPlay>footer.bar{position:fixed;left:0;top:0;bottom:0;z-index:30;width:calc(60px + env(safe-area-inset-left,0px));padding:max(4px,env(safe-area-inset-top,0px)) 4px max(4px,env(safe-area-inset-bottom,0px)) calc(4px + env(safe-area-inset-left,0px));flex-direction:column;flex-wrap:nowrap;justify-content:center;align-items:center;gap:4px;border:0;border-right:1px solid var(--line);overflow:hidden}
+  #vPlay>footer .tgroup{flex-direction:column;gap:2px}
+  #vPlay>footer .play{width:46px;height:46px;flex:none}
+  #vPlay>footer .ib{width:44px;height:34px;flex:none}
+  #vPlay>footer .bpm{height:auto;min-width:0;flex:none}
+  #vPlay>footer .bpm .v{min-width:48px!important;height:34px;padding:0 2px}
+  #vPlay>footer .bpm .v b{font-size:14px}
+  #vPlay #pmid{flex:1 1 auto;min-height:0}
+  #vPlay #vid{display:none}
+  #vPlay.vsrc #vid{display:block;position:fixed;right:calc(8px + env(safe-area-inset-right,0px));bottom:8px;width:200px;height:auto;z-index:25;border:0;border-radius:10px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+  #vPlay.vsrc #vidF{height:auto;min-height:0;aspect-ratio:16/9}
+  #vPlay #kFall,#vPlay #keys .kbd{max-width:none}
+  #vPlay.pfall #keys .kbd{height:60px}
+  #vPlay>#keys{padding-bottom:max(2px, env(safe-area-inset-bottom,0px))}
+}
 
 /* Sheet dialogs */
 .ctl .ctlap{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;height:34px;border-radius:12px;background:var(--raise);color:var(--fg);font:600 13.5px var(--ui)}.ctl .ctlap svg{width:18px;height:18px}
@@ -686,7 +706,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "f7afcb0"; window.BASSATAB_BUILT = "22.12. kl. 12:38";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "96c1d98"; window.BASSATAB_BUILT = "22.12. kl. 12:57";</script>
 </head>
 <body>
 <div id="app">
@@ -1524,7 +1544,7 @@ function topTint(force){
   if (!force && top === S.tint) return; S.tint = top;
   document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.content = top; m.removeAttribute('media'); });
 }
-applyLook(); setInterval(topTint, 400); addEventListener('resize', () => topTint());
+applyLook(); setInterval(() => { topTint(); $('vPlay').classList.toggle('vsrc', !!(S.yt && !S.yt.dead && ((S.au && S.au.yt) || S.free))); }, 400); addEventListener('resize', () => topTint());
 /* Útgáfa appsins efst í stillingum, svo notandinn sjái að hann sé með nýjustu útgáfuna */
 function appVer(){ return window.BASSATAB_VERSION ? 'Útgáfa ' + (window.BASSATAB_BUILT ? window.BASSATAB_BUILT + ' · ' : '') + window.BASSATAB_VERSION + ' · Bassaeyrað ' + EAR_V : 'Útgáfan í Claude · Bassaeyrað ' + EAR_V; }
 function savePrefs(){ try { localStorage.setItem('bassatab.prefs', JSON.stringify(PREFS)); } catch(e){} }
@@ -2579,12 +2599,13 @@ function render(){
     html = r.cols.map((c, i) => '<div class="col" style="width:' + r.widths[i] + 'ch">' + c.map(unitHTML).join('') + '</div>').join('');
   } else {
     const s = S.song, wide = aw >= 700;
-    S.fontPx = s.font || (wide ? (aw < 1000 ? 17 : 22) : defFont());
+    const land = wide && matchMedia('(orientation:landscape) and (max-height:500px)').matches;          // sími á hlið: fleiri taktar í línu (minna letur) svo meira af laginu sést í einu
+    S.fontPx = s.font || (wide ? (land ? 12 : aw < 1000 ? 17 : 22) : defFont());
     let W = Math.max(16, Math.floor((aw + 2) / (chR * S.fontPx))), doc = S.parsed;
     if (wide){
       sheet.classList.add('wide'); doc = pianoDoc(joinStaves(doc)); W = wideW(doc, W); doc = lyDoc(chordDoc(doc, s), s);
       const w = Math.max(0, ...layout(doc, W).filter(u => u.items.some(i => i.type === 'stave')).map(u => u.w));
-      if (!s.font) S.fontPx = w ? Math.max(14, Math.min(28, Math.floor(aw / (w * chR) * 10) / 10)) : defFont();
+      if (!s.font) S.fontPx = w ? Math.max(land ? 11 : 14, Math.min(land ? 20 : 28, Math.floor(aw / (w * chR) * 10) / 10)) : defFont();
     }
     if (!wide) doc = lyDoc(chordDoc(pianoDoc(doc), s), s);
     if (!wide && !s.font){                                                   // heill taktur á alltaf að komast á skjáinn í síma: letrið minnkar aðeins ef þarf
