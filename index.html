@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+YMOWmbbGWc0vQy6sn/cgbq74RGi9r8Lla9G1Eww7Lw=' 'sha256-Bti9oAB0DyY+EcKeUdV0z7OgNqnetwtsaOI5ymJOvpQ=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LK+TbkwBI6fNYrLObweX+IdfYqYlXxWy7CBdisRU/Sg=' 'sha256-txfv6dRconRIh1UZYAyF1erZ9+fRDvOtIQwMjfcTANc=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -453,12 +453,12 @@ svg text{font-family:var(--ui);text-anchor:middle}.gt{font-size:7px;font-weight:
 .vbtn{display:none;height:30px;font-size:12px;font-weight:700;color:var(--fg);background:var(--raise);white-space:nowrap}
 .vrow{display:none}
 /* Stikan neðst: play/pause og lína sem sýnir og spólar staðinn í laginu (upptakan, myndbandið eða tabið) */
-.mini{display:flex;flex:none;order:99;align-items:center;gap:8px;padding:6px 12px calc(6px + env(safe-area-inset-bottom,0px));background:var(--panel);border-top:1px solid var(--line);font:650 12px var(--ui);color:var(--muted);font-variant-numeric:tabular-nums}
-.mini button{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;padding:0}
-.mini svg{width:18px;height:18px}.mini .mq{display:none}.mini.on .mp{display:none}.mini.on .mq{display:block}
-#vPlay>.hint{bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+.mini{display:flex;flex:none;order:99;align-items:center;gap:8px;padding:2px 12px max(2px, calc(env(safe-area-inset-bottom,0px) - 18px));background:var(--panel);border-top:1px solid var(--line);font:650 12px var(--ui);color:var(--muted);font-variant-numeric:tabular-nums}
+.mini button{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;padding:0}
+.mini svg{width:15px;height:15px}.mini.none{display:none}.mini .mq{display:none}.mini.on .mp{display:none}.mini.on .mq{display:block}
+#vPlay>.hint{bottom:calc(40px + env(safe-area-inset-bottom,0px))}
 .mini input{flex:1;min-width:0;height:28px;accent-color:var(--accent);margin:0}
-#vPlay:has(#keys:not([hidden]))>#keys{padding-bottom:2px}
+#vPlay:has(#keys:not([hidden]))>#keys{padding-bottom:2px!important}
 #vid{position:relative}.vmin{display:none}.hasvid:not(.vsmall) .vmin{display:flex;align-items:center;gap:5px;position:absolute;z-index:6;top:8px;right:8px;height:32px;padding:0 11px;border-radius:999px;border:0;background:rgba(0,0,0,.72);color:#fff;font:650 13px var(--ui)}.vmin svg{width:15px;height:15px}
 .hasvid:not(.vsmall) .vrow{display:flex;flex:none;gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
 .hasvid:not(.vsmall) .vrow .vbtn{display:block;flex:1;height:34px}
@@ -749,7 +749,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "f01f0cd"; window.BASSATAB_BUILT = "22.12. kl. 15:24";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "bcd5b5b"; window.BASSATAB_BUILT = "22.12. kl. 15:38";</script>
 </head>
 <body>
 <div id="app">
@@ -4611,7 +4611,7 @@ const mmss = t => { t = Math.max(0, Math.round(t || 0)); return Math.floor(t / 6
 function miniShow(){
   const r = $('mSeek'); if (!r || !S.song) return; const el = miniSrc(), spb = 60 / Math.max(20, (S.song.bpm || 100) * (S.song.speed || 1));
   const d = el ? el.duration : S.total * spb, t = el ? el.currentTime : S.pos * spb;
-  $('mini').classList.toggle('on', !!S.playing);
+  $('mini').classList.toggle('on', !!S.playing); $('mini').classList.toggle('none', !S.bars.length && !el);
   if (!S.mDrag && document.activeElement !== r){ const v = d ? Math.round(1000 * Math.min(1, t / d)) : 0; if (+r.value !== v) r.value = v; }
   const a = mmss(S.mDrag ? +r.value / 1000 * d : t), b = mmss(d); if ($('mT').textContent !== a) $('mT').textContent = a; if ($('mD').textContent !== b) $('mD').textContent = b;
 }
