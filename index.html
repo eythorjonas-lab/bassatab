@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ioNMfpRTK4IkpmDfwfwdL0ffVuJJSvAfX4HiSeUf+C0=' 'sha256-xc8KaSNyt/j4LlftvsWxBm/xRnUObRNeKTu1rk+BoFk=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ggbIxvujm9RrTin9be9a5bnky9nj4G1/BlyJ8Te1AvE=' 'sha256-sxYpZ+ipoI0WSLvePPWasKNfj31lOgOBT2hSvI70UDQ=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -749,7 +749,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "1185b96"; window.BASSATAB_BUILT = "22.12. kl. 16:03";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "dbdcab8"; window.BASSATAB_BUILT = "22.12. kl. 17:29";</script>
 </head>
 <body>
 <div id="app">
@@ -2803,6 +2803,8 @@ function followTo(el){
 /* Hljóðlota iPhone: „playback“ = tónlist (Bluetooth í fullum gæðum, AirPlay, spilar þótt slökkt sé á hringingu).
    Aðeins á meðan hljóðneminn hlustar er hún „play-and-record“; annars festist hljóðið í símtalsham (lágt, eða í símanum sjálfum). */
 function audSess(){ try { const t = LM.on || LM.want ? 'play-and-record' : 'playback'; if (navigator.audioSession && navigator.audioSession.type !== t) navigator.audioSession.type = t; } catch(e){} }
+/* Seinkun hljóðúttaksins sem vafrinn gefur upp (Bluetooth ~0,15–0,3 sek.), í ms, aðeins fyrir logginn */
+function auLat(){ const a = S.ac; return a ? Math.round(((a.outputLatency || 0) + (a.baseLatency || 0)) * 1000) + 'ms' : '-'; }
 function ensureAudio(){
   audSess();
   try {
@@ -3190,10 +3192,11 @@ function mxLive(s){
   const P = mxParts();
   const L = {
     paused: true, _off: 0, _t0: 0, _r: 1, _v: 1, _src: {}, _ch: null, _tok: 0, onended: null, src: 'mx',
-    get currentTime(){ return this.paused || !S.ac ? this._off : this._off + Math.max(0, S.ac.currentTime - this._t0) * this._r; },
+    get currentTime(){ return this.paused || !S.ac ? this._off : this._off + Math.max(0, S.ac.currentTime - (S.ac.outputLatency || 0) - this._t0) * this._r; },      // það sem heyrist: Bluetooth spilar seinna en klukkan segir
+    _now(){ return this.paused || !S.ac ? this._off : this._off + Math.max(0, S.ac.currentTime - this._t0) * this._r; },
     set currentTime(t){ this._off = Math.max(0, +t || 0); if (!this.paused) this._go(); },
     get playbackRate(){ return this._r; },
-    set playbackRate(r){ r = +r || 1; if (Math.abs(r - this._r) < 1e-4) return; const t = this.currentTime; this._r = r; this._off = t; if (!this.paused) this._go(); },
+    set playbackRate(r){ r = +r || 1; if (Math.abs(r - this._r) < 1e-4) return; const t = this._now(); this._r = r; this._off = t; if (!this.paused) this._go(); },
     get volume(){ return this._v; },
     set volume(v){ this._v = v; if (this._bus) this._bus.gain.setTargetAtTime(v, S.ac.currentTime, 0.02); },
     _graph(){
@@ -3209,7 +3212,7 @@ function mxLive(s){
       const tok = this._tok; n.onended = () => { if (tok === this._tok && !this.paused && this.currentTime >= buf.duration - 0.05 && this.onended){ this.pause(); this.onended(); } };
     },
     _stop(){ this._tok++; Object.values(this._src).forEach(n => { try { n.onended = null; n.stop(); n.disconnect(); } catch(e){} }); this._src = {}; },
-    _go(){ this._stop(); const when = S.ac.currentTime + 0.03; this._off = this.currentTime; this._t0 = when; this._tok++; P.forEach(x => this._start(x, when)); },
+    _go(){ this._stop(); const when = S.ac.currentTime + 0.03; this._off = this._now(); this._t0 = when; this._tok++; P.forEach(x => this._start(x, when)); },
     play(){
       ensureAudio(); if (!S.ac) return Promise.reject(new Error('WebAudio'));
       this._graph(); if (S.ac.state !== 'running') S.ac.resume().catch(() => {}); if (!this.paused) return Promise.resolve();
@@ -3294,11 +3297,16 @@ function auStall(){
     S.noLive = true; S.stl = null; playerNote('Skipti yfir í reiknaða blöndu svo hljóðið haldi áfram…'); mxSwap(true); return;
   }
   if (S.stl.n === 5){
-    errSend('hljóð fast: ' + au.kind + (au.live ? ' lifandi' : '') + ' t ' + t.toFixed(1) + ' ac ' + (S.ac ? S.ac.state : '-') + ' paused ' + el.paused + ' ready ' + (el.readyState != null ? el.readyState : '-') + ' net ' + (el.networkState != null ? el.networkState : '-') + ' err ' + (el.error ? el.error.code : '-') + ' yt ' + !!S.yt);
+    errSend('hljóð fast: ' + au.kind + (au.live ? ' lifandi' : '') + ' t ' + t.toFixed(1) + ' ac ' + (S.ac ? S.ac.state : '-') + ' paused ' + el.paused + ' ready ' + (el.readyState != null ? el.readyState : '-') + ' net ' + (el.networkState != null ? el.networkState : '-') + ' err ' + (el.error ? el.error.code : '-') + ' yt ' + !!S.yt + ' bt ' + auLat());
     if (S.ac && S.ac.state !== 'running') S.ac.resume().catch(() => {});
-    try { const p = el.play(); if (p && p.catch) p.catch(() => {}); } catch(e){}
+    /* iPhone + Bluetooth: spilarinn getur staðið kyrr þótt hann sé ekki á pásu (hljóðleiðin skipti um tæki). el.play() eitt vekur hann ekki: stoppa, setja á sama stað og spila aftur */
+    try { el.pause(); el.currentTime = t; const p = el.play(); if (p && p.catch) p.catch(() => {}); } catch(e){}
   }
-  if (S.stl.n >= 12){ S.stl = null; pause(); playerNote('Hljóðið festist. Ýttu á ▶ til að reyna aftur. Ef það gerist aftur: veldu „Allt lagið“.'); }
+  if (S.stl.n === 10){
+    errSend('hljóð fast aftur: ' + au.kind + ' t ' + t.toFixed(1) + ' -> hlaðið aftur');
+    try { el.addEventListener('loadedmetadata', () => { try { el.currentTime = t; const p = el.play(); if (p && p.catch) p.catch(() => {}); } catch(e){} }, { once: true }); el.load(); } catch(e){}
+  }
+  if (S.stl.n >= 20){ S.stl = null; pause(); playerNote('Hljóðið festist. Ýttu á ▶ til að reyna aftur. Ef það gerist aftur: veldu „Allt lagið“.'); }
 }
 function mxWatch(){
   clearTimeout(S.mxW); S.mxW = setTimeout(() => {
@@ -3845,7 +3853,13 @@ function vidSlave(){
   y.chk = n; const a = S.au.el, rate = a.playbackRate || 1; if (y.rate !== rate) y.el.playbackRate = rate;
   const exact = Math.abs(rate * 4 - Math.round(rate * 4)) < 0.01, off = y.el.currentTime - a.currentTime;
   if (y.st !== 1 && y.st !== 3 && y.st !== 2 && y.ok && n - (y.kick || 0) > 3000){ y.kick = n; y.el.currentTime = a.currentTime; y.el.play(); }
-  else if (y.st === 1 && y.want == null && Math.abs(off) > (exact ? 0.3 : 1)) y.el.currentTime = a.currentTime + 0.15;
+  else if (y.st === 1 && y.want == null && Math.abs(off) > (exact ? 0.3 : 1) * (y.loose || 1) && n - (y.skAt || 0) > 2500){
+    /* Bluetooth: myndbandið og hljóðið geta verið föst ~0,2–0,5 sek. hvort frá öðru. Þá hoppaði myndbandið á 0,4 sek. fresti (hökt). Nú mest á 2,5 sek. fresti,
+       og ef það þarf að hoppa oft í röð eru mörkin víkkuð (myndbandið er hljóðlaust, hljóðið ræður bendlinum) */
+    y.sk = (y.sk || []).filter(x => n - x < 20000); y.sk.push(n); y.skAt = n;
+    if (y.sk.length >= 3 && (y.loose || 1) < 4){ y.loose = (y.loose || 1) * 2; y.sk = []; errSend('myndband eltir illa: mörk x' + y.loose + ' munur ' + off.toFixed(2) + ' bt ' + auLat()); }
+    y.el.currentTime = a.currentTime + 0.15;
+  }
 }
 /* Lítið myndband: stjórntakkarnir fara við hliðina á því og tabið fær restina af skjánum */
 function vidSize(flip){
