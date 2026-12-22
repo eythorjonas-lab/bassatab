@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-dBpquA0iWnwg7uPPfIO6+o/uTxBtHQDVJStIYStpfeI=' 'sha256-+MJ2DG2qQbCOKUwMx2WzG0GAHBc8V6jG0pr4lBC0RxU=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OjnF6IOFOA/f/eh45vMWTKEZEQLgb+p//e8cm77nqBc=' 'sha256-kQNgI3d+PUNlviUa+CDrXHHSAGdJE5wMN7oLb6HnJgM=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -500,7 +500,13 @@ svg text{font-family:var(--ui);text-anchor:middle}.gt{font-size:7px;font-weight:
   #vPlay>footer .play{width:46px;height:46px;flex:none}
   #vPlay>footer .ib{width:44px;height:34px;flex:none}
   #vPlay>footer .bpm{height:auto;min-width:0;flex:none}
-  #vPlay>footer #bCols{display:grid;place-items:center}
+  #vPlay>footer #bCols,#vPlay>footer #bCtl{display:grid;place-items:center}
+  #vPlay>footer #bCtl[aria-pressed="true"]{color:var(--accent)}
+  #vPlay.lctl>#ctl{display:flex!important;flex-direction:column;position:fixed;z-index:29;left:calc(60px + env(safe-area-inset-left,0px));top:0;bottom:0;width:min(400px,calc(100vw - 80px));overflow-y:auto;
+    padding:max(8px,env(safe-area-inset-top,0px)) 12px max(10px,env(safe-area-inset-bottom,0px))!important;gap:5px;border-radius:0 14px 14px 0;box-shadow:8px 0 24px rgba(0,0,0,.35);
+    --panel:#15191e; --raise:#232a32; --line:#2d363f; --fg:#eef2f5; --muted:#93a0ac; --dim:#566270; color-scheme:dark; background:var(--panel); color:var(--fg)}
+  #vPlay.lctl>#ctl .ch{margin:4px 0 -2px;font:700 10.5px/1.2 var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  #vPlay.lctl>#ctl .ctlx{display:flex;align-items:center;margin-top:4px;height:34px;border-radius:12px;background:var(--raise);color:var(--fg);font:650 14px var(--ui);justify-content:center;border:0}
   #vPlay>footer .bpm .v{min-width:48px!important;height:34px;padding:0 2px}
   #vPlay>footer .bpm .v b{font-size:14px}
   #vPlay #pmid{flex:1 1 auto;min-height:0}
@@ -626,6 +632,8 @@ svg text{font-family:var(--ui);text-anchor:middle}.gt{font-size:7px;font-weight:
 /* Nýtt útlit í síma: dökkt stjórnborð efst (haus, spilastika, myndband, tækjalína), ljóst tab fyrir neðan.
    Tækjalínan (#ctlSum) = valið + Æfa + Texti; stillingarnar (#ctl) opnast aðeins þegar ýtt er á valið. */
 #ctlSum{display:none}
+#sRes .gpgo{display:flex;flex-direction:column;gap:2px;width:100%;padding:12px 14px;margin:6px 0 0;border-radius:14px;border:2px solid var(--accent);background:var(--panel);color:var(--fg);text-decoration:none;text-align:left;font:inherit}#sRes .gpgo b{font-size:15.5px;color:var(--accent)}#sRes .gpgo small{color:var(--muted);font-size:12.5px}#sRes .gpgo.ear{background:var(--accent);border-color:var(--accent)}#sRes .gpgo.ear b,#sRes .gpgo.ear small{color:var(--accent-ink)}
+#bCtl{display:none}
 @media (max-width:700px){
   #vLib>header,#vEdit>header,#vPlay>header,#vPlay>footer.bar,#vPlay>#ctlSum,#vPlay>#ctl,#vPlay>#vid,#vPlay #vid{
     --panel:#15191e; --raise:#232a32; --line:#2d363f; --fg:#eef2f5; --muted:#93a0ac; --dim:#566270; color-scheme:dark;
@@ -712,7 +720,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "eace025"; window.BASSATAB_BUILT = "22.12. kl. 13:26";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "54a229a"; window.BASSATAB_BUILT = "22.12. kl. 13:36";</script>
 </head>
 <body>
 <div id="app">
@@ -868,7 +876,7 @@ E|------------|-1--1-1-3---|"></textarea>
       </div>
       <button type="button" class="vbtn" id="vidMax">Stækka</button>
       <button type="button" class="vbtn vswap" id="vidSwap">Skipta um lag</button>
-      <div id="colsTip" hidden></div><button class="ib" id="bCols" aria-label="Dálkar: sjálft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="7.5" height="16" rx="1.5"/><rect x="13.5" y="4" width="7.5" height="16" rx="1.5"/></svg><small>A</small></button>
+      <button class="ib" id="bCtl" aria-label="Ég spila á, hvað heyrist og útgáfa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button><div id="colsTip" hidden></div><button class="ib" id="bCols" aria-label="Dálkar: sjálft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="7.5" height="16" rx="1.5"/><rect x="13.5" y="4" width="7.5" height="16" rx="1.5"/></svg><small>A</small></button>
       <button class="ib" id="bSet" aria-label="Stillingar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </footer>
   </section>
@@ -4952,7 +4960,11 @@ async function searchTabs(){
     if (my !== searchSeq) return;
     if (!j || !j.ok){ searchMsg((j && j.error) || 'Leitin tókst ekki.', 'err'); return; }
     const list = Array.isArray(j.results) ? j.results.filter(x => x && /^https:\/\/(tabs\.ultimate-guitar\.com\/tab\/|www\.bigbasstabs\.com\/)/.test(String(x.url))) : [];
-    if (!list.length){ searchMsg('Ekkert fannst. Prófaðu annað orðalag eða aðra tegund.', 'err'); return; }
+    if (!list.length){
+      searchMsg('Ekkert tab fannst á Ultimate Guitar og BigBassTabs (þar leitar appið sjálft). Íslensk lög eru oft á Guitarparty: opnaðu það hér, afritaðu hljómana og textann og ýttu á „Líma“. Eða ýttu á „Skrifa bassatabið fyrir mig“ hér fyrir neðan.', 'err');
+      $('sRes').innerHTML = '<a class="gpgo" href="' + esc('https://www.google.com/search?q=' + encodeURIComponent('site:guitarparty.com ' + q)) + '" target="_blank" rel="noopener noreferrer"><b>Opna á Guitarparty ↗</b><small>„' + esc(q) + '“</small></a>';
+      return;
+    }
     if (j.fallback === 'chords' && $('earBtn') && list[0].artist && list[0].title) $('earBtn').onclick = () => earFind(list[0].artist + ' ' + list[0].title);
     if (j.fallback === 'chords') searchMsg('Ekkert bassatab fannst á Ultimate Guitar og BigBassTabs. Hér eru hljómar og gítartab. Neðar getur appið skrifað bassatabið fyrir þig.', 'err');
     else if (j.fallback === 'few'){ const nb = list.filter(x => /bass/i.test(x.type || '')).length; searchMsg((nb === 1 ? 'Aðeins 1 bassatab' : 'Aðeins ' + nb + ' bassatöb') + ' fannst á Ultimate Guitar og BigBassTabs. Fyrir neðan eru líka gítar- og hljómaútgáfur af sama lagi, og neðst getur þú leitað á fleiri síðum.', 'ok'); }
@@ -6289,7 +6301,7 @@ $('ctl').addEventListener('input', e => {
   const r = e.target.closest && e.target.closest('[data-mx]'); if (r && L && s.mx){ s.mx[r.dataset.mx] = Math.max(0.05, +r.value / 100); L.apply(); }
   const q = e.target.closest && e.target.closest('[data-eq]'); if (q){ const [x, i] = q.dataset.eq.split('|'), v = mxEq(s, x).slice(); v[+i] = +q.value; const o = q.parentNode.querySelector('output'); if (o) o.textContent = (v[+i] > 0 ? '+' : '') + v[+i] + ' dB'; mxEqSet(x, v, false); }
 });
-$('ctl').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; const c = b.dataset.c; if (c === 'close'){ $('vPlay').classList.remove('ctlopen'); ctlSum(); return; } if (c.startsWith('me:')){ bandPick(c.slice(3)); return; } if (c.startsWith('mx:')){ mxSet(c.slice(3)); return; } if (c.startsWith('eq:')){ S.eqOpen = c.slice(3); ctlRender(); return; } if (c.startsWith('eqr:')){ mxEqSet(c.slice(4), [0, 0, 0], true); ctlRender(); return; } if (c.startsWith('eqp:')){ const [x, i] = c.slice(4).split('|'); mxEqSet(x, MX_PRE[+i][1].slice(), true); ctlRender(); return; } if (c.startsWith('u:')){ setUnder(c.slice(2)); return; } if (c === 'cast'){ castOpen(); return; } if (c === 'web'){ const s = S.song; if (s){ if (S.playing) pause(); S.swapWeb = s.id; openEditor(s); } return; } if (c === 's' || c === 'v') ctlOpen(c); else { const t = $('versB').querySelector('[data-v="' + c + '"]'); if (t) t.click(); } };
+$('ctl').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; const c = b.dataset.c; if (c === 'close'){ $('vPlay').classList.remove('ctlopen', 'lctl'); ctlSum(); return; } if (c.startsWith('me:')){ bandPick(c.slice(3)); return; } if (c.startsWith('mx:')){ mxSet(c.slice(3)); return; } if (c.startsWith('eq:')){ S.eqOpen = c.slice(3); ctlRender(); return; } if (c.startsWith('eqr:')){ mxEqSet(c.slice(4), [0, 0, 0], true); ctlRender(); return; } if (c.startsWith('eqp:')){ const [x, i] = c.slice(4).split('|'); mxEqSet(x, MX_PRE[+i][1].slice(), true); ctlRender(); return; } if (c.startsWith('u:')){ setUnder(c.slice(2)); return; } if (c === 'cast'){ castOpen(); return; } if (c === 'web'){ const s = S.song; if (s){ if (S.playing) pause(); S.swapWeb = s.id; openEditor(s); } return; } if (c === 's' || c === 'v') ctlOpen(c); else { const t = $('versB').querySelector('[data-v="' + c + '"]'); if (t) t.click(); } };
 $('ctlBg').onclick = () => ctlOpen(null);
 document.addEventListener('click', e => { const b = e.target.closest('.gmore'); if (!b) return; e.stopPropagation(); const r = b.closest('.griprow'), a = r.classList.toggle('all'); b.innerHTML = a ? '▲<small>færri</small>' : b.dataset.n + '<small>öll grip</small>'; b.setAttribute('aria-label', a ? 'Færri grip' : 'Sýna öll grip'); }, true);
 $('ctlSum').onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k; if (k === 'open'){ $('vPlay').classList.toggle('ctlopen'); ctlSum(); return; } const x = $('ctl').querySelector('[data-c="' + k + '"]') || $('versB').querySelector('[data-v="' + k + '"]'); if (x) x.click(); };
@@ -6910,6 +6922,7 @@ const openSet = () => { syncPlayerUI(); $('setBg').hidden = false; };
 $('bSet').onclick = openSet;
 /* Dálkar á breiðum skjá: Sjálft → 1 → 2 → 3 → Sjálft */
 function colsShow(){ const b = $('bCols'); if (!b) return; const v = PREFS.tcols, fit = S.mode === 'fit'; b.querySelector('small').textContent = fit ? 'Allt' : String(v || S.tcols || 1); b.classList.toggle('auto', !v && !fit); b.classList.toggle('fitm', fit); b.setAttribute('aria-label', 'Dálkar: ' + (v ? v : 'sjálft (' + (S.tcols || 1) + ')')); }
+$('bCtl').onclick = () => { const v = $('vPlay'), on = !v.classList.contains('lctl'); ctlRender(); v.classList.toggle('lctl', on); $('bCtl').setAttribute('aria-pressed', on); };
 /* Hringur: Sjálft → Allt (allt lagið á einum skjá, ekkert skrun) → 1 → 2 → 3 → 4 → Sjálft */
 $('bCols').onclick = () => {
   const s = S.song; if (!s) return;
