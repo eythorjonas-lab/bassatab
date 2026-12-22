@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/3OrHAa9r7ZPn44xFlT8QLth9gaBpy2ftpiiNlFm9i8=' 'sha256-S5uoXBvfPeoGP1fHnVCAWDxNYjzARamWnNLYd9J1Cpo=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zOWHnFqU9qRUx72DFNlVbBCJq0ovLxZM3UP02BlmfHA=' 'sha256-QL0gNO5OP1l/n7+6WUYzwjQa/LgHAa32M7qvWBJqCdg=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -739,7 +739,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "efadd54"; window.BASSATAB_BUILT = "22.12. kl. 14:46";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "b5a9860"; window.BASSATAB_BUILT = "22.12. kl. 14:59";</script>
 </head>
 <body>
 <div id="app">
@@ -5210,7 +5210,7 @@ const leftTxt = s => !s ? '' : s < 50 ? ' · innan við mínúta eftir' : ' · u
 function jobView(j){
   const st = j.st || {}, q = st.state === 'queue';
   if (j.err) return { k: 'err', p: '', w: 0, m: j.err };
-  if (j.done) return { k: 'done', p: '100%', w: 100, m: j.songId ? 'Set hljóðið og tímasetninguna í lagið' : 'Tabið er tilbúið. Opnaðu það til að skoða og vista.' };
+  if (j.done) return { k: 'done', p: '100%', w: 100, m: !j.songId ? 'Tabið er tilbúið. Opnaðu það til að skoða og vista.' : j.ph === 'bíður' ? 'Tilbúið. Kemur inn um leið og þú stoppar lagið (ekkert skiptir um í miðju lagi).' : { hljóð: 'Sæki hljóðið í símann…', tab: 'Set tabið í lagið…', blanda: 'Bý til „Betrumbætt“…', vista: 'Geymi hljóðið í símanum…' }[j.ph] || 'Set hljóðið og tímasetninguna í lagið' };
   if (j.miss > 2) return { k: 'run', p: (st.pct || 0) + '%', w: st.pct || 0, m: 'Næ ekki sambandi í bili. Vinnan heldur áfram og appið reynir aftur.' };
   if (q) return { k: 'q', p: 'Nr. ' + (st.ahead + 1), w: 0, m: 'Í röð: ' + st.ahead + (st.ahead === 1 ? ' lag' : ' lög') + ' á undan' + (st.left ? ' · tilbúið eftir um ' + Math.max(1, Math.round(st.left / 60)) + ' mín.' : '') };
   return { k: 'run', p: (st.pct || 0) + '%', w: st.pct || 0, m: (st.msg || 'Sendi lagið til Bassaeyrans') + leftTxt(st.left) };
@@ -5220,7 +5220,7 @@ function jobsRender(){
   const order = j => j.done || j.err ? -1 : (j.st && j.st.state === 'queue') ? 1 + j.st.ahead : 0;
   const all = JOBS.slice().sort((a, b) => order(a) - order(b) || a.t - b.t), cur = S.eyraCtx && S.eyraCtx.songId == null ? S.eyraCtx.vid : '';
   const draw1 = (box, list, where) => {
-    const V = list.map(j => [j, jobView(j)]), sig = V.map(([j, v]) => j.id + v.k + j.title + j.songId + (j.id === cur)).join('|');
+    const V = list.map(j => [j, jobView(j)]), sig = V.map(([j, v]) => j.id + v.k + j.title + j.songId + (j.id === cur) + (v.k === 'done' ? v.m : '')).join('|');
     if (box._sig !== sig){
       box._sig = sig;
       box.innerHTML = V.map(([j, v]) => '<div class="job ' + v.k + '" data-job="' + esc(j.id) + '"><div class="jt"><b>' + (where === 'p' ? (j.id.endsWith('.gp') || j.id.endsWith('.up') ? 'Skref 2 af 2 · betri hljómur, gítar, píanó' : j.id.endsWith('.tx') ? 'Texti' : 'Skref 1 af 2 · tab, hljóð og trommur') : esc((j.title || 'YouTube-lag') + (j.artist ? ' · ' + j.artist : ''))) + '</b><span class="jp"></span></div><div class="jb" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i></div><div class="jf"><span class="jm"></span>'
@@ -5251,6 +5251,7 @@ function jobStop(j){
 }
 setInterval(() => {
   if (document.hidden) return;
+  JOBS.forEach(j => { if (j.done && j.songId && j.ph && j.ph !== 'bíður' && !j.phx && Date.now() - j.pht > 60000){ j.phx = 1; errSend('verk fast: ' + j.id.slice(11) + ' ' + j.ph + ' ' + Math.round((Date.now() - j.pht) / 1000) + ' sek'); } });
   JOBS.filter(j => !j.done && !j.err && j.st.state && !jobWait.has(j.id)).forEach(async j => jobStatus(j.id, await fetch(EYRA_API + '/status?job=' + j.id, EOPTS).then(r => r.json()).catch(() => null)));
 }, 3000);
 /* Lag sem er þegar vistað: Bassaeyrað hlustar á myndbandið og samstillir bendilinn við það */
@@ -5446,10 +5447,12 @@ async function eyraAttach(song, p, j){
   if (String(p.job).endsWith('.tx')) return txAttach(song, p, j);
   if (+j.v > 0) song.ev = Math.min(999, Math.round(+j.v));      // útgáfan sem hlustaði: eldri lög fá nýju hlustunina sjálfkrafa (autoNext)
   const up = String(p.job).endsWith('.up'), before = up && song.vs && song.vs.eyra ? song.vs.eyra.raw : ''; let nt = cleanNotes(j.nt), blobs = null, worse = false;
+  const ph = x => { const q = jobOf(p.job); if (q){ q.ph = x; q.pht = Date.now(); jobsRender(); } };      // hvað er verið að gera núna (sést á 100%-spjaldinu)
+  ph('hljóð');
   if (j.audio === true && (cleanBeats(j.beats).length || cleanNotes(j.nt).length)){ try { blobs = await eyraAudio(p.job, p.key); } catch(e){} }
   const more = blobs && stemsOf(j).length ? eyraAudio(p.job, p.key, stemsOf(j)).catch(() => null) : null;
-  const idle = async () => { while (S.song === song && S.playing && !S.free) await new Promise(r => setTimeout(r, 500)); };   // aldrei skipta um neitt í miðju lagi
-  await idle();
+  const idle = async () => { const w = S.song === song && S.playing && !S.free; if (w) ph('bíður'); while (S.song === song && S.playing && !S.free) await new Promise(r => setTimeout(r, 500)); if (w) ph('tab'); };   // aldrei skipta um neitt í miðju lagi
+  await idle(); ph('tab');
   let note = '';
   if (up && nt.length){
     verSave(song); const m = song.vs && song.vs.mine;
@@ -5486,13 +5489,14 @@ async function eyraAttach(song, p, j){
     if (S.wantEyra === song.id) S.wantEyra = null;
     if (song.vs.mine && fits){
       if (!cands.length && song.title) cands = await humanTabs({ title: song.title, artist: song.artist }).then(async h => up ? [...h.cands, ...await h.more().catch(() => [])] : h.cands).catch(() => []);
-      mix = await verBuild(song, cands.map(c => c.raw), up); await idle(); on = !!mix && untouched && mixPick(song);
+      ph('blanda'); mix = await verBuild(song, cands.map(c => c.raw), up); await idle(); on = !!mix && untouched && mixPick(song);
     }
   }
   if (cleanVa(j.va)) song.va = cleanVa(j.va);
   if (!worse && cleanChords(j.ch).length) song.ch = cleanChords(j.ch);
   if (nt.length){ const m = mapOf(song); triedPut(song.id, p.job.slice(0, 11), { p: m ? (m.cover != null ? m.cover * 100 : 100) : 0 }); if (m && m.cover != null) note += 'Lagið passar ' + Math.round(m.cover * 100) + '% við tabið. '; if (m && song.ch && song.ch.length && PREFS.chords) note += 'Hljómarnir eru komnir fyrir ofan tabið. '; }
   if (blobs && !mapOf(song) && song.vs && song.vs.eyra) await Promise.all(Object.entries(blobs).map(([k, b]) => AUD.put(song.id, k, b))).catch(() => {});      // hljóðið er til þegar „Úr bassanum“ er valið
+  ph('vista');
   if (blobs && mapOf(song)){
     try { await Promise.all(Object.entries(blobs).map(([k, b]) => AUD.put(song.id, k, b))); song.under = song.under || 'bass'; note += 'Bendillinn fylgir nú laginu og hljóðið úr því er komið (veldu það fyrir ofan tabið).'; }
     catch(e){ note += 'Ekki pláss til að geyma hljóðið í símanum.'; }
@@ -5529,6 +5533,8 @@ function eyraResume(song){
   eyraWait(p.job, () => S.songs.includes(song) && !!eyraPend()[song.id] && eyraPend()[song.id].job === p.job, gpd)
     .then(j => j ? eyraAttach(song, p, j) : null)
     .catch(e => { if (String(p.job).endsWith('.tx')){ eyraPendSet(song.id, null); jobDel(p.job); if (S.song === song) playerNote('Textinn: ' + ((e && e.msg) || 'Bassaeyrað náði ekki söngnum.')); return; }      // aukaverk: ekkert villuspjald
+      const q = jobOf(p.job); errSend('verk: ' + String(p.job).slice(11) + ' ' + ((e && (e.msg || e.message)) || e) + (q && q.ph ? ' [' + q.ph + ']' : '') + (e && e.stack ? ' ' + String(e.stack).split('\n').slice(0, 2).join(' ') : ''));
+      if (q && q.done){ q.err = 'Tókst ekki að setja niðurstöðuna í lagið. Ýttu á ↻.'; jobsSave(); jobsRender(); }
       if (S.song === song) playerNote((e && e.msg) || 'Bassaeyrað náði ekki laginu.'); })
     .finally(() => eyraRunning.delete(song.id));
 }
