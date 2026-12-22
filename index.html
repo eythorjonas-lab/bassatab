@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tKfIWocRPYiO34rJvAdhwFeJka+5nzPmCmZD/LWkun4=' 'sha256-fIorALdJMmMuIl2WAaR2UqCtODpJ8jXWooBQBfhV6Bs=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-HsMORNxg5WJEr+b3Zb8KJsSy28xMYMDoWfEtHsjJQ2E=' 'sha256-/IXEDW5Ie4bQgs3182Gf9Rx38YPfL8Q+Ritbo8eoYKA=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -557,7 +557,19 @@ svg text{font-family:var(--ui);text-anchor:middle}.gt{font-size:7px;font-weight:
 .ctl .mxc button span{flex:1;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ctl .mxc button i{width:9px;height:9px;border-radius:50%;background:var(--dim);flex:none}
 .ctl .mxc.on button i{background:var(--accent)}
-.ctl .mxc input{width:100%;height:24px;margin:0;accent-color:var(--accent)}
+.ctl .mxc input{width:100%;height:24px;margin:0;accent-color:var(--accent);min-width:0}
+.ctl .mxc .mrow{display:flex;align-items:center;gap:4px}
+.ctl .mxc .eqb{flex:none;height:22px;padding:0 6px;border-radius:6px;font-size:10.5px;font-weight:700;background:color-mix(in srgb,var(--fg) 12%,transparent);color:var(--muted);justify-content:center}
+.ctl .mxc .eqb.set{color:var(--accent)}
+.ctl .mxc .eqb[aria-pressed="true"]{background:var(--accent);color:#fff}
+.ctl .mxeq{grid-column:1/-1;background:var(--raise);border-radius:12px;padding:8px 10px;margin-top:6px}
+.ctl .mxeq p{display:flex;align-items:center;gap:6px;margin:0 0 4px;font-size:13px}
+.ctl .mxeq p b{flex:1}
+.ctl .mxeq p button,.ctl .mxeq .eqp button{height:28px;padding:0 10px;border-radius:8px;font-size:12px;background:color-mix(in srgb,var(--fg) 12%,transparent);color:var(--fg)}
+.ctl .mxeq label{display:grid;grid-template-columns:48px 1fr 52px;align-items:center;gap:6px;font-size:12px;height:30px}
+.ctl .mxeq input{width:100%;margin:0;accent-color:var(--accent)}
+.ctl .mxeq output{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.ctl .mxeq .eqp{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .ctl .vers{display:flex;gap:6px;flex-wrap:wrap}
 .ctl .modes{display:flex;gap:6px}.ctl .modes button{flex:1 1 0;height:40px;border-radius:11px;border:1px solid var(--accent);background:var(--panel);color:var(--accent);font-size:14.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:7px}
 .ctl .modes svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2}.ctl .modes button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
@@ -674,7 +686,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "c7986bf"; window.BASSATAB_BUILT = "22.12. kl. 12:17";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "f7afcb0"; window.BASSATAB_BUILT = "22.12. kl. 12:38";</script>
 </head>
 <body>
 <div id="app">
@@ -1027,6 +1039,7 @@ function cleanLrn(v){
   return Object.keys(o.k).length || Object.keys(o.b).length ? o : null;
 }
 /* Blandan: aðeins þekkt hljóðfæri, styrkur 0–1 */
+function cleanEq(m){ const r = {}; if (m && typeof m === 'object') ['bass', 'guitar', 'piano', 'vocals', 'drums', 'other'].forEach(x => { const e = m[x]; if (Array.isArray(e) && e.length === 3){ const v = e.map(d => Math.max(-12, Math.min(12, Math.round(+d || 0)))); if (v.some(d => d)) r[x] = v; } }); return r; }
 function cleanMx(m){ const r = {}; if (m && typeof m === 'object') ['bass', 'guitar', 'piano', 'vocals', 'drums', 'other'].forEach(x => { const v = +m[x]; if (isFinite(v)) r[x] = Math.max(0, Math.min(1, Math.round(v * 20) / 20)); }); return r; }
 function cleanSong(o){
   const str = (v, n) => typeof v === 'string' ? v.slice(0, n) : '';
@@ -1041,7 +1054,7 @@ function cleanSong(o){
     speed: num(o.speed, 0.25, 2, 1), click: !!o.click, countIn: o.countIn !== false, climb: !!o.climb, labels: !!o.labels, compact: !!o.compact,
     fav: !!o.fav, bass: o.bass !== false, folder: str(o.folder, 40), pending: !!o.pending, fetchError: str(o.fetchError, 300),
     example: !!o.example, synced: !!o.synced,
-    deep: /^[A-Za-z0-9_-]{11}$/.test(String(o.deep || '')) ? String(o.deep) : '', dv: Math.max(0, Math.min(999, Math.round(+o.dv) || 0)), gv: Math.max(0, Math.min(999, Math.round(+o.gv) || 0)), beats: cleanBeats(o.beats), al: cleanNotes(o.al), ec: cleanEc(o.ec), alh: typeof o.alh === 'string' && /^[a-z0-9]{1,16}$/.test(o.alh) ? o.alh : '', yt: typeof o.yt === 'string' && /^[A-Za-z0-9_-]{11}$/.test(o.yt) ? o.yt : '', under:['bass', 'mix', 'nobass', 'vocals', 'drums', 'guitar', 'piano', 'novocals', 'nodrums', 'noguitar', 'nopiano', 'none', 'video', 'cmix'].includes(o.under) ? o.under : 'bass', uw: !!o.uw, mx: cleanMx(o.mx), mxv: cleanMx(o.mxv), pic: !!o.pic || o.under === 'video', ch: cleanChords(o.ch), va: cleanVa(o.va), ly: cleanLy(o.ly), wd: cleanWd(o.wd), lrn: cleanLrn(o.lrn), wq: Math.max(0, +o.wq || 0), uq: Math.max(0, +o.uq || 0), uqv: Math.max(0, Math.min(999, Math.round(+o.uqv) || 0)), ytq: Math.max(0, +o.ytq || 0), gq: Math.max(0, +o.gq || 0), ev: Math.max(0, Math.min(999, Math.round(+o.ev) || 0)),
+    deep: /^[A-Za-z0-9_-]{11}$/.test(String(o.deep || '')) ? String(o.deep) : '', dv: Math.max(0, Math.min(999, Math.round(+o.dv) || 0)), gv: Math.max(0, Math.min(999, Math.round(+o.gv) || 0)), beats: cleanBeats(o.beats), al: cleanNotes(o.al), ec: cleanEc(o.ec), alh: typeof o.alh === 'string' && /^[a-z0-9]{1,16}$/.test(o.alh) ? o.alh : '', yt: typeof o.yt === 'string' && /^[A-Za-z0-9_-]{11}$/.test(o.yt) ? o.yt : '', under:['bass', 'mix', 'nobass', 'vocals', 'drums', 'guitar', 'piano', 'novocals', 'nodrums', 'noguitar', 'nopiano', 'none', 'video', 'cmix'].includes(o.under) ? o.under : 'bass', uw: !!o.uw, mx: cleanMx(o.mx), eq: cleanEq(o.eq), mxv: cleanMx(o.mxv), pic: !!o.pic || o.under === 'video', ch: cleanChords(o.ch), va: cleanVa(o.va), ly: cleanLy(o.ly), wd: cleanWd(o.wd), lrn: cleanLrn(o.lrn), wq: Math.max(0, +o.wq || 0), uq: Math.max(0, +o.uq || 0), uqv: Math.max(0, Math.min(999, Math.round(+o.uqv) || 0)), ytq: Math.max(0, +o.ytq || 0), gq: Math.max(0, +o.gq || 0), ev: Math.max(0, Math.min(999, Math.round(+o.ev) || 0)),
     ...cleanVers(o),
     created: num(o.created, 0, 9e15, Date.now()), updated: num(o.updated, 0, 9e15, Date.now())
   };
@@ -2963,24 +2976,118 @@ function mxNow(s){
   const solo = MX_STEMS.includes(cur) ? cur : '', wo = (Object.entries(ME_UNDER).find(([x, u]) => u === cur) || [])[0];
   P.forEach(x => g[x] = cur === 'none' ? 0 : solo ? +(x === solo) : wo ? +(x !== wo) : 1); return g;
 }
-const mxKey = s => mxParts().filter(x => s.mx && s.mx[x] > 0).map(x => x.slice(0, 2) + Math.round(s.mx[x] * 10)).join('');
+/* Tónjafnari (s.eq = { bass: [djúpt, mið, hátt] } í dB, -12..12): sama fyrir lifandi blönduna og reiknaða WAV-skrá */
+const MX_EQ = [{ t: 'lowshelf', f: 110, n: 'Djúpt' }, { t: 'peaking', f: 900, q: 0.9, n: 'Mið' }, { t: 'highshelf', f: 4500, n: 'Hátt' }];
+const mxEq = (s, x) => { const e = s.eq && s.eq[x]; return Array.isArray(e) && e.length === 3 ? e : [0, 0, 0]; };
+const mxKey = s => mxParts().filter(x => s.mx && s.mx[x] > 0).map(x => x.slice(0, 2) + Math.round(s.mx[x] * 10) + (mxEq(s, x).some(v => v) ? 'e' + mxEq(s, x).join('.') : '')).join('');
 function mxLabel(s){ const g = mxNow(s), on = mxParts().filter(x => g[x] > 0); return !on.length ? 'Ekkert' : on.length === mxParts().length && on.every(x => g[x] >= 1) ? 'Allt lagið' : on.map(x => MX_T[x]).join(' + '); }
+/* Tónjafnari hljóðfærisins sem er opið (S.eqOpen): þrír sleðar og fljótlegar stillingar */
+const MX_PRE = [['Meiri botn', [5, 0, 0]], ['Skýrara', [-2, 2, 4]], ['Mýkra', [0, -1, -5]], ['Hreinna', [-4, 1, 1]]];
+function mxEqHTML(s, P){
+  const x = S.eqOpen; if (!x || !P.includes(x)) return '';
+  const e = mxEq(s, x);
+  return '<div class="mxeq" role="group" aria-label="Tónjafnari: ' + MX_T[x] + '"><p><b>Tónjafnari · ' + MX_T[x] + '</b><button type="button" data-c="eqr:' + x + '">Núllstilla</button><button type="button" data-c="eq:" aria-label="Loka tónjafnara">✕</button></p>'
+    + MX_EQ.map((q, i) => '<label><span>' + q.n + '</span><input type="range" min="-12" max="12" step="1" value="' + e[i] + '" data-eq="' + x + '|' + i + '"><output>' + (e[i] > 0 ? '+' : '') + e[i] + ' dB</output></label>').join('')
+    + '<div class="eqp">' + MX_PRE.map(([n], i) => '<button type="button" data-c="eqp:' + x + '|' + i + '">' + n + '</button>').join('') + '</div></div>';
+}
+/* Tónjafnari breyttist: lifandi blanda strax, annars skipt yfir í blönduna þegar fingri er sleppt */
+function mxEqSet(x, e, done){
+  const s = S.song; if (!s) return;
+  if (effKind(s) !== 'cmix') s.mx = mxNow(s);
+  s.eq = Object.assign({}, s.eq); if (e.some(v => v)) s.eq[x] = e; else delete s.eq[x];
+  const L = S.au && S.au.live; if (L) L.apply();
+  if (done){ if (L) saveSong(); else mxApply(s); }
+}
+/* Lifandi blanda á 100% hraða (WebAudio breytir tónhæð með hraðanum; á öðrum hraða er blandan reiknuð í WAV og spiluð í S.audEl, sem heldur tónhæðinni) */
+const mxLiveOk = s => !!(window.AudioContext || window.webkitAudioContext) && Math.abs((s.speed || 1) - 1) < 1e-3;
+/* Hljóðin afkóðuð einu sinni á lag (S.mxb) og geymd í minni á meðan lagið er opið. „Annað“ = lagið − öll hljóðfærin */
+function mxBuf(s, x){
+  if (!S.mxb || S.mxb.id !== s.id) S.mxb = { id: s.id, p: {} };
+  const B = S.mxb.p; if (B[x]) return B[x];
+  const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  const pr = B[x] = (async () => {
+    if (!OAC) return null;
+    if (x === 'other'){
+      const k = S.auKinds || [], mix = await mxBuf(s, 'mix'); if (!mix) return null;
+      const st = []; for (const y of MX_STEMS) if (k.includes(y)){ const b = await mxBuf(s, y); if (b) st.push(b); }
+      const o = new OAC(2, mix.length, MX_SR).createBuffer(2, mix.length, MX_SR);
+      for (let ch = 0; ch < 2; ch++){ const a = o.getChannelData(ch); a.set(mix.getChannelData(Math.min(ch, mix.numberOfChannels - 1)));
+        for (const b of st){ const y = b.getChannelData(Math.min(ch, b.numberOfChannels - 1)), m = Math.min(a.length, y.length); for (let i = 0; i < m; i++) a[i] -= y[i]; } }
+      return o;
+    }
+    const blob = await AUD.get(s.id, x); if (!blob) return null;
+    const d = new OAC(2, MX_SR, MX_SR), ab = await blob.arrayBuffer();
+    return await new Promise((ok, no) => { const q = d.decodeAudioData(ab, ok, no); if (q && q.then) q.then(ok, no); });
+  })().catch(() => { delete B[x]; return null; });
+  pr.then(b => { pr.v = b; }); return pr;
+}
+/* Hljóðfærin sem heyrast afkóðuð fyrst (svo blandan byrji fljótt), hin á eftir í bakgrunni svo þau kvikni strax þegar ýtt er á þau */
+async function mxPrep(s){
+  const P = mxParts(), g = s.mx || {}, on = P.filter(x => g[x] > 0);
+  for (const x of on) await mxBuf(s, x);
+  setTimeout(async () => { for (const x of P) if (S.song === s) await mxBuf(s, x); }, 400);
+}
+function mxChain(ac, out, s, x){
+  const f = MX_EQ.map((e, i) => { const b = ac.createBiquadFilter(); b.type = e.t; b.frequency.value = e.f; if (e.q) b.Q.value = e.q; b.gain.value = mxEq(s, x)[i]; return b; });
+  const g = ac.createGain(); f.reduce((a, b) => (a.connect(b), b)); f[2].connect(g); g.connect(out); return { f, g };
+}
+/* Hagar sér eins og <audio> (currentTime, play, pause, playbackRate, volume, paused), svo tickAudio, bendillinn og myndbandið eru óbreytt.
+   Öll hljóðfærin byrja á sama sýni, svo þau eru alltaf samstiga; kveikt/slökkt, styrkur og tónjafnari breytast strax á meðan lagið spilar. */
+function mxLive(s){
+  const P = mxParts();
+  const L = {
+    paused: true, _off: 0, _t0: 0, _r: 1, _v: 1, _src: {}, _ch: null, _tok: 0, onended: null, src: 'mx',
+    get currentTime(){ return this.paused || !S.ac ? this._off : this._off + Math.max(0, S.ac.currentTime - this._t0) * this._r; },
+    set currentTime(t){ this._off = Math.max(0, +t || 0); if (!this.paused) this._go(); },
+    get playbackRate(){ return this._r; },
+    set playbackRate(r){ r = +r || 1; if (Math.abs(r - this._r) < 1e-4) return; const t = this.currentTime; this._r = r; this._off = t; if (!this.paused) this._go(); },
+    get volume(){ return this._v; },
+    set volume(v){ this._v = v; if (this._bus) this._bus.gain.setTargetAtTime(v, S.ac.currentTime, 0.02); },
+    _graph(){
+      if (this._ch || !S.ac) return; const ac = S.ac;
+      const lim = this._lim = ac.createDynamicsCompressor(); lim.threshold.value = -3; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.002; lim.release.value = 0.12; lim.connect(ac.destination);
+      this._bus = ac.createGain(); this._bus.gain.value = this._v; this._bus.connect(lim);
+      this._ch = {}; P.forEach(x => { this._ch[x] = mxChain(ac, this._bus, s, x); this._ch[x].g.gain.value = (s.mx && s.mx[x]) || 0; });
+    },
+    _start(x, when){
+      const b = S.mxb && S.mxb.id === s.id && S.mxb.p[x], buf = b && b.v; if (!buf || !this._ch) return;
+      const at = this._off + (when - this._t0) * this._r; if (at >= buf.duration) return;
+      const n = S.ac.createBufferSource(); n.buffer = buf; n.playbackRate.value = this._r; n.connect(this._ch[x].f[0]); n.start(when, Math.max(0, at)); this._src[x] = n;
+      const tok = this._tok; n.onended = () => { if (tok === this._tok && !this.paused && this.currentTime >= buf.duration - 0.05 && this.onended){ this.pause(); this.onended(); } };
+    },
+    _stop(){ this._tok++; Object.values(this._src).forEach(n => { try { n.onended = null; n.stop(); n.disconnect(); } catch(e){} }); this._src = {}; },
+    _go(){ this._stop(); const when = S.ac.currentTime + 0.03; this._off = this.currentTime; this._t0 = when; this._tok++; P.forEach(x => this._start(x, when)); },
+    play(){
+      ensureAudio(); if (!S.ac) return Promise.reject(new Error('WebAudio'));
+      this._graph(); if (!this.paused) return Promise.resolve();
+      this.paused = false; this._t0 = S.ac.currentTime; this._go(); return Promise.resolve();
+    },
+    pause(){ if (this.paused) return; this._off = this.currentTime; this.paused = true; this._stop(); },
+    /* Ný gildi: styrkur og tónjafnari mjúklega (20 ms), og hljóðfæri sem var ekki afkóðað bætist við á réttum stað */
+    async apply(){
+      if (!this._ch) return; const t = S.ac.currentTime;
+      for (const x of P){
+        const c = this._ch[x], v = (s.mx && s.mx[x]) || 0; c.g.gain.setTargetAtTime(v, t, 0.02); mxEq(s, x).forEach((d, i) => c.f[i].gain.setTargetAtTime(d, t, 0.02));
+        if (v > 0 && !this._src[x] && !this.paused){ await mxBuf(s, x); if (!this.paused && !this._src[x] && S.song === s) this._start(x, S.ac.currentTime + 0.03); }
+      }
+    },
+    removeAttribute(){}, load(){ this.pause(); try { this._bus && this._bus.disconnect(); this._lim && this._lim.disconnect(); } catch(e){} this._ch = null; }
+  };
+  return L;
+}
+/* Reiknuð blanda (hægari hraði eða senda í annað tæki): sama graf í OfflineAudioContext, skrifað í WAV */
 async function mxRender(s){
   const key = mxKey(s); if (!key) return null;
   if (S.mxc && S.mxc.id === s.id && S.mxc.key === key) return S.mxc.blob;
   const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!OAC) return null;
-  const k = S.auKinds || [], g = s.mx, go = g.other > 0 && mxParts().includes('other') ? g.other : 0, co = {};
-  MX_STEMS.forEach(x => { if (k.includes(x)){ const c = (g[x] || 0) - go; if (Math.abs(c) > 1e-3) co[x] = c; } });      // „Annað“ = lagið − hljóðfærin, svo hvert hljóðfæri fær (styrkur − styrkur annars)
-  if (go) co.mix = go;
-  let acc = null, n = 0;
-  for (const [kind, c] of Object.entries(co)){
-    const b = await AUD.get(s.id, kind); if (!b || S.song !== s) continue;
-    const d = new OAC(2, MX_SR, MX_SR), ab = await b.arrayBuffer();
-    const buf = await new Promise((ok, no) => { const q = d.decodeAudioData(ab, ok, no); if (q && q.then) q.then(ok, no); });
-    if (!acc){ n = buf.length; acc = [new Float32Array(n), new Float32Array(n)]; }
-    for (let ch = 0; ch < 2; ch++){ const y = buf.getChannelData(Math.min(ch, buf.numberOfChannels - 1)), a = acc[ch], m = Math.min(n, y.length); for (let i = 0; i < m; i++) a[i] += c * y[i]; }
-  }
-  if (!acc || S.song !== s) return null;
+  const P = mxParts().filter(x => s.mx[x] > 0), bufs = {};
+  for (const x of P){ const b = await mxBuf(s, x); if (b) bufs[x] = b; if (S.song !== s) return null; }
+  const n = Math.max(0, ...Object.values(bufs).map(b => b.length)); if (!n) return null;
+  const ac = new OAC(2, n, MX_SR), out = ac.createGain(); out.connect(ac.destination);
+  Object.entries(bufs).forEach(([x, b]) => { const c = mxChain(ac, out, s, x); c.g.gain.value = s.mx[x]; const src = ac.createBufferSource(); src.buffer = b; src.connect(c.f[0]); src.start(0); });
+  const r = await new Promise((ok, no) => { ac.oncomplete = e => ok(e.renderedBuffer); const q = ac.startRendering(); if (q && q.then) q.then(ok, no); });
+  if (S.song !== s) return null;
+  const acc = [r.getChannelData(0), r.getChannelData(Math.min(1, r.numberOfChannels - 1))];
   let pk = 0; for (const a of acc) for (let i = 0; i < n; i++){ const v = a[i] < 0 ? -a[i] : a[i]; if (v > pk) pk = v; }
   const sc = pk > 0.98 ? 0.98 / pk : 1;
   const bb = new ArrayBuffer(44 + n * 4), v = new DataView(bb), w = (o, t) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
@@ -2990,19 +3097,28 @@ async function mxRender(s){
   const blob = new Blob([bb], { type: 'audio/wav' }); S.mxc = { id: s.id, key, blob }; return blob;
 }
 /* Hljóð til að senda í annað tæki: blandan er ekki í geymslunni */
-const audBlob = (s, kind) => /^cmix/.test(kind) ? Promise.resolve(S.mxc && S.mxc.id === s.id && kind === 'cmix-' + S.mxc.key ? S.mxc.blob : null) : AUD.get(s.id, kind);
+const audBlob = (s, kind) => /^cmix/.test(kind) ? (S.mxc && S.mxc.id === s.id && kind === 'cmix-' + S.mxc.key ? Promise.resolve(S.mxc.blob) : mxRender(s).catch(() => null)) : AUD.get(s.id, kind);
+/* Skipta á milli lifandi og reiknaðrar blöndu (hraðinn breyttist) á sama stað í laginu */
+async function mxSwap(go){
+  if (S.mxSw) return; S.mxSw = true;
+  try { const was = go || S.playing, at = S.playing ? S.mt : null; pause(); closeAu(); if (!mxLiveOk(S.song)) playerNote('Blanda hljóðfærin fyrir þennan hraða…'); await loadUnder(); hideHint(); syncPlayerUI(); if (was && S.song) play(at != null ? at : undefined); }
+  finally { S.mxSw = false; }
+}
 async function mxSet(x, val){
   const s = S.song; if (!s) return;
   const g = mxNow(s); if (val == null) val = g[x] > 0 ? 0 : (s.mxv && s.mxv[x]) || 1;
   if (g[x] > 0) (s.mxv || (s.mxv = {}))[x] = g[x];
   g[x] = val; s.mx = g;
-  const P = mxParts(), on = P.filter(y => g[y] > 0);
-  /* Einfalt val verður venjulega hljóðið (fljótlegra, ekkert að reikna) */
-  const all = on.length === P.length && on.every(y => g[y] >= 1), one = on.length === 1 && g[on[0]] >= 1 && on[0] !== 'other' ? on[0] : '';
-  const k = S.auKinds || [], wo = on.length === P.length - 1 && on.every(y => g[y] >= 1) ? P.find(y => !(g[y] > 0)) : '', u = wo && ME_UNDER[wo];
-  const to = !on.length ? 'none' : all && k.includes('mix') ? 'mix' : one ? one : u && k.includes(u) ? u : 'cmix';
-  if (to === 'cmix' && !(S.mxc && S.mxc.id === s.id && S.mxc.key === mxKey(s))) playerNote('Blanda hljóðfærin saman…');
-  await setUnder(to); if (to === 'cmix' && S.au && S.au.kind === 'cmix') hideHint();
+  await mxApply(s);
+}
+/* Blandan breyttist (hljóðfæri, styrkur, tónjafnari): í lifandi blöndu strax án þess að stoppa; annars er skipt yfir í hana einu sinni */
+async function mxApply(s){
+  const L = S.au && S.au.live;
+  if (L && S.au.id === s.id){ s.under = 'cmix'; s.uw = true; saveSong(); L.apply(); ctlRender(); ctlSum(); return; }
+  if (mxLiveOk(s)){ if (S.playing) playerNote('Undirbý hljóðfærin…'); await mxPrep(s); }
+  else if (!(S.mxc && S.mxc.id === s.id && S.mxc.key === mxKey(s))){ playerNote('Blanda hljóðfærin saman…'); await mxRender(s).catch(() => null); }      // reiknað á meðan gamla hljóðið spilar áfram, svo skiptin taka bara augnablik
+  if (S.song !== s) return;
+  await setUnder('cmix'); hideHint();
 }
 /* Einangraði bassinn í símahátalara: hátalarinn nær varla undir 250 Hz, svo hreinn bassi heyrðist um 27–30 dB lægra en lagið (nánast þögn).
    Yfirtónum (tvöfaldri og þrefaldri tíðni) er bætt við svo eyrað heyri tónana sem hátalarinn nær ekki, og styrkurinn jafnaður. Reiknað einu sinni í símanum
@@ -3569,7 +3685,7 @@ function ctlRender(){
   const P = mxParts(k), G = mxNow(s);
   const one = P.length >= 2 ? '<p class="ch">Hljóðfærin <small>ýttu til að kveikja eða slökkva</small></p><div class="mxr" role="group" aria-label="Hljóðfærin">' + P.map(x => { const on = G[x] > 0, pc = Math.round((on ? G[x] : (s.mxv && s.mxv[x]) || 1) * 100);
     return '<div class="mxc' + (on ? ' on' : '') + '"><button type="button" data-c="mx:' + x + '" aria-pressed="' + on + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (BAND_IC[x] || MX_OTHER_IC) + '</svg><span>' + MX_T[x] + '</span><i aria-hidden="true"></i></button>'
-      + '<input type="range" min="0" max="100" step="5" value="' + pc + '" data-mx="' + x + '" aria-label="Styrkur: ' + MX_T[x] + '"' + (on ? '' : ' disabled') + '></div>'; }).join('') + '</div>' : '';
+      + '<span class="mrow"><input type="range" min="0" max="100" step="5" value="' + pc + '" data-mx="' + x + '" aria-label="Styrkur: ' + MX_T[x] + '"' + (on ? '' : ' disabled') + '><button type="button" class="eqb' + (mxEq(s, x).some(v => v) ? ' set' : '') + '" data-c="eq:' + (S.eqOpen === x ? '' : x) + '" aria-pressed="' + (S.eqOpen === x) + '" aria-label="Tónjafnari: ' + MX_T[x] + '">EQ</button></span></div>'; }).join('') + '</div>' + mxEqHTML(s, P) : '';
   const hh = STANDALONE && S.bars.length ? '<div class="hear" role="group" aria-label="Hvað heyrist">' + hear.filter(([v, t, ok]) => ok).map(([v, t, ok]) => '<button type="button" data-c="u:' + v + '" aria-pressed="' + (cur === v) + '"' + (ok ? '' : ' disabled') + '>' + t + '</button>').join('') + '</div>'
     + one : '';
   /* Útgáfur af tabinu: allar sjáanlegar í einni línu sem rennur til hliðar */
@@ -3620,7 +3736,7 @@ async function bandPick(x){
 function bandHear(){ const s = S.song, u = s && ME_UNDER[PREFS.me]; if (!u) return; setUnder(s.under === u ? 'mix' : u); }
 function ctlOpen(k){ const v = $('vPlay'); v.classList.toggle('pk-s', k === 's'); v.classList.toggle('pk-v', k === 'v'); $('ctlBg').hidden = !k; }
 /* Hvað heyrist: tabið (none), bassinn, lagið, án bassa, eða YouTube sjálft (video) á meðan hljóðið úr laginu er ekki komið í símann */
-function effKind(s){ const k = S.auKinds || []; if (s.under === 'cmix') return s.mx && mxKey(s) ? 'cmix' : 'none'; return s.under === 'video' ? (k.includes('mix') ? 'mix' : vidOf(s) ? 'video' : 'none') : k.includes(s.under) ? s.under : 'none'; }
+function effKind(s){ const k = S.auKinds || []; if (s.under === 'cmix') return s.mx && (mxKey(s) || mxLiveOk(s)) && mxParts(k).length ? 'cmix' : 'none'; return s.under === 'video' ? (k.includes('mix') ? 'mix' : vidOf(s) ? 'video' : 'none') : k.includes(s.under) ? s.under : 'none'; }
 async function setUnder(v){
   const s = S.song; if (!s) return;
   if (v === 'pick' || (v === 'pic' && !vidOf(s))){ openVidPick(); return; }
@@ -3684,7 +3800,7 @@ async function vidUse(id){
   await loadUnder(); syncPlayerUI();
 }
 function closeVid(){ if (!S.yt) return; S.yt.close(); S.yt = null; $('vid').hidden = true; $('vPlay').classList.remove('hasvid'); vidMsg(''); if (S.au && S.au.yt) S.au = null; }
-function closeAu(){ if (S.au && !S.au.yt){ try { S.au.el.pause(); S.au.el.removeAttribute('src'); S.au.el.load(); } catch(e){} URL.revokeObjectURL(S.au.url); } S.au = null; }
+function closeAu(){ if (S.au && S.au.live){ S.au.live.load(); S.au = null; return; } if (S.au && !S.au.yt){ try { S.au.el.pause(); S.au.el.removeAttribute('src'); S.au.el.load(); } catch(e){} URL.revokeObjectURL(S.au.url); } S.au = null; }
 function unloadUnder(){ S.luSeq = (S.luSeq || 0) + 1; closeVid(); closeAu(); }
 async function loadUnder(){
   const s = S.song, my = S.luSeq = (S.luSeq || 0) + 1; if (!s){ closeVid(); closeAu(); return; }
@@ -3697,8 +3813,14 @@ async function loadUnder(){
   if (kind === 'video'){ useYt(); return; }
   if (kind === 'none' || !map){ closeAu(); return; }
   if (S.yt) S.yt.mute(true);
-  if (S.au && S.au.kind === kind && S.au.id === s.id && (kind !== 'cmix' || S.au.mk === mxKey(s))){ vidMsg(''); return; }
+  if (S.au && S.au.kind === kind && S.au.id === s.id && (kind !== 'cmix' || (S.au.live ? mxLiveOk(s) : !mxLiveOk(s) && S.au.mk === mxKey(s)))){ if (S.au.live) S.au.live.apply(); vidMsg(''); return; }
   closeAu();
+  if (kind === 'cmix' && mxLiveOk(s)){                              // lifandi blanda: ekkert að reikna, hljóðfærin spila saman í WebAudio
+    await mxPrep(s); if (S.song !== s || my !== S.luSeq) return;
+    if (S.audEl) try { S.audEl.pause(); } catch(e){}
+    const el = mxLive(s); el.onended = () => { if (S.au && S.au.el === el && S.playing) pause(); };
+    S.au = { el, kind, id: s.id, live: el, mk: '' }; if (S.yt && !S.yt.dead) vidMsg(''); return;
+  }
   let blob = kind === 'cmix' ? await mxRender(s).catch(() => null) : await AUD.get(s.id, kind);
   if (blob && kind === 'bass' && PREFS.bx){ const first = !(await AUD.kinds(s.id)).includes('bassx2'); if (first) playerNote('Geri bassann heyranlegan í símanum (bara í fyrsta sinn)…'); blob = await bassAudible(s.id, blob); if (first) hideHint(); }
   if (S.song !== s || my !== S.luSeq) return;
@@ -3740,6 +3862,7 @@ function play(at){
     // Bassaeyrað er enn að hlusta: lagið fer samt af stað, og bendillinn um leið og samstillingin er komin (tick)
     S.playing = S.free = true; S.yt.el.volume = Math.max(0, Math.min(1, PREFS.bassVol)); S.yt.el.play(); vidNote(); setPlayingUI(); hideHint(); requestAnimationFrame(tick); return;
   }
+  if (S.au && S.au.kind === 'cmix' && !!S.au.live !== mxLiveOk(S.song) && !S.mxSw){ mxSwap(true); return; }
   if (S.pos >= S.total) S.pos = 0;
   S.playing = true; S.pre = S.song.countIn ? -S.song.bpb : 0; S.lastClick = null; S.last = performance.now();
   S.sb = S.pos; S.tpos = S.pos; stopAllVoices();
@@ -3798,6 +3921,7 @@ function tickAudio(){
   if (Math.abs(S.pos - S.apos) > 1e-6){                          // notandinn færði bendilinn á meðan spilað er
     go(beatToTime(S.pos)); S.auT0 = -1e9; S.pre = 0; $('countBadge').hidden = true;
   }
+  if (S.au.kind === 'cmix' && !!S.au.live !== mxLiveOk(S.song) && !S.mxSw){ setTimeout(() => mxSwap(), 0); return true; }      // hraðinn breyttist: lifandi blanda <-> reiknuð
   const rate = Math.max(0.5, S.song.speed); if (Math.abs(el.playbackRate - rate) > 1e-3) el.playbackRate = rate;
   const v = Math.max(0, Math.min(1, PREFS.bassVol)); if (Math.abs(el.volume - v) > 1e-3) el.volume = v;
   const t = S.mt = el.currentTime - lag;
@@ -6074,8 +6198,17 @@ function setVoice(v){
 $('voiceSel').onchange = () => setVoice($('voiceSel').value);
 $('versB').onclick = e => { const b = e.target.closest('[data-v]'), s = S.song; if (!b || !s) return; if (b.dataset.v === 'lrn'){ S.lrn ? lrnClose() : lrnOpen(); versRender(); } else if (b.dataset.v === 'ly') lyOpen(); else if (b.dataset.v === 'up') updTab(); else if (b.dataset.v === 'web'){ if (S.playing) pause(); S.swapWeb = s.id; openEditor(s); } else if (b.dataset.v === 'make' || b.dataset.v === 'gp'){ eyraListen(s, vidOf(s) + (b.dataset.v === 'gp' ? '.gp' : '')); syncPlayerUI(); } else setVer(b.dataset.v); };
 $('srcs').onclick = e => { const b = e.target.closest('[data-u]'); if (b) setUnder(b.dataset.u); };
-$('ctl').addEventListener('change', e => { const r = e.target.closest && e.target.closest('[data-mx]'); if (r) mxSet(r.dataset.mx, Math.max(0.05, +r.value / 100)); });
-$('ctl').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; const c = b.dataset.c; if (c === 'close'){ $('vPlay').classList.remove('ctlopen'); ctlSum(); return; } if (c.startsWith('me:')){ bandPick(c.slice(3)); return; } if (c.startsWith('mx:')){ mxSet(c.slice(3)); return; } if (c.startsWith('u:')){ setUnder(c.slice(2)); return; } if (c === 'cast'){ castOpen(); return; } if (c === 'web'){ const s = S.song; if (s){ if (S.playing) pause(); S.swapWeb = s.id; openEditor(s); } return; } if (c === 's' || c === 'v') ctlOpen(c); else { const t = $('versB').querySelector('[data-v="' + c + '"]'); if (t) t.click(); } };
+$('ctl').addEventListener('change', e => {
+  const r = e.target.closest && e.target.closest('[data-mx]'); if (r) mxSet(r.dataset.mx, Math.max(0.05, +r.value / 100));
+  const q = e.target.closest && e.target.closest('[data-eq]'); if (q){ const [x, i] = q.dataset.eq.split('|'), v = mxEq(S.song, x).slice(); v[+i] = +q.value; mxEqSet(x, v, true); }
+});
+/* Á meðan fingurinn rennir: styrkur og tónjafnari heyrast strax í lifandi blöndunni (engin teiknun) */
+$('ctl').addEventListener('input', e => {
+  const s = S.song, L = S.au && S.au.live; if (!s) return;
+  const r = e.target.closest && e.target.closest('[data-mx]'); if (r && L && s.mx){ s.mx[r.dataset.mx] = Math.max(0.05, +r.value / 100); L.apply(); }
+  const q = e.target.closest && e.target.closest('[data-eq]'); if (q){ const [x, i] = q.dataset.eq.split('|'), v = mxEq(s, x).slice(); v[+i] = +q.value; const o = q.parentNode.querySelector('output'); if (o) o.textContent = (v[+i] > 0 ? '+' : '') + v[+i] + ' dB'; mxEqSet(x, v, false); }
+});
+$('ctl').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; const c = b.dataset.c; if (c === 'close'){ $('vPlay').classList.remove('ctlopen'); ctlSum(); return; } if (c.startsWith('me:')){ bandPick(c.slice(3)); return; } if (c.startsWith('mx:')){ mxSet(c.slice(3)); return; } if (c.startsWith('eq:')){ S.eqOpen = c.slice(3); ctlRender(); return; } if (c.startsWith('eqr:')){ mxEqSet(c.slice(4), [0, 0, 0], true); ctlRender(); return; } if (c.startsWith('eqp:')){ const [x, i] = c.slice(4).split('|'); mxEqSet(x, MX_PRE[+i][1].slice(), true); ctlRender(); return; } if (c.startsWith('u:')){ setUnder(c.slice(2)); return; } if (c === 'cast'){ castOpen(); return; } if (c === 'web'){ const s = S.song; if (s){ if (S.playing) pause(); S.swapWeb = s.id; openEditor(s); } return; } if (c === 's' || c === 'v') ctlOpen(c); else { const t = $('versB').querySelector('[data-v="' + c + '"]'); if (t) t.click(); } };
 $('ctlBg').onclick = () => ctlOpen(null);
 document.addEventListener('click', e => { const b = e.target.closest('.gmore'); if (!b) return; e.stopPropagation(); const r = b.closest('.griprow'), a = r.classList.toggle('all'); b.innerHTML = a ? '▲<small>færri</small>' : b.dataset.n + '<small>öll grip</small>'; b.setAttribute('aria-label', a ? 'Færri grip' : 'Sýna öll grip'); }, true);
 $('ctlSum').onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k; if (k === 'open'){ $('vPlay').classList.toggle('ctlopen'); ctlSum(); return; } const x = $('ctl').querySelector('[data-c="' + k + '"]') || $('versB').querySelector('[data-v="' + k + '"]'); if (x) x.click(); };
