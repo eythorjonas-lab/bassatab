@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zDtdvB7p+55Cey1u59Z0HfLfifeYqzA7fSB+JuqSirY=' 'sha256-klxH4v5hznHyhes1lt4KfdEkDPSL5mjwZ1RIEjFYOz8=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-D6YQv0ej6rqmvmRFmpZ33G87GEcwjJc0F4t1YXy5rL8=' 'sha256-lJdCMOmFtuP4BhSnJdtpYs5ZPFEqZFYVy57AWvdsvm4=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -808,7 +808,7 @@ html.vv{height:var(--vvh)}
     #vwBar button{min-width:24px;padding:0 4px}#vwBar .zv{min-width:44px}#vPlay.dtop>header .tgroup{gap:2px;margin-left:2px}#vPlay.dtop>header #vidMax{padding:0 8px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "ab4c795"; window.BASSATAB_BUILT = "22.12. kl. 18:51"; window.BASSATAB_STAMP = 1797965483;</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "6830e90"; window.BASSATAB_BUILT = "22.12. kl. 19:07"; window.BASSATAB_STAMP = 1797966461;</script>
 </head>
 <body>
 <div id="app">
@@ -6695,7 +6695,7 @@ $('meSel').onchange = async () => {
 $('optDrawn').onchange = () => { PREFS.drawn = $('optDrawn').checked; savePrefs(); render(); syncPlayerUI(); };
 /* Seinkunin (AirPlay/Bluetooth) gildir ekki þegar Bassatab-hátalarinn spilar: þar eltir síminn hljóðið sem heyrist (S.rxOn) */
 /* Sonos í Mac-appinu (sjá snOn) */
-const SN = { on: false, name: '', lag: 700, hooked: null, iv: 0, sid: '', kind: '', url: '', busy: false, again: false, self: 0, wait: false };
+const SN = { on: false, name: '', lag: 700, hooked: null, iv: 0, sid: '', kind: '', url: '', busy: false, again: false, self: 0, wait: false, fail: '' };
 function LAG(){ return SN.on ? SN.lag : S.rxOn ? 0 : PREFS.lag; }
 const setLag = d => { PREFS.lag = Math.max(-200, Math.min(3000, PREFS.lag + d)); savePrefs(); syncPlayerUI(); };
 $('lagDn').onclick = () => setLag(PREFS.lag > 600 ? -100 : -20); $('lagUp').onclick = () => setLag(PREFS.lag >= 600 ? 100 : 20);
@@ -6923,7 +6923,10 @@ async function snOn(name){
   Object.assign(SN, { on: true, name, sid: '', kind: '', url: '', lag: PREFS.lagBy['Sonos: ' + name] != null ? PREFS.lagBy['Sonos: ' + name] : 700 });
   if (S.playing) pause();
   playerNote('Tengi við ' + name + '…');
-  if (!(S.au && !S.au.yt && S.au.id === s.id) || S.au.live || S.au.kind === 'cmix'){
+  if (S.au && S.au.live && S.au.id === s.id && s.under === 'cmix'){                    // lifandi blanda (WebAudio) -> sama blanda reiknuð í <audio>, svo hún heyrist í Sonos
+    await mxSwap(false); for (let i = 0; i < 100 && !(S.au && !S.au.yt && !S.au.live); i++) await new Promise(r => setTimeout(r, 100));
+  }
+  if (!(S.au && !S.au.yt && S.au.id === s.id) || S.au.live){
     const k = S.auKinds || [], to = k.includes(s.under) && s.under !== 'cmix' ? s.under : k.includes('mix') ? 'mix' : k.find(x => ME_UNDER[PREFS.me] === x) || null;
     if (!to){ snOff(); playerNote('Lagið á enga upptöku enn (Bassaeyrað hefur ekki hlustað), svo það getur ekki farið í Sonos. Tabhljóð og YouTube fara ekki þangað.'); return; }
     await setUnder(to); for (let i = 0; i < 40 && !(S.au && !S.au.yt && !S.au.live); i++) await new Promise(r => setTimeout(r, 100));
@@ -6943,20 +6946,45 @@ function snHook(el){
     snSend(); }); }
   /* Nýtt lag eða annað hljóð (Án mín, Bara bassi…) fer strax í Sonos; tölvan heldur sér þögul */
   if (!SN.iv) SN.iv = setInterval(() => { const a = S.au; if (!SN.on || !a || a.yt || !a.el) return; if (!a.el.muted) a.el.muted = true;
-    if (S.song && (SN.sid !== S.song.id || SN.kind !== a.kind) && !SN.busy) snSend(); }, 1000);
+    if (S.song && (SN.sid !== S.song.id || SN.kind !== snKey(S.song, a)) && !SN.busy && SN.fail !== snKey(S.song, a)) snSend(); }, 1000);
+}
+/* Eigin blanda í Sonos: einfalt val = rás sem er til (allt = mix, eitt hljóðfæri = rásin, allt nema eitt = no<x>), annars er blandan (WAV) kóðuð í AAC í Mac-appinu og send á þjóninn */
+function snKey(s, a){ return a.kind === 'cmix' ? 'cmix:' + (mxKey(s) || '') : a.kind; }
+function snSimple(s){
+  const g = s.mx || {}, P = mxParts(), k = S.auKinds || [], eq = s.eq || {};
+  if (P.some(x => (eq[x] || []).some(v => v)) || P.some(x => g[x] > 0 && g[x] < 1)) return null;
+  const on = P.filter(x => g[x] > 0), off = P.filter(x => !(g[x] > 0));
+  if (!off.length && k.includes('mix')) return 'mix';
+  if (on.length === 1 && on[0] !== 'other' && k.includes(on[0])) return on[0];
+  if (off.length === 1 && off[0] !== 'other' && k.includes('no' + off[0])) return 'no' + off[0];
+  return null;
+}
+const SN_AAC = {};
+window.bassatabAac = o => { const w = o && SN_AAC[o.id]; if (!w) return; delete SN_AAC[o.id]; o.url ? w.ok(o.url) : w.no(new Error(o.err || 'villa')); };
+async function snMixUrl(s){
+  const simple = snSimple(s); if (simple) return castUrl(s, simple);
+  const key = 'cmix:' + mxKey(s), U = S.castUs || (S.castUs = {}), c = U[s.id + '|' + key]; if (c && c.url) return c.url;
+  playerNote('Blanda hljóðfærin fyrir ' + SN.name + '…');
+  const blob = await mxRender(s); if (!blob) throw new Error('blandan náðist ekki');
+  const b64 = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = () => no(new Error('gat ekki lesið blönduna')); r.readAsDataURL(blob); });
+  playerNote('Sendi blönduna í ' + SN.name + '…');
+  const id = Math.random().toString(36).slice(2);
+  const path = await new Promise((ok, no) => { SN_AAC[id] = { ok, no }; setTimeout(() => { if (SN_AAC[id]){ delete SN_AAC[id]; no(new Error('tók of langan tíma')); } }, 180000);
+    window.webkit.messageHandlers.bassatab.postMessage({ cmd: 'aac', a: { id, api: CAST_API, b64 } }); });
+  const url = CAST_API.replace(/\/api\/cast$/, '') + path; U[s.id + '|' + key] = { url, t: Date.now() }; return url;
 }
 async function snSend(){
   if (SN.busy){ SN.again = true; return; }
   const s = S.song, a = S.au; if (!SN.on || !s || !a || a.yt || !a.el) return;
-  if (a.live || a.kind === 'cmix'){ playerNote('Þín eigin blanda getur ekki farið í Sonos. Veldu „Allt lagið“, „Án mín“ eða eitt hljóðfæri.'); return; }
+  if (a.live){ snOn(SN.name); return; }
   SN.busy = true;
   try {
-    const el = a.el;
-    if (SN.sid !== s.id || SN.kind !== a.kind || !SN.url){
+    const el = a.el, key = snKey(s, a);
+    if (SN.sid !== s.id || SN.kind !== key || !SN.url){
       const was = !el.paused; if (was){ SN.wait = true; el.pause(); }
       playerNote('Sendi lagið í ' + SN.name + '…');
-      try { SN.url = await castUrl(s, a.kind); SN.sid = s.id; SN.kind = a.kind; }
-      catch(e){ SN.wait = false; playerNote('Náði ekki að senda lagið í ' + SN.name + ': ' + (e.message || e)); return; }
+      try { SN.url = a.kind === 'cmix' ? await snMixUrl(s) : await castUrl(s, a.kind); SN.sid = s.id; SN.kind = key; SN.fail = ''; }
+      catch(e){ SN.wait = false; SN.fail = key; playerNote('Náði ekki að senda lagið í ' + SN.name + ': ' + (e.message || e)); return; }
       playerNote('Lagið er komið í ' + SN.name + '. ' + (was || SN.wait ? '' : 'Ýttu á ▶.'));
       if (SN.wait){ SN.wait = false; SN.busy = false; el.play().catch(() => {}); return; }
     }
