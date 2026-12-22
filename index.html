@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LK+TbkwBI6fNYrLObweX+IdfYqYlXxWy7CBdisRU/Sg=' 'sha256-txfv6dRconRIh1UZYAyF1erZ9+fRDvOtIQwMjfcTANc=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-WaVIChSo9sBMjEm/VAMZqulRuuol6Y8l+RYoQ0yuUuw=' 'sha256-SkfDlPfOpTjf2YXe1+DY1LiVch1EpSiZ9IAomi/HBwY=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -455,7 +455,7 @@ svg text{font-family:var(--ui);text-anchor:middle}.gt{font-size:7px;font-weight:
 /* Stikan neðst: play/pause og lína sem sýnir og spólar staðinn í laginu (upptakan, myndbandið eða tabið) */
 .mini{display:flex;flex:none;order:99;align-items:center;gap:8px;padding:2px 12px max(2px, calc(env(safe-area-inset-bottom,0px) - 18px));background:var(--panel);border-top:1px solid var(--line);font:650 12px var(--ui);color:var(--muted);font-variant-numeric:tabular-nums}
 .mini button{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;padding:0}
-.mini svg{width:15px;height:15px}.mini.none{display:none}.mini .mq{display:none}.mini.on .mp{display:none}.mini.on .mq{display:block}
+.mini svg{width:15px;height:15px}.mini.none{display:none}html.short{padding-bottom:0!important}html.short #botEdge{display:none}html.short .mini{padding-bottom:4px}html.short #vPlay>#keys{padding-bottom:2px!important}.mini .mq{display:none}.mini.on .mp{display:none}.mini.on .mq{display:block}
 #vPlay>.hint{bottom:calc(40px + env(safe-area-inset-bottom,0px))}
 .mini input{flex:1;min-width:0;height:28px;accent-color:var(--accent);margin:0}
 #vPlay:has(#keys:not([hidden]))>#keys{padding-bottom:2px!important}
@@ -749,7 +749,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "bcd5b5b"; window.BASSATAB_BUILT = "22.12. kl. 15:38";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "e2f9ebc"; window.BASSATAB_BUILT = "22.12. kl. 15:45";</script>
 </head>
 <body>
 <div id="app">
@@ -1608,7 +1608,13 @@ function topTint(force){
   const phone = matchMedia('(max-width:700px)').matches, top = phone ? '#15191e' : dark ? c : '#ffffff'; document.documentElement.style.setProperty('--tint', top);
   if (!$('topEdge')){ const e = document.createElement('div'); e.id = 'topEdge'; e.setAttribute('aria-hidden', 'true'); document.body.prepend(e); const b = document.createElement('div'); b.id = 'botEdge'; b.setAttribute('aria-hidden', 'true'); document.body.prepend(b); }
   /* Neðst (bilið fyrir heimastikuna): sami litur og það sem er rétt fyrir ofan, svo ekkert tómt grátt band sést */
-  try { const be = $('botEdge'), h = be.offsetHeight; if (h){ let x = document.elementFromPoint(innerWidth / 2, Math.min(innerHeight, document.documentElement.clientHeight || 1e9) - h - 3), col = ''; while (x && x !== document.documentElement){ const c = getComputedStyle(x).backgroundColor; if (c && c !== 'rgba(0, 0, 0, 0)' && x.id !== 'botEdge'){ col = c; break; } x = x.parentElement; } if (col && be.style.backgroundColor !== col){ be.style.backgroundColor = col; document.documentElement.style.backgroundColor = col; } } } catch(e){}
+  /* iPhone (iOS 26, heimaskjár): síðan er 873 px en skjárinn 932, svo neðstu 59 px eru utan síðunnar og heimastikan er þar. Þá er ekkert bil neðst inni í síðunni
+     (`short`: áður 34 px autt + 59 px grátt), og svæðið fyrir neðan fær lit þess sem er neðst (stikan), eins og í öðrum iPhone-öppum. */
+  try { const R = document.documentElement, H = matchMedia('(orientation: portrait)').matches ? Math.max(screen.width, screen.height) : 0, short = STANDALONE && H && H - (R.clientHeight || innerHeight) >= 30;
+    R.classList.toggle('short', !!short);
+    if (short){ let x = document.elementFromPoint(innerWidth / 2, (R.clientHeight || innerHeight) - 3), col = ''; while (x && x !== R){ const c = getComputedStyle(x).backgroundColor; if (c && c !== 'rgba(0, 0, 0, 0)' && x.id !== 'botEdge'){ col = c; break; } x = x.parentElement; } if (col) R.style.backgroundColor = col; }
+  } catch(e){}
+  try { const be = $('botEdge'), h = be.offsetHeight; if (h && !document.documentElement.classList.contains('short')){ let x = document.elementFromPoint(innerWidth / 2, Math.min(innerHeight, document.documentElement.clientHeight || 1e9) - h - 3), col = ''; while (x && x !== document.documentElement){ const c = getComputedStyle(x).backgroundColor; if (c && c !== 'rgba(0, 0, 0, 0)' && x.id !== 'botEdge'){ col = c; break; } x = x.parentElement; } if (col && be.style.backgroundColor !== col){ be.style.backgroundColor = col; document.documentElement.style.backgroundColor = col; } } } catch(e){}
   if (!force && top === S.tint) return; S.tint = top;
   document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.content = top; m.removeAttribute('media'); });
 }
