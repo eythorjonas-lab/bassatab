@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wX+ZG5Tptebj7O+U3n6gWP0W3NcJzBMJT+WKlW0cqQw=' 'sha256-ZU+7CERgPEJNDyrPXt1wYo/hmjc8fRelNoTNPQXb4U8=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Y31egHd2RNdgvKgc+U2W94MkyKaVH3DwbZmky3MfniE=' 'sha256-41K+iiWyH2K0LtUODA5+D283wRIJvqNzrbnU3JpT2aQ=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -224,7 +224,8 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .sheet.follow .col.tcols{display:grid;grid-template-columns:repeat(var(--tc),minmax(0,1fr));column-gap:28px;align-items:start;max-width:none}
 .sheet.follow.wide:has(.tcols){width:auto}
 .sheet.follow .col.tcols>.unit:not(:has(.stave)){grid-column:1/-1}
-#bCols{display:none;position:relative}#bCols small{position:absolute;right:2px;bottom:0;font:700 10px var(--ui)}
+#bCols{display:none;position:relative}#bCols small{position:absolute;right:0;bottom:-1px;font:800 11px var(--ui);color:var(--accent)}#bCols.auto small::after{content:'A';font-size:8px;margin-left:1px;opacity:.7}
+#colsTip{position:fixed;left:calc(70px + env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%);z-index:40;background:#15191e;color:#fff;font:600 14px var(--ui);padding:8px 12px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.3);pointer-events:none}
 .sheet.wide .dochead{font-size:18px;max-width:none}
 .sheet.wide .unit.g-small{margin-top:.9em}
 .sheet.follow::after{content:"";display:block;height:55vh}
@@ -711,7 +712,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "3ba15f7"; window.BASSATAB_BUILT = "22.12. kl. 13:06";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "f05d8ca"; window.BASSATAB_BUILT = "22.12. kl. 13:09";</script>
 </head>
 <body>
 <div id="app">
@@ -867,7 +868,7 @@ E|------------|-1--1-1-3---|"></textarea>
       </div>
       <button type="button" class="vbtn" id="vidMax">Stækka</button>
       <button type="button" class="vbtn vswap" id="vidSwap">Skipta um lag</button>
-      <button class="ib" id="bCols" aria-label="Dálkar: sjálft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="7.5" height="16" rx="1.5"/><rect x="13.5" y="4" width="7.5" height="16" rx="1.5"/></svg><small>A</small></button>
+      <div id="colsTip" hidden></div><button class="ib" id="bCols" aria-label="Dálkar: sjálft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="7.5" height="16" rx="1.5"/><rect x="13.5" y="4" width="7.5" height="16" rx="1.5"/></svg><small>A</small></button>
       <button class="ib" id="bSet" aria-label="Stillingar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </footer>
   </section>
@@ -2617,8 +2618,8 @@ function render(){
     if (wide){
       sheet.classList.add('wide'); doc = pianoDoc(joinStaves(doc)); W = wideW(doc, W); doc = lyDoc(chordDoc(doc, s), s);
       const w = Math.max(0, ...layout(doc, W).filter(u => u.items.some(i => i.type === 'stave')).map(u => u.w));
-      /* Dálkar (PREFS.tcols, 0 = sjálft): línurnar hlið við hlið svo tóma plássið nýtist; lesið frá vinstri til hægri, svo niður. Sjálft: eins margir og komast með ≥ 12 px letri á síma á hlið */
-      const GAP = 28, N = !w ? 1 : PREFS.tcols || (land ? Math.max(1, Math.min(3, Math.floor((aw + GAP) / (w * chR * 12 + GAP)))) : 1);
+      /* Dálkar (PREFS.tcols, 0 = sjálft): línurnar hlið við hlið svo tóma plássið nýtist; lesið frá vinstri til hægri, svo niður. Sjálft: eins margir og komast með ≥ 9 px letri á síma á hlið */
+      const GAP = 28, N = !w ? 1 : PREFS.tcols || (land ? Math.max(1, Math.min(3, Math.floor((aw + GAP) / (w * chR * 9 + GAP)))) : 1);
       S.tcols = N;
       if (!s.font) S.fontPx = w ? Math.max(N > 1 ? 7 : land ? 11 : 14, Math.min(land ? 20 : 28, Math.floor((aw - (N - 1) * GAP) / (N * w * chR) * 10) / 10)) : defFont();
     }
@@ -2632,6 +2633,7 @@ function render(){
          + infoHTML(s) + gripsHTML(doc) + '<div class="col' + (S.tcols > 1 ? ' tcols" style="--tc:' + S.tcols : '') + '">' + layout(doc, W).map(unitHTML).join('') + '</div>';
   }
   sheet.style.fontSize = S.fontPx + 'px';
+  colsShow();
   if (!S.song.raw.trim()) html = S.song.pending
     ? '<div class="empty" style="font-family:var(--ui)">Tabið vantar í þetta lag.<br>Ýttu á blýantinn og settu tabið inn: líma, skrá, mynd eða „Senda í Bassatab“.</div>'
     : S.song.fetchError ? '<div class="empty" style="font-family:var(--ui)"><b>Ekki tókst að sækja tabið.</b><br>' + esc(String(S.song.fetchError)) + '<br><br>Ýttu á blýantinn og límdu tabið eða notaðu skjáskot.</div>'
@@ -6860,8 +6862,8 @@ holdRepeat($('bpmUp'), () => { setBpm(S.song.bpm + 1); syncPlayerUI(); });
 const openSet = () => { syncPlayerUI(); $('setBg').hidden = false; };
 $('bSet').onclick = openSet;
 /* Dálkar á breiðum skjá: Sjálft → 1 → 2 → 3 → Sjálft */
-function colsShow(){ const b = $('bCols'); if (!b) return; const v = PREFS.tcols; b.querySelector('small').textContent = v ? String(v) : 'A'; b.setAttribute('aria-label', 'Dálkar: ' + (v ? v : 'sjálft (' + (S.tcols || 1) + ')')); }
-$('bCols').onclick = () => { PREFS.tcols = (PREFS.tcols + 1) % 4; savePrefs(); render(); colsShow(); if (S.playing) draw(true); };
+function colsShow(){ const b = $('bCols'); if (!b) return; const v = PREFS.tcols; b.querySelector('small').textContent = String(v || S.tcols || 1); b.classList.toggle('auto', !v); b.setAttribute('aria-label', 'Dálkar: ' + (v ? v : 'sjálft (' + (S.tcols || 1) + ')')); }
+$('bCols').onclick = () => { PREFS.tcols = (PREFS.tcols + 1) % 4; savePrefs(); render(); colsShow(); if (S.playing) draw(true); const t = $('colsTip'); if (t){ t.textContent = PREFS.tcols ? PREFS.tcols + (PREFS.tcols > 1 ? ' línur hlið við hlið' : ' lína') : 'Sjálft: ' + S.tcols + (S.tcols > 1 ? ' línur hlið við hlið' : ' lína'); const br = $('bCols').getBoundingClientRect(); t.style.top = (br.top + br.height / 2) + 'px'; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => { t.hidden = true; }, 1800); } };
 colsShow();
 $('octOpen').onclick = () => octShow(true);
 $('octDone').onclick = () => octShow(false);
