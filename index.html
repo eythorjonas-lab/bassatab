@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-AplWxr+BqTGAqAN7cUxSnBSpaBgu8Peoie10wVbiJ/I=' 'sha256-vEbZBxO22HCHWwcWUosfjrx11uMapel7cr71fx9voW0=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-U2l8h1IAxs0TnMP6jWQDnLpEC3unewzA2TfhI+uYWzA=' 'sha256-9zV9Fi/S+jBlNmr+B1P4b3we2H/bmKNkYkgXgIM76TA=' 'sha256-g08TbB1DerVWd1832umWtmQjfb0dq4tRbeqsX3bu6WQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -451,6 +451,7 @@ svg text{font-family:var(--ui);text-anchor:middle}.gt{font-size:7px;font-weight:
 
 .vbtn{display:none;height:30px;font-size:12px;font-weight:700;color:var(--fg);background:var(--raise);white-space:nowrap}
 .vrow{display:none}
+#vid{position:relative}.vmin{display:none}.hasvid:not(.vsmall) .vmin{display:flex;align-items:center;gap:5px;position:absolute;z-index:6;top:8px;right:8px;height:32px;padding:0 11px;border-radius:999px;border:0;background:rgba(0,0,0,.72);color:#fff;font:650 13px var(--ui)}.vmin svg{width:15px;height:15px}
 .hasvid:not(.vsmall) .vrow{display:flex;flex:none;gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
 .hasvid:not(.vsmall) .vrow .vbtn{display:block;flex:1;height:34px}
 @media (max-width:700px) and (orientation:portrait){
@@ -738,7 +739,7 @@ html.vv{height:var(--vvh)}
 @media (max-width:360px){.bar.bottom{padding-left:8px;padding-right:8px}.bar.bottom .ib{width:30px}.bpm .v{min-width:50px!important}.ib{width:34px;height:40px}.play{width:50px;height:50px}.bpm button{width:30px}.bpm .v{min-width:42px}.bpm .v b{font-size:17px}.brand h1{font-size:19px}.btn{padding:0 12px}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "93d28be"; window.BASSATAB_BUILT = "22.12. kl. 14:12";</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "6015e6a"; window.BASSATAB_BUILT = "22.12. kl. 14:15";</script>
 </head>
 <body>
 <div id="app">
@@ -854,7 +855,7 @@ E|------------|-1--1-1-3---|"></textarea>
     <div id="ctlBg" hidden></div>
     <button type="button" id="lyNow" aria-label="Texti lagsins" hidden></button>
     <div id="jobP" hidden></div>
-    <div id="pmid"><div id="vid" hidden><div id="vidF"></div><div class="vrow"><button type="button" class="vbtn" id="vidMin">Minnka myndbandið</button><button type="button" class="vbtn vswap">Skipta um lag</button></div><p id="vidMsg" role="status" hidden></p></div>
+    <div id="pmid"><div id="vid" hidden><button type="button" class="vmin" id="vidMin2" aria-label="Minnka myndbandið"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>Minnka</button><div id="vidF"></div><div class="vrow"><button type="button" class="vbtn" id="vidMin">Minnka myndbandið</button><button type="button" class="vbtn vswap">Skipta um lag</button></div><p id="vidMsg" role="status" hidden></p></div>
     <main id="stage" class="follow"><div id="sheet" class="sheet follow"></div></main></div>
     <div id="keys" hidden></div>
     <div class="hint" id="hint">Ýttu á takt til að byrja þar</div>
@@ -3101,7 +3102,7 @@ function mxEqSet(x, e, done){
   if (done){ if (L) saveSong(); else mxApply(s); }
 }
 /* Lifandi blanda á 100% hraða (WebAudio breytir tónhæð með hraðanum; á öðrum hraða er blandan reiknuð í WAV og spiluð í S.audEl, sem heldur tónhæðinni) */
-const mxLiveOk = s => !!(window.AudioContext || window.webkitAudioContext) && Math.abs((s.speed || 1) - 1) < 1e-3;
+const mxLiveOk = s => !S.noLive && !!(window.AudioContext || window.webkitAudioContext) && Math.abs((s.speed || 1) - 1) < 1e-3;      // S.noLive: lifandi blandan festist í þessu tæki, reiknuð blanda í staðinn
 /* Hljóðin afkóðuð einu sinni á lag (S.mxb) og geymd í minni á meðan lagið er opið. „Annað“ = lagið − öll hljóðfærin */
 const MX_NAME = { bass: 'Bassinn', guitar: 'Gítarinn', piano: 'Píanóið', vocals: 'Söngurinn', drums: 'Trommurnar', other: 'Annað' };
 function mxBuf(s, x){
@@ -3207,7 +3208,7 @@ const audBlob = (s, kind) => /^cmix/.test(kind) ? (S.mxc && S.mxc.id === s.id &&
 /* Skipta á milli lifandi og reiknaðrar blöndu (hraðinn breyttist) á sama stað í laginu */
 async function mxSwap(go){
   if (S.mxSw) return; S.mxSw = true;
-  try { const was = go || S.playing, at = S.playing ? S.mt : null; pause(); closeAu(); if (!mxLiveOk(S.song)) playerNote('Blanda hljóðfærin fyrir þennan hraða…'); await loadUnder(); hideHint(); syncPlayerUI(); if (was && S.song) play(at != null ? at : undefined); }
+  try { const was = go || S.playing, at = S.playing ? S.mt : null; pause(); closeAu(); if (!mxLiveOk(S.song)) playerNote(S.noLive ? 'Blanda hljóðfærin saman…' : 'Blanda hljóðfærin fyrir þennan hraða…'); await loadUnder(); hideHint(); syncPlayerUI(); if (was && S.song) play(at != null ? at : undefined); }
   finally { S.mxSw = false; }
 }
 async function mxSet(x, val){
@@ -3234,7 +3235,6 @@ function mxGuard(){
   const L = S.au && S.au.live;
   if (!L || !S.playing || !S.ac || S.ac.state === 'running'){ S.mxBad = 0; return; }
   S.ac.resume().catch(() => {});
-  if (++S.mxBad >= 3){ S.mxBad = 0; pause(); playerNote('Síminn stöðvaði hljóðið. Ýttu á ▶ til að halda áfram.'); }
 }
 /* Hljóðið festist (spilar en tíminn stendur kyrr): reynt aftur, staðan send í logginn, og eftir ~5 sek. stoppað og sagt frá. Aldrei þögn án skýringar. */
 function auStall(){
@@ -3243,6 +3243,10 @@ function auStall(){
   const t = +el.currentTime || 0;
   if (!S.stl || S.stl.el !== el || Math.abs(t - S.stl.t) > 0.05){ S.stl = { el, t, n: 0 }; return; }
   S.stl.n++;
+  if (S.stl.n === 5 && au.live && !S.mxSw){
+    errSend('hljóð fast: lifandi blanda t ' + t.toFixed(1) + ' ac ' + (S.ac ? S.ac.state : '-') + ' -> reiknuð blanda');
+    S.noLive = true; S.stl = null; playerNote('Skipti yfir í reiknaða blöndu svo hljóðið haldi áfram…'); mxSwap(true); return;
+  }
   if (S.stl.n === 5){
     errSend('hljóð fast: ' + au.kind + (au.live ? ' lifandi' : '') + ' t ' + t.toFixed(1) + ' ac ' + (S.ac ? S.ac.state : '-') + ' paused ' + el.paused + ' ready ' + (el.readyState != null ? el.readyState : '-') + ' net ' + (el.networkState != null ? el.networkState : '-') + ' err ' + (el.error ? el.error.code : '-') + ' yt ' + !!S.yt);
     if (S.ac && S.ac.state !== 'running') S.ac.resume().catch(() => {});
@@ -3953,7 +3957,7 @@ async function loadUnder(){
   if (S.au && S.au.kind === kind && S.au.id === s.id && (kind !== 'cmix' || (S.au.live ? mxLiveOk(s) : !mxLiveOk(s) && S.au.mk === mxKey(s)))){ if (S.au.live) S.au.live.apply(); vidMsg(''); return; }
   closeAu();
   if (kind === 'cmix' && mxLiveOk(s)){                              // lifandi blanda: ekkert að reikna, hljóðfærin spila saman í WebAudio
-    await mxPrep(s); if (S.song !== s || my !== S.luSeq) return;
+    const nt = setTimeout(() => playerNote('Undirbý hljóðfærin…'), 400); try { await mxPrep(s); } finally { clearTimeout(nt); } if (S.song !== s || my !== S.luSeq) return; hideHint();
     if (S.audEl) try { S.audEl.pause(); } catch(e){}
     const el = mxLive(s); el.onended = () => { if (S.au && S.au.el === el && S.playing) pause(); };
     S.au = { el, kind, id: s.id, live: el, mk: '' }; if (S.yt && !S.yt.dead) vidMsg(''); return;
@@ -6398,7 +6402,7 @@ document.addEventListener('click', e => { const b = e.target.closest('.gmore'); 
 $('ctlSum').onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k; if (k === 'open'){ $('vPlay').classList.toggle('ctlopen'); ctlSum(); return; } const x = $('ctl').querySelector('[data-c="' + k + '"]') || $('versB').querySelector('[data-v="' + k + '"]'); if (x) x.click(); };
 for (const id of ['srcs', 'versB']) $(id).addEventListener('click', e => { if (e.target.closest('button')) setTimeout(() => { ctlOpen(null); ctlRender(); }, 0); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('ctlBg').hidden) ctlOpen(null); });
-$('vidMin').onclick = $('vidMax').onclick = () => vidSize(true);
+$('vidMin').onclick = $('vidMin2').onclick = $('vidMax').onclick = () => vidSize(true);
 $('vidPick').onclick = openVidPick; document.querySelectorAll('.vswap').forEach(b => { b.onclick = openVidPick; }); $('vidOwn').onclick = vidOwn; $('vidGo').onclick = vidFind; $('vidClose').onclick = () => { vidSeq++; $('vidBg').hidden = true; };
 $('vidBg').onclick = e => { if (e.target === $('vidBg')) $('vidClose').click(); };
 $('vidQ').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); vidFind(); } });
