@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YbvREJbkRWxV6d2Sg1Z/IiNDtKZNy7OagQ5RbeCGNs4=' 'sha256-zbxjMmiN1WDZrTo06esKgG8m/g8Z9R2Y6CCia0qAync=' 'sha256-gkU9kSv+ofZoJbofvKv06Z1+p4A7coFFPR5571Y0dZU=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-AhCogcq1ZhJu+tlF/vDGh7TW0F++/eEwXQ6aWPduXts=' 'sha256-D5F5RvZf9Rk/gqkCBMFOZnEVqpOKJt08XeWN1fb21hE=' 'sha256-gkU9kSv+ofZoJbofvKv06Z1+p4A7coFFPR5571Y0dZU=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -1436,7 +1436,7 @@ h1,h2,h3,.disp{font-family:var(--ui);font-stretch:112%;letter-spacing:-.015em}
 @media (max-width:700px){.kacts{flex-wrap:nowrap}.kacts .btn{padding:0 6px;font-size:13px;flex:1 1 auto;min-width:0}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "c49f152"; window.BASSATAB_BUILT = "23.12. kl. 21:53"; window.BASSATAB_STAMP = 1798062837;</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "1df4c2a"; window.BASSATAB_BUILT = "23.12. kl. 22:19"; window.BASSATAB_STAMP = 1798064378;</script>
 </head>
 <body>
 <div id="app">
@@ -1914,7 +1914,7 @@ function cleanSong(o){
     speed: num(o.speed, 0.25, 2, 1), click: !!o.click, countIn: o.countIn !== false, climb: !!o.climb, labels: !!o.labels, compact: !!o.compact,
     fav: !!o.fav, bass: o.bass !== false, folder: str(o.folder, 40), pending: !!o.pending, fetchError: str(o.fetchError, 300),
     example: !!o.example, synced: !!o.synced,
-    deep: /^[A-Za-z0-9_-]{11}$/.test(String(o.deep || '')) ? String(o.deep) : '', dv: Math.max(0, Math.min(999, Math.round(+o.dv) || 0)), gv: Math.max(0, Math.min(999, Math.round(+o.gv) || 0)), beats: cleanBeats(o.beats), al: cleanNotes(o.al), ec: cleanEc(o.ec), alh: typeof o.alh === 'string' && /^[a-z0-9]{1,16}$/.test(o.alh) ? o.alh : '', yt: typeof o.yt === 'string' && /^[A-Za-z0-9_-]{11}$/.test(o.yt) ? o.yt : '', under:['bass', 'mix', 'nobass', 'vocals', 'drums', 'guitar', 'piano', 'novocals', 'nodrums', 'noguitar', 'nopiano', 'none', 'video', 'cmix'].includes(o.under) ? o.under : 'bass', uw: !!o.uw, mx: cleanMx(o.mx), eq: cleanEq(o.eq), mxv: cleanMx(o.mxv), pic: !!o.pic || o.under === 'video', ch: cleanChords(o.ch), va: cleanVa(o.va), ly: cleanLy(o.ly), wd: cleanWd(o.wd), lrn: cleanLrn(o.lrn), pr: cleanPr(o.pr), cs: cleanCs(o.cs), wq: Math.max(0, +o.wq || 0), uq: Math.max(0, +o.uq || 0), uqv: Math.max(0, Math.min(999, Math.round(+o.uqv) || 0)), gqv: Math.max(0, Math.min(999, Math.round(+o.gqv) || 0)), ytq: Math.max(0, +o.ytq || 0), gq: Math.max(0, +o.gq || 0), ev: Math.max(0, Math.min(999, Math.round(+o.ev) || 0)),
+    deep: /^[A-Za-z0-9_-]{11}$/.test(String(o.deep || '')) ? String(o.deep) : '', dv: Math.max(0, Math.min(999, Math.round(+o.dv) || 0)), gv: Math.max(0, Math.min(999, Math.round(+o.gv) || 0)), beats: cleanBeats(o.beats), al: cleanNotes(o.al), ec: cleanEc(o.ec), alh: typeof o.alh === 'string' && /^[a-z0-9]{1,16}$/.test(o.alh) ? o.alh : '', yt: typeof o.yt === 'string' && /^[A-Za-z0-9_-]{11}$/.test(o.yt) ? o.yt : '', under:['bass', 'mix', 'nobass', 'vocals', 'drums', 'guitar', 'piano', 'novocals', 'nodrums', 'noguitar', 'nopiano', 'none', 'video', 'cmix'].includes(o.under) ? o.under : 'bass', uw: !!o.uw, mx: cleanMx(o.mx), eq: cleanEq(o.eq), mxv: cleanMx(o.mxv), pic: !!o.pic || o.under === 'video', ch: cleanChords(o.ch), va: cleanVa(o.va), ly: cleanLy(o.ly), wd: cleanWd(o.wd), lrn: cleanLrn(o.lrn), pr: cleanPr(o.pr), cs: cleanCs(o.cs), wq: Math.max(0, +o.wq || 0), uq: Math.max(0, +o.uq || 0), uqv: Math.max(0, Math.min(999, Math.round(+o.uqv) || 0)), gnq: Math.max(0, Math.round(+o.gnq) || 0), gqv: Math.max(0, Math.min(999, Math.round(+o.gqv) || 0)), ytq: Math.max(0, +o.ytq || 0), gq: Math.max(0, +o.gq || 0), ev: Math.max(0, Math.min(999, Math.round(+o.ev) || 0)),
     ...cleanVers(o),
     created: num(o.created, 0, 9e15, Date.now()), updated: num(o.updated, 0, 9e15, Date.now())
   };
@@ -1933,16 +1933,16 @@ function persistNow(){
    Hvert lag getur átt nokkur töb: mine (tabið þitt), eyra (skrifað eftir einangraða bassanum), mix (tabið þitt og bassinn saman), gitar og piano (skrifað eftir þeim hljóðfærum í laginu) og old1–5
    (útgáfur sem þú breyttir og ný kom í staðinn fyrir). song.raw er alltaf tabið sem er valið (song.ver); verSave geymir breytingar á því.
    o = fingrafar tabsins eins og appið bjó það til: ef það passar ekki lengur hefur notandinn breytt því og þá er því aldrei hent. */
-const VER_RE = /^(mine|eyra|mix|gitar|gnet|piano|pnet|trommur|old[1-5])$/, VER_OLD = ['old1', 'old2', 'old3', 'old4', 'old5'], VER_KEYS = ['mine', 'eyra', 'mix', 'gitar', 'gnet', 'piano', 'pnet', 'trommur', ...VER_OLD];
+const VER_RE = /^(mine|eyra|mix|gmix|gitar|gnet|piano|pnet|trommur|old[1-5])$/, VER_OLD = ['old1', 'old2', 'old3', 'old4', 'old5'], VER_KEYS = ['mine', 'eyra', 'mix', 'gmix', 'gitar', 'gnet', 'piano', 'pnet', 'trommur', ...VER_OLD];
 /* Útgáfur hvers hljóðfæris: það sem appið skrifar + tab eftir fólk af netinu (gnet = gítartab, pnet = hljómar fyrir píanó) */
-const INS_VERS = { guitar: ['gitar', 'gnet'], piano: ['piano', 'pnet'], drums: ['trommur'] }, insVer = (s, me) => (INS_VERS[me] || []).find(k => s && s.vs && s.vs[k]) || null;
-const verIns = k => k === 'gitar' || k === 'gnet' ? 'guitar' : k === 'piano' || k === 'pnet' ? 'piano' : k === 'trommur' ? 'drums' : 'bass';
-const verName = (s, k) => k === 'mine' ? (s.vs.mine && s.vs.mine.web ? 'Af netinu' : 'Mitt tab') : k === 'eyra' ? 'Úr bassanum' : k === 'mix' ? 'Betrumbætt' : k === 'gitar' ? 'Gítar' : k === 'gnet' ? 'Gítartab af netinu' : k === 'piano' ? 'Píanó' : k === 'pnet' ? 'Hljómar af netinu' : k === 'trommur' ? 'Trommur' : 'Breytt ' + k[3];
+const INS_VERS = { guitar: ['gmix', 'gitar', 'gnet'], piano: ['piano', 'pnet'], drums: ['trommur'] }, insVer = (s, me) => (INS_VERS[me] || []).find(k => s && s.vs && s.vs[k]) || null;
+const verIns = k => k === 'gitar' || k === 'gmix' || k === 'gnet' ? 'guitar' : k === 'piano' || k === 'pnet' ? 'piano' : k === 'trommur' ? 'drums' : 'bass';
+const verName = (s, k) => k === 'mine' ? (s.vs.mine && s.vs.mine.web ? 'Af netinu' : 'Mitt tab') : k === 'eyra' ? 'Úr bassanum' : k === 'mix' ? 'Betrumbætt' : k === 'gmix' ? 'Gítar, betrumbætt' : k === 'gitar' ? 'Gítar' : k === 'gnet' ? 'Gítartab af netinu' : k === 'piano' ? 'Píanó' : k === 'pnet' ? 'Hljómar af netinu' : k === 'trommur' ? 'Trommur' : 'Breytt ' + k[3];
 const packTab = t => t.replace(/-{4,90}/g, m => '\u0001' + String.fromCharCode(32 + m.length)), unpackTab = t => t.replace(/\u0001([\s\S])/g, (m, c) => '-'.repeat(Math.max(0, Math.min(90, c.charCodeAt(0) - 32))));
 function packVers(o, fn){ if (!o.vs || typeof o.vs !== 'object') return o; const vs = {}; for (const k in o.vs) if (VER_RE.test(k)) vs[k] = o.vs[k] && typeof o.vs[k].raw === 'string' ? { ...o.vs[k], raw: fn(o.vs[k].raw), ...(typeof o.vs[k].g === 'string' ? { g: fn(o.vs[k].g) } : {}) } : o.vs[k]; return { ...o, vs }; }
 function cleanVers(o){
   const vs = {}, hash = v => typeof v === 'string' && /^[a-z0-9]{1,16}$/.test(v) ? v : '', num = (v, lo, hi, d) => { v = Math.round(Number(v)); return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; };
-  if (o.vs && typeof o.vs === 'object') for (const k of VER_KEYS){ const v = o.vs[k]; if (v && typeof v === 'object' && typeof v.raw === 'string' && v.raw.trim()) vs[k] = { raw: v.raw.slice(0, 500000), bpm: num(v.bpm, 20, 320, 80), bpb: num(v.bpb, 1, 16, 4), o: hash(v.o), h: hash(v.h), web: !!v.web }; if (vs[k] && v.at){ vs[k].at = num(v.at, 0, 9e15, 0); vs[k].nd = num(v.nd, 0, 99999, 0); vs[k].n = (Array.isArray(v.n) ? v.n : []).map(Number).filter(x => Number.isInteger(x) && x >= 0 && x < 1e6).slice(0, 20000); } if (vs[k] && Array.isArray(v.b)) vs[k].b = cleanBeats(v.b); if (vs[k] && v.fast) vs[k].fast = 1; if (vs[k] && typeof v.g === 'string' && v.g.trim()) vs[k].g = v.g.slice(0, 500000); if (vs[k] && Array.isArray(v.e)) vs[k].e = v.e.map(Number).filter(x => Number.isInteger(x) && x >= 0 && x < 100000).slice(0, 20000); }
+  if (o.vs && typeof o.vs === 'object') for (const k of VER_KEYS){ const v = o.vs[k]; if (v && typeof v === 'object' && typeof v.raw === 'string' && v.raw.trim()) vs[k] = { raw: v.raw.slice(0, 500000), bpm: num(v.bpm, 20, 320, 80), bpb: num(v.bpb, 1, 16, 4), o: hash(v.o), h: hash(v.h), web: !!v.web }; if (vs[k] && v.at){ vs[k].at = num(v.at, 0, 9e15, 0); vs[k].nd = num(v.nd, 0, 99999, 0); vs[k].n = (Array.isArray(v.n) ? v.n : []).map(Number).filter(x => Number.isInteger(x) && x >= 0 && x < 1e6).slice(0, 20000); } if (vs[k] && Array.isArray(v.b)) vs[k].b = cleanBeats(v.b); if (vs[k] && v.fast) vs[k].fast = 1; if (vs[k] && v.cv) vs[k].cv = num(v.cv, 0, 100, 0); if (vs[k] && typeof v.g === 'string' && v.g.trim()) vs[k].g = v.g.slice(0, 500000); if (vs[k] && Array.isArray(v.e)) vs[k].e = v.e.map(Number).filter(x => Number.isInteger(x) && x >= 0 && x < 100000).slice(0, 20000); }
   return typeof o.ver === 'string' && vs[o.ver] ? { vs, ver: o.ver } : { vs: {}, ver: '' };
 }
 const verEdited = v => !!(v && v.o && v.o !== textHash(v.raw));
@@ -2255,7 +2255,7 @@ async function updTab(){ if (S.song) S.updAsk = S.song.id;
   const s = S.song, vid = s && vidOf(s); if (!s || !vid || S.upd) return;
   fixClose();
   if (S.playing) pause();
-  if (s.ver === 'gitar' || s.ver === 'piano'){        // gítarinn eða píanóið er valið: hlusta aftur á þau
+  if (['gitar', 'gmix', 'piano'].includes(s.ver)){        // gítarinn eða píanóið er valið: hlusta aftur á þau
     // Alltaf spurt: þjónninn svarar strax ef hann á þegar nýjustu hlustunina (eldri útgáfur appsins skráðu ranga útgáfu í song.gv)
     playerNote((s.gv || 0) >= GP_V ? 'Sæki nýjustu hlustunina á gítarinn og píanóið …' : 'Hlusta aftur á gítarinn og píanóið með betri líkönum. Það tekur um það bil jafn langan tíma og lagið sjálft.'); eyraListen(s, vid + '.gp'); syncPlayerUI(); return;
   }
@@ -2277,7 +2277,7 @@ async function updTab(){ if (S.song) S.updAsk = S.song.id;
 function verForget(s){
   if (!s.ver) return; verSave(s);
   if (!s.vs.mine){ s.vs.mine = { ...s.vs[s.ver], o: '', h: '' }; s.ver = 'mine'; }
-  for (const k of ['eyra', 'mix', 'gitar', 'piano', 'trommur']){ const v = s.vs[k]; if (!v) continue; const f = verEdited(v) && VER_OLD.find(x => !s.vs[x]); if (f){ s.vs[f] = { ...v, o: '' }; if (s.ver === k) s.ver = f; } delete s.vs[k]; }
+  for (const k of ['eyra', 'mix', 'gmix', 'gitar', 'piano', 'trommur']){ const v = s.vs[k]; if (!v) continue; const f = verEdited(v) && VER_OLD.find(x => !s.vs[x]); if (f){ s.vs[f] = { ...v, o: '' }; if (s.ver === k) s.ver = f; } delete s.vs[k]; }
   if (!s.vs[s.ver]) s.ver = 'mine';
   Object.assign(s, { raw: s.vs[s.ver].raw, bpm: s.vs[s.ver].bpm, bpb: s.vs[s.ver].bpb });
 }
@@ -2355,13 +2355,14 @@ async function setVer0(k){
   if (at != null && mapOf(s)){ S.mt = at; S.pos = Math.max(0, Math.min(S.total - 0.01, timeToBeat(at).b)); }
   S.cur = S.curBar = -1; draw(true); if (S.lrn){ S.lrn.res = null; lrnSync(false); } syncPlayerUI(); $('versB').querySelectorAll('button').forEach(b => { if (b.dataset.v === k) b.focus({ preventScroll: true }); });
   if (was && S.song === s) play(auActive() && at != null ? at : undefined);
-  else if ((k === 'gitar' || k === 'piano') && (s.gv || 0) < (k === 'piano' ? GP_V : DL_EAR) && vidOf(s)) playerNote((k === 'piano' ? 'Píanóið var skrifað' : 'Gítarinn var skrifaður') + ' með eldri hlustun. Bassaeyrað hlustar aftur af sjálfu sér og nóturnar uppfærast þegar það er búið.');
+  if (verIns(k) === 'guitar') gnetAuto(s);
+  if (!was && (k === 'gitar' || k === 'piano') && (s.gv || 0) < (k === 'piano' ? GP_V : DL_EAR) && vidOf(s)) playerNote((k === 'piano' ? 'Píanóið var skrifað' : 'Gítarinn var skrifaður') + ' með eldri hlustun. Bassaeyrað hlustar aftur af sjálfu sér og nóturnar uppfærast þegar það er búið.');
 }
 function versRender(){
   const s = S.song, box = $('versB'); if (!s) return;
   const ks = s.vs ? VER_KEYS.filter(k => s.vs[k]) : [], can = STANDALONE && vidOf(s) && (s.al || []).length && !JOBS.some(j => j.songId === s.id && !j.err), ask = can && !(s.vs && s.vs.eyra), gp = can && !ks.includes('gitar') && !ks.includes('piano');
   const h = (ks.length > 1 ? ks : ask || gp ? [s.ver || 'mine'] : []).map(k => '<button type="button" data-v="' + k + '" aria-pressed="' + (ks.length < 2 || s.ver === k) + '">' + (s.vs && s.vs[k] ? verName(s, k) : 'Mitt tab') + '</button>').join('')
-    + (S.bars.length ? '<span class="sep" aria-hidden="true"></span><button type="button" class="mode" data-v="lrn" aria-pressed="' + !!S.lrn + '">Æfa</button><button type="button" class="mode" data-v="ly">Texti</button>' + (lyT(s) ? '<button type="button" class="mode" data-v="kk">Karókí</button>' : '') : '') + (ask ? '<button type="button" data-v="make">+ Tab úr bassanum</button>' : '') + (gp && !STANDALONE ? '<button type="button" data-v="gp">+ Gítar og píanó</button>' : '') + (can && s.vs && (s.vs.eyra || s.ver === 'gitar' || s.ver === 'piano') ? '<button type="button" data-v="up">Uppfæra</button>' : '') + (STANDALONE && !S.lrn ? '<button type="button" data-v="web" class="webswap">Annað tab af netinu</button><button type="button" data-v="net:g" class="webswap">+ Gítartab</button><button type="button" data-v="net:p" class="webswap">+ Hljómar</button>' : '');
+    + (S.bars.length ? '<span class="sep" aria-hidden="true"></span><button type="button" class="mode" data-v="lrn" aria-pressed="' + !!S.lrn + '">Æfa</button><button type="button" class="mode" data-v="ly">Texti</button>' + (lyT(s) ? '<button type="button" class="mode" data-v="kk">Karókí</button>' : '') : '') + (ask ? '<button type="button" data-v="make">+ Tab úr bassanum</button>' : '') + (gp && !STANDALONE ? '<button type="button" data-v="gp">+ Gítar og píanó</button>' : '') + (can && s.vs && (s.vs.eyra || s.ver === 'gitar' || s.ver === 'gmix' || s.ver === 'piano') ? '<button type="button" data-v="up">Uppfæra</button>' : '') + (STANDALONE && !S.lrn ? '<button type="button" data-v="web" class="webswap">Annað tab af netinu</button><button type="button" data-v="net:g" class="webswap">+ Gítartab</button><button type="button" data-v="net:p" class="webswap">+ Hljómar</button>' : '');
   box.hidden = !h; if (box._h !== h){ box.innerHTML = h; box._h = h; const c = box.querySelector('[aria-pressed="true"]'), u = box.querySelector('[data-v="up"]'); if (c && ks.length > 1) box.scrollLeft = Math.max(0, c.offsetLeft + c.offsetWidth + (u ? u.offsetWidth : 0) + 32 - box.clientWidth); }
 }
 /* Slagatímar (sek) frá Bassaeyranu: hvar hvert slag tabsins er í upptökunni. Aðeins vaxandi tölur. */
@@ -2429,7 +2430,7 @@ function topTint(force){
 }
 applyLook(); setInterval(() => { mxGuard(); topTint(); $('vPlay').classList.toggle('vsrc', !!(S.yt && !S.yt.dead && ((S.au && S.au.yt) || S.free))); }, 400); addEventListener('resize', () => topTint());
 /* Útgáfa appsins efst í stillingum, svo notandinn sjái að hann sé með nýjustu útgáfuna */
-function appVer(){ return window.BASSATAB_VERSION ? 'Bassatab 3.3 · ' + (window.BASSATAB_BUILT ? window.BASSATAB_BUILT + ' · ' : '') + window.BASSATAB_VERSION + ' · Bassaeyrað ' + EAR_V : 'Útgáfan í Claude · Bassaeyrað ' + EAR_V; }
+function appVer(){ return window.BASSATAB_VERSION ? 'Bassatab 3.4 · ' + (window.BASSATAB_BUILT ? window.BASSATAB_BUILT + ' · ' : '') + window.BASSATAB_VERSION + ' · Bassaeyrað ' + EAR_V : 'Útgáfan í Claude · Bassaeyrað ' + EAR_V; }
 function savePrefs(){ try { localStorage.setItem('bassatab.prefs', JSON.stringify(PREFS)); } catch(e){} }
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
 function newSong(o){ return Object.assign({ id: uid(), title: '', artist: '', url: '', raw: '', bpm: 80, bpb: 4, font: null, mode: 'follow', speed: 1, click: false, countIn: true, beats: [], under: 'bass', created: Date.now(), updated: Date.now() }, o); }
@@ -3262,6 +3263,7 @@ function trustOf(s){
 function gradeOf(s){
   const v = s.vs && s.vs[s.ver], k = s.ver || 'mine';
   if (s.cs) return { c: 'hi', t: 'Þetta er lagið þitt, skrifað úr gripunum sem þú valdir. „Breyta tabi“ opnar lagasmiðjuna.' };
+  if (k === 'gmix') return { c: 'mid', t: 'Gítartab eftir fólk, sett á réttan tíma í upptökunni. Það nær yfir ' + (v.cv || 0) + '% af laginu; hitt skrifaði Bassaeyrað og er óvissara.' };
   if (k === 'gitar' || k === 'piano'){
     if (v && v.fast) return { c: 'lo', t: 'Fyrstu drög. Bassaeyrað hlustar betur í bakgrunni og nóturnar lagast sjálfar.' };
     return k === 'piano' ? { c: 'mid', t: 'Í prófum voru um 7 af 10 píanónótum réttar þegar önnur hljóðfæri leika með (orgel og strengir geta bætt við nótum). Athugaðu með „Heyra“: ýttu á nótu þegar ekkert spilast.' }
@@ -4351,14 +4353,24 @@ function tabEventsOf(raw, bpb){
   const total = playOrder(st).length * bpb;
   return { ev: eventsOf(st, bpb, tuningOf(raw)), total };
 }
+/* Hljómar: hve líkt er áslag i í tabinu og áslag j sem heyrðist (nt[j][2] = allir tónarnir). 2 = eins, -1.5 = ekkert sameiginlegt. Greinir rétt lag frá röngu betur en lægsta nótan ein. */
+function setFit(T, nt){
+  const C = new Map(), bits = x => { let c = 0; while (x){ x &= x - 1; c++; } return c; }, mk = L => { const o = [0, 0, 0, 0, 0]; L.forEach(p => { o[p >> 5 & 3] |= 1 << (p & 31); o[4] |= 1 << (p % 12); }); return o; };
+  const B = nt.map(x => mk(x[2])), nb = nt.map(x => x[2].length), pb = B.map(x => bits(x[4]));
+  return (i, j, sh) => {
+    let A = C.get(sh); if (!A) C.set(sh, A = T.map(x => { const o = mk(x.all.map(p => p + sh)); o.push(bits(o[4])); return o; }));
+    const a = A[i], b = B[j], pc = a[4] & b[4]; if (!pc) return -1.5; let ex = 0; for (let w = 0; w < 4; w++) if (a[w] & b[w]) ex += bits(a[w] & b[w]);
+    return -1.5 + 3 * bits(pc) / (a[5] + pb[j]) + 4 * ex / (T[i].all.length + nb[j]);
+  };
+}
 /* Tab + upptaka, nóta fyrir nótu. Hver nóta sem heyrðist (nt) fær stað í tabinu (Viterbi): næsta nóta er ódýrust, aukanótur og
    slepptar nótur kosta lítið, og tabið má HOPPA: lög endurtaka kafla sem eru bara skrifaðir einu sinni í tabinu.
    Skilar bútum í tímaröð; innan hvers búts eru tími (t) og slag (b) vaxandi. q = hlutfall tabsins sem heyrðist, cover = hlutfall
    upptökunnar sem er í tabinu. Rétt tab nær cover 0,6–1; tab við annað lag mældist mest 0,46. */
-function mapSong(ev, total, nt, bpb){
+function mapSong(ev, total, nt, bpb, chord = false){
   const T = [];
-  for (const e of ev){ const l = T[T.length - 1]; if (l && Math.abs(l.beat - e.beat) < 1e-6){ if (e.midi < l.midi){ l.midi = e.midi; l.fret = e.fret; l.str = e.str; l.tail = e.tail; } } else T.push({ beat: e.beat, midi: e.midi, fret: e.fret, str: e.str, tail: e.tail }); }
-  const n = T.length, m = nt.length;
+  for (const e of ev){ const l = T[T.length - 1]; if (l && Math.abs(l.beat - e.beat) < 1e-6){ if (l.all && !l.all.includes(e.midi)) l.all.push(e.midi); if (e.midi < l.midi){ l.midi = e.midi; l.fret = e.fret; l.str = e.str; l.tail = e.tail; } } else T.push({ beat: e.beat, midi: e.midi, fret: e.fret, str: e.str, tail: e.tail, all: chord ? [e.midi] : null }); }
+  const n = T.length, m = nt.length, fit = chord ? setFit(T, nt) : null;
   if (n < 8 || m < 8 || total < 2 || n * m > 8e6) return null;
   const bar0 = new Uint8Array(n); for (let i = 0; i < n; i++) if (!i || Math.floor(T[i].beat / bpb + 1e-6) !== Math.floor(T[i - 1].beat / bpb + 1e-6)) bar0[i] = 1;
   const SK = 1, EX = 0.8, JP = 7, GE = 0.12, K = 4;
@@ -4371,7 +4383,7 @@ function mapSong(ev, total, nt, bpb){
       const N = new Float32Array(n), V = new Float32Array(n), p = nt[j][1], t = nt[j][0];
       let top = -1e9, ti = -1, tk = 0;
       for (let i = 0; i < n; i++){
-        const d = T[i].midi + sh - p, s = d === 0 ? 2 : d % 12 === 0 ? 1.2 : -1.5;
+        const d = T[i].midi + sh - p, s = fit ? fit(i, j, sh) : d === 0 ? 2 : d % 12 === 0 ? 1.2 : -1.5;
         let v = (bar0[i] ? 0 : -2) - GE * j, from = 0;
         if (bj >= 0){ const w = bs - JP - (bar0[i] ? 0 : 3); if (w > v){ v = w; from = bj * 4 + bk; } }
         for (let k = 1; k <= K && i >= k; k++){
@@ -4406,7 +4418,7 @@ function mapSong(ev, total, nt, bpb){
       const t = nt[p.j][0], l = cur && cur[cur.length - 1];
       if (p.jump || !cur || (l && t - l.t > Math.max(6, 12 * spb))){ segs.push(cur = []); cur.p = []; }
       cur.p.push(p);
-      if (p.d % 12 === 0 && (!cur.length || t > cur[cur.length - 1].t + 0.01)) cur.push({ t, b: T[p.i].beat, i: p.i });
+      if ((fit ? fit(p.i, p.j, r.sh) >= 0.25 : p.d % 12 === 0) && (!cur.length || t > cur[cur.length - 1].t + 0.01)) cur.push({ t, b: T[p.i].beat, i: p.i });
     }
     const good = segs.filter(s => s.length >= 6), seen = new Set(); let h = 0;
     good.forEach(s => s.forEach(p => { seen.add(p.i); h++; }));
@@ -4657,6 +4669,76 @@ function gnetMap(song, al){
   for (const nt of [gn, al]) if (nt.length >= 8){ const r = mapSong(t.ev, t.total, nt, song.bpb); if (r && r.segs.length && (!best || r.cover > best.cover)) best = r; }
   return best && best.cover >= 0.3 ? best : null;
 }
+/* ---------- Betrumbættur gítar ----------
+   Gítartab eftir fólk (gnet) er sett á tíma upptökunnar, í hvert skipti sem kaflinn er spilaður, og ræður þar sem það passar; annars staðar gildir það sem Bassaeyrað skrifaði (gitar).
+   Mælt gegn öðru gítartabi við sama lag, sjá CLAUDE.md. Atkvæði nótu fyrir nótu (eins og í bassanum) bættu engu við. */
+const G_OPEN6 = [64, 59, 55, 50, 45, 40], GMIX = { cover: 0.35, low: 0.55 };
+function gHeard(g, bpb){
+  const B = g.b, at = b => { const i = Math.max(0, Math.min(B.length - 2, Math.floor(b))); return B[i] + (b - i) * (B[i + 1] - B[i]); }, o = [];
+  for (const e of tabEventsOf(g.raw, bpb).ev.sort((a, b) => a.beat - b.beat)){ const l = o[o.length - 1]; if (l && Math.abs(l.b - e.beat) < 1e-6){ l[2].push(e.midi); l[1] = Math.min(l[1], e.midi); } else { const x = [at(e.beat), e.midi, [e.midi]]; x.b = e.beat; o.push(x); } }
+  return o;
+}
+/* Gítartab á móti því sem heyrðist: heilir hljómar fyrst, annars lægsta nótan (stök riff í annarri áttund). null ef tabið á ekki við upptökuna. */
+function gmixMap(raw, bpb, H){
+  const e = tabEventsOf(raw, bpb); if (e.ev.length < 20 || H.length < 16 || e.ev.length * H.length > 5e6) return null;
+  let m = mapSong(e.ev, e.total, H, bpb, true); if (!m || m.cover < GMIX.cover){ m = mapSong(e.ev, e.total, H, bpb); if (!m || m.cover < GMIX.low) return null; }
+  return m.segs.length ? { m, ev: e.ev.sort((a, b) => a.beat - b.beat) } : null;
+}
+function gmixTab(g, bpb, H, X, bpm){
+  const M = eyraM(g.raw), D = M.div, per = M.bpb * D, B = g.b, L = B.length - 1, spb = (B[L] - B[0]) / L, E = tabEventsOf(g.raw, bpb), bars = Math.round(E.total / bpb), N = bars * per; if (bpb !== M.bpb || !bars) return null;
+  const beat = t => t <= B[0] ? (t - B[0]) / (B[1] - B[0]) : t >= B[L] ? L + (t - B[L]) / spb : ip(B, B.map((_, i) => i), t), C = new Map(), ear = new Map();
+  E.ev.forEach(e => { const k = Math.round(e.beat * D); if (!ear.has(k)) ear.set(k, []); ear.get(k).push({ p: e.midi, s: e.str, f: e.fret, tail: '' }); });
+  const pl = []; X.m.segs.forEach(q => { const n = q.b.length - 1; let l = null; for (const e of X.ev){ if (e.beat < q.b[0] - 1e-6 || e.beat > q.b[n] + 1e-6) continue; if (!l || e.beat - l.b > 1e-6) pl.push(l = { b: e.beat, t: 0, N: [] }); l.t = ip(q.b, q.t, e.beat); l.N.push(e); } });
+  // Tab í annarri áttund en upptakan
+  const oc = [0, 12, -12, 24, -24], hit = oc.map(() => 0); let tot = 0; pl.forEach(x => { const k = Math.round(beat(x.t) * D); x.k = k; const S = new Set(); for (const d of [-1, 0, 1]) (ear.get(k + d) || []).forEach(y => S.add(y.p)); x.N.forEach(e => { tot++; oc.forEach((o, i) => { if (S.has(e.midi + X.m.sh + o)) hit[i]++; }); }); });
+  const bi = hit.indexOf(Math.max(...hit)), up = bi && hit[bi] > 2 * hit[0] && hit[bi] > 0.3 * tot ? oc[bi] : 0;
+  const cov = new Uint8Array(N); X.m.segs.forEach(q => { const a = Math.max(0, Math.round(beat(q.t[0]) * D)), z = Math.min(N - 1, Math.round(beat(q.t[q.t.length - 1]) * D)); for (let k = a; k <= z; k++) cov[k] = 1; });
+  ear.forEach((v, k) => { if (k >= 0 && k < N && !cov[k]) C.set(k, v); });
+  let used = new Set();
+  pl.forEach((x, i) => {
+    const P = x.N.map(e => e.midi + X.m.sh + up), fits = k => (ear.get(k) || []).some(y => P.includes(y.p)); let k = x.k;
+    if (!fits(k)){ if (fits(k - 1) && !used.has(k - 1)) k--; else if (fits(k + 1) && !(pl[i + 1] && pl[i + 1].k <= k + 1)) k++; }
+    if (used.has(k)) k++; if (k < 0 || k >= N || used.has(k)) return; used.add(k);
+    const row = [], free = new Set([0, 1, 2, 3, 4, 5]), todo = []; x.N.forEach((e, j) => { const p = P[j], s = e.str, f = p - (G_OPEN6[s] || 0); if (s < 6 && f >= 0 && f <= 22 && free.has(s) && !up && Math.abs(f - e.fret) < 3){ free.delete(s); row.push({ p, s, f, tail: f === e.fret && /^[hpb~\/\\]$/.test(e.tail || '') ? e.tail : '' }); } else todo.push(p); });
+    const at0 = row.length ? row[0].f : 3; todo.sort((a, b) => b - a).forEach(p => { let b = null; free.forEach(s => { const f = p - G_OPEN6[s]; if (f >= 0 && f <= 22 && (!b || Math.abs(f - at0) < Math.abs(b.f - at0))) b = { p, s, f, tail: '' }; }); if (b){ free.delete(b.s); row.push(b); } });
+    if (row.length) C.set(k, row);
+  });
+  const nm = ['E', 'B', 'G', 'D', 'A', 'E'], out = [String(g.raw).split('\n')[0], ''];
+  for (let a = 0; a < bars; a += 4){
+    const R = nm.map(x => x + '|');
+    for (let b = a; b < Math.min(bars, a + 4); b++){ for (let k = 0; k < per; k++){ const c = C.get(b * per + k) || [], w = Math.max(1, ...c.map(x => (x.f + '').length)); for (let s = 0; s < 6; s++){ const x = c.find(y => y.s === s); R[s] += (x ? x.f + '' : '').padEnd(w, '-') + (x && x.tail || '-'); } } for (let s = 0; s < 6; s++) R[s] += '|'; }
+    out.push(...R, '');
+  }
+  let own = 0; cov.forEach(v => { own += v; }); return { raw: out.join('\n'), cv: Math.round(100 * own / N), notes: used.size };
+}
+/* Býr „Gítar, betrumbætt“ til (aftur) ef tabið af netinu eða hlustunin breyttist. Útgáfu sem þú breyttir er aldrei hent. */
+const gmixHash = v => textHash('1|' + v.gnet.raw + '|' + v.gitar.raw);
+async function gmixSync(s){
+  const v = s.vs; if (!v || !v.gitar || !v.gnet || v.gitar.fast || !v.gitar.b || v.gitar.b.length < 8 || s.cs || verEdited(v.gmix)) return false;
+  const h = gmixHash(v); if (v.gmix && v.gmix.h === h) return false;
+  await new Promise(r => setTimeout(r, 30)); const bpb = v.gitar.bpb || s.bpb, H = gHeard(v.gitar, bpb), X = gmixMap(v.gnet.raw, bpb, H); await new Promise(r => setTimeout(r, 0));
+  const r = X && gmixTab(v.gitar, bpb, H, X, v.gitar.bpm); if (s.vs !== v || gmixHash(v) !== h) return false;
+  if (!r || r.notes < 8){ if (v.gmix && s.ver !== 'gmix') delete v.gmix; return false; }
+  while (S.song === s && s.ver === 'gmix' && S.playing) await new Promise(q => setTimeout(q, 500));
+  if (!verPut(s, 'gmix', { raw: r.raw, bpm: v.gitar.bpm, bpb, b: v.gitar.b, h })) return false; v.gmix.cv = r.cv; persist();
+  if (S.song === s){ if (s.ver === 'gitar' && !S.playing && !S.lrn && !verEdited(v.gitar)){ await setVer('gmix'); playerNote('Betrumbættur gítar er kominn: tab eftir fólk á ' + r.cv + '% af laginu, hitt er úr upptökunni. Það sem Bassaeyrað skrifaði eitt er undir „Gítar“.'); } else if (s.ver === 'gmix'){ S.parsed = prepare(s); render(); syncPlayerUI(); } else syncPlayerUI(); }
+  return true;
+}
+/* Finnur gítartab við lagið sjálft þegar þú opnar gítarinn (einu sinni á 3 dögum, mest 4 beiðnir). Aðeins tab sem passar við upptökuna er notað. */
+async function gnetAuto(s){
+  const v = s && s.vs; if (!STANDALONE || !v || s.cs || !v.gitar || v.gitar.fast || !v.gitar.b || S.gnBusy) return;
+  if (v.gnet){ await gmixSync(s); return; }
+  if (s.gnq && Date.now() - s.gnq < 3 * 86400000) return; const q = [s.artist, s.title].filter(Boolean).join(' ').trim(); if (!s.title || q.length < 3) return;
+  S.gnBusy = true;
+  try {
+    const r = await fetch(SEARCH_API + '?kind=guitar&q=' + encodeURIComponent(q), { credentials: 'omit', referrerPolicy: 'no-referrer' }), j = await r.json().catch(() => null); if (!j || !j.ok) return;
+    s.gnq = Date.now(); persist(); const want = normTitle(s.title), H = gHeard(v.gitar, v.gitar.bpb || s.bpb); let best = null;
+    const list = (Array.isArray(j.results) ? j.results : []).filter(x => x && /^https:\/\/tabs\.ultimate-guitar\.com\/tab\//.test(String(x.url)) && /^(guitar )?tabs?$/i.test(x.type || '') && want && (normTitle(x.title) === want || normTitle(x.title).startsWith(want + ' ') || want.startsWith(normTitle(x.title) + ' '))).slice(0, 3);
+    for (const x of list){ let t = null; try { t = await readerFetch(x.url); } catch(e){ continue; } const raw = clean(String(t.tab || '').slice(0, 500000)); if (!raw.trim()) continue; await new Promise(z => setTimeout(z, 0)); const m = gmixMap(raw, v.gitar.bpb || s.bpb, H); if (m && (!best || m.m.cover > best.c)) best = { c: m.m.cover, raw, url: x.url }; if (best && best.c >= 0.6) break; }
+    if (!best || s.vs !== v || v.gnet || !S.songs.includes(s)) return;
+    if (!verPut(s, 'gnet', { raw: best.raw, bpm: s.bpm, bpb: s.bpb })) return; v.gnet.web = true; persist(); await gmixSync(s);
+  } catch(e){ errSend('gnet: ' + (e && e.message)); } finally { S.gnBusy = false; }
+}
 const ip = (X, Y, x) => { let lo = 0, hi = X.length - 1; if (x <= X[0]) return Y[0]; if (x >= X[hi]) return Y[hi]; while (hi - lo > 1){ const q = (lo + hi) >> 1; if (X[q] <= x) lo = q; else hi = q; } return Y[lo] + (x - X[lo]) / Math.max(1e-6, X[hi] - X[lo]) * (Y[hi] - Y[lo]); };
 /* Tími í laginu -> staður í tabinu. wait: sekúndur þar til næsti kafli tabsins byrjar (bendillinn bíður þar). */
 function timeToBeat(t){
@@ -4892,7 +4974,7 @@ function srcsRender(){
 function ctlSum(){
   const b = $('ctlSum'), box = $('ctl'); if (!b || !box) return;
   const t = q => { const x = box.querySelector(q); return x ? x.textContent.trim() : ''; };
-  const on = box.querySelector('.band [aria-pressed="true"]'), mk = on ? on.dataset.c.slice(3) : PREFS.me, me = mk && BAND_T[mk], parts = [me, (t('.hear [aria-pressed="true"]') || (S.song && S.song.under === 'cmix' ? mxLabel(S.song) : '')), t('.vers [aria-pressed="true"]:not(.mode)')].filter(Boolean);
+  const on = box.querySelector('.band [aria-pressed="true"]'), mk = on ? on.dataset.c.slice(3) : S.song && verIns(S.song.ver) !== 'bass' ? verIns(S.song.ver) : PREFS.me, me = mk && BAND_T[mk], parts = [me, (t('.hear [aria-pressed="true"]') || (S.song && S.song.under === 'cmix' ? mxLabel(S.song) : '')), t('.vers [aria-pressed="true"]:not(.mode)')].filter(Boolean);
   b.hidden = !box.innerHTML; const open = $('vPlay').classList.contains('ctlopen');
   const gear = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>';
   const h = '<button type="button" class="cs" data-k="open" aria-expanded="' + open + '">' + (me ? '<svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + BAND_IC[mk] + '</svg>' : gear)
@@ -4918,7 +5000,7 @@ function ctlRender(){
   const gk = s.id + '|' + s.ver + '|' + (s.raw || '').length, g = !s.ver || s.ver === 'mine' ? null : box._gk === gk ? box._g : null;
   if (s.ver && s.ver !== 'mine' && box._gk !== gk && !box._gt){ box._gt = setTimeout(() => { box._gt = 0; if (S.song !== s || S.playing) return; try { box._g = gradeOf(s); } catch(e){ box._g = null; } box._gk = gk; ctlRender(); }, 600); }      // einkunnin er reiknuð á eftir, svo valið frjósi ekki
   const vs = [...vb.querySelectorAll('button[data-v]')].filter(x => !['up', 'make', 'gp'].includes(x.dataset.v));
-  const grp = v => v === 'gitar' || v === 'gnet' || v === 'net:g' ? 'g' : v === 'piano' || v === 'pnet' || v === 'net:p' ? 'p' : v === 'trommur' ? 'd' : 'b', mob = matchMedia('(max-width:700px)').matches, mg = { guitar: 'g', piano: 'p', drums: 'd' }[PREFS.me] || 'b';      // í síma: bara útgáfur af sama hljóðfæri (hljóðfærið er valið í „Ég spila á“)
+  const grp = v => v === 'gitar' || v === 'gmix' || v === 'gnet' || v === 'net:g' ? 'g' : v === 'piano' || v === 'pnet' || v === 'net:p' ? 'p' : v === 'trommur' ? 'd' : 'b', mob = matchMedia('(max-width:700px)').matches, mg = { guitar: 'g', piano: 'p', drums: 'd' }[PREFS.me] || 'b';      // í síma: bara útgáfur af sama hljóðfæri (hljóðfærið er valið í „Ég spila á“)
   const md = vs.filter(x => ['lrn', 'ly', 'kk'].includes(x.dataset.v)), vv = vs.filter(x => !['lrn', 'ly', 'kk'].includes(x.dataset.v) && (x.dataset.v.startsWith('net:') ? grp(x.dataset.v) === grp(s.ver || 'mine') || grp(x.dataset.v) === mg || !mob : !mob || !STANDALONE || !vidOf(s) || grp(x.dataset.v) === grp(s.ver || 'mine')));
   const mh = md.length ? '<div class="modes" role="group" aria-label="Æfa og texti">' + md.map(x => { const v = x.dataset.v, on = x.getAttribute('aria-pressed') === 'true';
     return '<button type="button" data-c="' + v + '" aria-pressed="' + on + '">' + (v === 'lrn' ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>' + (on ? 'Hætta að æfa' : 'Æfa') : v === 'kk' ? '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Karókí' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 11h16M4 16h10"/></svg>' + 'Texti') + '</button>'; }).join('') + '</div>' : '';
@@ -6042,7 +6124,7 @@ function openPlayer(song){
   S.pos = 0; S.mt = 0; S.loopT = S.loopA = null; S.loop = null; S.cur = -1; S.auKinds = []; unloadUnder(); refreshUnder();
   $('pTitle').textContent = song.title || 'Án titils'; $('pArtist').textContent = song.artist || '';
   show('vPlay'); $('stage').scrollTop = 0; $('octBar').hidden = true;
-  S.mk = ''; render(); syncPlayerUI(); wake(true); eyraResume(song); lyFetch(song); autoNext(song); ytAuto(song);
+  S.mk = ''; render(); syncPlayerUI(); wake(true); eyraResume(song); lyFetch(song); autoNext(song); ytAuto(song); if (verIns(song.ver) === 'guitar' || PREFS.me === 'guitar') gnetAuto(song);
   const h = $('hint'); h.classList.remove('note'); h.textContent = fixCan(song) || pnoCan(song) || mineCan(song) ? 'Ýttu á takt til að byrja þar, eða á nótu til að laga hana' : 'Ýttu á takt til að byrja þar'; h.style.opacity = 1; h.hidden = false; clearTimeout(S.hintT); S.hintT = setTimeout(hideHint, 4000);
 }
 function hideHint(){ $('hint').style.opacity = 0; }
@@ -6567,7 +6649,7 @@ async function netOpen(g){
       s.vs[key].web = true; s.vs[key].src = String(x.url).slice(0, 300);
       if (!s.ver){ s.vs.mine = s.vs.mine || { raw: s.raw, bpm: s.bpm, bpb: s.bpb, o: '', h: '', web: false }; s.ver = 'mine'; }
       $('netBg').hidden = true; PREFS.me = g === 'p' ? 'piano' : 'guitar'; savePrefs();
-      await setVer(key); saveSong();
+      await setVer(key); saveSong(); if (key === 'gnet') gmixSync(s).then(ok => { if (ok && S.song === s) playerNote('Betrumbættur gítar er kominn sem útgáfa: tabið sem þú valdir á réttum tíma í upptökunni, og það sem vantar kemur úr hlustuninni.'); }).catch(e => errSend('gmix: ' + (e && e.message)));
       playerNote((g === 'p' ? 'Hljómarnir' : 'Gítartabið') + ' af netinu er komið sem útgáfa: „' + verName(s, key) + '“. Það sem Bassaeyrað skrifar er áfram við hliðina.');
     } catch(e){ if (my !== netSeq) return; $('netSt').textContent = (e && e.msg) || 'Ekki tókst að sækja tabið.'; $('netRes').querySelectorAll('button').forEach(o => o.disabled = false); }
   });
@@ -6834,7 +6916,7 @@ async function gpAttach(song, p, j, fast){        // fast: fljót drög á meða
   note = got.length ? (fast ? 'Gítar og píanó eru komin, fyrstu drög. Bassaeyrað hlustar betur á þau í bakgrunni og lagar nóturnar sjálft.' : 'Nóturnar fyrir ' + got.map(g => g[2]).join(' og ') + ' eru ' + (song.gq ? 'uppfærðar' : 'komnar fyrir ofan tabið') + (blobs ? ', og hljóðið er á leiðinni.' : '.') + ' Margir tónar hljóma í einu, svo stöku nóta getur verið röng.') : kinds.length && blobs ? 'Hljóðið er komið, en nóturnar heyrðust ekki nógu vel til að skrifa þær.' : 'Ekkert nýtt fannst.';
   if (got.length && kinds.length === 1) note += kinds[0] === 'guitar' ? ' Ekkert píanó heyrist í laginu.' : ' Enginn gítar heyrist í laginu.';
   if (S.song === song){ if (song.ver === 'gitar' || song.ver === 'piano'){ S.tuning = tuningOf(song.raw); S.parsed = prepare(song); render(); } syncPlayerUI(); await refreshUnder(); if (got.length || !fast) playerNote(note); }
-  if (!fast){ autoNext(song); if (S.song && S.song !== song) autoNext(S.song); }
+  if (!fast){ if (song.vs && song.vs.gnet || S.song === song && (verIns(song.ver) === 'guitar' || PREFS.me === 'guitar')) gnetAuto(song).catch(e => errSend('gmix: ' + (e && e.message))); autoNext(song); if (S.song && S.song !== song) autoNext(S.song); }
 }
 /* Allt sjálfkrafa (notandinn vill ekki ýta á hnappa): á eftir bassanum koma gítar og píanó og svo textinn úr söngnum.
    Lag sem eldri útgáfa Bassaeyrans hlustaði á (engar trommur, rödd né hljóð án trommanna) fær nýju hlustunina þegar það er opnað.
@@ -10306,7 +10388,7 @@ function secSave(){ const G = SH.g, it = shIt(); it.sec = G.sec.map(x => [Math.r
    Öll gögnin eru í vm (tími laga í sek. í skránni), svo skjárinn þarf ekkert annað. ---- */
 const ME_N = { bass: 'Bassi', guitar: 'Gítar', piano: 'Píanó', drums: 'Trommur', vocals: 'Söngur', other: 'Hljómar' }, ME_DR = [['cr', 'Symbali'], ['rd', 'Ride'], ['hh', 'Hi-hat'], ['t1', 'Tom 1'], ['t2', 'Tom 2'], ['t3', 'Tom 3'], ['sd', 'Snerill'], ['ft', 'Gólftom'], ['bd', 'Bassatr.']];
 function meNotes(s, ins, m, k){
-  const V = s.vs || {}, L = ins === 'guitar' ? ['gitar', 'gnet'] : ins === 'piano' ? ['piano'] : ins === 'drums' ? ['trommur'] : [...new Set([verIns(s.ver || 'mine') === 'bass' ? s.ver : '', 'mix', 'eyra', 'mine'])], C = L.filter(x => x && V[x]).map(x => ({ ...s, ver: x, raw: s.ver === x ? s.raw : V[x].raw, bpm: V[x].bpm || s.bpm, bpb: V[x].bpb || s.bpb })); if (!s.ver) C.unshift({ ...s });
+  const V = s.vs || {}, L = ins === 'guitar' ? ['gmix', 'gitar', 'gnet'] : ins === 'piano' ? ['piano'] : ins === 'drums' ? ['trommur'] : [...new Set([verIns(s.ver || 'mine') === 'bass' ? s.ver : '', 'mix', 'eyra', 'mine'])], C = L.filter(x => x && V[x]).map(x => ({ ...s, ver: x, raw: s.ver === x ? s.raw : V[x].raw, bpm: V[x].bpm || s.bpm, bpb: V[x].bpb || s.bpb })); if (!s.ver) C.unshift({ ...s });
   for (const c of C){ try {
     const T = tabEventsOf(c.raw, c.bpb), E = T.ev.filter(e => e.inst === ins).sort((a, b) => a.beat - b.beat), M = E.length > 3 && mapOf(c); if (!M) continue;
     const spb = M.spb || 0.5, G = M.segs, out = [], open = {}; if (ins === 'bass' || ins === 'guitar') E.forEach(e => { if (open[e.str] == null) open[e.str] = e.midi - e.fret; });
