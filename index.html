@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-oTf3pcnBQfG1k70VnXZ7sOuQ97P7OEpxIo5PNaAxGQI=' 'sha256-tniACttrLB/OEn/zYbDp7LaTZ17lKHpuhMSYgi+X4OA=' 'sha256-gkU9kSv+ofZoJbofvKv06Z1+p4A7coFFPR5571Y0dZU=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-DWqsf/pX2fcBOUg5tCmN2YX9zPN6iKuFE/UwY9wpw9A=' 'sha256-R7lbWjteqeTOEsfS3tVSYGE6TR8cpRdrTqv7rtn7hPk=' 'sha256-gkU9kSv+ofZoJbofvKv06Z1+p4A7coFFPR5571Y0dZU=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -367,7 +367,7 @@ ellipse.lmk{fill:none;stroke-width:2.4}ellipse.lmk.ok{stroke:#1c9a4b}ellipse.lmk
 svg text{font-family:var(--ui);text-anchor:middle}.gt{font-size:7px;font-weight:700;fill:var(--bg)}.gx{font-size:9px;fill:var(--g-f)}.gf{font-size:9px;font-weight:700;fill:var(--g-f)}
 .grips .gt{fill:var(--s-bg)}
 #chPop{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:15;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 20px);background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:14px;padding:10px 8px 8px 14px;box-shadow:0 8px 30px rgba(0,0,0,.3)}
-#chPop[hidden]{display:none}
+#chPop[hidden]{display:none}#chPop:has(.cfx){flex-wrap:wrap;padding-right:44px}#chPop:has(.cfx)>.ib{position:absolute;right:4px;top:4px}#chPop .cfx{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center}#chPop .cfx p{flex:1 0 100%;margin:2px 0 0;font-size:13px;color:var(--muted)}#chPop .cfx button{min-width:44px;height:38px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:var(--raise);color:var(--fg);font-weight:600;font-size:14px}
 #chPop .cpn b{display:block;font-size:22px;line-height:1.1;color:var(--chord)}#chPop .cpn small{color:var(--muted);font-size:12px;white-space:nowrap}
 #chPop figure{margin:0;width:70px;text-align:center;cursor:pointer;border-radius:8px;padding:2px;transition:background .15s}#chPop figure.hit,#chPop figure:active{background:var(--raise)}#chPop figcaption{color:var(--accent);font-weight:600}#chPop .cpf{display:flex;gap:8px;align-items:flex-end;min-width:0}#chPop figure.pno{width:150px}
 .grip.pno{width:112px;padding:5px 4px 3px}.grip.pno b{margin-bottom:3px}
@@ -500,6 +500,7 @@ svg text{font-family:var(--ui);text-anchor:middle}.gt{font-size:7px;font-weight:
   #mini{display:none}
   #vPlay{padding-left:calc(60px + env(safe-area-inset-left,0px))}
   #vPlay>header,#vPlay>#srcs,#vPlay>#versB,#vPlay>#ctlSum,#vPlay>#ctl,#vPlay>#jobP,#vPlay>#lyNow,#vPlay>#hint,#vPlay #vidMsg,#vPlay #sheet>.dochead,#vPlay #sheet>.vinfo,#vPlay #sheet>.griprow,#vPlay>footer .prog,#vPlay>footer #vidMax,#vPlay>footer #vidSwap,#vPlay>footer #bpmDn,#vPlay>footer #bpmUp{display:none!important}
+  #chPop:has(.cfx){left:calc(70px + env(safe-area-inset-left,0px));right:calc(10px + env(safe-area-inset-right,0px));bottom:8px!important;transform:none;width:auto;max-width:none;gap:6px 12px;padding:8px 44px 8px 12px}#chPop:has(.cfx) .cpn{width:auto;display:block}#chPop:has(.cfx) figure{width:56px}#chPop:has(.cfx) figure.pno{width:120px}#chPop .cfx button{height:36px}
   #vPlay #sheet>.vinfo:has(.mkl b){display:block!important;margin:0 0 8px}#vPlay #sheet>.vinfo:has(.mkl b)>:not(.mkl){display:none}
   #vPlay>footer.bar{position:fixed;left:0;top:0;bottom:0;z-index:30;width:calc(60px + env(safe-area-inset-left,0px));padding:max(4px,env(safe-area-inset-top,0px)) 4px max(4px,env(safe-area-inset-bottom,0px)) calc(4px + env(safe-area-inset-left,0px));flex-direction:column;flex-wrap:nowrap;justify-content:center;align-items:center;gap:4px;border:0;border-right:1px solid var(--line);overflow:hidden}
   #vPlay>footer .tgroup{flex-direction:column;gap:2px}
@@ -1437,7 +1438,7 @@ h1,h2,h3,.disp{font-family:var(--ui);font-stretch:112%;letter-spacing:-.015em}
 @media (max-width:700px){.kacts{flex-wrap:nowrap}.kacts .btn{padding:0 6px;font-size:13px;flex:1 1 auto;min-width:0}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "0536822"; window.BASSATAB_BUILT = "23.12. kl. 23:18"; window.BASSATAB_STAMP = 1798067905;</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "763d243"; window.BASSATAB_BUILT = "23.12. kl. 23:39"; window.BASSATAB_STAMP = 1798069167;</script>
 </head>
 <body>
 <div id="app">
@@ -2432,7 +2433,7 @@ function topTint(force){
 }
 applyLook(); setInterval(() => { mxGuard(); topTint(); $('vPlay').classList.toggle('vsrc', !!(S.yt && !S.yt.dead && ((S.au && S.au.yt) || S.free))); }, 400); addEventListener('resize', () => topTint());
 /* Útgáfa appsins efst í stillingum, svo notandinn sjái að hann sé með nýjustu útgáfuna */
-function appVer(){ return window.BASSATAB_VERSION ? 'Bassatab 3.7 · ' + (window.BASSATAB_BUILT ? window.BASSATAB_BUILT + ' · ' : '') + window.BASSATAB_VERSION + ' · Bassaeyrað ' + EAR_V : 'Útgáfan í Claude · Bassaeyrað ' + EAR_V; }
+function appVer(){ return window.BASSATAB_VERSION ? 'Bassatab 3.8 · ' + (window.BASSATAB_BUILT ? window.BASSATAB_BUILT + ' · ' : '') + window.BASSATAB_VERSION + ' · Bassaeyrað ' + EAR_V : 'Útgáfan í Claude · Bassaeyrað ' + EAR_V; }
 function savePrefs(){ try { localStorage.setItem('bassatab.prefs', JSON.stringify(PREFS)); } catch(e){} }
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
 function newSong(o){ return Object.assign({ id: uid(), title: '', artist: '', url: '', raw: '', bpm: 80, bpb: 4, font: null, mode: 'follow', speed: 1, click: false, countIn: true, beats: [], under: 'bass', created: Date.now(), updated: Date.now() }, o); }
@@ -3021,6 +3022,40 @@ function csHTML(s){
   return '<p class="mkl">' + (!m.k ? 'Hljómarnir fylgja laginu og eru í sömu tóntegund.' : sh ? 'Hljómarnir fylgja laginu og eru færðir í tóntegund þess.' : up ? 'Hljómarnir fylgja laginu. <b>Settu capo á ' + n + '. band.</b>' : 'Hljómarnir fylgja laginu, en blaðið er ' + ht + ' ofar en upptakan.') + '</p>'
     + (m.k ? '<div class="mkb"><button type="button" data-cst="' + (sh ? 2 : 1) + '">' + (sh ? 'Sýna eins og blaðið er' + (up ? ' (capo ' + n + ')' : '') : 'Færa í tóntegund lagsins') + '</button></div>' : '');
 }
+/* ---------- Laga hljóm í hljómablaði: ýtt á hljóm þegar ekkert spilast -> réttur hljómur valinn ----------
+   Sama villa á öðrum stöðum (sami hljómur með sömu hljóma á undan og eftir) lagast líka; „Bara hér“ tekur það til baka. Hljómurinn breytist líka í song.ch, svo tabið, Sviðið og gripin fylgi. */
+function csEdit(raw, T, M){      // M: númer hljóms -> nýtt heiti eða null (taka út); skilar null ef textinn stemmir ekki
+  let k = 0, ok = true; const out = [];
+  for (const l of raw.split('\n')){ const W = [...l.matchAll(/\S+/g)]; if (!W.length || !W.every(m => CHORD_RE.test(m[0])) || /^\s*\[/.test(l)){ out.push(l); continue; }
+    let o = '', n = 0, hit = false; for (const m of W){ if (!T[k] || T[k].n !== m[0]) ok = false; const has = M.has(k), v = has ? M.get(k) : m[0]; k++; if (has) hit = true; if (v == null) continue; o = o.padEnd(Math.max(m.index, o.length ? o.length + 1 : 0)) + v; n++; } if (!hit) out.push(l); else if (n) out.push(o); }
+  return ok && k === T.length ? out.join('\n') : null;
+}
+const csSame = (T, i) => T.map((t, k) => k).filter(k => k === i || T[k].n === T[i].n && (T[k - 1] || {}).n === (T[i - 1] || {}).n && (T[k + 1] || {}).n === (T[i + 1] || {}).n);
+function csPick(s, i){      // tillögur: sami grunntónn (dúr, moll, 7) og svo algengustu hljómar lagsins
+  const T = csOf(s).T, n = T[i].n, m = n.match(/^([A-G][#b]?)(.*)$/); if (!m) return []; const N = {}; T.forEach(t => { N[t.n] = (N[t.n] || 0) + 1; }); const c = chordNotes(n), q = c && c.iv.includes(3), L = [];
+  if (/sus/.test(m[2])) L.push(shTr(m[1], 5), m[1], m[1] + 'm'); else L.push(q ? m[1] : m[1] + 'm', /7/.test(m[2]) ? m[1] + (q ? 'm' : '') : m[1] + (q ? 'm7' : '7'));
+  Object.keys(N).sort((a, b) => N[b] - N[a]).forEach(x => { if (!L.includes(x)) L.push(x); }); return L.filter(x => x !== n && CHORD_RE.test(x)).slice(0, 8);
+}
+function csFixHTML(i){
+  const s = S.song, q = csOf(s); if (!q || S.playing || !(q.T[i] || S.cfx) || csEdit(s.raw, q.T, new Map()) == null) return ''; const sh = csShifted(s), nm = x => sh ? shTr(x, sh) : x, u = S.cfx;
+  if (u && u.id === s.id && u.ver === s.ver && u.i === i) return '<div class="cfx"><p>' + (u.name == null ? 'Tekinn út' : 'Breytt') + (u.n > 1 ? ' á ' + u.n + ' stöðum' : '') + '.</p>' + (u.n > 1 ? '<button type="button" data-cf="one">Bara hér</button>' : '') + '<button type="button" data-cf="undo">Afturkalla</button></div>';
+  if (!q.T[i]) return ''; return '<div class="cfx"><p>Rangur hljómur? Breyta í:</p>' + csPick(s, i).map(x => '<button type="button" data-cf="=' + esc(x) + '">' + esc(nm(x)) + '</button>').join('') + '<button type="button" data-cf="del">Taka út</button></div>';
+}
+function csFixDo(i, name, only){
+  const s = S.song, q = csOf(s); if (!q || S.playing) return; const v = s.vs && s.vs[s.ver], K = only ? [i] : csSame(q.T, i), M = new Map(K.map(k => [k, name])), raw = csEdit(s.raw, q.T, M); if (raw == null) return;
+  const ct = v && v.ct && v.ct.length === q.T.length ? v.ct : null, was = { id: s.id, ver: s.ver, raw: s.raw, ct, ch: s.ch, o: v && v.o, i, name, n: K.length }; s.raw = raw;
+  const n2 = csOf(s); if (!n2 || n2.T.length !== q.T.length - (name == null ? K.length : 0)){ s.raw = was.raw; return; }
+  if (ct){ const at = K.map(k => ct[k]); if (name == null) v.ct = ct.filter((x, k) => !M.has(k)); s.ch = s.ch.map(c => at.some(x => Math.abs(x - Math.max(0, c[0])) < 0.06) ? (name == null ? null : [c[0], name]) : c).filter(Boolean); }
+  S.cfx = was; csFixDone(s, name == null ? null : i);
+}
+function csFixDone(s, i){
+  verSave(s); s.updated = Date.now(); persist(); pushSong(s); S.parsed = prepare(s); render(); syncPlayerUI(); draw(false);
+  if (i == null){ $('chPop').querySelector('.cfx').outerHTML = csFixHTML(S.cfx ? S.cfx.i : -1) || '<div class="cfx"></div>'; return; } const e = S.csE[i]; if (e){ const n = e.textContent.replace(/[()*]/g, ''); S.lastChord = n; chordPop(n, i); if (S.cfx) playChord(n); }
+}
+function csFixUndo(only){
+  const u = S.cfx, s = S.song; if (!u || !s || u.id !== s.id || u.ver !== s.ver || S.playing) return; const v = s.vs && s.vs[s.ver]; s.raw = u.raw; if (u.ct && v) v.ct = u.ct; s.ch = u.ch; S.cfx = null;
+  if (only) csFixDo(u.i, u.name, true); else csFixDone(s, u.i);
+}
 /* Lýsir upp hljóminn sem hljómar núna og næsta á eftir, og skrunar með */
 function csTick(follow){
   const s = S.song, m = S.vb ? csMapOf(s) : null, E = S.csE || []; if (!m || !E.length) return; const t = lyNowT(); if (t == null) return;
@@ -3456,7 +3491,7 @@ function gradeOf(s){
     if (v && v.fast) return { c: 'lo', t: 'Fyrstu drög. Bassaeyrað hlustar betur í bakgrunni og nóturnar lagast sjálfar.' };
     return k === 'piano' ? { c: 'mid', t: 'Í prófum voru um 7 af 10 píanónótum réttar þegar önnur hljóðfæri leika með (orgel og strengir geta bætt við nótum). Athugaðu með „Heyra“: ýttu á nótu þegar ekkert spilast.' }
       : { c: 'lo', t: 'Gítarinn er erfiðastur: í prófum náðist oft aðeins hluti nótnanna þegar önnur hljóðfæri leika með. Notaðu þetta sem drög og athugaðu með „Heyra“.' }; }
-  if (k === 'blad') return { c: 'mid', t: 'Appið skrifaði hljómana eftir upptökunni' + (lyT(s) ? '' + (lyT(s).src === 'ear' ? ', og textann eftir söngnum, svo sum orð geta verið misheyrð' : '') : '') + '. Í prófum var réttur hljómur yfir um 7 af 10 orðum, og 9 af 10 í einföldum lögum. Þú getur lagað blaðið með „Breyta tabi“.' };
+  if (k === 'blad') return { c: 'mid', t: 'Appið skrifaði hljómana eftir upptökunni' + (lyT(s) ? '' + (lyT(s).src === 'ear' ? ', og textann eftir söngnum, svo sum orð geta verið misheyrð' : '') : '') + '. Í prófum var réttur hljómur yfir um 7 af 10 orðum, og 9 af 10 í einföldum lögum. Er hljómur rangur? Ýttu á hann þegar lagið er stopp og veldu réttan.' };
   if (k === 'gnet' || k === 'pnet'){ const st = S.song === s ? S.bars.length : 1;
     return { c: 'mid', t: (k === 'pnet' ? 'Hljómar' : 'Gítartab') + ' eftir fólk af Ultimate Guitar.' + (k === 'pnet' && csOf(s) ? (csMapOf(s) ? '' : (s.beats || []).length >= 17 && (s.ch || []).length ? ' Hljómarnir geta ekki fylgt laginu enn: orðin í söngnum vantar eða þau passa ekki við blaðið.' : ' Hljómarnir fylgja laginu þegar Bassaeyrað er búið að hlusta.') : !st ? ' Hljómablöð segja ekki hvenær hver hljómur kemur, svo bendillinn fylgir ekki laginu: ýttu á hljóm til að heyra hann.' : mapOf(s) && (s.al || []).length >= 8 && !(v && v.lin) ? ' Bendillinn fylgir upptökunni.' : ' Bendillinn fylgir taktinum en ekki endilega réttum stað í laginu.') }; }
   if (k === 'trommur') return { c: 'mid', t: 'Bassatromma og sneriltromma eru yfirleitt réttar, hi-hat oftast. Symbalar eru óvissir og tom-tommur ekki skrifaðar.' };
@@ -3590,10 +3625,10 @@ function gripsHTML(doc){
   const h = names.slice(0, 24).map(n => { const g = gripFor(n, GI); return g ? '<button type="button" class="grip' + (g.piano ? ' pno' : '') + '" data-c="' + esc(n) + '"><b>' + esc(n) + '</b>' + drawGrip(g) + '</button>' : ''; }).join('');
   return h ? '<div class="griprow"><div class="gsel" role="group" aria-label="Hljóðfæri fyrir gripin">' + [['bass', 'Bassi'], ['guitar', 'Gítar'], ['piano', 'Píanó']].map(x => '<button type="button" data-g="' + x[0] + '" aria-pressed="' + (GI === x[0]) + '">' + x[1] + '</button>').join('') + '</div><div class="grips" role="group" aria-label="Hljómar í laginu">' + h + '</div>' + (names.length > 5 ? '<button type="button" class="gmore" data-n="' + names.length + '" aria-label="Sýna öll grip">' + names.length + '<small>öll grip</small></button>' : '') + '</div>' : '';
 }
-function chordPop(name){
+function chordPop(name, ci){
   const c = chordNotes(name); if (!c) return;
   const f = (g, t, i) => g ? '<figure data-pi="' + i + '" role="button" tabindex="0" aria-label="Spila ' + esc(name) + ' á ' + t.toLowerCase() + '"' + (g.piano ? ' class="pno"' : '') + '>' + drawGrip(g) + '<figcaption>▶ ' + t + '</figcaption></figure>' : '';
-  $('chPop').innerHTML = '<div class="cpn"><b>' + esc(name) + '</b><small>' + c.iv.map(i => pcNames(name)[(c.root + i) % 12]).join(' · ') + '</small></div><div class="cpf">' + f(gripOf(name, 'bass'), 'Bassi', 'bass') + f(gripOf(name, 'guitar'), 'Gítar', 'guitar') + f(pianoOf(name), 'Píanó', 'piano') + '</div><button type="button" class="ib" aria-label="Loka">✕</button>';
+  $('chPop').innerHTML = '<div class="cpn"><b>' + esc(name) + '</b><small>' + c.iv.map(i => pcNames(name)[(c.root + i) % 12]).join(' · ') + '</small></div><div class="cpf">' + f(gripOf(name, 'bass'), 'Bassi', 'bass') + f(gripOf(name, 'guitar'), 'Gítar', 'guitar') + f(pianoOf(name), 'Píanó', 'piano') + '</div><button type="button" class="ib" aria-label="Loka">✕</button>' + (ci >= 0 ? csFixHTML(ci) : ''); $('chPop').dataset.ci = ci >= 0 ? ci : '';
   $('chPop').dataset.n = name; $('chPop').hidden = false;
 }
 /* Hve breið lína á að vera: 2, 4, 8, 12… jafnir taktar í röð ef taktarnir eru jafn breiðir */
@@ -9112,7 +9147,7 @@ $('mPlay').onclick = () => $('bPlay').click();
   r.addEventListener('change', () => { S.mDrag = false; miniSeek(+r.value / 1000); r.blur(); });
   r.addEventListener('pointercancel', () => { S.mDrag = false; }); }
 $('sheet').addEventListener('click', e => { if (e.target.closest && e.target.closest('#shV')){ $('ctl').onclick(e); return; } const vi = e.target.closest && e.target.closest('.vinfo > p:first-child'); if (vi) return; const gs = e.target.closest && e.target.closest('[data-g]'); if (gs){ const sg = S.song; if (sg) S.gripMan = sg.id + '|' + sg.ver; setGrip(gs.dataset.g); if (!S.playing){ const f = $('sheet').querySelector('.grip[data-c]'), n = S.lastChord || (f && f.dataset.c); if (n) playChord(n, gs.dataset.g); } return; } const c = e.target.closest && e.target.closest('.c, .grip'); if (c){ const n = c.dataset.c || c.textContent.replace(/[()*]/g, ''); S.lastChord = n; if (!S.playing) playChord(n); chordPop(n); } else $('chPop').hidden = true; });
-$('chPop').onclick = e => { const f = e.target.closest && e.target.closest('[data-pi]'); if (f){ e.stopPropagation(); playChord($('chPop').dataset.n, f.dataset.pi); f.classList.add('hit'); setTimeout(() => f.classList.remove('hit'), 200); return; } $('chPop').hidden = true; };
+$('chPop').onclick = e => { if (e.target.closest && e.target.closest('.cfx')) return; const f = e.target.closest && e.target.closest('[data-pi]'); if (f){ e.stopPropagation(); playChord($('chPop').dataset.n, f.dataset.pi); f.classList.add('hit'); setTimeout(() => f.classList.remove('hit'), 200); return; } $('chPop').hidden = true; };
 $('keys').addEventListener('pointerdown', keyTap); $('keys').addEventListener('click', keyTap);
 $('keys').addEventListener('pointerdown', kDragStart); $('keys').addEventListener('pointermove', kDragMove); $('keys').addEventListener('pointerup', kDragEnd); $('keys').addEventListener('pointercancel', kDragEnd);
 $('keys').addEventListener('input', e => { if (e.target.id === 'kPos'){ S.kDrag = S.kDrag || null; const b = +e.target.value; if (S.playing){ S.kWas = true; pause(); } S.pos = b * S.song.bpb; S.cur = -1; fallDraw(); kSeekShow(); draw(true); } });
@@ -9138,9 +9173,11 @@ $('lrnX').onclick = () => { if (S.lrn && S.lrn.ses) sesEnd(); else lrnClose(); }
 for (const k of ['L', 'R', 'Dn', 'Up', 'OD', 'OU', 'Del', 'Undo', 'Done']) $('pf' + k).onclick = () => pnoDo(k);
 $('fixEar').onclick = () => { const F = S.fix; if (F) earAt(F.mine ? F.beat : F.g / F.T.per * S.song.bpb, ['bass', 'mix']); };
 $('pfEar').onclick = () => { const F = S.pf, B = F && F.P.bars[F.b]; if (B) earAt((F.b + F.k / B.g) * S.song.bpb, ['piano', 'mix']); };
+$('chPop').addEventListener('click', e => { const b = e.target.closest('[data-cf]'); if (!b) return; e.stopPropagation(); const f = b.dataset.cf, i = +$('chPop').dataset.ci; if (f === 'undo') csFixUndo(false); else if (f === 'one') csFixUndo(true); else csFixDo(i, f === 'del' ? null : f.slice(1), false); });
 $('sheet').addEventListener('click', e => {
   const cb = e.target.closest('[data-cst]'); if (cb && S.song){ S.song.cst = +cb.dataset.cst; persist(); render(); syncPlayerUI(); return; }
-  if (S.vb){ const c = e.target.closest('.ln .c'), i = c ? S.csE.indexOf(c) : -1, m = i >= 0 ? csMapOf(S.song) : null; if (m){ let b = null; const t = lyNowT() || 0; m.G.forEach(g => { if (g[1] === i && (b == null || Math.abs(g[0] - t) < Math.abs(b - t))) b = g[0]; }); if (b != null && !S.playing){ S.pos = timeToBeat(b).b; S.mt = b; S.lastClick = null; S.loopT = S.loopA = null; draw(false); hideHint(); } } return; }
+  if (S.vb){ const c = e.target.closest('.ln .c'), i = c ? S.csE.indexOf(c) : -1, m = i >= 0 ? csMapOf(S.song) : null; if (m){ let b = null; const t = lyNowT() || 0; m.G.forEach(g => { if (g[1] === i && (b == null || Math.abs(g[0] - t) < Math.abs(b - t))) b = g[0]; }); if (b != null && !S.playing){ S.pos = timeToBeat(b).b; S.mt = b; S.lastClick = null; S.loopT = S.loopA = null; draw(false); hideHint(); } }
+    if (i >= 0 && !S.playing){ if (S.cfx && S.cfx.i !== i) S.cfx = null; chordPop(c.textContent.replace(/[()*]/g, ''), i); } return; }
   const el = e.target.closest('.stave'); if (!el) return;
   if (!(e.target.closest('.c, .grip')) && !pnoTap(e)) fixTap(e);
   const st = S.staves[+el.dataset.i]; const r = el.getBoundingClientRect();
