@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Cajfwy+9fFbsZuEelrXHPENv4S3BhkkGqny2OU1MErs=' 'sha256-esi0cbd38x+YT76Ap9K4/SEFVmlZy4QfYgCXnggxCso=' 'sha256-VUtz+vHXZVuAdsNKm6WakTnUm0rJoOCh+B3/1Z5SoVA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4FDqQSxh6w1eycvLL2+Vzx7W7+EbaSJKUxZ0w+sY/cA=' 'sha256-iCD3IMcqXM9EZmJq0+MjPETXeAQDwRmN5vpDtU4OrCM=' 'sha256-VUtz+vHXZVuAdsNKm6WakTnUm0rJoOCh+B3/1Z5SoVA=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -1257,19 +1257,26 @@ h1,h2,h3,.disp{font-family:var(--ui);font-stretch:112%;letter-spacing:-.015em}
 .shft2{display:flex;gap:8px;margin-top:8px;flex:none}.shft2 button{flex:1}.shnext{flex:none;text-align:center;color:#a39b94;font:600 15px/1.3 var(--ui);padding:9px 0 max(2px,calc(env(safe-area-inset-bottom,0px) - 8px));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.shnext b{color:#fff}
 #shLk{position:absolute;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent 55%,#000 78%)}#shLk[hidden]{display:none}#shUn{position:relative;overflow:hidden;width:min(420px,86%);height:72px;border-radius:22px;background:#22201e;font:700 17px var(--ui);touch-action:none}#shUn i{position:absolute;inset:0;width:0;background:#ff5a3c}#shUn.h i{width:100%;transition:width 1s linear}#shUn span{position:relative}
 #vShow button[disabled]{opacity:.35}
+/* Velja tæki */
+.dvp{gap:0!important}.dvh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.dvh h3{margin:0;font:800 23px var(--ui);font-stretch:112%}#dvBody h4,#dvFoot h4{font:650 13.5px var(--ui);color:var(--muted);margin:16px 2px 7px}
+.dvr{width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;text-align:left;min-height:64px;padding:9px 14px 9px 10px;border-radius:17px;background:var(--raise);color:var(--fg);margin-bottom:7px;border:0}.dvr .di{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--panel)}.dvr .di svg{width:25px;height:25px}.dvr b{display:block;font:700 16px/1.25 var(--ui);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dvr small{display:block;font:500 13px/1.3 var(--ui);color:var(--muted);margin-top:1px}.dvr em{font:700 13.5px var(--ui);color:var(--accent)}.dvr[disabled]{opacity:1}.dvr[disabled] .di,.dvr[disabled] b{opacity:.5}
+.dvr.on{background:#1b7f45;color:#fff}.dvr.on .di{background:rgba(255,255,255,.18)}.dvr.on small,.dvr.on em{color:#e3f5ea}.dvr.on em{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:#1b7f45}.dvr .sp{width:22px;height:22px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:dvs .8s linear infinite}@keyframes dvs{to{transform:rotate(360deg)}}
+.dvcode{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:12px;align-items:center;padding:4px 2px 0}.dvcode b{display:block;font:650 15px var(--ui)}.dvcode small{color:var(--muted);font-size:13px}.dvcode input{width:100%;height:52px;border:2px solid var(--line);border-radius:14px;background:var(--panel);color:var(--fg);font:800 24px var(--ui);letter-spacing:.2em;text-align:center;padding:0 0 0 .2em;font-variant-numeric:tabular-nums}.dvcode input:focus{border-color:var(--accent);outline:0}.dvp #rxMsg{margin:8px 2px 0;min-height:20px;font-weight:600}.dvp #rxMsg.er{color:#c9301a}[data-look=dark] .dvp #rxMsg.er{color:#ff8a75}
+.dvf{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:6px}.dvf button{min-height:48px;border-radius:14px;background:var(--raise);color:var(--fg);font:650 14.5px/1.2 var(--ui);padding:6px 10px;border:0}.dvf button:only-child{grid-column:1/-1}
+#castBg,#rxBg{z-index:40}@media (max-width:700px) and (orientation:portrait){#castBg,#rxBg{align-items:flex-end;padding-top:0;padding-bottom:0}#castBg .sheetp,#rxBg .sheetp{border-radius:24px 24px 0 0;max-height:90dvh;padding-bottom:max(18px,env(safe-area-inset-bottom,0px))}}
 /* Svið: mixer, kaflar og uppsetning */
 #vShow{color-scheme:dark}#vShow .pane{scrollbar-width:none}#shLag .shmid{container-type:size}#shLag .l1{font-size:clamp(19px,min(8.6cqw,16cqh),66px)}#shLag .l0,#shLag .l2{font-size:clamp(14px,min(5.6cqw,9.4cqh),36px)}#shLag .cho{font-size:clamp(18px,min(12cqw,17cqh),70px)}
 
 #vShow{display:flex;flex-direction:column;padding-bottom:0}#vShow[hidden]{display:none}#vShow .pane{flex:1;min-height:0;display:none;flex-direction:column}#vShow[data-p=lag] #shLag,#vShow[data-p=mix] #shMix,#vShow[data-p=sec] #shSec,#vShow[data-p=list] #shList,#vShow[data-p=set] #shCfg{display:flex}#shSec,#shList,#shCfg{overflow-y:auto;overscroll-behavior:contain;padding-bottom:8px}#vShow .pane>*{flex-shrink:0}#vShow #shLag>.shmid{flex:1 1 0;min-height:0}
-.shhead{padding-top:9px;gap:3px 14px}.shhead h1{font-size:clamp(23px,3.2vw,40px)}.shhead p{color:#a39b94;font-size:clamp(14px,1.5vw,18px)}#shTk{position:absolute;inset:0;pointer-events:none}#shTk u{position:absolute;top:7px;bottom:7px;width:2px;background:#6b635d}
+.shhead{padding-top:9px;gap:3px 14px}.shhead h1{font-size:clamp(23px,3.2vw,40px)}.shhead p{color:#a39b94;font-size:clamp(14px,1.5vw,18px)}#shTrk{height:36px}#shTrk::before{display:none}#shTk{position:absolute;inset:0;border-radius:9px;overflow:hidden;background:#1a1817}#shTk u{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--sc) 52%,#0d0c0b);border-right:2px solid #000;font:700 11px/36px var(--ui);font-stretch:80%;color:#e9e2dc;text-decoration:none;text-align:center;overflow:hidden;white-space:nowrap;box-sizing:border-box}#shTk u.on{background:var(--sc);color:#fff}#shTk u.nx{box-shadow:inset 0 0 0 2px #ffc36a}#shTrk>i{position:absolute;width:3px!important;margin-left:-1.5px;top:-3px;bottom:-3px;height:auto!important;background:#fff!important;border-radius:2px;box-shadow:0 0 0 1px #000}
 .shctl{flex:none}.shft button{height:clamp(52px,8.6vh,88px);border-radius:18px}.shft2{gap:6px}.shft2 button{height:42px;padding:0 4px;font-size:13.5px;min-width:0}.shft2 [aria-pressed=true]{background:#ffc36a;color:#1a1206!important}.shnext{padding:7px 0 5px;font-size:13.5px}
 #shNav{flex:none;display:flex;margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:5px 6px max(5px,calc(env(safe-area-inset-bottom,0px) - 10px));background:#131211;border-top:1px solid #2b2826}#shNav button{flex:1;min-width:0;display:grid;justify-items:center;gap:3px;padding:5px 0;font:650 11.5px var(--ui);color:#a39b94;border-radius:12px}#shNav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#shNav [aria-pressed=true]{color:#ff5a3c}
 .vw{display:flex;gap:4px;background:#1a1817;border-radius:13px;padding:4px;margin:6px 0}.vw button{flex:1;height:34px;border-radius:10px;font:650 13.5px var(--ui);color:#a39b94!important}.vw [aria-pressed=true]{background:#38332f;color:#fff!important}
 #vShow button.big{height:48px;border-radius:14px;background:#ff5a3c;color:#170d09;font:750 15.5px var(--ui);padding:0 18px}#vShow button.big.lite{background:#22201e;color:#fff;width:100%;font-weight:650;font-size:14.5px;padding:0 8px}
 .mxe{margin:auto;text-align:center;display:grid;gap:14px;color:#cfc7c0;font:600 16px/1.4 var(--ui)}.mxe p{margin:0}
-#vShow #shMix>.mxs{flex:1 1 0;min-height:0;display:flex;gap:4px;padding:4px 0}.st{container-type:inline-size;flex:1 1 0;min-width:0;max-width:92px;display:flex;flex-direction:column;align-items:stretch;gap:5px;background:#161413;border-radius:12px;padding:5px 3px}.mxs{justify-content:center}.st.ma{background:#23201e}.st.sel{box-shadow:inset 0 0 0 2px var(--ch)}.st .nm{height:30px;font:700 12px var(--ui);font-size:clamp(7.6px,25.5cqw,13.5px);font-stretch:62%;letter-spacing:-.02em;padding:0;color:var(--ch)!important;white-space:nowrap;border-radius:7px}
+#vShow #shMix>.mxs{flex:1 1 0;min-height:0;display:flex;gap:4px;padding:4px 0}.mst{container-type:inline-size;flex:1 1 0;min-width:0;max-width:92px;display:flex;flex-direction:column;align-items:stretch;gap:5px;background:#161413;border-radius:12px;padding:5px 3px}.mxs{justify-content:center}.mst.ma{background:#23201e}.mst.sel{box-shadow:inset 0 0 0 2px var(--ch)}.mst .nm{height:30px;font:700 12px var(--ui);font-size:clamp(7.6px,23cqw,13.5px);font-stretch:62%;letter-spacing:-.02em;padding:0;color:var(--ch)!important;white-space:nowrap;border-radius:7px}
 .fd{flex:1;min-height:70px;position:relative;touch-action:none;cursor:ns-resize}.fd::before{content:"";position:absolute;left:50%;top:15px;bottom:15px;width:8px;margin-left:-4px;border-radius:4px;background:#000}.fd i{position:absolute;left:50%;top:15px;bottom:15px;width:8px;margin-left:-4px;border-radius:4px;background:var(--ch);transform:scaleY(0);transform-origin:bottom;opacity:.85}.fd i.hot{background:#ff2d2d}.fd u{position:absolute;left:12%;right:12%;height:1px;background:#6b635d;bottom:calc(15px + (100% - 30px)*.75)}.fd b{position:absolute;left:7%;right:7%;height:26px;border-radius:7px;background:linear-gradient(#f3eeea,#c9c1ba 46%,#1a1817 47%,#1a1817 54%,#c9c1ba 55%,#e4ddd7);bottom:calc(2px + (100% - 30px)*var(--v,.75));box-shadow:0 2px 6px #000}
-.st output{text-align:center;font:650 11px var(--ui);font-stretch:80%;font-variant-numeric:tabular-nums;color:#bdb5ae}.st .ms{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px}.st .ms button{height:34px;border-radius:8px;background:#2b2826;font:800 13px var(--ui);padding:0;min-width:0}.st [data-m=mu][aria-pressed=true]{background:#ff5a3c;color:#170d09!important}.st [data-m=so][aria-pressed=true]{background:#ffd34d;color:#1a1206!important}.st.off .fd{opacity:.35}
+.mst output{text-align:center;font:650 11px var(--ui);font-stretch:80%;font-variant-numeric:tabular-nums;color:#bdb5ae}.mst .ms{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px}.mst .ms button{height:34px;border-radius:8px;background:#2b2826;font:800 13px var(--ui);padding:0;min-width:0}.mst [data-m=mu][aria-pressed=true]{background:#ff5a3c;color:#170d09!important}.mst [data-m=so][aria-pressed=true]{background:#ffd34d;color:#1a1206!important}.mst.off .fd{opacity:.35}
 #shEq:empty{display:none}#shEq{background:#161413;border-radius:14px;padding:8px 12px 10px;margin:2px 0 6px;display:grid;gap:2px}#shEq p{margin:4px 0;color:#bdb5ae;font-size:14px;line-height:1.4}.eqh{display:flex;gap:8px;align-items:center}.eqh b{flex:1;font:700 14.5px var(--ui)}.eqh button,#shEq .hp{height:34px;border-radius:10px;background:#2b2826;padding:0 12px;font:650 13px var(--ui)}#vShow #shEq label{margin:0;display:grid;grid-template-columns:44px 1fr 46px;gap:8px;align-items:center;font:600 13px var(--ui);color:#bdb5ae}#vShow #shEq input{width:100%;min-width:0;height:32px;margin:0;accent-color:#ff5a3c;touch-action:pan-y}#shEq output{text-align:right;font-variant-numeric:tabular-nums}#shEq .hp[aria-pressed=true]{background:#ffc36a;color:#1a1206!important}
 .sco{display:flex;gap:6px;margin:4px 0 8px}.sco button{flex:1;min-height:46px;border-radius:13px;background:#22201e;font:650 13.5px var(--ui);padding:0 6px}.sco [aria-pressed=true],.seg2 [aria-pressed=true]{background:#ffc36a!important;color:#1a1206!important}.scs{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px}.scs button{position:relative;overflow:hidden;min-height:60px;border-radius:13px;background:#22201e;padding:7px 8px;text-align:left}.scs button i{position:absolute;left:0;top:0;bottom:0;width:0;background:#6d2b1d}.scs b,.scs small{position:relative;display:block}.scs b{font:700 14px/1.2 var(--ui);overflow-wrap:anywhere}.scs small{font-size:12px;color:#bdb5ae;margin-top:3px}.scs .on{box-shadow:inset 0 0 0 2.5px #ff5a3c}.scs .nx{box-shadow:inset 0 0 0 2.5px #ffc36a}.scs .lp{box-shadow:inset 0 0 0 2.5px #ffc36a}.scs .nx small,.scs .lp small{color:#ffc36a}
 .seg2{display:flex;gap:4px;background:#1a1817;border-radius:14px;padding:4px;margin:0 0 12px}.scs+.seg2{margin:10px 0 8px}.seg2 button{flex:1;min-width:0;min-height:42px;border-radius:11px;font:650 13.5px/1.15 var(--ui);padding:2px 4px}.scE{margin-top:10px}.shn{color:#a39b94;font-size:14px;margin:12px 2px}#vShow label{display:block;color:#bdb5ae;font:600 13px var(--ui);margin-bottom:5px}#vShow .pane input:not([type=range]){display:block;width:100%;height:46px;margin:5px 0 10px;border:0;border-radius:12px;background:#22201e;color:#fff;padding:0 13px;font:500 16px var(--ui);user-select:text;-webkit-user-select:text}.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{height:40px;padding:0 13px;border-radius:11px;background:#22201e;font:650 13.5px var(--ui)}
@@ -1278,16 +1285,23 @@ h1,h2,h3,.disp{font-family:var(--ui);font-stretch:112%;letter-spacing:-.015em}
 .swr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#1a1817;border-radius:14px;padding:10px 13px;margin-bottom:8px;font:650 15px var(--ui)}.swr span{flex:1;min-width:0}.swr small{display:block;font:400 13px/1.35 var(--ui);color:#a39b94;margin-top:2px}.swr i{width:50px;height:30px;border-radius:15px;background:#3a3531;position:relative;flex:none;transition:background .15s}.swr i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}.swr[aria-checked=true] i{background:#ff5a3c}.swr[aria-checked=true] i::after{transform:translateX(20px)}#shCfg input[type=range]{width:100%;height:34px;accent-color:#ff5a3c}
 .tnr{text-align:center;padding:4px 0 12px}.tnr b{font:800 64px/1 var(--ui)}.tnr.ok b{color:#3fc98a}.tnb{height:14px;border-radius:7px;background:#22201e;position:relative;margin:10px 0}.tnb::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:#8d857e}.tnb i{position:absolute;top:-3px;width:8px;height:20px;margin-left:-4px;border-radius:4px;background:#ff5a3c;transition:left .08s}.tnr.ok .tnb i{background:#3fc98a}.tnr span{color:#bdb5ae;font-size:14.5px}.shmid .cnt{color:#ffc36a}
 @media (max-height:700px) and (max-width:999px){.shnext{display:none}.shft button{height:50px}.shhead h1{font-size:21px}}
-@media (orientation:landscape) and (max-height:500px){#vShow:not([hidden]){display:grid;grid-template:"t h" 44px "b f" 22px "m f" minmax(0,1fr) "n f" auto/minmax(0,1fr) 196px;column-gap:14px;padding-bottom:0}.shtop{grid-area:t;height:44px;padding-top:8px}.shtop button{height:34px}.shbar{grid-area:b}.shhead{grid-area:h;display:block;overflow:hidden;padding-top:9px}.shhead h1,.shhead p{overflow:hidden;text-overflow:ellipsis}.shhead p{font-size:12.5px}.shhead h1,.shhead p{white-space:nowrap}.shhead h1{font-size:17px;line-height:19px}#vShow .pane{grid-area:m;min-height:0}.shctl{grid-area:f;display:flex;flex-direction:column;min-height:0;padding-bottom:6px}.shft{flex:1;min-height:0}.shft button{height:auto}.shft2{display:grid;grid-template-columns:1fr 1fr;gap:5px}.shft2 button{height:34px}.shnext{display:none}#shNav{grid-area:n;margin:0;padding:3px 0;border-radius:12px;background:none;border:0}#shNav svg{display:none}#shNav button{padding:7px 0;font-size:12.5px;background:#1a1817;border-radius:9px;margin:0 2px}.shmsg{font-size:12.5px;line-height:15px;min-height:16px}.vw{margin:3px 0 0;padding:2px}.vw button{height:27px}.st{gap:2px;padding:2px 3px}.st .nm{height:20px}.st .ms button{height:26px}.fd{min-height:48px}#shEq{position:absolute;z-index:3;left:max(16px,env(safe-area-inset-left,0px));right:226px;bottom:44px;box-shadow:0 0 0 100vmax rgba(0,0,0,.55);clip-path:inset(-400px -100vmax -10px -100vmax)}}
-#vShow.wide:not([hidden]){display:grid;grid-template:"t t t" 58px "l h r" auto "l b r" auto "l m r" minmax(0,1fr) "l x r" minmax(250px,40%) "f f f" auto/minmax(210px,270px) minmax(0,1fr) minmax(290px,350px);column-gap:20px;padding-bottom:12px}.wide .shtop{grid-area:t}.wide .shhead{grid-area:h}.wide .shbar{grid-area:b}#vShow.wide #shLag{display:flex;grid-area:m;padding-bottom:6px}#vShow.wide #shMix{display:flex;grid-area:x}#vShow.wide #shList{display:flex;grid-area:l}#vShow.wide[data-r=sec] #shSec,#vShow.wide[data-r=set] #shCfg{display:flex;grid-area:r;padding-top:52px}.wide #shNav{grid-area:r;align-self:start;margin:0;padding:4px;border:0;border-radius:14px;background:#1a1817;z-index:2}.wide #shNav svg,.wide #shNav [data-p=lag],.wide #shNav [data-p=mix],.wide #shNav [data-p=list]{display:none}.wide #shNav button{height:36px;padding:0;align-content:center;font-size:14px}.wide #shNav [aria-pressed=true]{background:#38332f;color:#fff!important}#vShow.wide[data-r] .pane{overflow-y:auto}#vShow.wide #shLag,#vShow.wide #shMix{overflow:hidden}
-.wide .shctl{grid-area:f;display:grid;grid-template:"q q q" 22px "v g n" auto/1fr minmax(300px,420px) 1fr;gap:4px 20px;align-items:center;padding-top:6px}.wide .shmsg{grid-area:q}.wide .shft{grid-area:g}.wide .shft button{height:60px}.wide .shft2{grid-area:v;margin:0}.wide .shnext{grid-area:n;text-align:right}.wide .st output{font-size:13px}.wide .mxs{gap:6px!important}.wide .vw{width:320px;align-self:center}
+@media (orientation:landscape) and (max-height:500px){#vShow:not([hidden]){display:grid;grid-template:"t h" 44px "b f" 22px "m f" minmax(0,1fr) "n f" auto/minmax(0,1fr) 196px;column-gap:14px;padding-bottom:0}.shtop{grid-area:t;height:44px;padding-top:8px}.shtop button{height:34px}.shbar{grid-area:b}.shhead{grid-area:h;display:block;overflow:hidden;padding-top:9px}.shhead h1,.shhead p{overflow:hidden;text-overflow:ellipsis}.shhead p{font-size:12.5px}.shhead h1,.shhead p{white-space:nowrap}.shhead h1{font-size:17px;line-height:19px}#vShow .pane{grid-area:m;min-height:0}.shctl{grid-area:f;display:flex;flex-direction:column;min-height:0;padding-bottom:6px}.shft{flex:1;min-height:0}.shft button{height:auto}.shft2{display:grid;grid-template-columns:1fr 1fr;gap:5px}.shft2 button{height:34px}.shnext{display:none}#shNav{grid-area:n;margin:0;padding:3px 0;border-radius:12px;background:none;border:0}#shNav svg{display:none}#shNav button{padding:7px 0;font-size:12.5px;background:#1a1817;border-radius:9px;margin:0 2px}.shmsg{font-size:12.5px;line-height:15px;min-height:16px}.vw{margin:3px 0 0;padding:2px}.vw button{height:27px}.mst{gap:2px;padding:2px 3px}.mst .nm{height:20px}.mst .ms button{height:26px}.fd{min-height:48px}#shEq{position:absolute;z-index:3;left:max(16px,env(safe-area-inset-left,0px));right:226px;bottom:44px;box-shadow:0 0 0 100vmax rgba(0,0,0,.55);clip-path:inset(-400px -100vmax -10px -100vmax)}}
+#vShow.wide:not([hidden]){display:grid;grid-template:"t t t" 58px "l h r" auto "l b r" auto "l m r" minmax(0,1fr) "l x r" minmax(236px,34%) "f f f" auto/minmax(210px,270px) minmax(0,1fr) minmax(290px,350px);column-gap:20px;padding-bottom:12px}.wide .shtop{grid-area:t}.wide .shhead{grid-area:h}.wide .shbar{grid-area:b}#vShow.wide #shLag{display:flex;grid-area:m;padding-bottom:6px}#vShow.wide #shMix{display:flex;grid-area:x}#vShow.wide #shList{display:flex;grid-area:l}#vShow.wide[data-r=sec] #shSec,#vShow.wide[data-r=set] #shCfg{display:flex;grid-area:r;padding-top:52px}.wide #shNav{grid-area:r;align-self:start;margin:0;padding:4px;border:0;border-radius:14px;background:#1a1817;z-index:2}.wide #shNav svg,.wide #shNav [data-p=lag],.wide #shNav [data-p=mix],.wide #shNav [data-p=list]{display:none}.wide #shNav button{height:36px;padding:0;align-content:center;font-size:14px}.wide #shNav [aria-pressed=true]{background:#38332f;color:#fff!important}#vShow.wide[data-r] .pane{overflow-y:auto}#vShow.wide #shLag,#vShow.wide #shMix{overflow:hidden}
+.wide .shctl{grid-area:f;display:grid;grid-template:"q q q" 22px "v g n" auto/1fr minmax(300px,420px) 1fr;gap:4px 20px;align-items:center;padding-top:6px}.wide .shmsg{grid-area:q}.wide .shft{grid-area:g}.wide .shft button{height:60px}.wide .shft2{grid-area:v;margin:0}.wide .shnext{grid-area:n;text-align:right}.wide .mst output{font-size:13px}.wide .mxs{gap:6px!important}.wide .vw{width:320px;align-self:center}
 @media (max-width:1249px){#vShow.wide:not([hidden]){grid-template-columns:172px minmax(0,1fr) 292px;column-gap:16px}.wide .sls em{display:none}.wide .shft2{display:grid;grid-template-columns:1fr 1fr}.wide .shft2 button{height:34px}.wide #shLag .vw{width:auto;align-self:stretch}}
 #vShow.wide:has(.eqh) #shMix{flex-direction:row;gap:12px}.wide #shEq:not(:empty){flex:0 0 min(320px,44%);align-content:start;overflow-y:auto}@media (max-width:1249px){#vShow.wide:has(.eqh){grid-template-rows:58px auto auto minmax(0,.35fr) minmax(430px,1fr) auto}#vShow.wide:has(.eqh) #shMix{flex-direction:column}.wide #shEq:not(:empty){flex:none}#vShow.wide:has(.eqh) #shLag{visibility:hidden}}
-@media (max-width:350px){#shNav button{font-size:10.5px}.mxs{gap:2px!important}.shft2 button{font-size:12px}#vShow .st{padding:5px 1px}}@media (max-width:640px) and (orientation:landscape){#vShow #shNav button{font-size:11px}}
+@media (max-width:350px){#shNav button{font-size:10.5px}.mxs{gap:2px!important}.shft2 button{font-size:12px}#vShow .mst{padding:5px 1px}}@media (max-width:640px) and (orientation:landscape){#vShow #shNav button{font-size:11px}}
+#shCv{flex:1 1 0;min-height:0;width:100%;display:none}#vShow[data-v=c]:not(.cnt) #shCv{display:block}#vShow[data-v=c]:not(.cnt) #shMid{display:none}#shDev{width:44px;display:grid;place-items:center;padding:0!important}#shDev.on{background:#1b7f45!important}#shDev svg{width:22px;height:22px}
+.bmi{width:26px;height:26px;display:block}#shBand{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:6px;padding:2px 0 6px}.bm{--g:0;min-width:0;display:grid;justify-items:center;align-content:center;gap:1px;padding:7px 2px 6px;border-radius:15px;background:color-mix(in srgb,var(--ch) 17%,#141210);text-align:center;color:#fff;position:relative}.bm .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--ch);color:#120f0d;box-shadow:0 0 0 calc(var(--g)*7px) color-mix(in srgb,var(--ch) 42%,transparent)}.bm b{font:700 12.5px/1.2 var(--ui);font-stretch:86%;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:4px}.bm small{font:600 11px var(--ui);color:color-mix(in srgb,var(--ch) 60%,#fff)}.bm.live{background:#141210;box-shadow:inset 0 0 0 2px var(--ch)}.bm.live .av{background:#26221f;color:var(--ch)}.bm.live small{color:#fff;background:#d8371e;border-radius:6px;padding:0 6px;font-weight:750}.bm.off{background:#141210}.bm.off .av{background:#2b2826;color:#8d857e;box-shadow:none}.bm.off b,.bm.off small{color:#8d857e}
+.mst .nm{display:grid;justify-items:center;gap:2px;height:46px!important}.mst .nm span{max-width:100%;overflow:hidden;text-overflow:clip}.mst .nm .bmi{width:24px;height:24px;transform:scale(calc(1 + var(--g,0)*.22))}.mst.ex{background:none;box-shadow:inset 0 0 0 1.5px #3a3531;align-items:center;justify-content:space-between;--ch:#e8e2dc}.mst.ex em,.mst.live output{font:750 10px var(--ui);font-stretch:76%;color:#fff;background:#d8371e;border-radius:5px;padding:2px 3px}.mst.live output{align-self:center}
+@container (max-width:46px){.mst .nm span{font-size:7px;letter-spacing:-.04em}.mst.live output,.mst.ex em{font-size:7px!important;padding:2px 1px!important}}@media (max-width:360px){.bdr{grid-template-columns:26px minmax(0,1fr) auto!important;gap:6px!important}.bdr .seg2{width:138px!important}.bdr .seg2 button{font-size:12px!important;padding:0 2px!important}.bdr input:not([type=range]){padding:0 9px!important;font-size:16px!important}}
+.bdh{margin:20px 2px 4px;font:800 19px var(--ui);font-stretch:112%}.bded{display:grid;gap:7px;margin-bottom:12px}.bdr{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:8px}.bdr .bmi{color:var(--ch);width:28px;height:28px}#stBody .bdr .bmi{filter:saturate(1.2) brightness(.82)}#vShow .bdr input:not([type=range]),.bdr input{margin:0;height:44px;width:100%;min-width:0;border:0;border-radius:12px;padding:0 12px;font:600 16px var(--ui)}#stBody .bdr input{background:var(--raise);color:var(--ink)}.bdr .seg2{margin:0;padding:3px;width:166px}#stBody .seg2{background:var(--raise)}#stBody .seg2 button{color:inherit}.bdr .seg2 button{min-height:38px;padding:0 6px;font-size:13.5px}.bdr .seg2 [data-b="1"][aria-pressed=true]{background:#d8371e!important;color:#fff!important}.rmx{width:44px;height:44px;border-radius:12px;font-size:16px}.addx{height:46px;border-radius:13px;font:650 14.5px var(--ui);background:#22201e;color:#fff}#stBody .addx{background:var(--raise);color:inherit}
+.wide #shBand{display:none}@media (max-height:700px) and (max-width:999px) and (orientation:portrait){.bm{padding:4px 2px;border-radius:12px}.bm .av{width:28px;height:28px}.bm .bmi{width:18px;height:18px}.bm b{margin-top:2px;font-size:11px}.bm small{font-size:9.5px}#shBand{gap:4px}.vw button{height:28px}.vw{margin:4px 0;padding:3px}}
+@media (orientation:landscape) and (max-height:500px){#shTrk{height:20px}#shTk u{line-height:20px;font-size:10px}#shBand{grid-template-columns:repeat(var(--n1,7),minmax(0,1fr));gap:4px;padding:3px 0 2px}.bm{padding:3px 1px;border-radius:10px}.bm .av{width:24px;height:24px}.bm .bmi{width:16px;height:16px}.bm b{font-size:10px;margin-top:1px}.bm small{display:none}.mst .nm{height:32px!important;gap:0}.mst .nm .bmi{width:17px;height:17px}#shLag .vw{order:3}}
 .shi .hd{padding:10px 0 10px 2px}.shi .dcard .ib{width:38px;flex:none}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "eebb4b7"; window.BASSATAB_BUILT = "23.12. kl. 17:09"; window.BASSATAB_STAMP = 1798045778;</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "1737cd1"; window.BASSATAB_BUILT = "23.12. kl. 17:56"; window.BASSATAB_STAMP = 1798048561;</script>
 </head>
 <body>
 <div id="app">
@@ -1486,10 +1500,10 @@ E|------------|-1--1-1-3---|"></textarea>
 
   <!-- SÝNINGIN -->
   <section id="vShow" class="view" data-p="lag" data-r="sec" hidden>
-    <div class="shtop"><button type="button" id="shX">Hætta</button><b id="shSet"></b><span id="shClock"></span><button type="button" id="shLock">Læsa</button></div>
+    <div class="shtop"><button type="button" id="shX">Hætta</button><b id="shSet"></b><span id="shClock"></span><button type="button" id="shDev" aria-label="Velja tæki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9v6h4l5 4V5L9 9z"/><path d="M17.500 9a4 4 0 0 1 0 6"/></svg></button><button type="button" id="shLock">Læsa</button></div>
     <div class="shhead"><h1 id="shT"></h1><p id="shA"></p></div>
-    <div class="shbar"><span id="shP0">0:00</span><div id="shTrk"><i></i><span id="shTk"></span></div><span id="shP1">0:00</span></div>
-    <div class="pane" id="shLag"><div class="shmid" id="shMid"></div><div class="vw" id="shVw"><button type="button" data-v="t">Texti</button><button type="button" data-v="b">Tab</button><button type="button" data-v="h">Hljómar</button></div></div>
+    <div class="shbar"><span id="shP0">0:00</span><div id="shTrk"><span id="shTk"></span><i></i></div><span id="shP1">0:00</span></div>
+    <div class="pane" id="shLag"><canvas id="shCv"></canvas><div class="shmid" id="shMid"></div><div class="vw" id="shVw"><button type="button" data-v="c">Taktar</button><button type="button" data-v="t">Texti</button><button type="button" data-v="b">Tab</button><button type="button" data-v="h">Hljómar</button></div><div id="shBand" aria-label="Hljómsveitin"></div></div>
     <div class="pane" id="shMix"></div>
     <div class="pane" id="shSec"></div>
     <div class="pane" id="shList"></div>
@@ -1574,34 +1588,25 @@ E|------------|-1--1-1-3---|"></textarea>
 </div>
 
 <!-- YouTube-myndband fyrir lagið -->
-<div class="sheetbg drop" id="castBg" hidden>
-  <div class="sheetp" role="dialog" aria-label="Tengja við annað tæki">
-    <h3>Tengja við annað tæki</h3>
-    <div class="rxbox">
-      <p class="rxh">Tölva, iPad eða sjónvarp með vafra</p>
-      <p class="msg" style="margin:0 0 8px">Á hinu tækinu: opnaðu <b>eythorjonas-lab.github.io/bassatab</b> → ýttu á <b>Tengja</b> (hátalaratáknið efst). Sláðu inn kóðann sem birtist þar.</p>
-      <div class="rxrow"><input id="rxCode" class="rxin" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="Kóði" autocomplete="off" aria-label="Kóði hátalarans"><button type="button" class="btn primary" id="rxGo">Tengja</button></div>
-      <p class="msg" id="rxMsg" role="status" style="margin:6px 0 0"></p>
-    </div>
-    <p class="rxh">AirPlay og Bluetooth</p>
-    <p class="msg" id="castMsg" role="status" style="margin:0 0 10px"></p>
-    <button type="button" class="calpad castgo" id="castGo" disabled>Geri tilbúið…</button>
-    <p class="msg" style="margin-top:10px">Á meðan spilað er á öðru tæki er YouTube-myndbandið falið (iPhone getur ekki sent það með). Í listanum eru Mac, Apple TV, Sonos og önnur AirPlay-tæki á sama Wi-Fi, og Bluetooth-heyrnartól og hátalarar sem síminn hefur tengst áður. Nýtt Bluetooth-tæki þarf að para einu sinni í Stillingum símans.</p>
-    <p class="msg"><b>MacBook neitar?</b> Á Mac-tölvunni: Kerfisstillingar → Almennt → AirDrop og Handoff → kveikja á <b>AirPlay-móttakara</b> og velja „Allir á sama neti“.</p>
-    <div class="lyrow"><button class="btn" id="castCal">Mæla seinkun</button><button class="btn" id="castNo">Loka</button></div>
-    <button class="btn wide" id="castOff" hidden style="margin-top:8px">Hætta, spila aftur í símanum</button>
+<div class="sheetbg" id="castBg" hidden>
+  <div class="sheetp dvp" role="dialog" aria-label="Velja tæki">
+    <div class="dvh"><h3>Velja tæki</h3><button type="button" class="ib" id="castNo" aria-label="Loka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" width="22" height="22"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div id="dvBody"></div>
+    <div class="dvcode" id="dvCode"><label for="rxCode"><b>Sérðu ekki tækið?</b><small>Sláðu inn kóðann sem sést á því</small></label><input id="rxCode" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="0000" autocomplete="off"></div>
+    <p class="msg" id="rxMsg" role="status"></p>
+    <div id="dvFoot"></div>
   </div>
 </div>
 
-<div class="sheetbg drop" id="rxBg" hidden>
-  <div class="sheetp rxp" role="dialog" aria-label="Bassatab-hátalari">
-    <h3>Tengja · þetta tæki spilar</h3>
-    <p class="msg" style="margin:0">Í símanum: opnaðu lag → ýttu á <b>Tengja</b> (hátalaratáknið efst) → sláðu inn kóðann:</p>
+<div class="sheetbg" id="rxBg" hidden>
+  <div class="sheetp rxp" role="dialog" aria-label="Þetta tæki spilar">
+    <h3>Þetta tæki spilar</h3>
+    <p class="msg" style="margin:0">Í símanum: ýttu á hátalaratáknið og veldu þetta tæki. Sjáist það ekki þar, sláðu inn kóðann:</p>
     <div class="rxcode" id="rxCodeShow" aria-live="polite">····</div>
     <p class="rxnow" id="rxNow"></p>
     <p class="msg" id="rxSt" role="status"></p>
-    <p class="msg">Hljóðið kemur úr þessu tæki og síminn stýrir (▶, hlé, hraði, staður). Hafðu þennan glugga opinn.</p>
-    <button type="button" class="btn wide" id="rxStop">Hætta</button>
+    <p class="msg">Hafðu þennan glugga opinn og kveikt á hljóðinu í tækinu.</p>
+    <button type="button" class="btn wide" id="rxStop">Hætta að spila hér</button>
     <p class="appver"></p>
   </div>
 </div>
@@ -2222,7 +2227,7 @@ function topTint(force){
 }
 applyLook(); setInterval(() => { mxGuard(); topTint(); $('vPlay').classList.toggle('vsrc', !!(S.yt && !S.yt.dead && ((S.au && S.au.yt) || S.free))); }, 400); addEventListener('resize', () => topTint());
 /* Útgáfa appsins efst í stillingum, svo notandinn sjái að hann sé með nýjustu útgáfuna */
-function appVer(){ return window.BASSATAB_VERSION ? 'Bassatab 2.3 · ' + (window.BASSATAB_BUILT ? window.BASSATAB_BUILT + ' · ' : '') + window.BASSATAB_VERSION + ' · Bassaeyrað ' + EAR_V : 'Útgáfan í Claude · Bassaeyrað ' + EAR_V; }
+function appVer(){ return window.BASSATAB_VERSION ? 'Bassatab 2.4 · ' + (window.BASSATAB_BUILT ? window.BASSATAB_BUILT + ' · ' : '') + window.BASSATAB_VERSION + ' · Bassaeyrað ' + EAR_V : 'Útgáfan í Claude · Bassaeyrað ' + EAR_V; }
 function savePrefs(){ try { localStorage.setItem('bassatab.prefs', JSON.stringify(PREFS)); } catch(e){} }
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
 function newSong(o){ return Object.assign({ id: uid(), title: '', artist: '', url: '', raw: '', bpm: 80, bpb: 4, font: null, mode: 'follow', speed: 1, click: false, countIn: true, beats: [], under: 'bass', created: Date.now(), updated: Date.now() }, o); }
@@ -4703,7 +4708,7 @@ function ctlRender(){
     return '<button type="button" data-c="' + v + '" aria-pressed="' + on + '">' + (v === 'lrn' ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>' + (on ? 'Hætta að æfa' : 'Æfa') : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 11h16M4 16h10"/></svg>' + 'Texti') + '</button>'; }).join('') + '</div>' : '';
   const vh = (vv.length ? '<p class="ch cv">Útgáfa af tabinu</p><div class="vers" role="group" aria-label="Útgáfa af tabinu">' + vv.map(x => { const v = x.dataset.v, on = x.getAttribute('aria-pressed') === 'true', dot = on && g && g.c && !['lrn', 'ly', 'web'].includes(v) && !v.startsWith('net:') ? '<b class="dot g' + g.c + '"></b>' : '';
     return '<button type="button" data-c="' + esc(v) + '" class="' + (['lrn', 'ly'].includes(v) ? 'mode' : v === 'web' || v.startsWith('net:') ? 'add' : '') + '" aria-pressed="' + on + '">' + dot + esc(v === 'web' ? '+ Annað tab' : v === 'net:g' ? '+ Gítartab af netinu' : v === 'net:p' ? '+ Hljómar af netinu' : x.textContent.trim()) + '</button>'; }).join('') + '</div>' : '');
-  const bh = STANDALONE && vidOf(s) ? bandHTML(s) : '', all = (bh ? '<p class="ch">Ég spila á</p>' + bh : '') + (hh ? '<p class="ch">Hvað heyrist</p>' + hh : '') + '<button type="button" class="ctlap" data-c="cast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"/><path d="M12 15l5 6H7z"/></svg>' + (NATIVE() ? 'Velja tæki' + (S.route && S.route.name ? ' · ' + esc(S.route.name) : '') : RX.on ? 'Spilar á ' + esc(RX.name) + ' · breyta' : 'Tengja við annað tæki') + '</button>' + vh + '<button type="button" class="ctlx" data-c="close">Loka</button>'; box._mh = mh;
+  const bh = STANDALONE && vidOf(s) ? bandHTML(s) : '', all = (bh ? '<p class="ch">Ég spila á</p>' + bh : '') + (hh ? '<p class="ch">Hvað heyrist</p>' + hh : '') + '<button type="button" class="ctlap" data-c="cast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"/><path d="M12 15l5 6H7z"/></svg>' + (NATIVE() ? 'Velja tæki' + (S.route && S.route.name ? ' · ' + esc(S.route.name) : '') : RX.on ? 'Spilar á ' + esc(RX.name) + ' · breyta' : 'Velja tæki') + '</button>' + vh + '<button type="button" class="ctlx" data-c="close">Loka</button>'; box._mh = mh;
   box.hidden = !all; if (box._h !== all){ const sl = box.querySelector('.vers'), x0 = sl ? sl.scrollLeft : 0; box.innerHTML = all; box._h = all; const v2 = box.querySelector('.vers'), on = v2 && v2.querySelector('[aria-pressed="true"]:not(.mode)'); if (v2) v2.scrollLeft = x0 || (on ? Math.max(0, on.offsetLeft - 90) : 0); }
   ctlSum();
 }
@@ -7456,7 +7461,7 @@ $('ctl').addEventListener('input', e => {
   const r = e.target.closest && e.target.closest('[data-mx]'); if (r && L && s.mx){ s.mx[r.dataset.mx] = Math.max(0.05, +r.value / 100); L.apply(); }
   const q = e.target.closest && e.target.closest('[data-eq]'); if (q){ const [x, i] = q.dataset.eq.split('|'), v = mxEq(s, x).slice(); v[+i] = +q.value; const o = q.parentNode.querySelector('output'); if (o) o.textContent = (v[+i] > 0 ? '+' : '') + v[+i] + ' dB'; mxEqSet(x, v, false); }
 });
-$('ctl').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; const c = b.dataset.c; if (c === 'close'){ $('vPlay').classList.remove('ctlopen', 'lctl', 'dctl'); const sb = $('srcs').querySelector('[data-u="ctl"]'); if (sb) sb.setAttribute('aria-pressed', 'false'); ctlSum(); return; } if (c.startsWith('me:')){ bandPick(c.slice(3)); return; } if (c.startsWith('mx:')){ mxSet(c.slice(3)); return; } if (c.startsWith('eq:')){ S.eqOpen = c.slice(3); ctlRender(); return; } if (c.startsWith('eqr:')){ mxEqSet(c.slice(4), [0, 0, 0], true); ctlRender(); return; } if (c.startsWith('eqp:')){ const [x, i] = c.slice(4).split('|'); mxEqSet(x, MX_PRE[+i][1].slice(), true); ctlRender(); return; } if (c.startsWith('u:')){ setUnder(c.slice(2)); return; } if (c === 'cast'){ castOpen(); return; } if (c === 'web'){ const s = S.song; if (s){ if (S.playing) pause(); S.swapWeb = s.id; openEditor(s); } return; } if (c === 's' || c === 'v') ctlOpen(c); else { const t = $('versB').querySelector('[data-v="' + c + '"]'); if (t) t.click(); } };
+$('ctl').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; const c = b.dataset.c; if (c === 'close'){ $('vPlay').classList.remove('ctlopen', 'lctl', 'dctl'); const sb = $('srcs').querySelector('[data-u="ctl"]'); if (sb) sb.setAttribute('aria-pressed', 'false'); ctlSum(); return; } if (c.startsWith('me:')){ bandPick(c.slice(3)); return; } if (c.startsWith('mx:')){ mxSet(c.slice(3)); return; } if (c.startsWith('eq:')){ S.eqOpen = c.slice(3); ctlRender(); return; } if (c.startsWith('eqr:')){ mxEqSet(c.slice(4), [0, 0, 0], true); ctlRender(); return; } if (c.startsWith('eqp:')){ const [x, i] = c.slice(4).split('|'); mxEqSet(x, MX_PRE[+i][1].slice(), true); ctlRender(); return; } if (c.startsWith('u:')){ setUnder(c.slice(2)); return; } if (c === 'cast'){ dvOpen(); return; } if (c === 'web'){ const s = S.song; if (s){ if (S.playing) pause(); S.swapWeb = s.id; openEditor(s); } return; } if (c === 's' || c === 'v') ctlOpen(c); else { const t = $('versB').querySelector('[data-v="' + c + '"]'); if (t) t.click(); } };
 $('ctlBg').onclick = () => ctlOpen(null);
 document.addEventListener('click', e => { const b = e.target.closest('.gmore'); if (!b) return; e.stopPropagation(); const r = b.closest('.griprow'), a = r.classList.toggle('all'); b.innerHTML = a ? '▲<small>færri</small>' : b.dataset.n + '<small>öll grip</small>'; b.setAttribute('aria-label', a ? 'Færri grip' : 'Sýna öll grip'); }, true);
 $('ctlSum').onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k; if (k === 'open'){ $('vPlay').classList.toggle('ctlopen'); ctlSum(); return; } if (k === 'pick'){ $('vidSwap').click(); return; } const x = $('ctl').querySelector('[data-c="' + k + '"]') || $('versB').querySelector('[data-v="' + k + '"]'); if (x) x.click(); };
@@ -7527,11 +7532,7 @@ async function rxPre(s){
   const ks = (await AUD.kinds(s.id).catch(() => [])).filter(k => !/^bassx/.test(k));
   for (const k of ks){ if (!RX.on || S.song !== s) return; try { if (DC.open) await dcSend(s, k); else await castUrl(s, k); } catch(e){} }
 }
-function castShow(){
-  const st = S.castSt || {}, b = $('castGo'); if (!b) return;
-  $('castMsg').textContent = S.cast ? 'Tengt. Ýttu á ▶ í laginu.' : st.msg || '';
-  b.hidden = !st.air && !S.cast; b.disabled = !st.ready; b.textContent = S.cast ? 'Skipta um tæki' : st.ready ? 'Velja tæki' : 'Geri tilbúið…';
-}
+const castShow = () => dvRender();
 /* iPhone-appið (ios/Bassatab.swiftpm): eigin hljóðleið og tækjalisti iOS. Vefurinn biður um listann og appið segir hvert hljóðið fer og hve mikil seinkunin er. */
 const NATIVE = () => !!(window.BASSATAB_NATIVE && window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.bassatab);
 const nat = cmd => { try { window.webkit.messageHandlers.bassatab.postMessage({ cmd }); } catch(e){} };
@@ -7546,17 +7547,10 @@ window.bassatabRoute = r => {
   if (S.song && ctlRender) ctlRender();
   if (was && was.name !== name && S.song) playerNote('Hljóðið fer núna í: ' + (name || KIND_NAME[kind] || 'annað tæki') + (v ? ' (seinkun ' + v + ' ms, bendillinn fylgir)' : '') + '.');
 };
-async function castOpen(){
-  const s = S.song; if (!s) return;
-  /* iPhone-appið: tækjalisti iOS beint, síminn streymir öllu hljóðinu (líka tabhljóði og YouTube) */
-  if (NATIVE()){ nat('route'); return; }
-  nowPlaying(); $('castBg').hidden = false; $('castOff').hidden = !S.castMode; $('rxMsg').textContent = RX.on ? 'Tengt við ' + RX.name + '.' : '';
-  S.castP = castPrep(s); await S.castP;
-}
 /* Upptakan valin og send á þjóninn: bæði AirPlay og Bassatab-hátalarinn sækja hana þangað */
 async function castPrep(s){
-  const el0 = S.audEl || document.createElement('audio'), air = !!el0.webkitShowPlaybackTargetPicker && STANDALONE;
-  const set = (msg, ready) => { S.castSt = { msg: air ? msg : 'AirPlay-listinn virkar aðeins í Bassatab á heimaskjá iPhone. Notaðu kóðann hér fyrir ofan.', m: msg, air, ready: air && ready, ok: ready }; castShow(); };
+  const el0 = S.audEl || document.createElement('audio'), air = !!el0.webkitShowPlaybackTargetPicker;
+  const set = (msg, ready) => { S.castSt = { msg, m: msg, air, ready: air && ready, ok: ready, id: s.id, kind: S.au && S.au.kind }; castShow(); };
   const k = S.auKinds || [];
   if (!(S.au && !S.au.yt && S.au.id === s.id)){
     const to = k.includes(s.under) ? s.under : k.includes('mix') ? 'mix' : k.find(x => ME_UNDER[PREFS.me] === x) || null;
@@ -7565,21 +7559,21 @@ async function castPrep(s){
     await setUnder(to); for (let i = 0; i < 30 && !(S.au && !S.au.yt); i++) await new Promise(r => setTimeout(r, 100));
     if (!(S.au && !S.au.yt)){ set('Náði ekki í hljóðið. Reyndu aftur.', false); return; }
   }
-  await new Promise(r => setTimeout(r, 1500)); if (RX.on || S.rxJoining){ set('Tengt við hátalara.', true); return; }      /* bein tenging sendir hljóðið, ekki eyða línunni í þetta */
+  if (RX.on || S.rxJoining){ set('Tengt við hátalara.', true); return; }      /* bein tenging sendir hljóðið, ekki eyða línunni í þetta */
   set('Sendi hljóðið á þjóninn svo tækið geti sótt það…', false);
-  try { const url = await castUrl(s, S.au.kind); if (S.song !== s) return; S.castSt = { msg: air ? 'Tilbúið. Ýttu á „Velja tæki“ og veldu Mac, Apple TV, Sonos eða Bluetooth-tæki.' : 'AirPlay-listinn virkar aðeins í Bassatab á heimaskjá iPhone. Notaðu kóðann hér fyrir ofan.', ready: air, air, ok: true, url, kind: S.au.kind, id: s.id }; castShow(); }
+  try { const url = await castUrl(s, S.au.kind); if (S.song !== s) return; S.castSt = { msg: 'Lagið er tilbúið', ready: air, air, ok: true, url, kind: S.au.kind, id: s.id }; castShow(); }
   catch(e){ set('Tókst ekki: ' + (e.message || e) + ' Athugaðu netið og reyndu aftur.', false); }
 }
 /* Verður að gerast beint í smellinum (iPhone leyfir tækjalistann aðeins þá) */
 function castPick(){
   const st = S.castSt || {}, el = S.audEl, s = S.song; if (!el || !s) return;
   /* YouTube-myndbandið (streymi sem AirPlay getur ekki sent) má ekki spila á meðan: iPhone reyndi að senda það líka og tengingin brast */
-  S.castMode = true; if (S.yt) closeVid(); $('castOff').hidden = false;
+  S.castMode = true; if (S.yt) closeVid();
   if (st.url && st.id === s.id && S.au && S.au.kind === st.kind && el.src !== st.url){
     if (S.playing) pause(); const t = el.currentTime || 0; el.src = st.url; S.au.url = st.url; S.au.remote = true;
     el.addEventListener('loadedmetadata', () => { try { el.currentTime = t; } catch(e){} }, { once: true }); try { el.load(); } catch(e){}
   }
-  try { el.webkitShowPlaybackTargetPicker(); } catch(e){ $('castMsg').textContent = 'Tækjalistinn opnaðist ekki: ' + (e.message || e); }
+  try { el.webkitShowPlaybackTargetPicker(); } catch(e){ dvErr('Tækjalistinn opnaðist ekki: ' + (e.message || e)); }
 }
 /* ---- Bassatab-hátalari: annað tæki með vafra (tölva, iPad, sjónvarp) spilar hljóðið, síminn er fjarstýring. Fer framhjá AirPlay og tækjalista Apple.
    Síminn spilar sama hljóð ÞEGJANDI (bendillinn fylgir því eins og áður) og sendir stöðuna á þjóninn; hátalarinn eltir hana eftir klukku þjónsins
@@ -7596,44 +7590,45 @@ async function rxPost(a, body){
   const r = await fetch(CAST_API + '/rx/' + a, { method: 'POST', body: JSON.stringify(body), headers: { 'Content-Type': 'application/json' }, credentials: 'omit', referrerPolicy: 'no-referrer' });
   const j = await r.json().catch(() => null); if (!r.ok || !j || !j.ok) throw new Error((j && j.error) || 'Þjónninn svaraði ekki.'); return j;
 }
-/* Síminn */
-async function rxJoin(){
-  const code = ($('rxCode').value || '').replace(/\D/g, '').slice(0, 4), s = S.song; if (!s) return;
-  if (code.length !== 4){ $('rxMsg').textContent = 'Kóðinn er 4 tölustafir. Hann sést á hinu tækinu.'; return; }
-  $('rxGo').disabled = true; $('rxMsg').textContent = 'Tengist…';
+/* Síminn: tengist með einum smelli (tækið fannst á sama neti) eða 4 stafa kóða. Þarf ekkert opið lag: lagið fer þangað um leið og það opnast. */
+async function rxJoin(code){
+  if (DV.wait) return; DV.wait = code; DV.msg = 'Tengist…'; DV.er = false; dvRender();
   try {
-    S.rxJoining = true;
-    /* Aðeins beðið eftir að upptakan sé valin, ekki eftir að hún sé komin á þjóninn (það tók 7 sek.): hljóðið fer beint í hátalarann */
-    for (let i = 0; i < 60 && !(S.au && !S.au.yt && S.au.id === s.id); i++){ if (S.castSt && !S.castSt.ok && /enga upptöku|Náði ekki/.test(S.castSt.m || '')) break; await new Promise(r => setTimeout(r, 100)); }
-    if (!(S.au && !S.au.yt)) throw new Error((S.castSt && (S.castSt.m || S.castSt.msg)) || 'Lagið á enga upptöku enn.');
-    const [j, off] = await Promise.all([rxPost('join', { c: code }), rxClock()]); RX.off = off;
-    if (RX.on && RX.c !== code) rxPost('bye', { c: RX.c, k: RX.k }).catch(() => {});
-    Object.assign(RX, { on: true, c: code, k: j.k, name: j.name || 'hátalarinn', kind: '', sid: '', url: '', warned: false });
-    if (S.playing) pause();
-    S.castMode = true; if (S.yt) closeVid(); $('castOff').hidden = false;
-    S.rxOn = true; const el = S.audEl; el.muted = true; rxHook(el);
-    /* Ekki beðið eftir beinu tengingunni: hljóðið fer af stað um leið og hún opnast, annars um þjóninn eftir mest ~3 sek. */
-    const my = RX.c; DC.ready = dcStart(); DC.ready.then(() => { if (RX.on && RX.c === my) rxSend(); });
-    $('castBg').hidden = true; ctlRender(); playerNote('Tengt við ' + RX.name + '. Ýttu á ▶: hljóðið kemur úr ' + RX.name + ' og tabið fylgir í símanum.');
-  } catch(e){ $('rxMsg').textContent = e.message || String(e); }
-  S.rxJoining = false; $('rxGo').disabled = false;
+    if (SN.on || SN.want){ SN.want = ''; if (SN.on) snOff(); if (dvMac()) nat('sonosoff'); }
+    const [j, off] = await Promise.all([rxPost('join', { c: code }), rxClock()]); if (RX.on) rxEnd(true);
+    Object.assign(RX, { on: true, c: code, k: j.k, off, name: j.name || 'hátalarinn', kind: '', sid: '', url: '', warned: false, useId: '', live: false });
+    if (S.playing) pause(); S.castMode = true; if (S.yt) closeVid(); S.rxOn = true; if (!RX.iv) RX.iv = setInterval(rxLook, 1000);
+    if (S.show){ DV.msg = 'Tengi Sviðið við ' + RX.name + '…'; dvRender(); await rxStage(); if (RX.live){ DV.msg = 'Tengt. Sviðið heyrist í ' + RX.name + '.'; DV.er = false; } }
+    else { const my = RX.c; DC.ready = dcStart(); DC.ready.then(() => { if (RX.on && RX.c === my) rxSend(); }); const s = S.song, vp = s && !$('vPlay').hidden; const ok = vp ? await rxUse(s) : true; DV.er = !ok; DV.msg = !vp ? 'Tengt við ' + RX.name + '. Opnaðu lag og ýttu á ▶.' : ok ? 'Tengt við ' + RX.name + '. Ýttu á ▶.' : 'Tengt, en þetta lag á enga upptöku enn. Opnaðu annað lag.'; }
+    $('rxCode').value = ''; ctlRender(); dvRender(); if (!DV.er && !$('castBg').hidden) setTimeout(() => { if (RX.on && !DV.er && !DV.wait && !$('castBg').hidden){ dvClose(); dvSay(DV.msg); } }, 1100);
+  } catch(e){ $('rxCode').value = ''; DV.msg = /fetch|network|Load failed/i.test(e.message || '') ? 'Næ ekki sambandi við netið. Reyndu aftur.' : e.message || String(e); DV.er = true; }
+  DV.wait = ''; dvRender();
+}
+/* Lagið verður að spila upptöku (tabhljóð og YouTube komast ekki í annað tæki): skipt einu sinni á hvert lag */
+async function rxUse(s){
+  const a = S.au; if (a && !a.yt && a.id === s.id){ if (a.el){ a.el.muted = true; rxHook(a.el); } return true; }
+  const k = S.auKinds || [], to = k.includes(s.under) ? s.under : k.includes('mix') ? 'mix' : k.find(x => ME_UNDER[PREFS.me] === x) || null, id = s.id + '|' + k.length; if (!to) return false; if (RX.useId === id) return !!(S.au && !S.au.yt); RX.useId = id;
+  await setUnder(to); for (let i = 0; i < 50 && !(S.au && !S.au.yt); i++) await new Promise(r => setTimeout(r, 100)); if (!(S.au && !S.au.yt && S.song === s)) return false; S.au.el.muted = true; rxHook(S.au.el); return true;
 }
 /* Bein tenging (WebRTC, aðeins innan netsins heima, engin ytri þjónusta): hljóðin fara beint úr símanum í hátalarann.
    Í gegnum þjóninn (Tailscale Funnel) komust aðeins ~0,45 MB/s, svo píanóhljóð (6,5 MB) tók 15 sek. Næst ekki samband: gamla leiðin um þjóninn. */
 const DC = { pc: null, ch: null, open: false, sent: {}, q: Promise.resolve() };
 const iceDone = pc => new Promise(ok => { if (pc.iceGatheringState === 'complete') return ok(); pc.addEventListener('icegatheringstatechange', () => { if (pc.iceGatheringState === 'complete') ok(); }); setTimeout(ok, 2500); });
 function dcStop(){ try { DC.pc && DC.pc.close(); } catch(e){} Object.assign(DC, { pc: null, ch: null, open: false, sent: {}, q: Promise.resolve() }); }
-async function dcStart(){
+async function dcStart(st){
   dcStop(); if (!window.RTCPeerConnection) return;
   try {
     const pc = new RTCPeerConnection({ iceServers: [] }), ch = pc.createDataChannel('a', { ordered: true }); ch.binaryType = 'arraybuffer'; Object.assign(DC, { pc, ch });
-    ch.onopen = () => { if (DC.ch !== ch) return; DC.open = true; RX.preId = ''; }; ch.onclose = () => { if (DC.ch === ch){ DC.open = false; DC.sent = {}; } };
+    ch.onopen = () => { if (DC.ch !== ch) return; DC.open = true; RX.preId = ''; }; ch.onclose = () => { if (DC.ch === ch){ DC.open = false; DC.sent = {}; rxLost(); } };
+    ch.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch(x){ return; } if (DC.ch !== ch || m.t !== 'live') return; if (m.ok && S.show) rxFin(true); else if (m.why) dvErr('Smelltu einu sinni á skjáinn í ' + RX.name + ', þá heyrist hljóðið þar.'); };
+    if (st){ st.getAudioTracks().forEach(t => { const q = pc.addTrack(t, st); try { const p = q.getParameters(); if (p.encodings && p.encodings[0]){ p.encodings[0].maxBitrate = 320000; q.setParameters(p).catch(() => {}); } } catch(x){} }); }
+    pc.onconnectionstatechange = () => { if (DC.pc === pc && /failed|disconnected/.test(pc.connectionState)) rxLost(); };
     await pc.setLocalDescription(await pc.createOffer()); await iceDone(pc);
-    await rxPost('sig', { c: RX.c, k: RX.k, m: { t: 'offer', sdp: pc.localDescription.sdp } });
+    await rxPost('sig', { c: RX.c, k: RX.k, m: { t: 'offer', sdp: opusHi(pc.localDescription.sdp) } });
     for (let i = 0; i < 12 && !DC.open && DC.pc === pc; i++){ await rxLook(true); await new Promise(r => setTimeout(r, 200)); }      /* bíður mest ~3 sek. */
   } catch(e){}
 }
-function dcSig(m){ if (m && m.t === 'answer' && DC.pc && !DC.pc.currentRemoteDescription) DC.pc.setRemoteDescription({ type: 'answer', sdp: m.sdp }).catch(() => {}); }
+function dcSig(m){ if (m && m.t === 'answer' && DC.pc && !DC.pc.currentRemoteDescription) DC.pc.setRemoteDescription({ type: 'answer', sdp: opusHi(m.sdp) }).catch(() => {}); }
 function dcSend(s, kind, urgent){
   const fk = s.id + '|' + kind; if (DC.sent[fk]) return DC.sent[fk];
   const job = async () => {
@@ -7655,27 +7650,28 @@ function rxHook(el){
   if (RX.hooked !== el){ RX.hooked = el; for (const ev of ['play', 'pause', 'seeked', 'ratechange']) el.addEventListener(ev, () => {
     if (!RX.on) return; if (ev === 'seeked' && performance.now() - RX.selfAt < 1500){ RX.selfAt = -1e9; return; }
     RX.n++; rxSend(); }); }
-  if (!RX.iv) RX.iv = setInterval(rxLook, 1000);
 }
 async function rxLook(setup){
-  const a = S.au; if (!RX.on || RX.look || !a || a.yt || !a.el) return;
-  if (!setup && S.song && (RX.sid !== S.song.id || RX.kind !== a.kind) && !RX.busy){ rxSend(); return; }      /* nýtt lag: sent strax, ekki fyrst við ▶ */
-  if (!setup && S.song && RX.preId !== S.song.id && !RX.busy) rxPre(S.song);
+  const a = S.au && !S.au.yt && S.au.el ? S.au : null, pl = S.song && !S.show && !$('vPlay').hidden; if (!RX.on || RX.look) return;
+  if (!setup && pl && !a){ rxUse(S.song).then(ok => { if (!ok && RX.warnId !== S.song.id && S.auKinds){ RX.warnId = S.song.id; playerNote('Þetta lag á enga upptöku enn, svo það heyrist ekki í ' + RX.name + '.'); } }); }
+  if (!setup && a && pl && RX.hooked !== a.el) rxHook(a.el);
+  if (!setup && a && pl && S.song && (RX.sid !== S.song.id || RX.kind !== a.kind) && !RX.busy){ rxSend(); return; }      /* nýtt lag: sent strax, ekki fyrst við ▶ */
+  if (!setup && a && pl && RX.preId !== S.song.id && !RX.busy) rxPre(S.song);
   RX.look = true;
   try {
     const j = await (await fetch(CAST_API + '/rx/look?c=' + RX.c + '&k=' + RX.k, { credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' })).json();
-    if (j && j.ok === false && /ekki lengur|Ekki leyft/.test(j.error || '')){ rxEnd(); playerNote('Hátalarinn hætti. Hljóðið kemur aftur úr símanum.'); return; }
+    if (j && j.ok === false && /ekki lengur|Ekki leyft/.test(j.error || '')){ rxGone(); return; }
     if (j && j.msgs) j.msgs.forEach(dcSig);
-    const r = j && j.rep, el = a.el;
-    if (j && !j.alive && !RX.warned){ RX.warned = true; playerNote(RX.name + ' svarar ekki. Er Bassatab-hátalarinn enn opinn þar?'); } else if (j && j.alive) RX.warned = false;
-    if (!r || r.n !== RX.n || !r.play || el.paused || !S.playing) return;
+    const r = j && j.rep, el = a && a.el;
+    if (j && !j.alive && !RX.warned){ RX.warned = true; dvSay(RX.name + ' svarar ekki. Er Bassatab enn opið þar?'); } else if (j && j.alive) RX.warned = false;
+    if (!el || S.show || !r || r.n !== RX.n || !r.play || el.paused || !S.playing) return;
     const target = r.pos + Math.max(0, Date.now() + RX.off - r.at) / 1000 * r.rate;
     if (Math.abs(el.currentTime - target) > 0.1){ RX.selfAt = performance.now(); el.currentTime = target; RX.fix++; }
   } catch(e){} finally { RX.look = false; }
 }
 async function rxSend(){
   if (RX.busy){ RX.again = true; return; }
-  const s = S.song, a = S.au; if (!RX.on || !s || !a || a.yt) return;
+  const s = S.song, a = S.au; if (!RX.on || S.show || !s || !a || a.yt) return;
   RX.busy = true;
   const ak = a.kind === 'cmix' ? 'cmix-' + a.mk : a.kind;
   try {
@@ -7687,22 +7683,24 @@ async function rxSend(){
     const el = a.el; a.el.muted = true;
     const st = { url: RX.url, title: s.title || '', artist: s.artist || '', play: S.playing && !el.paused, pos: el.currentTime || 0, at: Date.now() + RX.off, rate: el.playbackRate || 1, n: RX.n, fk: RX.fk || '' };
     const j = await rxPost('set', { c: RX.c, k: RX.k, st });
-    if (!j.alive && !RX.warned){ RX.warned = true; playerNote(RX.name + ' svarar ekki. Er Bassatab-hátalarinn enn opinn þar?'); } else if (j.alive) RX.warned = false;
-  } catch(e){ if (/ekki lengur|Ekki leyft/.test(e.message || '')){ rxEnd(); playerNote('Hátalarinn hætti. Hljóðið kemur aftur úr símanum.'); } }
+    if (!j.alive && !RX.warned){ RX.warned = true; dvSay(RX.name + ' svarar ekki. Er Bassatab enn opið þar?'); } else if (j.alive) RX.warned = false;
+  } catch(e){ if (/ekki lengur|Ekki leyft/.test(e.message || '')){ rxGone(); } }
   finally { RX.busy = false; if (RX.again){ RX.again = false; setTimeout(rxSend, 0); } }
 }
-function rxEnd(){
+function rxEnd(bye){
   if (RX.on) rxPost('bye', { c: RX.c, k: RX.k }).catch(() => {});
-  RX.on = false; S.rxOn = false; RX.preId = ""; dcStop(); clearInterval(RX.iv); RX.iv = 0; if (S.audEl) S.audEl.muted = false; ctlRender();
+  RX.on = false; S.rxOn = false; RX.preId = ''; rxFin(false); dcStop(); clearInterval(RX.iv); RX.iv = 0; if (S.audEl) S.audEl.muted = false; if (S.au && S.au.el) S.au.el.muted = false; ctlRender();
 }
+/* Hitt tækið hætti: lagið stoppar (annars færi það óvænt af stað í símanum), nema á Sviðinu þar sem hljóðið verður að halda áfram */
+function rxGone(){ const n = RX.name; rxEnd(); S.castMode = false; if (!S.show && S.playing) pause(); dvSay(n + ' hætti að spila. Hljóðið kemur aftur úr þessu tæki.' + (S.show ? '' : ' Ýttu á ▶.')); dvNear(); }
 /* ---- Sonos í Mac-appinu: appið finnur Sonos á heimanetinu og stýrir honum beint (UPnP, enginn Sonos-aðgangur). Sonos sækir hljóðið á þjóninn (castUrl).
    Tölvan spilar sama hljóð ÞEGJANDI og bendillinn fylgir því; Sonos fær heila sekúndu (hann tekur ekki brot) og tölvan hoppar á sömu sekúndu.
    Seinkun Sonos er mæld sjálfkrafa við hverja spilun (Mac-appið bíður eftir að staðurinn hjá Sonos hækki um sekúndu). ---- */
 window.bassatabSonos = m => {
   if (!m || typeof m !== 'object') return;
-  if (m.err){ playerNote(String(m.err).slice(0, 200)); return; }
+  if (m.err){ dvErr(String(m.err).slice(0, 200)); return; }
   if (m.on){ snOn(String(m.name || 'Sonos').slice(0, 80)); return; }
-  if (m.off){ snOff(); playerNote('Hætt að spila á Sonos. Hljóðið kemur aftur úr tölvunni.'); return; }
+  if (m.off){ SN.want = ''; snOff(); dvSay('Hætt að spila á Sonos. Hljóðið kemur aftur úr tölvunni.'); return; }
   if (m.nolan){ if (SN.on && !SN.noLan){ SN.noLan = true; SN.url = SN.sid = SN.kind = ''; errSend('sonos: heimanetið lokað, þjónninn notaður'); playerNote('Eldveggur tölvunnar hleypir Sonos ekki að. Sendi lagið um netið í staðinn, það tekur aðeins lengri tíma.'); snSend(); } return; }
   if (m.tick != null && SN.on){
     const el = S.au && S.au.el; if (!el || el.paused) return;
@@ -7716,7 +7714,7 @@ window.bassatabSonos = m => {
   }
 };
 async function snOn(name){
-  const s = S.song; if (!s){ playerNote('Opnaðu lag fyrst og veldu svo Sonos.'); nat('sonosoff'); return; }
+  const s = S.song; if (!s || $('vPlay').hidden){ SN.want = name; dvSay(name + ' er valinn. Opnaðu lag og ýttu á ▶.'); return; }
   if (RX.on) rxEnd();
   Object.assign(SN, { on: true, name, odd: 0, sid: '', kind: '', url: '', lag: PREFS.lagBy['Sonos: ' + name] != null ? PREFS.lagBy['Sonos: ' + name] : 700 });
   if (S.playing) pause();
@@ -7889,7 +7887,7 @@ function stRender(){
   let b = $('stbar'); if (!b){ const app = $('app'); if (!app) return; b = document.createElement('div'); b.id = 'stbar'; b.setAttribute('role', 'status'); app.appendChild(b);
     b.onclick = e => { const x = e.target.closest('[data-st]'); if (!x) return; const a = x.dataset.st;
       if (a === 'web') nat('reload'); else if (a === 'app'){ ST.pct = 0; ST.msg = 'Sæki nýja útgáfu af appinu…'; stRender(); nat('appupdate'); }
-      else if (a === 'route'){ if (NATIVE()) nat('route'); else if (S.song) castOpen(); }
+      else if (a === 'route'){ dvOpen(); }
       else if (a === 'job'){ const j = jobOf(x.dataset.id), s = j && S.songs.find(t => t.id === j.songId); if (s && S.song !== s) openPlayer(s); } }; }
   const parts = [];
   parts.push('<span class="si"><span class="dot' + (ST.net === false ? ' off' : ST.net == null ? ' wait' : '') + '"></span>' + (ST.net === false ? 'Ekkert samband við Bassaeyrað' : ST.net == null ? 'Tengist…' : 'Bassaeyrað tengt') + '</span>');
@@ -7898,7 +7896,7 @@ function stRender(){
   else if (act.length){ const j = act[0], v = jobView(j), kind = j.id.endsWith('.gp') ? 'Gítar og píanó' : j.id.endsWith('.up') ? 'Betri hlustun' : 'Bassaeyrað hlustar';
     parts.push('<button type="button" class="si grow" data-st="job" data-id="' + esc(j.id) + '" title="' + esc(v.m) + '">' + esc((j.title || 'Lag') + ' · ' + kind + ' · ' + (v.p || '') + ' · ' + v.m) + (v.w ? '<span class="bar2"><i style="width:' + v.w + '%"></i></span>' : '') + (act.length > 1 ? ' · +' + (act.length - 1) + ' í röð' : '') + '</button>'); }
   else parts.push('<span class="si grow">' + (JOBS.some(j => j.err) ? 'Verk mistókst, sjá safnið' : 'Ekkert í vinnslu') + '</span>');
-  const dev = SN.on ? 'Sonos: ' + SN.name : RX.on ? RX.name : S.route && S.route.name ? S.route.name : '';
+  const dev = dvNow();
   parts.push('<button type="button" class="si" data-st="route" title="Velja hvar hljóðið heyrist">🔈 ' + esc(dev || 'Velja hljóðtæki') + (PREFS.lag && !SN.on ? ' · seinkun ' + LAG() + ' ms' : SN.on ? ' · seinkun ' + SN.lag + ' ms' : '') + '</button>');
   if (ST.pct >= 0) parts.push('<span class="si">' + esc(ST.msg || 'Uppfæri…') + '<span class="bar2"><i style="width:' + ST.pct + '%"></i></span></span>');
   else if (ST.msg) parts.push('<span class="si">' + esc(ST.msg) + '</span>');
@@ -7918,6 +7916,7 @@ function rvTell(t){ if (!RV.c || t === RV.lastS) return; RV.lastS = t; rxPost('r
 function rvOpen(){      // verður að gerast í smellinum: vafrinn leyfir þá þessum spilara að spila seinna
   if (RX.on) rxEnd(); if (S.playing) pause();
   $('setBg').hidden = true; $('rxBg').hidden = false;
+  if (!RV.lv){ RV.lv = new Audio(); RV.lv.autoplay = true; RV.lv.src = URL.createObjectURL(rvSilence()); RV.lv.play().catch(() => {}); }
   const el = RV.el || (RV.el = new Audio()); el.preload = 'auto'; el.preservesPitch = true; el.webkitPreservesPitch = true;
   if (!RV.on){ const u = URL.createObjectURL(rvSilence()); el.src = u; el.play().catch(() => {}); RV.blob = u; RV.url = ''; RV.ready = false; }
   RV.on = true; if (!RV.c) rvStart();
@@ -7925,7 +7924,7 @@ function rvOpen(){      // verður að gerast í smellinum: vafrinn leyfir þá 
 }
 async function rvStart(){
   $('rxCodeShow').textContent = '····'; $('rxNow').textContent = ''; rvSt('Tengist þjóninum…'); RV.c = ''; RV.st = null; RV.linked = false;
-  try { const j = await rxPost('new', { name: rvName(), v: 5 }); if (!RV.on) { rxPost('bye', { c: j.code, k: j.k }).catch(() => {}); return; }
+  try { const j = await rxPost('new', { name: rvName(), v: 6 }); if (!RV.on) { rxPost('bye', { c: j.code, k: j.k }).catch(() => {}); return; }
     Object.assign(RV, { c: j.code, k: j.k, seq: 0 }); RV.off = await rxClock(); $('rxCodeShow').textContent = j.code; rvSt('Bíður eftir síma…'); }
   catch(e){ rvSt('Náði ekki í þjóninn: ' + (e.message || e) + ' Reyni aftur…'); if (RV.on) setTimeout(() => { if (RV.on && !RV.c) rvStart(); }, 3000); return; }
   if (!RV.iv) RV.iv = setInterval(rvSync, 200);
@@ -7944,7 +7943,7 @@ async function rvLoop(c){
   }
 }
 function rvState(st){
-  RV.st = st;
+  RV.st = st; if (RV.liveOn && RV.linked){ if (RV.el && !RV.el.paused) RV.el.pause(); return; }
   if (!RV.linked){ $('rxNow').textContent = ''; rvSt('Bíður eftir síma…'); if (RV.el && !RV.el.paused) RV.el.pause(); return; }
   if (!st){ if (RV.el && !RV.el.paused) RV.el.pause(); $('rxNow').textContent = ''; rvSt('Sími tengdur. Ýttu á ▶ í símanum.'); return; }
   $('rxNow').textContent = (st.title || '') + (st.artist ? ' · ' + st.artist : '');
@@ -7960,13 +7959,17 @@ async function rvAnswer(sdp){
   try { RV.pc && RV.pc.close(); } catch(e){} RV.recv = null;
   if (!window.RTCPeerConnection){ rvTell('vafrinn styður ekki beina tengingu'); return; }
   try {
-    const pc = new RTCPeerConnection({ iceServers: [] }); RV.pc = pc;
-    pc.ondatachannel = e => { const ch = e.channel; ch.binaryType = 'arraybuffer'; ch.onopen = () => rvTell('bein tenging opin'); ch.onmessage = rvMsg; ch.onclose = () => { if (RV.pc === pc) rvTell('bein tenging lokaðist'); }; };
-    pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed') rvTell('bein tenging náðist ekki'); };
-    await pc.setRemoteDescription({ type: 'offer', sdp }); await pc.setLocalDescription(await pc.createAnswer()); await iceDone(pc);
+    const pc = new RTCPeerConnection({ iceServers: [] }); RV.pc = pc; RV.liveOn = false; if (RV.lv) RV.lv.srcObject = null;
+    pc.ontrack = e => { if (RV.pc !== pc) return; try { e.receiver.jitterBufferTarget = 60; } catch(x){} RV.liveOn = true; if (RV.el) RV.el.pause(); RV.lv.srcObject = e.streams[0] || new MediaStream([e.track]); rvLive(); };
+    pc.ondatachannel = e => { const ch = e.channel; ch.binaryType = 'arraybuffer'; RV.ch = ch; ch.onopen = () => { rvTell('bein tenging opin'); if (RV.liveOn) rvLive(); }; ch.onmessage = rvMsg; ch.onclose = () => { if (RV.pc === pc) rvTell('bein tenging lokaðist'); }; };
+    pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed') rvTell('bein tenging náðist ekki'); if (RV.pc === pc && RV.liveOn && /failed|closed|disconnected/.test(pc.connectionState)) rvSt('Sambandið við Sviðið rofnaði…'); };
+    await pc.setRemoteDescription({ type: 'offer', sdp }); const an = await pc.createAnswer(); await pc.setLocalDescription({ type: 'answer', sdp: opusHi(an.sdp) }); await iceDone(pc);
     await rxPost('sig', { c: RV.c, k: RV.k, m: { t: 'answer', sdp: pc.localDescription.sdp } });
   } catch(e){ rvTell('bein tenging villa: ' + (e.message || e)); }
 }
+/* Sviðið: hljóðið kemur beint úr mixernum. Síminn þaggar niður í sér fyrst þegar þetta tæki segist spila. */
+async function rvLive(){ const say = o => { try { RV.ch && RV.ch.readyState === 'open' && RV.ch.send(JSON.stringify({ t: 'live', ...o })); } catch(e){} };
+  try { await RV.lv.play(); RV.lvB = false; $('rxNow').textContent = 'Sviðið'; rvSt('▶ Hljóðið kemur beint af Sviðinu'); say({ ok: 1 }); } catch(e){ RV.lvB = true; rvSt('Smelltu einu sinni hér til að kveikja á hljóðinu.'); say({ ok: 0, why: 1 }); } }
 function rvMsg(e){
   if (typeof e.data === 'string'){
     let m; try { m = JSON.parse(e.data); } catch(x){ return; }
@@ -7995,7 +7998,7 @@ const rvFmt = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStar
 function rvSync(){
   /* Hátalarinn spilar ÓHINDRAÐ: hann hoppar aðeins þegar síminn sendir nýja skipun (spila, hlé, hopp, hraði), aldrei til að elta. Allar leiðréttingar heyrast sem hökt,
      svo síminn (sem er þögull) eltir hátalarann í staðinn (rxLook). Safari er allt að sekúndu að ræsa hljóð: RV.lead lærir hve lengi og byrjar svo fyrr. */
-  const el = RV.el, st = RV.st; if (!RV.on || !el || !st || !RV.ready || !RV.url || !RV.linked) return;
+  const el = RV.el, st = RV.st; if (!RV.on || RV.liveOn || !el || !st || !RV.ready || !RV.url || !RV.linked) return;
   const now = performance.now(), target = st.play ? st.pos + Math.max(0, Date.now() + RV.off - st.at) / 1000 * st.rate : st.pos;
   if (!st.play){ if (RV.apply){ RV.apply = false; if (!el.paused) el.pause(); el.playbackRate = st.rate; try { el.currentTime = target; } catch(e){} } rvSt('Hlé · ' + rvFmt(el.currentTime || target)); return; }
   if (el.duration && el.ended){ rvSt('Lagið búið.'); return; }
@@ -8015,15 +8018,88 @@ function rvSync(){
   if (now - RV.rep > 900){ RV.rep = now;
     rxPost('rep', { c: RV.c, k: RV.k, r: { n: RV.n, pos: el.currentTime, at: Date.now() + RV.off, play: true, rate: el.playbackRate } }).catch(() => {}); }
 }
+/* Síðunni lokað eða hún endurhlaðin: tækið hverfur strax af listanum í símanum */
+addEventListener('pagehide', () => { const x = RV.on && RV.c ? RV : RX.on ? RX : null; if (x) try { navigator.sendBeacon(CAST_API + '/rx/bye', JSON.stringify({ c: x.c, k: x.k })); } catch(e){} });
 function rvStop(){
-  RV.on = false; try { RV.pc && RV.pc.close(); } catch(e){} RV.pc = null; clearInterval(RV.iv); RV.iv = 0; if (RV.c) rxPost('bye', { c: RV.c, k: RV.k }).catch(() => {}); RV.c = '';
+  RV.on = false; RV.liveOn = false; if (RV.lv) RV.lv.srcObject = null; try { RV.pc && RV.pc.close(); } catch(e){} RV.pc = null; clearInterval(RV.iv); RV.iv = 0; if (RV.c) rxPost('bye', { c: RV.c, k: RV.k }).catch(() => {}); RV.c = '';
   if (RV.el){ try { RV.el.pause(); } catch(e){} } if (RV.lock){ RV.lock.release().catch(() => {}); RV.lock = null; } $('rxBg').hidden = true;
 }
+/* ---- Velja tæki: eitt spjald, sama alls staðar (safn, spilari, Svið, stöðustikan, Mac-valmyndin). Ein röð á tæki, grænt = þar heyrist hljóðið núna. ---- */
+const DV = { list: [], sonos: [], near: [], wait: '', msg: '', er: false, iv: 0, cal: false };
+const DV_IC = { phone: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.500h2"/>', mac: '<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19.500h20"/>', bt: '<path d="M7 7.500l10 9-5 4.500V3l5 4.500-10 9"/>', airplay: '<path d="M7 17H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M12 14l5.500 6.500h-11z"/>', wired: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="14" width="5" height="7" rx="1.8"/><rect x="16.500" y="14" width="5" height="7" rx="1.8"/>', sonos: '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><circle cx="12" cy="14.5" r="3.5"/><circle cx="12" cy="6.8" r="1.2"/>', other: '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9a4 4 0 0 1 0 6"/>' };
+const dvIc = k => '<span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (DV_IC[k] || DV_IC.other) + '</svg></span>';
+const dvPhone = () => /iPhone|Android/.test(navigator.userAgent), dvMac = () => window.BASSATAB_NATIVE === 'mac' && NATIVE();
+const dvPost = (cmd, a) => { try { window.webkit.messageHandlers.bassatab.postMessage({ cmd, a: a || {} }); } catch(e){} };
+const dvKind = n => /iPad|Mac|Windows|tölva/i.test(n) ? 'mac' : /iPhone|Android/.test(n) ? 'phone' : 'airplay';
+function dvSay(t){ if (!$('castBg').hidden){ DV.msg = t; DV.er = false; dvRender(); } else if (S.show) shMsg(t, 4500); else if (!$('vPlay').hidden) playerNote(t); else toast(t); }
+function dvErr(t){ DV.msg = t; DV.er = true; if ($('castBg').hidden) dvSay(t); else dvRender(); }
+/* Hvar heyrist hljóðið núna? */
+const dvNow = () => RX.on ? RX.name : SN.on ? 'Sonos: ' + SN.name : SN.want ? 'Sonos: ' + SN.want : S.cast ? 'AirPlay-tæki' : S.route && S.route.name ? S.route.name : '';
+const dvRow = (id, ic, n, sub, st, dis) => '<button type="button" class="dvr' + (st === 'on' ? ' on' : '') + '" data-d="' + esc(id) + '"' + (dis ? ' disabled' : '') + (st === 'on' ? ' aria-current="true"' : '') + '>' + dvIc(ic) + '<span><b>' + esc(n) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' + (st === 'on' ? '<em>✓</em>' : st === 'w' ? '<i class="sp"></i>' : st ? '<em>' + esc(st) + '</em>' : '') + '</button>';
+function dvRender(){
+  if ($('castBg').hidden) return; const away = RX.on || SN.on || !!SN.want || !!S.cast, song = !!S.song && !$('vPlay').hidden, live = !!S.show; let h = '';
+  /* Þetta tæki. Í Mac-appinu eru öll hljóðtæki tölvunnar hér */
+  if (dvMac() && DV.list.length){ h += '<h4>Þessi tölva</h4>' + DV.list.map(d => dvRow('m:' + d.id, d.kind === 'phone' ? 'mac' : d.kind, d.name, { bt: 'Bluetooth', airplay: 'AirPlay, um 2 sek. á eftir', phone: 'Innbyggt', wired: 'Snúra' }[d.kind] || '', !away && d.on ? 'on' : '')).join(''); }
+  else h += dvRow('here', dvPhone() ? 'phone' : 'mac', dvPhone() ? 'Þessi sími' : 'Þetta tæki', S.route && S.route.name && S.route.kind !== 'phone' && !away ? 'Hljóðið fer í ' + S.route.name : live ? 'Best á sviði: snúra úr símanum í mixerinn'.replace('símanum', dvPhone() ? 'símanum' : 'tækinu') : dvPhone() ? 'Líka heyrnartól og Bluetooth sem síminn er tengdur við' : 'Hljóðið fer þangað sem tækið spilar', !away ? 'on' : 'Spila hér');
+  /* Tæki með Bassatab opið */
+  const near = DV.near.filter(x => !(RX.on && x.code === RX.c)); h += '<h4>Tölva, iPad eða sjónvarp</h4>'; if (RX.on) h += dvRow('rx', dvKind(RX.name), RX.name, live ? RX.live ? 'Sviðið heyrist þar, beint' : 'Tengi Sviðið…' : 'Tengt. Síminn stýrir', 'on');
+  h += near.map(x => dvRow('n:' + x.code, dvKind(x.name), x.name, x.linked ? 'Annar sími er tengdur núna' : 'Tilbúið', DV.wait === x.code ? 'w' : 'Tengja')).join('');
+  if (!RX.on && !near.length) h += '<p class="msg dvn">Ekkert tæki tilbúið. Opnaðu <b>eythorjonas-lab.github.io/bassatab</b> í tækinu sem á að spila, ýttu þar á hátalaratáknið og veldu „Láta þetta tæki spila“. Þá birtist það hér.</p>';
+  /* Sonos: aðeins Mac-appið getur talað við hann */
+  if (dvMac()){ h += '<h4>Sonos</h4>' + DV.sonos.map(x => { const on = (SN.on ? SN.name : SN.want) === x.name; return dvRow('s:' + x.i, 'sonos', x.name, live ? 'Ekki á Sviðinu: hann er um 0,8 sek. á eftir' : on ? SN.on ? 'Seinkun ' + SN.lag + ' ms, bendillinn fylgir' : 'Tilbúinn. Opnaðu lag' : '', on && !live ? 'on' : '', live); }).join('') + dvRow('sscan', 'other', DV.scan ? 'Leita að Sonos…' : DV.sonos.length ? 'Leita aftur' : 'Finna Sonos', DV.sonos.length ? '' : 'Tölvan þarf að vera á sama Wi-Fi', DV.scan ? 'w' : ''); }
+  /* AirPlay og Bluetooth í símanum */
+  if (!dvMac() && NATIVE()) h += '<h4>AirPlay og Bluetooth</h4>' + dvRow('nat', 'airplay', 'Opna listann í símanum', 'AirPlay, Bluetooth og heyrnartól', 'Velja');
+  else if (!dvMac() && window.WebKitPlaybackTargetAvailabilityEvent){ const st = S.castSt || {}, rdy = st.ready && S.song && st.id === S.song.id && S.au && S.au.kind === st.kind; h += '<h4>AirPlay</h4>' + dvRow('air', 'airplay', 'Apple TV, Mac eða hátalari', live ? 'Ekki á Sviðinu: AirPlay er um 2 sek. á eftir' : !song ? 'Opnaðu lag fyrst, þá er hægt að velja' : S.cast ? 'Tengt. Ýttu til að skipta' : DV.prep ? 'Geri lagið tilbúið…' : rdy ? 'Lagið er tilbúið' : st.id === S.song.id && st.msg ? st.msg : 'AirPlay er um 2 sek. á eftir', S.cast ? 'on' : DV.prep ? 'w' : !song || live ? '' : rdy ? 'Velja' : 'Undirbúa', !song || live); if (dvPhone()) h += '<p class="msg dvn">Bluetooth-tæki: tengdu það í Stillingum símans. Þá fer allt hljóð þangað sjálfkrafa.</p>'; }
+  const B = $('dvBody'); if (B._h !== h){ B._h = h; B.innerHTML = h; }
+  const f = '<div class="dvf">' + (away ? '<button type="button" data-d="here">Hætta, spila hér</button>' : '<button type="button" data-d="rv">Láta þetta tæki spila</button>') + '<button type="button" data-d="cal">Mæla seinkun' + (LAG() ? ' (' + LAG() + ' ms)' : '') + '</button>' + (dvMac() ? '<button type="button" data-d="bt">Tengja nýtt Bluetooth-tæki</button>' : '') + '</div>', F = $('dvFoot'); if (F._h !== f){ F._h = f; F.innerHTML = f; }
+  const m = $('rxMsg'); if (m.textContent !== DV.msg) m.textContent = DV.msg; m.classList.toggle('er', DV.er);
+}
+async function dvNear(){ if (DV.nb) return; DV.nb = true; try { const j = await (await fetch(CAST_API + '/rx/near', { credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' })).json(); if (j && j.ok && Array.isArray(j.L)) DV.near = j.L.slice(0, 8).map(x => ({ code: String(x.code).replace(/\D/g, '').slice(0, 4), name: String(x.name || 'Tæki').slice(0, 40), linked: !!x.linked })); if (DV.net){ DV.net = false; DV.msg = ''; DV.er = false; } } catch(e){ if (!DV.net && !$('castBg').hidden){ DV.net = true; DV.msg = 'Næ ekki sambandi við netið. Hljóðið kemur áfram úr þessu tæki.'; DV.er = true; } } DV.nb = false; dvRender(); }
+function dvOpen(){
+  if (RV.on){ $('rxBg').hidden = false; return; } if (window.BASSATAB_NATIVE === 'mac' && NATIVE() && !window.BASSATAB_DEVS){ nat('route'); return; }
+  $('setBg').hidden = true; $('castBg').hidden = false; DV.msg = ''; DV.er = false; $('rxCode').value = ''; if (dvMac()) dvPost('devs'); dvNear(); dvRender(); clearInterval(DV.iv); DV.iv = setInterval(() => { if ($('castBg').hidden){ clearInterval(DV.iv); return; } dvNear(); }, 2500);
+  if (S.song && !S.show && !$('vPlay').hidden && S.au && !S.au.yt && window.WebKitPlaybackTargetAvailabilityEvent && !NATIVE()) dvPrep();
+}
+async function dvPrep(){ if (DV.prep || !S.song) return; DV.prep = true; dvRender(); try { await castPrep(S.song); } catch(e){} DV.prep = false; dvRender(); }
+const dvClose = () => { $('castBg').hidden = true; if (document.activeElement) document.activeElement.blur(); };
+/* Aftur í þetta tæki, sama hvert hljóðið fór */
+async function dvHere(quiet){
+  const was = RX.on || SN.on || SN.want || S.cast || S.castMode; SN.want = ''; if (RX.on) rxEnd(true); if (SN.on) snOff(); if (dvMac()) nat('sonosoff'); if (!was) return; const air = S.cast; S.castMode = false; if (S.show) return;
+  if (S.song && !$('vPlay').hidden){ if (S.playing) pause(); if (S.au && S.au.remote) closeAu(); try { await loadUnder(); } catch(e){} syncPlayerUI(); } if (!quiet) dvSay(air ? 'Veldu símann í tækjalistanum ef hljóðið kemur enn úr hinu tækinu.' : 'Hljóðið kemur aftur úr þessu tæki.');
+}
+$('castBg').addEventListener('click', async e => {
+  if (e.target === $('castBg')){ dvClose(); return; } const b = e.target.closest('[data-d]'); if (!b || b.disabled) return; const d = b.dataset.d, v = d.slice(2);
+  if (d === 'here'){ if (S.cast){ try { S.audEl.webkitShowPlaybackTargetPicker(); } catch(x){} } await dvHere(); }
+  else if (d === 'rx') dvClose(); else if (d[0] === 'n' && d[1] === ':') rxJoin(v);
+  else if (d[0] === 'm' && d[1] === ':'){ await dvHere(true); DV.list.forEach(x => { x.on = String(x.id) === v; }); dvPost('dev', { id: +v }); DV.msg = 'Hljóðið fer í ' + ((DV.list.find(x => x.on) || {}).name || 'tækið') + '.'; DV.er = false; dvRender(); }
+  else if (d[0] === 's' && d[1] === ':'){ const x = DV.sonos.find(q => String(q.i) === v); if (x && (SN.on ? SN.name : SN.want) === x.name){ dvClose(); return; } if (x){ if (RX.on) rxEnd(true); dvPost('sonospick', { i: +v }); DV.msg = 'Tengi við ' + x.name + '…'; DV.er = false; dvRender(); } }
+  else if (d === 'sscan'){ DV.scan = true; DV.msg = ''; dvPost('sonosfind'); dvRender(); setTimeout(() => { if (DV.scan){ DV.scan = false; dvErr('Fann engan Sonos. Er tölvan á sama Wi-Fi og Sonos?'); } }, 12000); }
+  else if (d === 'nat') nat('route'); else if (d === 'bt') dvPost('btset');
+  else if (d === 'air'){ const st = S.castSt || {}; if (st.ready && S.song && st.id === S.song.id && S.au && S.au.kind === st.kind){ if (RX.on) rxEnd(true); castPick(); } else dvPrep(); }
+  else if (d === 'rv'){ dvClose(); if (S.show){ dvSay('Hættu á Sviðinu fyrst. Tæki sem spilar fyrir annað getur ekki stýrt sýningu á sama tíma.'); return; } rvOpen(); }
+  else if (d === 'cal'){ dvClose(); DV.cal = true; calOpen(); }
+});
+$('castNo').onclick = dvClose; $('rxCode').addEventListener('input', () => { const c = $('rxCode').value.replace(/\D/g, '').slice(0, 4); $('rxCode').value = c; DV.er = false; if (c.length === 4) rxJoin(c); });
+window.bassatabPick = () => dvOpen();
+window.bassatabDevices = o => { if (!o || typeof o !== 'object') return; const c = (L, f) => (Array.isArray(L) ? L : []).slice(0, 40).map(f); DV.list = c(o.list, x => ({ id: +x.id || 0, name: String(x.name || 'Hljóðtæki').slice(0, 80), kind: String(x.kind || ''), on: !!x.on })); DV.sonos = c(o.sonos, x => ({ i: +x.i || 0, name: String(x.name || 'Sonos').slice(0, 80) })); if (o.found != null){ DV.scan = false; if (!+o.found) dvErr('Fann engan Sonos. Er tölvan á sama Wi-Fi og Sonos?'); } dvRender(); };
+/* Sonos valinn áður en lag er opnað: tengist um leið og lagið er komið */
+setInterval(() => { if (SN.want && !SN.on && S.song && !S.show && !$('vPlay').hidden && S.au && !S.playing){ const n = SN.want; SN.want = ''; snOn(n); } }, 700);
+
+/* ---- Sviðið í annað tæki: hljóðið úr mixernum er sent BEINT (WebRTC, innan heimanetsins, um 0,1 sek.), svo sleðar, sóló og smellir heyrast þar strax ---- */
+const opusHi = sdp => sdp.replace(/a=rtpmap:(\d+) opus\/48000\/2\r\n/i, (m, p) => m + (new RegExp('a=fmtp:' + p + ' ').test(sdp) ? '' : 'a=fmtp:' + p + ' minptime=10\r\n')).replace(/a=fmtp:(\d+) (.*)\r\n/g, (m, p, r) => new RegExp('a=rtpmap:' + p + ' opus/').test(sdp) ? 'a=fmtp:' + p + ' ' + r.replace(/;?(sprop-)?stereo=\d|;?maxaveragebitrate=\d+/g, '') + ';stereo=1;sprop-stereo=1;maxaveragebitrate=320000\r\n' : m);
+function rxFin(on){ RX.live = on; if (SE.loc) seP(SE.loc.gain, on ? 0 : 1, 0.03); if (!$('castBg').hidden) dvRender(); }
+async function rxStage(){
+  if (!RX.on || !S.show || !seInit()) return; if (SE.safe){ shMsg('Varaspilarinn getur ekki sent í annað tæki. Hljóðið kemur úr þessu tæki.', 5000); return; }
+  if (!SE.ds){ SE.ds = SE.ac.createMediaStreamDestination(); SE.pre.connect(SE.ds); } const c = RX.c; rxFin(false); DC.ready = dcStart(SE.ds.stream);
+  for (let i = 0; i < 80 && RX.on && RX.c === c && S.show && !RX.live; i++) await new Promise(r => setTimeout(r, 100)); if (RX.live || !RX.on || !S.show || RX.c !== c) return;
+  dvErr('Náði ekki beinu sambandi við ' + RX.name + '. Tækin þurfa að vera á sama Wi-Fi. Hljóðið kemur úr þessu tæki á meðan.');
+}
+function rxLost(){ if (!RX.live) return; rxFin(false); if (S.show && RX.on){ dvSay('Sambandið við ' + RX.name + ' rofnaði. Hljóðið kemur úr þessu tæki. Reyni aftur…'); setTimeout(rxStage, 1500); } }
 /* Bluetooth-seinkun: appið spilar smelli á þekktum tíma og þú bankar þegar þú heyrir þá. Miðgildi muninum = hve miklu seinna tækið spilar (PREFS.lag).
    Engin vefsíða getur séð Bluetooth-tækið sjálft á iPhone, svo þetta er mælt eins og þú heyrir það. */
 const CAL = { on: false, clicks: [], taps: [], v: null };
 function calOpen(){ $('setBg').hidden = true; $('calBg').hidden = false; $('calRes').textContent = PREFS.lag ? 'Núna: ' + PREFS.lag + ' ms.' : ''; $('calUse').hidden = true; $('calGo').textContent = 'Byrja'; $('calPad').disabled = true; }
-function calClose(){ CAL.on = false; $('calBg').hidden = true; $('calGo').disabled = false; if (!$('vPlay').hidden) openSet(); }
+function calClose(){ CAL.on = false; $('calBg').hidden = true; $('calGo').disabled = false; if (DV.cal){ DV.cal = false; dvOpen(); } else if (!$('vPlay').hidden) openSet(); }
 function calStart(){
   ensureAudio(); const ac = S.ac; if (!ac) { $('calRes').textContent = 'Hljóðið fór ekki í gang. Reyndu aftur.'; return; }
   CAL.on = true; CAL.taps = []; CAL.clicks = []; CAL.v = null; $('calUse').hidden = true; $('calPad').disabled = false; $('calGo').disabled = true;
@@ -8051,28 +8127,16 @@ function calEnd(){
   $('calRes').textContent = 'Seinkun: ' + CAL.v + ' ms (óvissa um ±' + Math.max(10, Math.round(mad / 10) * 10) + ' ms). ' + (CAL.v > 700 ? 'Þetta er venjulegt fyrir AirPlay.' : CAL.v > 80 ? 'Þetta er venjulegt fyrir Bluetooth.' : 'Lítil seinkun.') + ' Ýttu á „Nota“.';
   $('calUse').hidden = false;
 }
-$('calOpen').onclick = calOpen; $('castNo').onclick = () => { $('castBg').hidden = true; }; $('castGo').onclick = castPick;
-function cxOpen(btn){
-  if (window.BASSATAB_NATIVE === 'mac' && NATIVE()){ nat('route'); return; }      // Mac-appið: listi yfir hljóðtæki Macsins (Bluetooth, AirPlay, heyrnartól)
-  const top = phoneBar.on && btn.id === 'cxLib' ? 60 : Math.round(btn.getBoundingClientRect().bottom + 6); document.documentElement.style.setProperty('--droptop', top + 'px');
-  if (!$('castBg').hidden || !$('rxBg').hidden){ $('castBg').hidden = true; $('rxBg').hidden = true; return; }      /* ýtt aftur = loka */
-  if (RV.on){ $('rxBg').hidden = false; return; }
-  const phone = matchMedia('(max-width:700px)').matches && navigator.maxTouchPoints > 0;
-  if (phone || RX.on){
-    if (S.song && !$('vPlay').hidden){ castOpen(); return; }
-    $('castBg').hidden = false; $('rxMsg').textContent = 'Opnaðu lag fyrst og ýttu svo aftur á Tengja.'; return;
-  }
-  rvOpen();
-}
-function cxMark(){ const on = RV.on || RX.on; document.querySelectorAll('.ib.cx').forEach(b => { b.classList.toggle('on', on); b.title = on ? (RV.on ? 'Tengt: þetta tæki spilar' : 'Tengt við ' + RX.name) : 'Tengja'; }); }
-setInterval(cxMark, 1000);
+$('calOpen').onclick = calOpen;
+const cxOpen = () => { if (!$('castBg').hidden || !$('rxBg').hidden){ $('castBg').hidden = true; $('rxBg').hidden = true; return; } dvOpen(); };
+function cxMark(){ const on = RV.on || RX.on || SN.on || !!SN.want || !!S.cast; $('shDev').classList.toggle('on', RX.on); document.querySelectorAll('.ib.cx').forEach(b => { b.classList.toggle('on', on); b.title = on ? (RV.on ? 'Þetta tæki spilar' : 'Hljóðið fer í ' + dvNow()) : 'Tengja'; }); }
+setInterval(cxMark, 1000); $('shDev').onclick = () => dvOpen();
 $('cxLib').onclick = e => cxOpen(e.currentTarget); $('cxPlay').onclick = e => cxOpen(e.currentTarget);
-$('rxGo').onclick = rxJoin; $('rxCode').onkeydown = e => { if (e.key === 'Enter') rxJoin(); };
-$('rxOpenS').onclick = rvOpen; $('rxStop').onclick = rvStop;
-$('rxBg').onclick = e => { if (e.target === $('rxBg')){ $('rxBg').hidden = true; if (!(RV.el && RV.blocked)) return; } if (e.target.id !== 'rxStop' && RV.el && RV.blocked){ RV.blocked = false; RV.pend = false; RV.apply = true; rvSync(); } };
+$('rxOpenS').onclick = dvOpen; $('rxStop').onclick = rvStop;
+$('rxBg').onclick = e => { if (RV.lvB && RV.liveOn && e.target.id !== 'rxStop'){ rvLive(); return; } if (e.target === $('rxBg')){ $('rxBg').hidden = true; if (!(RV.el && RV.blocked)) return; } if (e.target.id !== 'rxStop' && RV.el && RV.blocked){ RV.blocked = false; RV.pend = false; RV.apply = true; rvSync(); } };
 $('netClose').onclick = () => { netSeq++; $('netBg').hidden = true; };
 $('netBg').addEventListener('click', e => { if (e.target === $('netBg')){ netSeq++; $('netBg').hidden = true; } });
-$('castOff').onclick = async () => { if (RX.on) rxEnd(); S.castMode = false; $('castBg').hidden = true; if (S.playing) pause(); const s = S.song; if (S.au && S.au.remote){ closeAu(); } if (s) await loadUnder(); syncPlayerUI(); playerNote('Spilar aftur í símanum.'); }; $('castBg').onclick = e => { if (e.target === $('castBg')) $('castBg').hidden = true; }; $('castCal').onclick = () => { $('castBg').hidden = true; calOpen(); }; $('calGo').onclick = calStart; $('calNo').onclick = calClose;
+$('calGo').onclick = calStart; $('calNo').onclick = calClose;
 $('calPad').addEventListener('pointerdown', calTap);
 $('calBg').onclick = e => { if (e.target === $('calBg')) calClose(); };
 $('calUse').onclick = () => { if (CAL.v == null) return; PREFS.lag = CAL.v; if (S.route && S.route.name) PREFS.lagBy[S.route.name] = CAL.v; savePrefs(); syncPlayerUI(); $('lagVal').textContent = PREFS.lag; $('calRes').textContent = 'Komið: bendillinn miðast nú við ' + PREFS.lag + ' ms seinkun.'; $('calUse').hidden = true; };
@@ -8814,7 +8878,8 @@ const ME_X = { bass: 'bass', guitar: 'guitar', piano: 'piano', vocals: 'vocals',
 const cleanItem = o => { const num = (v, a, b, d) => typeof v === 'number' && isFinite(v) ? Math.max(a, Math.min(b, v)) : d, m = {}; for (const k of [...MX_STEMS, 'other', 'click']){ const c = cleanCh(o.m && o.m[k]); if (o.g && !o.m && typeof o.g[k] === 'number' && o.g[k] < 1) Object.assign(c, o.g[k] ? { v: 0.5 } : { mu: true }); if (Object.keys(c).length) m[k] = c; }
   return { s: String(o.s || '').slice(0, 40), note: String(o.note || '').slice(0, 200), m, ci: [0, 1, 2].includes(o.ci) ? o.ci : o.c === 'n' ? 0 : 1, ca: o.ca != null ? !!o.ca : o.c === 'a', r: num(o.r, 0.6, 1.4, 1), k: Math.round(num(o.k, -6, 6, 0)), a: !!o.a, tr: num(o.tr, 0.05, 10, null), sec: Array.isArray(o.sec) ? o.sec.slice(0, 80).filter(x => Array.isArray(x) && isFinite(x[0])).map(x => [+x[0], String(x[1] || 'Kafli').slice(0, 40)]) : null }; };
 const cleanCh = c => { const o = {}; if (!c || typeof c !== 'object') return o; if (typeof c.v === 'number' && isFinite(c.v)) o.v = Math.max(0, Math.min(1, c.v)); if (c.mu) o.mu = true; if (c.hp) o.hp = true; if (typeof c.p === 'number' && isFinite(c.p)) o.p = Math.max(-1, Math.min(1, c.p)); if (Array.isArray(c.e) && c.e.length === 3) o.e = c.e.map(x => Math.max(-12, Math.min(12, +x || 0))); return o; };
-const cleanSet = x => ({ id: String(x.id || uid()).slice(0, 40), n: String(x.n || 'Tónleikar').slice(0, 80), sp: !!x.sp, mono: !!x.mono, mo: !!x.mo, safe: !!x.safe, ear: typeof x.ear === 'number' ? Math.max(0, Math.min(1, x.ear)) : 0.5, ped: ['next', 'loop', 'sec'].includes(x.ped) ? x.ped : 'next', ma: cleanCh(x.ma), L: (Array.isArray(x.L) ? x.L : []).slice(0, 100).filter(o => o && o.s).map(cleanItem) });
+const cleanBand = b => Object.fromEntries([...MX_STEMS, 'other'].map(x => { const o = b && b[x]; return [x, { n: String((o && o.n) || '').slice(0, 24), l: o ? !!o.l : x === (ME_X[PREFS.me] || 'bass') }]; }));
+const cleanSet = x => ({ band: cleanBand(x.band), ex: (Array.isArray(x.ex) ? x.ex : []).slice(0, 8).map(n => String(n || '').slice(0, 24)), id: String(x.id || uid()).slice(0, 40), n: String(x.n || 'Tónleikar').slice(0, 80), sp: !!x.sp, mono: !!x.mono, mo: !!x.mo, safe: !!x.safe, ear: typeof x.ear === 'number' ? Math.max(0, Math.min(1, x.ear)) : 0.5, ped: ['next', 'loop', 'sec'].includes(x.ped) ? x.ped : 'next', ma: cleanCh(x.ma), L: (Array.isArray(x.L) ? x.L : []).slice(0, 100).filter(o => o && o.s).map(cleanItem) });
 try { const v = JSON.parse(localStorage.getItem(SETS_LS) || '[]'); SETS = (Array.isArray(v) ? v : []).slice(0, 50).map(cleanSet); } catch(e){}
 try { STG = JSON.parse(localStorage.getItem(STG_LS) || '{}') || {}; } catch(e){}
 const setsSave = () => { try { localStorage.setItem(SETS_LS, JSON.stringify(SETS)); } catch(e){} }, stgSave = () => { try { localStorage.setItem(STG_LS, JSON.stringify(STG)); } catch(e){} };
@@ -8822,7 +8887,7 @@ const stgSong = it => S.songs.find(s => s.id === it.s), stgKey = (it, set, s) =>
 function stgState(it, set){ const s = stgSong(it); if (!s) return { k: 'er', t: 'Laginu var eytt úr safninu' }; const key = stgKey(it, set, s);
   if (SG.run === it) return { k: 'on', t: SG.msg || 'Undirbý…' }; if (dlHas(s, key) && STG[s.id + ':' + key]) return { k: 'ok', t: 'Tilbúið · ' + fmtSec(STG[s.id + ':' + key].d), key };
   if (it.err) return { k: 'er', t: it.err }; if (dlHas(s, 'mix') && (dlHas(s, 'bass') || s.cs)) return { k: 'rd', t: 'Á eftir að undirbúa' }; if (DL[s.id] && !DL[s.id].err) return { k: 'on', t: 'Sæki lagið · ' + dlPct(s) + '%' }; if (DL[s.id]) return { k: 'er', t: DL[s.id].err }; return { k: 'get', t: STANDALONE ? 'Vantar hljóðið. Ýttu á „Undirbúa allt“' : 'Undirspilið virkar í Bassatab-appinu' }; }
-const newItem = s => cleanItem({ s: s.id, m: { [ME_X[PREFS.me] || 'bass']: { mu: true } }, ci: (s.bpb || 4) * 60 / (s.bpm || 100) < 1.6 ? 2 : 1, ca: false, r: 1 });
+const newItem = s => cleanItem({ s: s.id, m: Object.fromEntries(Object.entries((SETS[SG.cur] || cleanSet({})).band).filter(x => x[1].l).map(x => [x[0], { mu: true }])), ci: (s.bpb || 4) * 60 / (s.bpm || 100) < 1.6 ? 2 : 1, ca: false, r: 1 });
 function openStage(){ if (!SETS.length){ SETS.push(cleanSet({})); setsSave(); } SG.cur = Math.min(SG.cur, SETS.length - 1); show('vStage'); $('stBody')._h = ''; stgPaint(); }
 function stgAdd(s){ if (!SETS.length) SETS.push(cleanSet({})); const T = SETS[Math.min(SG.cur, SETS.length - 1)]; T.L.push(newItem(s)); setsSave(); toast('„' + (s.title || 'Lagið') + '“ er komið á „' + T.n + '“.', openStage, 4000); }
 function stgPaint(){
@@ -8830,6 +8895,7 @@ function stgPaint(){
   const X = T.L.map(it => stgState(it, T)), ok = X.filter(x => x.k === 'ok').length, dur = T.L.reduce((a, it, i) => { const s = stgSong(it), m = X[i].key && STG[s.id + ':' + X[i].key]; return a + (m ? m.d : 0); }, 0);
   let h = '<div class="sset">' + SETS.map((x, i) => '<button type="button" data-set="' + i + '" aria-pressed="' + (i === SG.cur) + '">' + esc(x.n) + '</button>').join('') + '<button type="button" data-a="newset">+ Nýr listi</button></div>'
     + '<div class="shero"><input id="stName" value="' + esc(T.n) + '" maxlength="80" aria-label="Heiti listans"><p>' + (T.L.length ? T.L.length + (T.L.length === 1 ? ' lag' : ' lög') + ' · ' + ok + (ok === 1 ? ' tilbúið' : ' tilbúin') + (dur ? ' · ' + fmtSec(dur) : '') : 'Bættu við lögunum sem þú ætlar að spila. Þitt hljóðfæri er tekið úr undirspilinu.') + '</p><div>' + (T.L.length && ok === T.L.length ? '<button type="button" class="btn primary" data-a="go">Byrja sýningu</button>' : T.L.length ? '<button type="button" class="btn primary" data-a="prep">' + (SG.run ? 'Undirbý…' : 'Undirbúa allt') + '</button><button type="button" class="btn" data-a="go">Byrja samt</button>' : '') + '<button type="button" class="btn' + (T.L.length ? '' : ' primary') + '" data-a="add">+ Bæta við lögum</button></div></div>';
+  h += '<h3 class="bdh">Hljómsveitin</h3><p class="dnote" style="margin-top:0">Lifandi = spilar á sviðinu og er tekinn úr undirspilinu í öllum lögunum.</p>' + bandEd(T) + (T.L.length ? '<h3 class="bdh">Lögin</h3>' : '');
   h += T.L.map((it, i) => { const s = stgSong(it) || { title: 'Eytt lag' }, x = X[i], off = Object.keys(it.m).filter(k => it.m[k].mu && MX_T[k]).map(k => MX_T[k].toLowerCase());
     return '<div class="sit shi" data-i="' + i + '"><div class="dcard"><button type="button" class="hd" data-a="open"><span class="no">' + (i + 1) + '</span><span class="dt"><b>' + esc(s.title || 'Án titils') + '</b><small' + (x.k === 'er' ? ' class="er"' : '') + '>' + (x.k === 'ok' ? '✓ ' : '') + esc(x.t) + (off.length ? ' · án: ' + esc(off.join(', ')) : '') + (it.k ? ' · ' + (it.k > 0 ? '+' : '−') + Math.abs(it.k) : '') + '</small></span></button><button type="button" class="ib" data-a="up" aria-label="Færa upp"' + (i ? '' : ' disabled') + '><svg class="navic" viewBox="0 0 24 24">' + K_IC.up + '</svg></button><button type="button" class="ib" data-a="dn" aria-label="Færa niður"' + (i < T.L.length - 1 ? '' : ' disabled') + '><svg class="navic" viewBox="0 0 24 24">' + K_IC.dn + '</svg></button><button type="button" class="ib" data-a="rm" aria-label="Taka af listanum"><svg class="navic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>'; }).join('');
   if (T.L.length) h += '<p class="dnote">Ýttu á lag til að opna mixerinn, kaflana og hljóðprufuna. Allt er spilað úr tækinu, svo þú getur haft símann í flugstillingu á sviðinu. Eitt lag tekur um 30 MB á mínútu.</p><div class="srow" style="margin-top:12px"><button type="button" class="btn" data-a="mo" style="background:var(--raise)" aria-pressed="' + T.mo + '">' + (T.mo ? 'Mónó: tekur minna pláss. Ýttu fyrir víðóma' : 'Víðóma. Ýttu fyrir mónó, sem tekur minna pláss') + '</button></div>';
@@ -8930,20 +8996,66 @@ async function stShift2(X, r, k, rest){ const p = Math.pow(2, k / 12); return st
 /* ================= SÝNINGIN Á SVIÐINU =================
    SE = hljóðvélin: hvert hljóðfæri á sinni rás, spilað í hálfrar sekúndu bútum sem skarast mjúklega. Þess vegna virka mixer, lykkja, kaflaskipti og dofnun strax og án þess að hljóðið stoppi.
    Stöðvi síminn WebAudio tekur varaspilarinn við (seSafe): sama blanda reiknuð í eina skrá og spiluð í <audio> á sama stað. */
-const SH = { i: 0, el: null, view: 't', pane: 'lag', arm: '', nx: null, tk: 0, sel: '', sol: new Set() }; try { const v = localStorage.getItem('bassatab.shv'); if ('tbh'.includes(v)) SH.view = v; } catch(e){}
+const SH = { i: 0, el: null, view: 't', pane: 'lag', arm: '', nx: null, tk: 0, sel: '', sol: new Set() }; try { SH.view = 'c'; const v = localStorage.getItem('bassatab.shv2'); if (v && 'ctbh'.includes(v)) SH.view = v; } catch(e){}
 const shT = () => SETS[SG.cur], shIt = () => shT().L[SH.i], FD0 = 0.75, fdGain = p => p <= 0.004 ? 0 : Math.pow(p / FD0, 2.6), fdDb = p => { const g = fdGain(p), d = 20 * Math.log10(g || 1), a = Math.abs(d); return !g ? 'af' : a < 0.05 ? '0' : (d > 0 ? '+' : '−') + a.toFixed(a < 10 ? 1 : 0).replace('.', ','); };
 const SE_COL = { bass: '#ff5a3c', guitar: '#f0913f', piano: '#5aa2ff', vocals: '#3fc98a', drums: '#a08bff', other: '#e6c14d', click: '#e8e2dc', master: '#ffffff' }, SE_T = { ...MX_T, other: 'Annað', click: 'Smellir', master: 'Allt' }, SE_CH = [...MX_STEMS, 'other'];
 const SE = { ac: null, C: {}, on: false, src: new Set(), map: [], loop: null, jump: null, pos: 0, safe: false };
+/* ---- Hljómsveitin (T.band, T.ex): hver meðlimur er annaðhvort úr upptökunni eða lifandi á sviðinu (þá er upptakan hans þögul). T.ex = þeir sem eru ekki í upptökunni ---- */
+const BM = [...MX_STEMS, 'other'], BM_IC = { ...BAND_IC, other: '<path d="M7 4h3l1 9a4 4 0 0 0 8 0v-1"/><path d="M16 12h6M11 8h2M11.500 11h2"/><circle cx="15" cy="13" r=".6"/>', click: '<path d="M8 4h8l3.500 16h-15z"/><path d="M12 15l5-9M6 15h12"/>', master: '<path d="M5 9v6h4l5 4V5L9 9z"/><path d="M17.500 9a4 4 0 0 1 0 6"/>' };
+const bmIc = (x, c) => '<svg class="' + (c || 'bmi') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (BM_IC[x] || BM_IC.other) + '</svg>';
+const bandOf = T => T.band || (T.band = cleanBand(null)), bmName = (T, x) => (bandOf(T)[x] || {}).n || SE_T[x], bmLive = (T, x) => !!(bandOf(T)[x] || {}).l;
+/* Meðlimur lifandi/úr upptöku: gildir í öllum lögum listans. Í einu lagi er ýtt á spjaldið á sviðinu. */
+function bmSet(T, x, live){ bandOf(T)[x].l = live; T.L.forEach(it => { chOf(it, x).mu = live; }); setsSave(); if (S.show){ seMix(); shPaintBand(); shPaintMix(); } }
+const bandEd = T => '<div class="bded">' + BM.map(x => { const b = bandOf(T)[x]; return '<div class="bdr" data-x="' + x + '" style="--ch:' + SE_COL[x] + '">' + bmIc(x) + '<input data-bn maxlength="24" value="' + esc(b.n) + '" placeholder="' + SE_T[x] + '" aria-label="Nafn: ' + SE_T[x] + '"><div class="seg2"><button type="button" data-b="0" aria-pressed="' + !b.l + '">Upptaka</button><button type="button" data-b="1" aria-pressed="' + !!b.l + '">Lifandi</button></div></div>'; }).join('')
+  + T.ex.map((n, i) => '<div class="bdr" data-ex="' + i + '" style="--ch:#cfc7c0">' + bmIc('vocals') + '<input data-bn maxlength="24" value="' + esc(n) + '" placeholder="Nafn og hljóðfæri" aria-label="Nafn"><button type="button" class="rmx" data-b="rm" aria-label="Taka úr hljómsveitinni">✕</button></div>').join('') + '<button type="button" class="addx" data-b="add">+ Bæta við manneskju</button></div>';
+for (const id of ['stBody', 'shCfg']){ const B = $(id);
+  B.addEventListener('input', e => { if (e.target.dataset.bn == null) return; const r = e.target.closest('.bdr'), T = SETS[SG.cur], v = e.target.value.slice(0, 24); if (r.dataset.x) bandOf(T)[r.dataset.x].n = v; else T.ex[+r.dataset.ex] = v; setsSave(); if (S.show){ shPaintBand(); shPaintMix(true); } });
+  B.addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (!b) return; e.stopImmediatePropagation(); const T = SETS[SG.cur], r = b.closest('.bdr'), k = b.dataset.b; if (k === 'add'){ if (T.ex.length < 8) T.ex.push(''); } else if (k === 'rm') T.ex.splice(+r.dataset.ex, 1); else { bmSet(T, r.dataset.x, k === '1'); } setsSave(); if (document.activeElement) document.activeElement.blur(); if (id === 'stBody') stgPaint(); else { shPaintSet(); shPaintBand(); shPaintMix(true); } if (k === 'add'){ const L = B.querySelectorAll('[data-ex] input'); if (L.length) L[L.length - 1].focus(); } }, true); }
+/* Spjöldin á sviðinu */
+function shPaintBand(){
+  const T = shT(), it = shIt(), B = $('shBand'), G = SH.g; if (!it) return; const L = G ? G.ch.map(c => c.n) : MX_STEMS;
+  const h = L.map(x => { const mu = !!(it.m[x] || {}).mu, lv = bmLive(T, x), so = SH.sol.size && !SH.sol.has(x); return '<button type="button" class="bm' + (mu ? lv ? ' live' : ' off' : so ? ' off' : '') + '" data-x="' + x + '" style="--ch:' + SE_COL[x] + '" aria-pressed="' + !mu + '"><span class="av">' + bmIc(x) + '</span><b>' + esc(bmName(T, x)) + '</b><small>' + (mu ? lv ? 'Lifandi' : 'Af' : so ? 'Af' : 'Upptaka') + '</small></button>'; }).join('')
+    + T.ex.map(n => '<div class="bm live" style="--ch:#e8e2dc"><span class="av">' + bmIc('vocals') + '</span><b>' + esc(n || 'Nafnlaus') + '</b><small>Lifandi</small></div>').join('') + '<button type="button" class="bm' + (it.ca ? '' : ' off') + '" data-x="click" style="--ch:' + SE_COL.click + '" aria-pressed="' + it.ca + '"><span class="av">' + bmIc('click') + '</span><b>Taktmælir</b><small>' + (it.ca ? 'Á' : 'Af') + '</small></button>';
+  if (B._h !== h){ B._h = h; B.innerHTML = h; const n = L.length + T.ex.length + 1; B.style.setProperty('--n', n <= 5 ? n : Math.ceil(n / 2)); B.style.setProperty('--n1', n); } }
+$('shBand').onclick = e => { const b = e.target.closest('button[data-x]'); if (!b) return; const x = b.dataset.x, it = shIt(), T = shT(); if (x === 'click'){ it.ca = !it.ca; if (it.ca) chOf(it, 'click').mu = false; if (it.ca && SH.g && !SH.g.B) shMsg('Lagið hefur engin slög, svo taktmælirinn getur ekki fylgt því.', 3000); }
+  else { const c = chOf(it, x); c.mu = !c.mu; if (bmLive(T, x) && !c.mu) shMsg(bmName(T, x) + ': upptakan spilar núna með í þessu lagi.', 2500); } seMix(); shSave(); shPaintBand(); shPaintMix(); };
+
+/* ---- Hljómablaðið: taktarnir í línum, hljómar og orð á réttum tíma, og rönd fyrir hvern meðlim sem sýnir hvenær hann spilar ---- */
+const ENV = 20;
+function shEnv(g){ const E = {}, w = F_SR / ENV, n = Math.ceil(g.m.n / w); for (const c of g.ch){ const e = new Float32Array(n); let mx = 1; for (let q = 0; q < n; q++){ let s = 0, k = 0; const a = c.at + Math.round(q * w), z = Math.min(c.at + g.m.n, a + w); for (let i = a; i < z; i += 8){ s += g.pcm[i] * g.pcm[i]; k++; } e[q] = Math.sqrt(s / Math.max(1, k)); if (e[q] > mx) mx = e[q]; } for (let q = 0; q < n; q++) e[q] = Math.min(1, Math.max(0, e[q] / mx * 1.9 - 0.07)); E[c.n] = e; } return E; }
+const secCol = n => { const s = n.toLowerCase(); return /intro|byrjun|forspil/.test(s) ? '#5d6b7a' : /verse|erindi|vísa/.test(s) ? '#2f6fb3' : /pre/.test(s) ? '#7a59b8' : /chorus|viðlag|refrain|hook/.test(s) ? '#c9432b' : /bridge|brú/.test(s) ? '#2f8f6b' : /solo|sóló|instrumental|millispil|interlude/.test(s) ? '#b07a1d' : /outro|endir|coda/.test(s) ? '#5d6b7a' : ['#46566b', '#5b4a6b', '#3f6459', '#6b5540'][[...s.replace(/[\d–-]/g, '')].reduce((a, c) => a + c.charCodeAt(0), 0) % 4]; };
+function shRows(g, W){
+  const key = g.key + '|' + Math.round(W / 40) + '|' + g.sec.length; if (g.rowK === key) return g.rows; g.rowK = key; const s = g.s, k = g.m.k, f = t => (t - g.m.o) / g.m.r, D = g.m.d, bars = g.B ? g.B.filter(x => x[1]).map(x => x[0]) : []; if (!bars.length) for (let t = 0; t < D; t += 4) bars.push(t); if (bars[0] > 0.4) bars.unshift(0);
+  const bl = (bars[bars.length - 1] - bars[0]) / Math.max(1, bars.length - 1) || 2, want = W / 74; let n = 1; for (const x of [1, 2, 4, 8]) if (Math.abs(x * bl - want) < Math.abs(n * bl - want)) n = x;
+  const C = (s.ch || []).map(x => [f(x[0]), x[1] ? shTr(x[1], k) : '']), T = lyT(s), Wd = T ? T.W.map(x => [f(x[0]), x[1]]) : [], R = []; for (let i = 0; i < bars.length; i += n){ const a = i ? bars[i] : Math.min(0, bars[0]), b = bars[i + n] != null ? bars[i + n] : Math.max(D, bars[bars.length - 1] + bl); if (a >= D) break; const z = Math.min(b, a + n * bl * 1.6), ch = C.filter(x => x[0] >= a - 0.08 && x[0] < z - 0.08 && x[1]); if (!ch.length || ch[0][0] > a + 0.3 * bl){ let p = null; for (const x of C) if (x[0] < a - 0.08) p = x; if (p && p[1]) ch.unshift([a, p[1], 1]); } R.push({ a, b: z, bars: bars.slice(i, i + n), ch, w: Wd.filter(x => x[0] >= a - 0.1 && x[0] < z - 0.1) }); }
+  R.forEach(r => { r.sec = g.sec.filter(x => x.f / F_SR >= r.a - 0.1 && x.f / F_SR < r.b - 0.1); }); return g.rows = R;
+}
+function shDraw(){
+  SH.raf = 0; if (!S.show) return; const cv = $('shCv'), g = SH.g; if (SH.view !== 'c' || !cv.offsetWidth || !g){ SH.raf = setTimeout(() => { SH.raf = requestAnimationFrame(shDraw); }, 250); return; } const now = performance.now();
+  SH.raf = SE.on || now < (SH.dirty || 0) ? requestAnimationFrame(shDraw) : setTimeout(() => { SH.raf = requestAnimationFrame(shDraw); }, 120); if (now - (SH.dr || 0) < 24) return; SH.dr0 = SH.dr; SH.dr = now;
+  const W = cv.clientWidth, H = cv.clientHeight, dp = Math.min(2, devicePixelRatio || 1); if (cv.width !== Math.round(W * dp) || cv.height !== Math.round(H * dp)){ cv.width = Math.round(W * dp); cv.height = Math.round(H * dp); } const c = cv.getContext('2d'), R = shRows(g, W), fam = SH.fam || (SH.fam = getComputedStyle($('shT')).fontFamily); c.setTransform(dp, 0, 0, dp, 0, 0); c.clearRect(0, 0, W, H); if (!R.length) return;
+  const t = (SE.on ? seNow(true) : SH.at || 0) / F_SR, any = R.some(r => r.w.length), nr = Math.max(1, Math.round(H / (any ? 118 : 100))), rh = H / nr; let ri = 0; for (let i = 0; i < R.length; i++) if (R[i].a <= t + 0.02) ri = i;
+  const goal = Math.max(0, Math.min(R.length - nr, ri - (nr > 2 ? 1 : 0))); if (SH.scr == null || Math.abs(SH.scr - goal) > 3) SH.scr = goal; else SH.scr += (goal - SH.scr) * (1 - Math.exp(-Math.min(1000, now - (SH.dr0 || now)) / 110)); if (Math.abs(SH.scr - goal) < 0.004) SH.scr = goal; else SH.dirty = now + 200;
+  const it = shIt(), fc = Math.min(34, rh * 0.25), fw = Math.min(23, rh * 0.17), nl = g.ch.length, ly = rh * 0.42, lh = Math.min(7, (any ? rh * 0.27 : rh * 0.46) / nl);
+  for (let i = Math.floor(SH.scr); i < Math.min(R.length, SH.scr + nr); i++){
+    const r = R[i], y = (i - SH.scr) * rh, X = q => (q - r.a) / (r.b - r.a) * W, cur = i === ri, px = X(t); c.globalAlpha = 1; c.fillStyle = cur ? '#1b1816' : '#100f0e'; c.beginPath(); c.roundRect ? c.roundRect(0, y + 2, W, rh - 6, 12) : c.rect(0, y + 2, W, rh - 6); c.fill(); c.save(); c.clip();
+    if (cur){ c.fillStyle = 'rgba(255,90,60,.13)'; c.fillRect(0, y + 2, px, rh - 6); } c.fillStyle = '#3a3531'; for (const b of r.bars) if (b > r.a + 0.05) c.fillRect(X(b), y + 8, 1.5, rh - 18);
+    const top = y + 8 + (r.sec.length ? 11 : 4); r.sec.forEach(x => { const p = X(x.f / F_SR); c.fillStyle = secCol(x.n); c.fillRect(p, y + 2, 3, rh - 6); c.font = '700 11px ' + fam; c.textBaseline = 'top'; c.fillStyle = '#d8d0c9'; c.fillText(x.n, p + 9, y + 7); });
+    /* Hljómar */ let end = -9; r.ch.forEach((h, j) => { const nx = r.ch[j + 1], on = cur && h[0] <= t + 0.05 && (!nx || nx[0] > t + 0.05); let p = Math.max(X(h[0]) + 9, end + 7); let sz = fc; c.font = '800 ' + sz + 'px ' + fam; let w = c.measureText(h[1]).width; const room = (nx ? X(nx[0]) : W) - p; if (w > room && room > 12){ sz = Math.max(11, sz * room / w); c.font = '800 ' + sz + 'px ' + fam; w = c.measureText(h[1]).width; } if (p + w > W + 4) return; c.fillStyle = on ? '#ff5a3c' : h[2] ? '#6f6761' : '#fff'; c.textBaseline = 'alphabetic'; c.fillText(h[1], p, top + fc * 0.86 + 2); end = p + w; });
+    /* Rendurnar: hver í lit síns hljóðfæris, bjartari þar sem spilað er */ g.ch.forEach((h, j) => { const E = g.env[h.n], m = it.m[h.n] || {}, off = m.mu && !bmLive(shT(), h.n), st = Math.max(2, W / 260); c.fillStyle = SE_COL[h.n]; for (let p = 0; p < W; p += st){ const e = E[Math.floor((r.a + p / W * (r.b - r.a)) * ENV)] || 0; if (e < 0.02) continue; c.globalAlpha = off ? 0.12 : (cur && p <= px ? 1 : cur ? 0.6 : 0.42); const z = Math.max(1, (lh - 1.5) * Math.min(1, 0.35 + e * 0.9)); c.fillRect(p, y + ly + j * lh + (lh - z) / 2, st + 0.3, z); } }); c.globalAlpha = 1;
+    /* Orðin */ if (r.w.length){ let sz = fw, P = null; for (let q = 0; q < 5; q++){ c.font = '650 ' + sz + 'px ' + fam; let e2 = 0; P = r.w.map(x => { const w = c.measureText(x[1]).width, p = Math.max(X(x[0]) + 9, e2); e2 = p + w + sz * 0.3; return [p, w]; }); if (e2 <= W - 2 || sz <= 9) break; const tot = P.reduce((a, x) => a + x[1] + sz * 0.3, 0); if (tot < W - 18){ let lim = W - 8; for (let i2 = P.length - 1; i2 >= 0; i2--){ P[i2][0] = Math.min(P[i2][0], lim - P[i2][1]); lim = P[i2][0] - sz * 0.3; } break; } sz = Math.max(9, sz * Math.max(0.7, (W - 18) / tot)); } c.textBaseline = 'alphabetic'; r.w.forEach((x, j) => { const nx = r.w[j + 1], on = cur && x[0] <= t + 0.05 && (!nx || nx[0] > t + 0.05); c.fillStyle = on ? '#ffc36a' : cur && x[0] <= t ? '#fff' : cur ? '#d8d0c9' : '#8d857e'; c.fillText(x[1], P[j][0], y + rh - 6 - rh * 0.075); }); }
+    if (cur){ c.fillStyle = '#ff5a3c'; c.fillRect(px - 1.2, y + 2, 2.4, rh - 6); } c.restore(); }
+}
 const seP = (p, v, t) => { try { p.setTargetAtTime(v, SE.ac.currentTime, t || 0.012); } catch(e){ p.value = v; } };
 function seInit(){
   ensureAudio(); const ac = S.ac; if (!ac) return false; if (SE.ac === ac) return true; SE.ac = ac; SE.C = {}; const G = v => { const g = ac.createGain(); g.gain.value = v == null ? 1 : v; return g; }, F = (t, f, q) => { const b = ac.createBiquadFilter(); b.type = t; b.frequency.value = f; if (q) b.Q.value = q; return b; }, A = () => { const a = ac.createAnalyser(); a.fftSize = 1024; return a; };
   const eq = () => [F('highpass', 10, 0.7), F('lowshelf', 110), F('peaking', 900, 0.9), F('highshelf', 4500)], chain = L => { for (let i = 0; i + 1 < L.length; i++) L[i].connect(L[i + 1]); return L; };
   const lim = ac.createDynamicsCompressor(); lim.threshold.value = -4; lim.knee.value = 3; lim.ratio.value = 20; lim.attack.value = 0.002; lim.release.value = 0.12; const sh = ac.createWaveShaper(), cv = new Float32Array(4097); for (let i = 0; i < 4097; i++){ const x = i / 2048 - 1, a = Math.abs(x); cv[i] = Math.sign(x) * (a < 0.85 ? a : 0.85 + 0.13 * Math.tanh((a - 0.85) / 0.13)); } sh.curve = cv;
-  const M = { in: G(), eq: eq(), vol: G(), duck: G(), fade: G(), run: G(0), an: A() }; chain([M.in, ...M.eq, M.vol, M.duck, M.fade, M.run, lim, sh, M.an]); SE.M = M;
+  SE.pre = G(); SE.loc = G(RX.live ? 0 : 1); SE.pre.connect(SE.loc); SE.loc.connect(ac.destination); SE.ds = null; const M = { in: G(), eq: eq(), vol: G(), duck: G(), fade: G(), run: G(0), an: A() }; chain([M.in, ...M.eq, M.vol, M.duck, M.fade, M.run, lim, sh, M.an]); SE.M = M;
   for (const x of SE_CH){ const c = { in: G(), eq: eq(), g: G(0), pan: ac.createStereoPanner ? ac.createStereoPanner() : G(), an: A() }; chain([c.in, ...c.eq, c.g, c.pan, M.in]); c.g.connect(c.an); SE.C[x] = c; }
   /* Smellir: innsmellur (cnt) og smellir í laginu (all) fara fram hjá tónjafnara og dofnun, svo þeir geti farið bara í eyrað */
   const K = { cnt: G(), all: G(0), g: G(), an: A() }; K.cnt.connect(K.g); K.all.connect(K.g); K.g.connect(K.an); SE.K = K; const mono = () => { const g = G(); g.channelCount = 1; g.channelCountMode = 'explicit'; return g; };
-  const R = { st: G(), mn: mono(), half: mono(), ear: G(0), ck: G(), ckE: G(0), mg: ac.createChannelMerger(2), tL: G(0), tR: G(0) }; M.an.connect(R.st); R.st.connect(ac.destination); M.an.connect(R.mn); R.mn.connect(ac.destination); M.an.connect(R.half); R.half.connect(R.mg, 0, 0); R.half.connect(R.ear); R.ear.connect(R.mg, 0, 1); K.an.connect(R.ck); R.ck.connect(ac.destination); K.an.connect(R.ckE); R.ckE.connect(R.mg, 0, 1); R.mg.connect(ac.destination); R.tL.connect(R.mg, 0, 0); R.tR.connect(R.mg, 0, 1); SE.R = R;
+  const R = { st: G(), mn: mono(), half: mono(), ear: G(0), ck: G(), ckE: G(0), mg: ac.createChannelMerger(2), tL: G(0), tR: G(0) }; M.an.connect(R.st); R.st.connect(SE.pre); M.an.connect(R.mn); R.mn.connect(SE.pre); M.an.connect(R.half); R.half.connect(R.mg, 0, 0); R.half.connect(R.ear); R.ear.connect(R.mg, 0, 1); K.an.connect(R.ck); R.ck.connect(SE.pre); K.an.connect(R.ckE); R.ckE.connect(R.mg, 0, 1); R.mg.connect(SE.pre); R.tL.connect(R.mg, 0, 0); R.tR.connect(R.mg, 0, 1); SE.R = R;
   const mk = hi => { const b = ac.createBuffer(1, Math.round(ac.sampleRate * 0.05), ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.sin(2 * Math.PI * (hi ? 1760 : 1175) * i / ac.sampleRate) * Math.exp(-i / (ac.sampleRate * 0.011)) * (hi ? 0.75 : 0.5); return b; }; SE.ck = [mk(false), mk(true)]; return true;
 }
 const chOf = (it, x) => it.m[x] || (it.m[x] = {}), chV = c => c.v == null ? FD0 : c.v;
@@ -9008,10 +9120,10 @@ const SIL = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACA
 const shMsg = (t, ms) => { $('shMsg').textContent = t || ''; clearTimeout(SH.mT); if (t && ms) SH.mT = setTimeout(() => { $('shMsg').textContent = ''; }, ms); };
 function showOpen(i, pane){
   const T = shT(); if (!T.L.length) return; if (S.playing) pause(); kStop(); S.show = true; SH.want = false; SH.sol.clear(); SH.duck = false; if (!SE.el){ SE.el = new Audio(); SE.el.preload = 'auto'; SE.el.addEventListener('ended', () => { if (SE.safe && SH.want) shEnd(); }); } SE.safe = !!T.safe;
-  audSess(); show('vShow'); wake(true); topTint(); $('shSet').textContent = T.n; SH.t0 = 0; SH.sel = ''; shPane(pane || 'lag'); shLoad(i || 0); clearInterval(SH.tk); clearInterval(SH.mt); SH.tk = setInterval(shTick, 100); SH.mt = setInterval(shMeter, 50); shLockSet(false);
+  audSess(); show('vShow'); if (RX.on) setTimeout(rxStage, 50); if (SH.raf){ cancelAnimationFrame(SH.raf); clearTimeout(SH.raf); } SH.raf = requestAnimationFrame(shDraw); wake(true); topTint(); $('shSet').textContent = T.n; SH.t0 = 0; SH.sel = ''; shPane(pane || 'lag'); shLoad(i || 0); clearInterval(SH.tk); clearInterval(SH.mt); SH.tk = setInterval(shTick, 100); SH.mt = setInterval(shMeter, 50); shLockSet(false);
 }
-function shClose(){ SH.want = false; seStop(); tnStop(); shTest(''); SE.loop = SE.jump = null; if (SE.url){ SE.el.removeAttribute('src'); SE.el.load(); URL.revokeObjectURL(SE.url); SE.url = ''; } SH.g = SH.nx = null; SH.my = (SH.my || 0) + 1; clearInterval(SH.tk); clearInterval(SH.mt); S.show = false; wake(false); openStage(); topTint(); dlTick(); stgPrepAll(false); }
-async function shGet(i){ const T = shT(), it = T.L[i], s = it && stgSong(it); if (!s) return null; const key = stgKey(it, T, s), m = STG[s.id + ':' + key], b = m && m.v === 3 && await AUD.get(s.id, key); if (!b) return null; const pcm = new Int16Array(await b.arrayBuffer()); let at = 0; const ch = m.ch.map(([n, st, pk]) => { const o = { n, st, pk, at }; at += st * m.n; return o; }); if (pcm.length < at) return null; const g = { it, s, key, m, pcm, ch, B: (s.beats || []).length > 4 ? seBeats(s, m) : null }; g.sec = shSecs(it, s, g); return g; }
+function shClose(){ SH.want = false; if (RX.on){ S.show = false; rxFin(false); DC.ready = dcStart(); } seStop(); tnStop(); shTest(''); SE.loop = SE.jump = null; if (SE.url){ SE.el.removeAttribute('src'); SE.el.load(); URL.revokeObjectURL(SE.url); SE.url = ''; } SH.g = SH.nx = null; SH.my = (SH.my || 0) + 1; clearInterval(SH.tk); clearInterval(SH.mt); S.show = false; wake(false); openStage(); topTint(); dlTick(); stgPrepAll(false); }
+async function shGet(i){ const T = shT(), it = T.L[i], s = it && stgSong(it); if (!s) return null; const key = stgKey(it, T, s), m = STG[s.id + ':' + key], b = m && m.v === 3 && await AUD.get(s.id, key); if (!b) return null; const pcm = new Int16Array(await b.arrayBuffer()); let at = 0; const ch = m.ch.map(([n, st, pk]) => { const o = { n, st, pk, at }; at += st * m.n; return o; }); if (pcm.length < at) return null; const g = { it, s, key, m, pcm, ch, B: (s.beats || []).length > 4 ? seBeats(s, m) : null }; g.sec = shSecs(it, s, g); g.env = shEnv(g); return g; }
 async function shLoad(i, go, keep){
   const T = shT(); i = Math.max(0, Math.min(T.L.length - 1, i)); const my = SH.my = (SH.my || 0) + 1; SH.want = false; seStop(); SE.loop = SE.jump = null; SH.i = i; SH.sig = null; SH.end = false; SH.tabm = undefined; if (!keep){ SH.at = 0; SH.sol.clear(); } SH.ci = true; shArm(''); shTest('');
   const it = T.L[i], s = stgSong(it); SH.s = s; SH.g = null; $('shT').textContent = s ? s.title || 'Án titils' : 'Eytt lag'; const nx = T.L[i + 1], ns = nx && stgSong(nx); $('shNx').innerHTML = (i + 1) + ' af ' + T.L.length + (ns ? ' · Næst: <b>' + esc(ns.title || 'Án titils') + '</b>' : ' · Síðasta lagið');
@@ -9034,7 +9146,7 @@ function shArm(k){ SH.arm = k; clearTimeout(SH.aT); [['prev', 'shPrev'], ['next'
 const shTwice = (k, t, f) => { if (!SH.want || SH.arm === k){ shArm(''); shMsg(''); f(); } else { shArm(k); shMsg(t); } };
 const shGo = d => { const j = SH.i + d; if (d < 0 && SH.at > 3 * F_SR){ shSeek(0, true); return; } if (j < 0 || j >= shT().L.length){ shMsg(d > 0 ? 'Þetta er síðasta lagið.' : 'Þetta er fyrsta lagið.', 2000); return; } shLoad(j); };
 $('shPlay').onclick = shTog; $('shNext').onclick = () => shTwice('next', 'Ýttu aftur til að fara í næsta lag', () => shGo(1)); $('shPrev').onclick = () => shTwice('prev', 'Ýttu aftur til að fara til baka', () => { if (SH.want) SH.at = seNow(); shGo(-1); }); $('shX').onclick = () => shTwice('x', 'Ýttu aftur til að hætta', shClose); $('shStart').onclick = () => shTwice('start', 'Ýttu aftur til að byrja lagið upp á nýtt', () => shSeek(0, true));
-$('shTrk').onclick = e => { if (SH.want || !SH.g){ if (SH.want) shMsg('Notaðu „Kaflar“ til að hoppa á meðan spilað er.', 2500); return; } const r = $('shTrk').getBoundingClientRect(); shSeek(shBar(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * SH.g.m.n, -1), true); };
+$('shTrk').onclick = e => { if (!SH.g) return; const r = $('shTrk').getBoundingClientRect(), f = Math.max(0, Math.min(0.999, (e.clientX - r.left) / r.width)) * SH.g.m.n; if (SH.want) shJump(shSec(f)); else { shSeek(shBar(f, -1), true); SH.dirty = performance.now() + 400; } };
 /* Næsta taktstrik við stað (d = 1 næsta á eftir, −1 það sem er á undan) */
 function shBar(f, d){ const B = SH.g && SH.g.B; if (!B) return Math.round(f); let p = 0; for (const [t, hi] of B) if (hi){ const x = Math.round(t * F_SR); if (d > 0){ if (x >= f) return x; } else if (x <= f + 400) p = x; } return d > 0 ? SH.g.m.n : Math.max(0, p); }
 /* Dofna út: tónlistin fjarar út á 4 sek. (smellirnir líka) og lagið stoppar */
@@ -9062,39 +9174,40 @@ function shLoop(){ const G = SH.g; if (!G) return; if (SE.loop){ SE.loop = null;
 function secSave(){ const G = SH.g, it = shIt(); it.sec = G.sec.map(x => [Math.round((x.f / F_SR * G.m.r + G.m.o) * 1000) / 1000, x.n]); SE.loop = SE.jump = null; setsSave(); shPaintSec(true); shTicks(); }
 
 /* ---- skjárinn ---- */
-const SH_P = [['lag', 'Lagið', '<path d="M4 6h16M4 11h16M4 16h9"/>'], ['mix', 'Mixer', '<path d="M6 4v16M12 4v16M18 4v16"/><path d="M3.5 9h5M9.5 15h5M15.5 7h5" stroke-width="3.4"/>'], ['sec', 'Kaflar', '<rect x="3" y="5" width="8" height="6" rx="1.5"/><rect x="13" y="5" width="8" height="6" rx="1.5"/><rect x="3" y="14" width="8" height="6" rx="1.5"/><path d="M14 17h6m-2.5-2.5L20 17l-2.500 2.500"/>'], ['list', 'Listi', '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.5M4 12h.5M4 18h.5" stroke-width="3"/>'], ['set', 'Uppsetning', '<circle cx="12" cy="12" r="3.200"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M18.400 5.600l-2.100 2.100M7.700 16.300l-2.100 2.100"/>']];
+const SH_P = [['lag', 'Sviðið', '<path d="M4 6h16M4 11h16M4 16h9"/>'], ['mix', 'Mixer', '<path d="M6 4v16M12 4v16M18 4v16"/><path d="M3.5 9h5M9.5 15h5M15.5 7h5" stroke-width="3.4"/>'], ['sec', 'Kaflar', '<rect x="3" y="5" width="8" height="6" rx="1.5"/><rect x="13" y="5" width="8" height="6" rx="1.5"/><rect x="3" y="14" width="8" height="6" rx="1.5"/><path d="M14 17h6m-2.5-2.5L20 17l-2.500 2.5"/>'], ['list', 'Lögin', '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.5M4 12h.5M4 18h.5" stroke-width="3"/>'], ['set', 'Uppsetning', '<circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M18.400 5.600l-2.100 2.100M7.700 16.300l-2.100 2.100"/>']];
 $('shNav').innerHTML = SH_P.map(p => '<button type="button" data-p="' + p[0] + '"><svg viewBox="0 0 24 24">' + p[2] + '</svg>' + p[1] + '</button>').join('');
 $('shNav').onclick = e => { const b = e.target.closest('button'); if (b) shPane(b.dataset.p); };
 function shPane(p){ SH.pane = p; if (p !== 'set') tnStop(); $('vShow').dataset.p = p; $('vShow').dataset.r = p === 'set' ? 'set' : 'sec'; $('shNav').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === p || (p !== 'set' && b.dataset.p === 'sec' && $('vShow').classList.contains('wide')))); SH.sig = null; if (S.show) shPaint(); }
 const shKeyName = () => { const it = shIt(), s = SH.s, c = s && (s.ch || []).find(x => x[1]); return c ? shTr(c[1], it.k) : ''; };
 function shHead(){ const it = shIt(), s = SH.s; if (!s || !it) return; const bpm = Math.round((s.bpm || 0) * it.r); $('shA').textContent = [it.note || s.artist, bpm ? bpm + ' BPM' : '', it.k ? (it.k > 0 ? '+' : '−') + Math.abs(it.k) + ' hálft.' : ''].filter(Boolean).join(' · '); }
-function shPaint(){ if (!S.show) return; shHead(); shPaintMix(true); shPaintSec(true); shPaintList(); shPaintSet(); shTicks(); }
-function shTicks(){ const G = SH.g; $('shTk').innerHTML = G ? G.sec.slice(1).map(x => '<u style="left:' + (100 * x.f / G.m.n).toFixed(2) + '%"></u>').join('') : ''; }
+function shPaint(){ if (!S.show) return; shHead(); shPaintBand(); if (SH.g) SH.g.rowK = ''; SH.scr = null; shPaintMix(true); shPaintSec(true); shPaintList(); shPaintSet(); shTicks(); }
+addEventListener('resize', () => { if (S.show){ clearTimeout(SH.rzT); SH.rzT = setTimeout(shTicks, 200); } });
+function shTicks(){ const G = SH.g, W = $('shTrk').clientWidth || 300; $('shTk').innerHTML = G ? G.sec.map((x, i) => { const z = G.sec[i + 1] ? G.sec[i + 1].f : G.m.n, w = 100 * (z - x.f) / G.m.n; return '<u data-i="' + i + '" style="left:' + (100 * x.f / G.m.n).toFixed(2) + '%;width:' + w.toFixed(2) + '%;--sc:' + secCol(x.n) + '" title="' + esc(x.n) + '">' + (w * W / 100 > x.n.length * 6.3 + 8 ? esc(x.n) : w * W > 1500 ? esc(x.n[0].toUpperCase() + (x.n.match(/\d+/) || [''])[0]) : '') + '</u>'; }).join('') : ''; if (G) G.rowK = ''; }
 /* Mixerinn */
 const shChs = () => [...(SH.g ? SH.g.ch.map(c => c.n) : []), 'click', 'master'], shC = x => x === 'master' ? shT().ma || (shT().ma = {}) : chOf(shIt(), x);
 function shPaintMix(all){
   const B = $('shMix'), L = shChs(); if (!SH.g){ const x = stgState(shIt(), shT()); B.innerHTML = '<div class="mxe">' + (x.k === 'get' || x.k === 'er' ? '<p>' + esc(x.t) + '</p><button type="button" class="big" data-m="get">Sækja lagið</button>' : '<p>' + esc(x.k === 'rd' ? 'Undirbý lagið…' : x.t) + '</p>') + '</div>'; return; }
-  if (all) B.innerHTML = '<div class="mxs">' + L.map(x => '<div class="st' + (x === 'master' ? ' ma' : '') + '" data-x="' + x + '" style="--ch:' + SE_COL[x] + '"><button type="button" class="nm" data-m="sel">' + SE_T[x] + '</button><div class="fd" role="slider" tabindex="-1" aria-label="Styrkur: ' + SE_T[x] + '" aria-valuemin="0" aria-valuemax="100"><i></i><u></u><b></b></div><output></output><div class="ms"><button type="button" data-m="mu" aria-label="Þagga ' + SE_T[x] + '">M</button>' + (x === 'master' || x === 'click' ? '' : '<button type="button" data-m="so" aria-label="Heyra bara ' + SE_T[x] + '">S</button>') + '</div></div>').join('') + '</div><div id="shEq"></div>';
-  B.querySelectorAll('.st').forEach(e => { const x = e.dataset.x, c = shC(x), v = chV(c), f = e.querySelector('.fd'); f.style.setProperty('--v', v); f.setAttribute('aria-valuenow', Math.round(v * 100)); f.setAttribute('aria-valuetext', fdDb(v) + ' dB'); e.querySelector('output').textContent = c.mu ? 'af' : fdDb(v); e.classList.toggle('off', !!c.mu || (SH.sol.size > 0 && x !== 'master' && x !== 'click' && !SH.sol.has(x))); e.classList.toggle('sel', SH.sel === x); e.querySelector('[data-m=mu]').setAttribute('aria-pressed', !!c.mu); const so = e.querySelector('[data-m=so]'); if (so) so.setAttribute('aria-pressed', SH.sol.has(x)); });
+  if (all) B.innerHTML = '<div class="mxs">' + L.map(x => '<div class="mst' + (x === 'master' ? ' ma' : '') + '" data-x="' + x + '" style="--ch:' + SE_COL[x] + '"><button type="button" class="nm" data-m="sel">' + bmIc(x) + '<span>' + esc(x === 'master' || x === 'click' ? SE_T[x] : bmName(shT(), x)) + '</span></button><div class="fd" role="slider" tabindex="-1" aria-label="Styrkur: ' + SE_T[x] + '" aria-valuemin="0" aria-valuemax="100"><i></i><u></u><b></b></div><output></output><div class="ms"><button type="button" data-m="mu" aria-label="Þagga ' + SE_T[x] + '">M</button>' + (x === 'master' || x === 'click' ? '' : '<button type="button" data-m="so" aria-label="Heyra bara ' + SE_T[x] + '">S</button>') + '</div></div>').join('') + shT().ex.map(n => '<div class="mst ex"><span class="nm">' + bmIc('vocals') + '<span>' + esc(n || 'Nafnlaus') + '</span></span><em>Lifandi</em></div>').join('') + '</div><div id="shEq"></div>';
+  B.querySelectorAll('.mst[data-x]').forEach(e => { const x = e.dataset.x, c = shC(x), v = chV(c), f = e.querySelector('.fd'); f.style.setProperty('--v', v); f.setAttribute('aria-valuenow', Math.round(v * 100)); f.setAttribute('aria-valuetext', fdDb(v) + ' dB'); e.querySelector('output').textContent = c.mu ? BM.includes(x) && bmLive(shT(), x) ? 'lifandi' : 'af' : fdDb(v); e.classList.toggle('live', !!c.mu && BM.includes(x) && bmLive(shT(), x)); e.classList.toggle('off', !!c.mu || (SH.sol.size > 0 && x !== 'master' && x !== 'click' && !SH.sol.has(x))); e.classList.toggle('sel', SH.sel === x); e.querySelector('[data-m=mu]').setAttribute('aria-pressed', !!c.mu); const so = e.querySelector('[data-m=so]'); if (so) so.setAttribute('aria-pressed', SH.sol.has(x)); });
   const Q = $('shEq'), x = SH.sel; if (!Q) return; if (!x || !L.includes(x)){ Q.innerHTML = ''; Q._x = ''; return; } const c = shC(x), e = c.e || [0, 0, 0]; if (all || Q._x !== x){ Q._x = x; const sl = (k, n, a, b, v) => '<label><span>' + n + '</span><input type="range" data-q="' + k + '" min="' + a + '" max="' + b + '" step="' + (b > 2 ? 1 : 0.1) + '" value="' + v + '"><output></output></label>';
     Q.innerHTML = '<div class="eqh"><b>' + (x === 'master' ? 'Salurinn (öll lögin á listanum)' : SE_T[x]) + '</b><button type="button" data-m="flat">Núllstilla</button><button type="button" data-m="cls">Loka</button></div>' + (x === 'click' ? '<p>Smellirnir fara ' + (shT().sp ? 'aðeins í hægra eyra' : 'með tónlistinni. Settu „Smellir í eyrað“ á í Uppsetningu svo salurinn heyri þá ekki') + '.</p>' : sl(0, 'Djúpt', -12, 12, e[0]) + sl(1, 'Mið', -12, 12, e[1]) + sl(2, 'Hátt', -12, 12, e[2]) + (x === 'master' ? '' : sl('p', 'Hlið', -1, 1, c.p || 0)) + '<button type="button" class="hp" data-m="hp" aria-pressed="' + !!c.hp + '">Skera burt drunur (undir 110 Hz)</button>'); }
   Q.querySelectorAll('input').forEach(i => { const v = +i.value; i.nextElementSibling.textContent = i.dataset.q === 'p' ? (Math.abs(v) < 0.05 ? 'miðja' : (v < 0 ? 'V ' : 'H ') + Math.round(Math.abs(v) * 100)) : (v > 0 ? '+' : '') + v; });
 }
 let shSvT = 0; const shSave = () => { clearTimeout(shSvT); shSvT = setTimeout(setsSave, 300); };
 $('shMix').addEventListener('input', e => { const q = e.target.dataset.q; if (q == null) return; const c = shC(SH.sel); if (q === 'p') c.p = +e.target.value; else { c.e = (c.e || [0, 0, 0]).slice(); c.e[+q] = +e.target.value; } seMix(); shPaintMix(); shSave(); });
-$('shMix').onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; const a = b.dataset.m, st = b.closest('.st'), x = st ? st.dataset.x : SH.sel, it = shIt();
+$('shMix').onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; const a = b.dataset.m, st = b.closest('.mst'), x = st ? st.dataset.x : SH.sel, it = shIt();
   if (a === 'get'){ const s = SH.s; it.err = ''; if (s){ dlAdd([s]); shMsg('Sæki lagið…'); } return; } const c = x && shC(x); if (a === 'mu') c.mu = !c.mu; else if (a === 'so'){ SH.sol.has(x) ? SH.sol.delete(x) : SH.sol.add(x); } else if (a === 'sel') SH.sel = SH.sel === x ? '' : x; else if (a === 'cls') SH.sel = ''; else if (a === 'hp') c.hp = !c.hp; else if (a === 'flat'){ delete c.e; delete c.p; delete c.hp; }
-  seMix(); shSave(); shPaintMix(['sel', 'cls', 'hp', 'flat'].includes(a)); };
+  seMix(); shSave(); shPaintMix(['sel', 'cls', 'hp', 'flat'].includes(a)); shPaintBand(); };
 /* Sleði: færist með fingrinum þaðan sem hann er (hoppar aldrei), tvísmellur = 0 dB */
-$('shMix').addEventListener('pointerdown', e => { const f = e.target.closest('.fd'); if (!f) return; e.preventDefault(); const x = f.closest('.st').dataset.x, c = shC(x), y0 = e.clientY, v0 = chV(c), H = Math.max(60, f.clientHeight - 30), now = performance.now(); if (SH.tap && SH.tap.x === x && now - SH.tap.t < 320){ SH.tap = null; delete c.v; seMix(); shPaintMix(); shSave(); return; } SH.tap = { x, t: now }; try { f.setPointerCapture(e.pointerId); } catch(z){} const mv = q => { if (q.pointerId !== e.pointerId) return; const d = y0 - q.clientY; if (Math.abs(d) > 4) SH.tap = null; let v = Math.max(0, Math.min(1, v0 + d / H)); if (Math.abs(v - FD0) < 0.012) v = FD0; c.v = Math.round(v * 1000) / 1000; seMix(); shPaintMix(); }, up = q => { if (q.pointerId !== e.pointerId) return; f.removeEventListener('pointermove', mv); f.removeEventListener('pointerup', up); f.removeEventListener('pointercancel', up); shSave(); }; f.addEventListener('pointermove', mv); f.addEventListener('pointerup', up); f.addEventListener('pointercancel', up); });
-$('shMix').addEventListener('keydown', e => { const f = e.target.closest('.fd'); if (!f || !/^Arrow(Up|Down)$/.test(e.key)) return; e.preventDefault(); e.stopPropagation(); const c = shC(f.closest('.st').dataset.x); c.v = Math.max(0, Math.min(1, chV(c) + (e.key === 'ArrowUp' ? 0.02 : -0.02))); seMix(); shPaintMix(); shSave(); });
+$('shMix').addEventListener('pointerdown', e => { const f = e.target.closest('.fd'); if (!f) return; e.preventDefault(); const x = f.closest('.mst').dataset.x, c = shC(x), y0 = e.clientY, v0 = chV(c), H = Math.max(60, f.clientHeight - 30), now = performance.now(); if (SH.tap && SH.tap.x === x && now - SH.tap.t < 320){ SH.tap = null; delete c.v; seMix(); shPaintMix(); shSave(); return; } SH.tap = { x, t: now }; try { f.setPointerCapture(e.pointerId); } catch(z){} const mv = q => { if (q.pointerId !== e.pointerId) return; const d = y0 - q.clientY; if (Math.abs(d) > 4) SH.tap = null; let v = Math.max(0, Math.min(1, v0 + d / H)); if (Math.abs(v - FD0) < 0.012) v = FD0; c.v = Math.round(v * 1000) / 1000; seMix(); shPaintMix(); }, up = q => { if (q.pointerId !== e.pointerId) return; f.removeEventListener('pointermove', mv); f.removeEventListener('pointerup', up); f.removeEventListener('pointercancel', up); shSave(); }; f.addEventListener('pointermove', mv); f.addEventListener('pointerup', up); f.addEventListener('pointercancel', up); });
+$('shMix').addEventListener('keydown', e => { const f = e.target.closest('.fd'); if (!f || !/^Arrow(Up|Down)$/.test(e.key)) return; e.preventDefault(); e.stopPropagation(); const c = shC(f.closest('.mst').dataset.x); c.v = Math.max(0, Math.min(1, chV(c) + (e.key === 'ArrowUp' ? 0.02 : -0.02))); seMix(); shPaintMix(); shSave(); });
 const mtB = new Float32Array(1024);
-function shMeter(){ if (!S.show || !SE.ac || document.hidden) return; const E = $('shMix').querySelectorAll('.st'); if (!E.length || !E[0].offsetWidth) return; E.forEach(e => { const x = e.dataset.x, an = x === 'master' ? SE.M.an : x === 'click' ? SE.K.an : SE.C[x].an; let p = 0; if (SE.on && !SE.safe || SH.tst){ an.getFloatTimeDomainData(mtB); for (let i = 0; i < 1024; i += 2){ const v = Math.abs(mtB[i]); if (v > p) p = v; } if (x !== 'master' && x !== 'click') p *= shIt().tr || 1; } const h = p > 1e-3 ? Math.max(0, 1 + 20 * Math.log10(p) / 54) : 0; e._p = Math.max(h, (e._p || 0) - 0.05); const u = e.querySelector('.fd i'); u.style.transform = 'scaleY(' + Math.min(1, e._p).toFixed(3) + ')'; u.classList.toggle('hot', p > 0.97); }); }
+function shMeter(){ if (!S.show || document.hidden) return; if (SH.g){ const f = Math.floor((SE.on ? seNow(true) : -1) / F_SR * ENV); document.querySelectorAll('#shBand .bm[data-x],#shMix .mst[data-x]').forEach(e => { const V = SH.g.env[e.dataset.x], v = V && f >= 0 ? V[f] || 0 : 0; e._g = Math.max(v, (e._g || 0) * 0.8); const q = e._g.toFixed(2); if (e._q !== q){ e._q = q; e.style.setProperty('--g', q); } }); } const E = $('shMix').querySelectorAll('.mst[data-x]'); if (!SE.ac || !E.length || !E[0].offsetWidth) return; E.forEach(e => { const x = e.dataset.x, an = x === 'master' ? SE.M.an : x === 'click' ? SE.K.an : SE.C[x].an; let p = 0; if (SE.on && !SE.safe || SH.tst){ an.getFloatTimeDomainData(mtB); for (let i = 0; i < 1024; i += 2){ const v = Math.abs(mtB[i]); if (v > p) p = v; } if (x !== 'master' && x !== 'click') p *= shIt().tr || 1; } const h = p > 1e-3 ? Math.max(0, 1 + 20 * Math.log10(p) / 54) : 0; e._p = Math.max(h, (e._p || 0) - 0.05); const u = e.querySelector('.fd i'); u.style.transform = 'scaleY(' + Math.min(1, e._p).toFixed(3) + ')'; u.classList.toggle('hot', p > 0.97); }); }
 /* Kaflar */
 function shPaintSec(all){
   const B = $('shSec'), G = SH.g; if (!G){ B.innerHTML = '<p class="shn">Kaflarnir birtast þegar lagið er tilbúið.</p>'; return; }
   if (all) B.innerHTML = '<div class="sco"><button type="button" data-k="loop">Endurtaka kaflann</button><button type="button" data-k="out">Enda eftir kaflann</button></div><div class="scs">' + G.sec.map((x, i) => '<button type="button" data-i="' + i + '"><i></i><b>' + esc(x.n) + '</b><small></small></button>').join('') + '</div><div class="seg2"><button type="button" data-k="j0">Skipta í lok kafla</button><button type="button" data-k="j1">Skipta á næsta takti</button></div><button type="button" class="big lite" data-k="ed">' + (SH.sed ? 'Búið að breyta köflum' : 'Breyta köflum') + '</button>' + (SH.sed ? '<div class="scE"><div class="sco"><button type="button" data-k="add">+ Nýr kafli hér</button><button type="button" data-k="del">Eyða þessum</button><button type="button" data-k="auto">Finna sjálft</button></div><label>Heiti kaflans sem er valinn<input id="scN" maxlength="40"></label><div class="chips">' + ['Intro', 'Erindi', 'Viðlag', 'Brú', 'Sóló', 'Millispil', 'Endir'].map(n => '<button type="button" data-n="' + n + '">' + n + '</button>').join('') + '</div></div>' : '');
-  const cur = shSec(seNow()); SH.sc = cur; B.querySelectorAll('.scs button').forEach((b, i) => { const L = SE.loop && SE.loop.i === i, J = SE.jump && SE.jump.i === i; b.classList.toggle('on', i === cur); if (i !== cur) b.querySelector('i').style.width = 0; b.classList.toggle('nx', !!J); b.classList.toggle('lp', !!L); b.querySelector('small').textContent = L ? 'endurtekur sig' : J ? 'næst' : fmtSec(G.sec[i].f / F_SR); }); const q = (k, v) => { const b = B.querySelector('[data-k=' + k + ']'); if (b) b.setAttribute('aria-pressed', v); }; q('loop', !!SE.loop); q('out', !!SH.out); q('j0', !SH.jn); q('j1', !!SH.jn); q('ed', !!SH.sed); const n = $('scN'); if (n && document.activeElement !== n) n.value = G.sec[cur].n;
+  const cur = shSec(seNow()); SH.sc = cur; $('shTk').querySelectorAll('u').forEach((u, i) => { u.classList.toggle('on', i === cur); u.classList.toggle('nx', !!(SE.jump && SE.jump.i === i || SE.loop && SE.loop.i === i)); }); B.querySelectorAll('.scs button').forEach((b, i) => { const L = SE.loop && SE.loop.i === i, J = SE.jump && SE.jump.i === i; b.classList.toggle('on', i === cur); if (i !== cur) b.querySelector('i').style.width = 0; b.classList.toggle('nx', !!J); b.classList.toggle('lp', !!L); b.querySelector('small').textContent = L ? 'endurtekur sig' : J ? 'næst' : fmtSec(G.sec[i].f / F_SR); }); const q = (k, v) => { const b = B.querySelector('[data-k=' + k + ']'); if (b) b.setAttribute('aria-pressed', v); }; q('loop', !!SE.loop); q('out', !!SH.out); q('j0', !SH.jn); q('j1', !!SH.jn); q('ed', !!SH.sed); const n = $('scN'); if (n && document.activeElement !== n) n.value = G.sec[cur].n;
 }
 $('shSec').onclick = e => { const b = e.target.closest('button'), G = SH.g; if (!b || !G) return; const k = b.dataset.k; if (b.dataset.i != null){ shJump(+b.dataset.i); return; } const cur = shSec(seNow());
   if (k === 'loop') shLoop(); else if (k === 'out'){ if (!SH.want){ shMsg('Notaðu þetta á meðan lagið spilast.', 2000); return; } SH.out = SH.out ? 0 : secEnd(SE.loop ? SE.loop.i : cur); if (SH.out) SE.loop = null; shMsg(SH.out ? 'Lagið endar þegar „' + G.sec[cur].n + '“ klárast.' : 'Hætt við.', 2500); shPaintSec(); } else if (k === 'j0' || k === 'j1'){ SH.jn = k === 'j1'; shPaintSec(); } else if (k === 'ed'){ SH.sed = !SH.sed; shPaintSec(true); }
@@ -9106,7 +9219,7 @@ $('shList').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) ret
 /* Uppsetning: þetta lag, salurinn, hljóðprufa og stillitæki */
 function shPaintSet(){
   const B = $('shCfg'), T = shT(), it = shIt(), s = SH.s; if (B.contains(document.activeElement) && document.activeElement.tagName === 'INPUT' && document.activeElement.type !== 'range') return; const seg = (k, L, v) => '<div class="seg2">' + L.map(x => '<button type="button" data-s="' + k + '" data-v="' + x[0] + '" aria-pressed="' + (String(x[0]) === String(v)) + '">' + x[1] + '</button>').join('') + '</div>', st = (k, v) => '<div class="stp"><button type="button" data-s="' + k + '" data-v="-" aria-label="Minna">−</button><b>' + v + '</b><button type="button" data-s="' + k + '" data-v="+" aria-label="Meira">+</button></div>', sw = (k, on, t, d) => '<button type="button" class="swr" role="switch" data-s="' + k + '" aria-checked="' + !!on + '"><span>' + t + '<small>' + d + '</small></span><i></i></button>';
-  B.innerHTML = '<h4>Þetta lag</h4><div class="r2"><div><label>Tóntegund</label>' + st('k', it.k ? (it.k > 0 ? '+' : '−') + Math.abs(it.k) : 'Óbreytt') + '</div><div><label>Hraði</label>' + st('r', Math.round(it.r * 100) + '%') + '</div></div><label>Innsmellur</label>' + seg('ci', [[0, 'Enginn'], [1, '1 taktur'], [2, '2 taktar']], it.ci) + sw('ca', it.ca, 'Smellir allt lagið', 'Taktmælir á slögum lagsins') + '<label>Þegar lagið er búið</label>' + seg('a', [[0, 'Stoppa'], [1, 'Beint í næsta']], +it.a) + '<div class="r2"><div><label>Styrkur lagsins</label>' + st('tr', (it.tr || 1) >= 0.995 ? '+' + (20 * Math.log10(it.tr || 1)).toFixed(0) + ' dB' : '−' + Math.abs(20 * Math.log10(it.tr)).toFixed(0) + ' dB') + '</div><div><label>Fyrsti hljómurinn</label><button type="button" class="big lite" data-s="tone">' + (shKeyName() ? '▶ ' + esc(shKeyName()) : 'Enginn hljómur') + '</button></div></div><label>Minnismiði<input data-note value="' + esc(it.note) + '" maxlength="200" placeholder="t.d. capo á 2. bandi"></label>'
+  B.innerHTML = '<h4>Hljómsveitin</h4>' + bandEd(T) + '<h4>Þetta lag</h4><div class="r2"><div><label>Tóntegund</label>' + st('k', it.k ? (it.k > 0 ? '+' : '−') + Math.abs(it.k) : 'Óbreytt') + '</div><div><label>Hraði</label>' + st('r', Math.round(it.r * 100) + '%') + '</div></div><label>Innsmellur</label>' + seg('ci', [[0, 'Enginn'], [1, '1 taktur'], [2, '2 taktar']], it.ci) + sw('ca', it.ca, 'Smellir allt lagið', 'Taktmælir á slögum lagsins') + '<label>Þegar lagið er búið</label>' + seg('a', [[0, 'Stoppa'], [1, 'Beint í næsta']], +it.a) + '<div class="r2"><div><label>Styrkur lagsins</label>' + st('tr', (it.tr || 1) >= 0.995 ? '+' + (20 * Math.log10(it.tr || 1)).toFixed(0) + ' dB' : '−' + Math.abs(20 * Math.log10(it.tr)).toFixed(0) + ' dB') + '</div><div><label>Fyrsti hljómurinn</label><button type="button" class="big lite" data-s="tone">' + (shKeyName() ? '▶ ' + esc(shKeyName()) : 'Enginn hljómur') + '</button></div></div><label>Minnismiði<input data-note value="' + esc(it.note) + '" maxlength="200" placeholder="t.d. capo á 2. bandi"></label>'
     + '<h4>Salurinn og eyrað</h4>' + sw('sp', T.sp, 'Smellir í eyrað', 'Vinstri = hljóðkerfið, hægri = heyrnartólið þitt (Y-snúra)') + (T.sp ? '<label>Tónlist í eyranu<input type="range" data-e="ear" min="0" max="1" step="0.05" value="' + T.ear + '"></label>' : '') + sw('mono', T.mono, 'Mónó', 'Sama hljóð í báðum hátölurum') + sw('safe', T.safe, 'Varaspilari', 'Ef hljóðið höktir í tækinu. Mixerinn bregst þá aðeins seinna við') + '<label>Hægri pedali á meðan lagið spilast</label>' + seg('ped', [['next', 'Næsta lag'], ['loop', 'Endurtaka'], ['sec', 'Næsti kafli']], T.ped)
     + '<h4>Hljóðprufa</h4><div class="r3">' + [['L', 'Vinstri'], ['R', 'Hægri'], ['N', 'Suð'], ['X', 'Háværasti kaflinn']].map(x => '<button type="button" data-t="' + x[0] + '" aria-pressed="' + (SH.tst === x[0]) + '">' + x[1] + '</button>').join('') + '</div><div class="r2"><button type="button" class="big lite" data-s="lev">Jafna styrk allra laga</button><button type="button" class="big lite" data-s="cpy">Sami mixer í öllum lögum</button></div>'
     + '<h4>Stillitæki</h4><div id="tn"></div>'; tnPaint();
@@ -9131,8 +9244,8 @@ async function tnToggle(){ if (TN.on){ tnStop(); return; } if (SH.want){ shMsg('
 function tnStop(){ clearInterval(TN.iv); if (TN.st) TN.st.getTracks().forEach(t => t.stop()); try { if (TN.src) TN.src.disconnect(); } catch(e){} const was = TN.on || TN.st; Object.assign(TN, { on: false, st: null, src: null, m: 0 }); if (was){ LM.want = false; audSess(); tnPaint(); } }
 function tnPaint(){ const B = $('tn'); if (!B) return; if (!TN.on){ if (B._k !== 0){ B._k = 0; B.innerHTML = '<button type="button" class="big lite" data-tn="1">Kveikja á stillitæki</button>'; } return; } if (B._k !== 1){ B._k = 1; B.innerHTML = '<div class="tnr"><b></b><div class="tnb"><i></i></div><span></span></div><button type="button" class="big lite" data-tn="1">Slökkva</button>'; } const m = TN.m, n = Math.round(m), c = Math.round((m - n) * 100), ok = m && Math.abs(c) <= 4; B.querySelector('b').textContent = m ? ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'][((n % 12) + 12) % 12] : '–'; B.querySelector('i').style.left = 50 + (m ? c : 0) + '%'; B.querySelector('.tnr').classList.toggle('ok', !!ok); B.querySelector('span').textContent = !m ? 'Spilaðu á einn streng' : ok ? 'Stillt' : c < 0 ? 'Of lágt: hertu strenginn' : 'Of hátt: slakaðu á strengnum'; }
 
-function shUI(){ const p = $('shPlay'); p.classList.toggle('p', !!SH.want); p.innerHTML = '<svg viewBox="0 0 24 24">' + (SH.want ? '<path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/>' : '<path d="M8 5v14l11-7z" fill="currentColor"/>') + '</svg>'; p.setAttribute('aria-label', SH.want ? 'Stöðva' : 'Spila'); p.disabled = !SH.g; $('shFade').disabled = !SH.want; $('shLoop').disabled = !SH.g; $('shLoop').setAttribute('aria-pressed', !!SE.loop); $('shDuck').setAttribute('aria-pressed', !!SH.duck); $('shVw').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === SH.view)); }
-$('shVw').onclick = e => { const b = e.target.closest('button'); if (!b) return; SH.view = b.dataset.v; try { localStorage.setItem('bassatab.shv', SH.view); } catch(x){} SH.sig = null; shUI(); shTick(); };
+function shUI(){ const p = $('shPlay'); p.classList.toggle('p', !!SH.want); p.innerHTML = '<svg viewBox="0 0 24 24">' + (SH.want ? '<path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/>' : '<path d="M8 5v14l11-7z" fill="currentColor"/>') + '</svg>'; p.setAttribute('aria-label', SH.want ? 'Stöðva' : 'Spila'); p.disabled = !SH.g; $('shFade').disabled = !SH.want; $('shLoop').disabled = !SH.g; $('shLoop').setAttribute('aria-pressed', !!SE.loop); $('shDuck').setAttribute('aria-pressed', !!SH.duck); $('shVw').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === SH.view)); $('vShow').dataset.v = SH.view; }
+$('shVw').onclick = e => { const b = e.target.closest('button'); if (!b) return; SH.view = b.dataset.v; try { localStorage.setItem('bassatab.shv2', SH.view); } catch(x){} SH.sig = null; shUI(); shTick(); };
 /* Hljómar og tab í nýrri tóntegund */
 function shTr(c, k){ if (!k) return c; const S1 = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'], P = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11, H: 11 }; return String(c).replace(/(^|\/)([A-H])([#b♯♭]?)/g, (_, a, n, x) => a + S1[((P[n] + (/[#♯]/.test(x) ? 1 : x ? -1 : 0) + k) % 12 + 12) % 12]); }
 const shTrTab = (t, k) => { if (!k) return t; let o = '', i = 0; while (i < t.length){ const m = /^\d{1,2}/.exec(t.slice(i)); if (!m){ o += t[i++]; continue; } const v = String(+m[0] + k); if (+m[0] + k < 0) return null; o += v; i += m[0].length; if (v.length > m[0].length){ if (t[i] === '-') i++; } else if (v.length < m[0].length) o += '-'; } return o; };
@@ -9144,11 +9257,11 @@ function shTick(){
   if (SE.on){ sePump(); SH.at = seNow(); if (SE.safe) sfTick(); else { const t = SE.ac.currentTime, now = performance.now(); if (t !== SH.lt){ SH.lt = t; SH.stl = now; } else if (now - SH.stl > 700){ if (!SH.rs || now - SH.rs > 900){ SH.rs = now; SE.ac.resume().catch(() => {}); } if (now - SH.stl > 2200 && SH.want){ errSend('svið: WebAudio stóð kyrrt (' + SE.ac.state + '), varaspilari tók við'); SH.stl = now; shMsg('Síminn stöðvaði hljóðið. Varaspilarinn tók við.', 4000); seSafe(SH.at); } }
       if (SE.fin && t >= SE.fin + 0.05){ shEnd(); return; } }
     if (SH.out && SH.at >= SH.out - F_SR * 0.15){ SH.out = 0; shPaintSec(); shFade(2); } } else if (SH.out) SH.out = 0;
-  const f = SE.on ? seNow(true) : SH.at || 0, t = f / F_SR, D = g ? g.m.d : 0; $('shP0').textContent = fmtSec(t); $('shP1').textContent = '−' + fmtSec(D - t); $('shTrk').firstElementChild.style.width = (D ? 100 * t / D : 0) + '%'; if (g && shSec(f) !== SH.sc) shPaintSec();
+  const f = SE.on ? seNow(true) : SH.at || 0, t = f / F_SR, D = g ? g.m.d : 0; $('shP0').textContent = fmtSec(t); $('shP1').textContent = '−' + fmtSec(D - t); $('shTrk').lastElementChild.style.left = (D ? 100 * t / D : 0) + '%'; if (g && shSec(f) !== SH.sc) shPaintSec();
   const q = $('shSec').querySelector('.scs .on i'); if (q && g){ const a = g.sec[SH.sc], z = secEnd(SH.sc); q.style.width = Math.max(0, Math.min(100, 100 * (f - a.f) / Math.max(1, z - a.f))) + '%'; }
   /* Næsta lag í minnið þegar þetta er að klárast, svo það byrji strax */
   if (g && SH.i + 1 < shT().L.length && !SH.nx && !SH.nl && (D - t < 25 || !SH.want && t > 5)){ SH.nl = 1; const my = SH.my; shGet(SH.i + 1).then(n => { if (my === SH.my && S.show) SH.nx = n; }).catch(() => {}).then(() => { setTimeout(() => { SH.nl = 0; }, 5000); }); }
-  if (!s || !$('shLag').offsetWidth) return; const M = $('shMid'), c = SE.on && SE.cnt; let h = '';
+  if (!s || !$('shLag').offsetWidth) return; const M = $('shMid'), cn = SE.on && SE.cnt; $('vShow').classList.toggle('cnt', !!cn); if (SH.view === 'c' && !cn) return; const c = SE.on && SE.cnt; let h = '';
   if (c){ const n = Math.floor((SE.ac.currentTime - Math.min(1, SE.ac.outputLatency || 0) - c.t) / c.d); if (n < c.n){ h = '<div class="big cnt">' + (Math.max(0, n) % c.bpb + 1) + '</div>'; if (SH.sig !== h){ SH.sig = h; M.innerHTML = h; } return; } SE.cnt = null; }
   const R = g ? t * g.m.r + g.m.o : 0, k = it.k, ch = s.ch || []; let ci = -1; for (let i = 0; i < ch.length && ch[i][0] <= R + 0.08; i++) ci = i; const nn = []; for (let i = ci + 1; i < ch.length && nn.length < 2; i++) if (ch[i][1]) nn.push(shTr(ch[i][1], k)); const cur = ci >= 0 ? shTr(ch[ci][1], k) : '', T = lyT(s), L = T ? T.L.filter(x => x[1]) : []; let li = -1; for (let i = 0; i < L.length && L[i][0] <= R + 0.3; i++) li = i;
   const cho = ch.length ? '<div class="cho"><span>' + esc(cur || '·') + '</span>' + nn.map(x => '<i>' + esc(x) + '</i>').join('') + '</div>' : '';
