@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-uSszp3+FJvYXVzPepqw9JkwR++HNJhN8ILQrFM03Nbs=' 'sha256-kp97YDbTS0w4pmdwh4OfttpS4TuRjoHKvF6k03Xa5Po=' 'sha256-xmzmodwpurFBlcZFuXiFkGFLu4qAzJULmAlNFtdOQVM=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-jxOURznVuu27mIMBonef4rFYb+fKWJasRvHiKSEUgUM=' 'sha256-Yu8Pk5O/0IcpwisDczJwm9PBm5vNOrOMRFnMboNFhPA=' 'sha256-xmzmodwpurFBlcZFuXiFkGFLu4qAzJULmAlNFtdOQVM=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -15,18 +15,18 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#161c22" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#131211" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131211" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=JetBrains+Mono:wght@400;700&display=swap">
 <style>
 /* Layout: one-screen app. Library → Editor → Player. Player = top bar, tab stage, transport bar. */
 :root{
-  --bg:#0f1317; --panel:#161c22; --raise:#1f2730; --line:#2a343f;
-  --fg:#e9eef2; --muted:#8a97a4; --dim:#4c5864;
-  --accent:#f1b546; --accent-ink:#1b1305; --chord:#7cc5ff; --hl:rgba(241,181,70,.14);
-  --danger:#ff7d6e;
+  --bg:#0e0d0d; --panel:#171615; --raise:#242220; --line:#33302d;
+  --fg:#f4f1ee; --muted:#a39c95; --dim:#57514c;
+  --accent:#ff5a3c; --accent-ink:#1c0502; --chord:#7cc5ff; --hl:rgba(255,90,60,.16);
+  --danger:#ff8fa3;
   --ui:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   --gx:max(16px, env(safe-area-inset-left, 0px));
@@ -34,29 +34,29 @@
   color-scheme:dark;
 }
 @media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
-  --bg:#f2f4f6; --panel:#ffffff; --raise:#e7ebef; --line:#d3dae1;
-  --fg:#141c24; --muted:#56636f; --dim:#a7b1bb;
-  --accent:#b06f00; --accent-ink:#ffffff; --chord:#1360a8; --hl:rgba(176,111,0,.12);
-  --danger:#c43a2a; color-scheme:light;
+  --bg:#f5f4f3; --panel:#ffffff; --raise:#f0eeec; --line:#e0ddda;
+  --fg:#171514; --muted:#66605b; --dim:#b3ada8;
+  --accent:#d8371e; --accent-ink:#ffffff; --chord:#1360a8; --hl:rgba(216,55,30,.10);
+  --danger:#a3123a; color-scheme:light;
 }}
 :root[data-theme="light"]{
-  --bg:#f2f4f6; --panel:#ffffff; --raise:#e7ebef; --line:#d3dae1;
-  --fg:#141c24; --muted:#56636f; --dim:#a7b1bb;
-  --accent:#b06f00; --accent-ink:#ffffff; --chord:#1360a8; --hl:rgba(176,111,0,.12);
-  --danger:#c43a2a; color-scheme:light;
+  --bg:#f5f4f3; --panel:#ffffff; --raise:#f0eeec; --line:#e0ddda;
+  --fg:#171514; --muted:#66605b; --dim:#b3ada8;
+  --accent:#d8371e; --accent-ink:#ffffff; --chord:#1360a8; --hl:rgba(216,55,30,.10);
+  --danger:#a3123a; color-scheme:light;
 }
 /* Útlit chosen in the app colours EVERYTHING; placed after the system rules so it wins */
 :root[data-look="dark"]{
-  --bg:#0f1317; --panel:#161c22; --raise:#1f2730; --line:#2a343f;
-  --fg:#e9eef2; --muted:#8a97a4; --dim:#4c5864;
-  --accent:#f1b546; --accent-ink:#1b1305; --chord:#7cc5ff; --hl:rgba(241,181,70,.14);
-  --danger:#ff7d6e; color-scheme:dark;
+  --bg:#0e0d0d; --panel:#171615; --raise:#242220; --line:#33302d;
+  --fg:#f4f1ee; --muted:#a39c95; --dim:#57514c;
+  --accent:#ff5a3c; --accent-ink:#1c0502; --chord:#7cc5ff; --hl:rgba(255,90,60,.16);
+  --danger:#ff8fa3; color-scheme:dark;
 }
 :root[data-look="light"]{
-  --bg:#f2f4f6; --panel:#ffffff; --raise:#e7ebef; --line:#d3dae1;
-  --fg:#141c24; --muted:#56636f; --dim:#a7b1bb;
-  --accent:#b06f00; --accent-ink:#ffffff; --chord:#1360a8; --hl:rgba(176,111,0,.12);
-  --danger:#c43a2a; color-scheme:light;
+  --bg:#f5f4f3; --panel:#ffffff; --raise:#f0eeec; --line:#e0ddda;
+  --fg:#171514; --muted:#66605b; --dim:#b3ada8;
+  --accent:#d8371e; --accent-ink:#ffffff; --chord:#1360a8; --hl:rgba(216,55,30,.10);
+  --danger:#a3123a; color-scheme:light;
 }
 [hidden]{display:none!important}
 html,body{height:100%}
@@ -213,7 +213,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 #stage.follow{padding-block:18px;padding-left:var(--gx);padding-right:var(--gy)}
 #stage.fit{padding:12px max(12px, env(safe-area-inset-left, 0px)) 12px max(12px, env(safe-area-inset-right, 0px))}
 #stage,.prevbox{--s-str:var(--dim);--s-bg:var(--bg);--s-fg:var(--fg);--s-dim:var(--dim);--s-muted:var(--muted);--s-chord:var(--chord);--s-hdr:var(--accent);--s-hl:var(--hl);--s-cur:var(--accent);background:var(--s-bg);color:var(--s-fg);touch-action:pan-x pan-y}
-#stage.paper,.prevbox.paper{--s-str:#a3abb4;--s-bg:#ffffff;--s-fg:#101317;--s-dim:#3d434b;--s-muted:#4b535d;--s-chord:#1554a0;--s-hdr:#101317;--s-hl:rgba(240,165,30,.24);--s-cur:#e08600;color-scheme:light}
+#stage.paper,.prevbox.paper{--s-str:#a3abb4;--s-bg:#ffffff;--s-fg:#101317;--s-dim:#3d434b;--s-muted:#4b535d;--s-chord:#1554a0;--s-hdr:#101317;--s-hl:rgba(255,90,60,.15);--s-cur:#e2401f;color-scheme:light}
 .dochead{font-family:var(--ui);margin:0 0 1.4em;padding-bottom:.9em;border-bottom:1px solid var(--s-dim);max-width:46rem}
 .dochead h2{font-size:1.7em;font-weight:500;margin:0;line-height:1.15;text-wrap:balance;color:var(--s-fg)}
 .dochead h2 b{font-weight:800}
@@ -225,7 +225,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .sheet.follow.wide:has(.tcols){width:auto}
 .sheet.follow .col.tcols>.unit:not(:has(.stave)){grid-column:1/-1}
 #bCols{display:none;position:relative}#bCols small{position:absolute;right:0;bottom:-1px;font:800 11px var(--ui);color:var(--accent)}#bCols.auto small::after{content:'A';font-size:8px;margin-left:1px;opacity:.7}#bCols.fitm small{font-size:9px;right:-2px}
-#colsTip{position:fixed;left:calc(70px + env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%);z-index:40;background:#15191e;color:#fff;font:600 14px var(--ui);padding:8px 12px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.3);pointer-events:none}
+#colsTip{position:fixed;left:calc(70px + env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%);z-index:40;background:#131211;color:#fff;font:600 14px var(--ui);padding:8px 12px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.3);pointer-events:none}
 .sheet.wide .dochead{font-size:18px;max-width:none}
 .sheet.wide .unit.g-small{margin-top:.9em}
 .sheet.follow::after{content:"";display:block;height:55vh}
@@ -515,7 +515,7 @@ svg text{font-family:var(--ui);text-anchor:middle}.gt{font-size:7px;font-weight:
   #vPlay>footer #bCtl[aria-pressed="true"]{color:var(--accent)}
   #vPlay.lctl.lctl>#ctl{display:flex!important;flex-direction:column;position:fixed;z-index:29;left:calc(60px + env(safe-area-inset-left,0px));top:0;bottom:0;width:min(400px,calc(100vw - 80px));overflow-y:auto;
     padding:max(8px,env(safe-area-inset-top,0px)) 12px max(10px,env(safe-area-inset-bottom,0px))!important;gap:5px;border-radius:0 14px 14px 0;box-shadow:8px 0 24px rgba(0,0,0,.35);
-    --panel:#15191e; --raise:#232a32; --line:#2d363f; --fg:#eef2f5; --muted:#93a0ac; --dim:#566270; color-scheme:dark; background:var(--panel); color:var(--fg)}
+    --panel:#131211; --raise:#262322; --line:#383431; --fg:#f6f3f1; --muted:#aaa29b; --dim:#6a635d; --accent:#ff5a3c; --accent-ink:#1c0502; color-scheme:dark; background:var(--panel); color:var(--fg)}
   #vPlay.lctl.lctl>#ctl>*{flex-shrink:0;margin-left:0;margin-right:0}
   #vPlay.lctl.lctl>#ctl .band{gap:6px;padding:0}
   #vPlay.lctl.lctl>#ctl .band .bl{display:none}
@@ -665,9 +665,9 @@ svg text{font-family:var(--ui);text-anchor:middle}.gt{font-size:7px;font-weight:
 #bCtl{display:none}
 @media (max-width:700px){
   #vLib>header,#vEdit>header,#vPlay>header,#vPlay>footer.bar,#vPlay>#ctlSum,#vPlay>#ctl,#vPlay>#vid,#vPlay #vid{
-    --panel:#15191e; --raise:#232a32; --line:#2d363f; --fg:#eef2f5; --muted:#93a0ac; --dim:#566270; color-scheme:dark;
+    --panel:#131211; --raise:#262322; --line:#383431; --fg:#f6f3f1; --muted:#aaa29b; --dim:#6a635d; --accent:#ff5a3c; --accent-ink:#1c0502; color-scheme:dark;
     background:var(--panel); color:var(--fg)}
-  #vPlay.vsmall.hasvid{background:#15191e}
+  #vPlay.vsmall.hasvid{background:#131211}
   #vPlay>header{border-bottom:0!important}
   #vPlay>footer.bar{border-bottom:0!important;border-top:0!important}
   #vPlay #pTitle{font-size:17px}
@@ -696,7 +696,7 @@ svg text{font-family:var(--ui);text-anchor:middle}.gt{font-size:7px;font-weight:
   .vinfo:not(.open)>p.grade{padding:5px 9px;font-size:12.5px}.vinfo:not(.open)>p.grade b{font-size:10.5px}
   #sheet .griprow{flex-wrap:nowrap;align-items:stretch;gap:6px}#sheet .griprow .grips{flex:1 1 auto;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,52px);grid-template-rows:auto;grid-auto-rows:0;row-gap:0;column-gap:6px;overflow:hidden;margin:0!important;padding:0}#sheet .griprow.all .grips{grid-auto-rows:auto;row-gap:6px}#sheet .griprow .grip{width:auto}#sheet .griprow .grips:has(.pno){grid-template-columns:repeat(auto-fill,104px)}
   #sheet .gmore{flex:none;width:48px;align-self:stretch;max-height:90px;padding:0;border-radius:8px;border:1px dashed var(--s-str,#b8c2cc);background:none;color:var(--s-fg);font:700 15px/1.1 var(--ui);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}#sheet .gmore small{font:600 10.5px var(--ui);color:var(--s-muted)}
-  #ctlSum .cs span{display:flex;flex-direction:column;line-height:1.15}#ctlSum .cs span b,#ctlSum .cs span small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ctlSum .cs span b{font:700 14px var(--ui)}#ctlSum .cs span small{font:500 11.5px var(--ui);color:var(--muted)}#ctlSum .cs{height:44px}#ctlSum button{height:44px}#ctlSum [data-k="lrn"],#ctlSum [data-k="ly"]{flex-direction:column;justify-content:center;gap:2px;width:54px;padding:0;font-size:11.5px}
+  #ctlSum .cs span{display:flex;flex-direction:column;line-height:1.15}#ctlSum .cs span b,#ctlSum .cs span small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ctlSum .cs span b{font:700 14px var(--ui)}#ctlSum .cs span small{font:500 11.5px var(--ui);color:var(--muted)}#ctlSum .cs{height:44px}#ctlSum button{height:44px}#ctlSum [data-k="lrn"],#ctlSum [data-k="ly"],#ctlSum [data-k="pick"]{flex-direction:column;justify-content:center;gap:2px;width:54px;padding:0;font-size:11.5px}
 }
 @media (max-width:360px){#ctlSum button{padding:0 8px;gap:4px}#ctlSum .cs>svg:not(.mi){display:none}#ctlSum [data-k="lrn"],#ctlSum [data-k="ly"]{width:48px;padding:0}}
 /* Forsíðan */
@@ -751,7 +751,7 @@ html.vv{height:var(--vvh)}
   /* Tölva (og Mac-appið): sama stjórnborð og í símanum (Ég spila á, Hvað heyrist, Hljóðfærin, Útgáfa) sem spjald hægra megin */
   #vPlay.dctl.dctl>#ctl{display:flex!important;flex-direction:column;position:fixed;z-index:29;right:0;top:0;bottom:0;width:min(400px,calc(100vw - 40px));overflow-y:auto;
     padding:max(8px,env(safe-area-inset-top,0px)) 12px max(10px,env(safe-area-inset-bottom,0px))!important;gap:5px;border-radius:14px 0 0 14px;box-shadow:-8px 0 24px rgba(0,0,0,.35);
-    --panel:#15191e; --raise:#232a32; --line:#2d363f; --fg:#eef2f5; --muted:#93a0ac; --dim:#566270; color-scheme:dark; background:var(--panel); color:var(--fg)}
+    --panel:#131211; --raise:#262322; --line:#383431; --fg:#f6f3f1; --muted:#aaa29b; --dim:#6a635d; --accent:#ff5a3c; --accent-ink:#1c0502; color-scheme:dark; background:var(--panel); color:var(--fg)}
   #vPlay.dctl.dctl>#ctl>*{flex-shrink:0;margin-left:0;margin-right:0}
   #vPlay.dctl.dctl>#ctl .band{gap:6px;padding:0}
   #vPlay.dctl.dctl>#ctl .band .bl{display:none}
@@ -779,7 +779,7 @@ html.vv{height:var(--vvh)}
   #stbar .bar2{width:70px;height:5px;border-radius:3px;background:var(--line);overflow:hidden;flex:none} #stbar .bar2 i{display:block;height:100%;background:var(--accent)}
   #stbar button.si{color:inherit;padding:2px 8px;border-radius:6px} #stbar button.si:hover{background:var(--hl)}
   #stbar .up{background:var(--accent);color:var(--accent-ink)!important;font-weight:650;animation:stp 1.6s ease-in-out infinite} #stbar .up:hover{background:var(--accent)!important;filter:brightness(1.08)}
-  @keyframes stp{50%{box-shadow:0 0 0 4px rgba(176,111,0,.25)}}
+  @keyframes stp{50%{box-shadow:0 0 0 4px rgba(255,90,60,.3)}}
   @media (max-width:700px){#stbar{display:none}}
   @media (orientation:landscape) and (max-height:500px){#stbar{display:none}}
   /* Tölva: spilatakkarnir eru í efstu stikunni (dtop, `deskBar`), svo neðri stikan skyggir ekki á tabið. Síminn óbreyttur. */
@@ -800,7 +800,7 @@ html.vv{height:var(--vvh)}
   #vwBar button{border:0;background:none;color:inherit;font:600 13px var(--ui);height:30px;min-width:28px;border-radius:8px;cursor:pointer;padding:0 6px}
   #vwBar button:hover{background:rgba(127,127,127,.18)}
   #vwBar .zv{min-width:52px;font-variant-numeric:tabular-nums}
-  #vwBar .cg button[aria-pressed="true"]{background:var(--acc,#b8730a);color:#fff}
+  #vwBar .cg button[aria-pressed="true"]{background:var(--acc,#d8371e);color:#fff}
   #vwBar .cg small{font:600 10px var(--ui);opacity:.6;padding:0 4px 0 6px;text-transform:uppercase;letter-spacing:.04em}
   @media (max-width:1500px){#vwBar .cg small{display:none}}
   #vPlay.dtop>header{flex-wrap:wrap;row-gap:4px}
@@ -808,8 +808,8 @@ html.vv{height:var(--vvh)}
     #vwBar button{min-width:24px;padding:0 4px}#vwBar .zv{min-width:44px}#vPlay.dtop>header .tgroup{gap:2px;margin-left:2px}#vPlay.dtop>header #vidMax{padding:0 8px}}
   /* Tölva, yfirferð 22.12.: hliðarspjald hægra megin (#side, `dock`): myndbandið, staða verksins, hljóðfærin og blandan. Fyrir ofan tabið er bara hausinn og útgáfurnar. */
   #side{display:none}
-  #vPlay.docked #side{display:flex;flex-direction:column;flex:none;width:clamp(280px,21vw,340px);min-height:0;overflow-y:auto;overflow-x:hidden;border-left:1px solid #2d363f;
-    --panel:#15191e; --raise:#232a32; --line:#2d363f; --fg:#eef2f5; --muted:#93a0ac; --dim:#566270; color-scheme:dark; background:var(--panel); color:var(--fg)}
+  #vPlay.docked #side{display:flex;flex-direction:column;flex:none;width:clamp(280px,21vw,340px);min-height:0;overflow-y:auto;overflow-x:hidden;border-left:1px solid #383431;
+    --panel:#131211; --raise:#262322; --line:#383431; --fg:#f6f3f1; --muted:#aaa29b; --dim:#6a635d; --accent:#ff5a3c; --accent-ink:#1c0502; color-scheme:dark; background:var(--panel); color:var(--fg)}
   #vPlay.docked:not(.vsmall) #side{width:clamp(320px,30vw,480px)}
   #vPlay.docked #side>#vid{width:100%!important;flex:none;border:0;overflow:visible;background:#000}
   #vPlay.docked #side>#vid #vidF{width:100%;height:auto!important;aspect-ratio:16/9;min-height:0;max-height:none}
@@ -904,9 +904,218 @@ html.vv{height:var(--vvh)}
   #vPlay:not(.hasvid)>footer.bar .play{width:48px;height:48px}
   #vPlay:not(.hasvid)>footer.bar .bpm{margin:0;flex:0 1 auto;min-width:0}
 }
+
+/* ================= ÚTLIT 2.0 (23.12.) =================
+   Svart „tæki“ (haus, stikur, spjald) utan um hvíta tab-örk. Áherslulitur: Fiesta-rauður. 1.0 er geymt undir git-merkinu v1.0.
+   Allt fyrir neðan leggst ofan á eldri reglur; síminn (.standalone, upprétt) er með spilunina neðst í þumalfæri. */
+:root{--k:#131211;--k2:#262322;--k3:#383431;--kf:#f6f3f1;--km:#aaa29b;--hot:#ff5a3c;--hoti:#1c0502;--r:14px}
+body{font-size:15px}
+h1,h2,h3,.disp{font-family:var(--ui);font-stretch:112%;letter-spacing:-.015em}
+#topEdge{background:var(--tint,#131211)}
+/* Dökka tækið */
+#vLib>header,#vEdit>header,#vPlay>header,#vPlay>footer.bar,#vPlay>#ctlSum,#vPlay>#versB,#vPlay>.mini,#vPlay>#jobP,#vPlay>#lyNow,#vPlay>.octbar,#vPlay #side,#vPlay #ctl,#vPlay>#srcs,#vPlay #keys,#tabbar,#stbar,.rsm{
+  --bg:#1c1a19;
+  --panel:#131211;--raise:#262322;--line:#383431;--fg:#f6f3f1;--muted:#aaa29b;--dim:#6a635d;--accent:#ff5a3c;--accent-ink:#1c0502;--hl:rgba(255,90,60,.16);--danger:#ff8fa3;--chip:#262322;color-scheme:dark;background:#131211;color:#f6f3f1}
+#vPlay{background:#131211}
+#vPlay>header,#vEdit>header,#vLib>header{border-bottom:0}
+.btn,.ib,.seg,.seg button,.search,.field input,.field select,.urlrow .btn{border-radius:12px}
+.btn.primary{font-weight:700}
+.play{box-shadow:none;transition:transform .12s}.play:active,.rplay:active{transform:scale(.94)}
+.bpm .v b{font-family:var(--ui);font-weight:800;font-stretch:112%}
+/* Sleðar: rauð lína upp að staðnum */
+.mini input[type=range],.ctl input[type=range]{-webkit-appearance:none;appearance:none;background:none;--p:0%}
+.mini input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--accent) var(--p),var(--line) var(--p))}
+.mini input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;border-radius:50%;background:var(--fg)}
+.ctl input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--ch,var(--accent)) var(--p),var(--line) var(--p))}
+.ctl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border-radius:50%;background:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.ctl input[type=range]:disabled::-webkit-slider-runnable-track{background:var(--line)}.ctl input[type=range]:disabled::-webkit-slider-thumb{background:var(--dim)}
+.ctl .mxeq input[type=range]::-webkit-slider-runnable-track{background:var(--line)}
+
+/* Forsíðan */
+#vLib .wrap{padding-top:0}
+.rsm{position:relative;isolation:isolate;overflow:hidden;border:0;border-radius:0;padding:0;display:flex;align-items:flex-end;min-height:260px;margin:0}
+.resume{margin:0 calc(-1*var(--gy)) 18px calc(-1*var(--gx))}
+.rsm .th{position:absolute;inset:0;width:100%;height:100%;border-radius:0;z-index:-2;
+  background:repeating-linear-gradient(0deg,transparent 0 38px,#4b4540 38px 40px) 0 22px,linear-gradient(90deg,transparent 0 24%,#6a635d 24% 24.8%,transparent 24.8% 58%,#6a635d 58% 58.8%,transparent 58.8%),#1d1a19}
+.rsm .th b{display:none}.rsm .th img{object-position:50% 50%}@media (max-width:700px){.rsm .th img{transform:scale(1.34)}}.actions{margin-top:16px}
+.rsm::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(19,18,17,.55) 0,rgba(19,18,17,.05) 35%,rgba(19,18,17,.72) 70%,#131211 100%)}
+.rsm .st{padding:16px 12px 18px var(--gx);gap:3px}
+.rsm small{font:600 13px var(--ui);letter-spacing:0;text-transform:none;color:var(--fg)}
+.rsm b{font:800 30px/1.05 var(--ui);font-stretch:112%;letter-spacing:-.02em;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-wrap:balance}
+.rsm .st span{font-size:15px;color:#d8d1cb}
+.rplay{width:64px;height:64px;margin:0 var(--gy) 18px 0;transition:transform .12s}.rplay svg{width:30px;height:30px}
+.search{height:48px;border:0;background:var(--raise);padding:0 16px}
+.chip{background:transparent;border:1.5px solid var(--line);color:var(--fg)}.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.chip-new{border-style:dashed;color:var(--muted)}
+#vLib,#vLib .rowin,#vEdit{background:var(--panel)}
+.list{border:0;border-radius:0;background:none;margin:0 -4px}
+.songrow{border:0}
+.song{padding:9px 4px!important;gap:14px!important}
+.song:hover{background:none}
+.th{width:92px;height:62px;border-radius:10px}
+.song b{font-size:17px;font-weight:700;line-height:1.2}
+.song .ins{gap:9px;margin-top:5px}.song .ins i{padding:0;background:none;color:var(--muted);display:block;line-height:0}.ins svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#tabbar{display:none}
+
+@media (max-width:700px),(max-height:500px){#vLib .wrap{display:flex;flex-direction:column}#vLib .wrap>*{flex:none}#vLib #jobs{order:-2}#vLib #jobs:not(:empty){margin-top:12px}#vLib .resume{order:-1}#vLib .wrap:not(:has(#resume:not([hidden]))) .search{margin-top:14px}}
+.job .jp{font-family:var(--ui)}
+/* Nýtt tab */
+.sfind{border:0;padding:6px 0 0;background:none}
+.sfind .shead{font:800 28px/1.1 var(--ui)!important;font-stretch:112%!important;letter-spacing:-.02em;margin:4px 0 10px;text-wrap:balance}
+.sfind input{background:var(--raise)!important;border:0!important;height:54px!important}.sfind .urlrow .btn{height:54px}
+.skinds{background:var(--raise);border-radius:14px;padding:4px;gap:4px;flex-wrap:nowrap}.skinds button{flex:1;height:42px;border-radius:11px;background:none;font-size:15px}.skinds button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.way{border:0;background:var(--raise);border-radius:14px}.way svg{color:var(--fg)}
+.eman{border:0;background:var(--raise)}.eman input,.eman select,.eman textarea{background:var(--panel)!important}
+.sres button{border-radius:14px;padding:12px 14px}
+#sYt button{border:0;background:var(--raise);border-radius:14px}
+.sstep b{border-radius:9px;background:var(--fg);color:var(--bg)}
+
+/* Stillingar: hópar */
+.sheetp{border:0!important}
+.sheetp h3{font-size:24px}
+.row{padding:9px 0}.row small{line-height:1.4;margin-top:2px}#vPlay #keys{border-top:0}.ktools button,.kseek button{border:0;border-radius:12px}.sgrp{margin:20px 0 2px;font:800 17px var(--ui);font-stretch:112%}
+.qacts{display:flex;gap:8px;margin:6px 0 0}.qacts .btn{flex:1;justify-content:center;height:46px}
+.qacts .btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.sw::after{background:#fff!important;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.setx{position:sticky;top:-18px;z-index:3;display:flex;align-items:center;margin:-18px 0 0;padding:14px 0 8px;background:var(--panel)}.setx h3{flex:1;margin:0}.setx .btn{height:38px}
+
+/* Tab-örkin */
+#stage{border-radius:18px 18px 0 0}
+.grade{padding:0!important;background:none!important}.grade b{letter-spacing:0;text-transform:none;font-size:12.5px!important;padding:3px 10px}
+.grip{border:0;background:color-mix(in srgb,var(--s-fg) 5%,transparent);border-radius:12px}
+#sheet .gmore{border:0!important;background:color-mix(in srgb,var(--s-fg) 5%,transparent)!important;border-radius:12px!important}
+.gsel button{border-radius:8px}
+
+/* Stjórnborðið: blandan eins og mixer, ein rás í línu */
+.ctl .ch{font:700 13px/1.2 var(--ui)!important;letter-spacing:0!important;text-transform:none!important;color:var(--muted)!important;margin:12px 0 2px!important}
+.ctl .band button{border-radius:14px!important;height:58px!important}.ctl .band button svg{width:24px!important;height:24px!important}.band button small{font-size:11.5px!important}
+.ctl .hear{padding:4px;border-radius:14px}.ctl .hear button{border-radius:11px;font-size:13px}.ctl .hear button[aria-pressed="true"]{background:var(--fg)!important;color:var(--k)!important}
+.ctl .mxr{display:flex!important;flex-direction:column;gap:2px;background:var(--raise);border-radius:14px;padding:4px 12px}
+.ctl .mxc,.ctl .mxc.on{display:grid;grid-template-columns:minmax(0,142px) minmax(0,1fr);align-items:center;gap:10px;background:none;box-shadow:none;border-radius:0;padding:0;height:46px;opacity:1}
+.ctl .mxc+.mxc{border-top:1px solid var(--line)}
+.ctl .mxc>button{height:44px;gap:9px;font-size:14px}.ctl .mxc:not(.on)>button{color:var(--dim)}
+.ctl .mxc>button i{order:-1;width:10px;height:26px;border-radius:5px;background:var(--line)}.ctl .mxc.on>button i{background:var(--ch,var(--accent))}
+.ctl .mxc:has([data-mx="bass"]){--ch:#ff5a3c}.ctl .mxc:has([data-mx="guitar"]){--ch:#ffb52e}.ctl .mxc:has([data-mx="piano"]){--ch:#5b9dff}.ctl .mxc:has([data-mx="vocals"]){--ch:#ff8fc0}.ctl .mxc:has([data-mx="drums"]){--ch:#3ecfb2}.ctl .mxc:has([data-mx="other"]){--ch:#c9c1ba}
+.ctl .mxc .mrow{gap:8px}.ctl .mxc .eqb{height:30px;min-width:34px;border-radius:9px;font-size:12px}
+.ctl .mxeq{margin-top:8px;border-radius:14px}
+.ctl .ctlap{height:44px!important;border-radius:14px!important;margin-top:10px!important}
+.ctl .vers button{border-radius:11px!important;height:40px!important}
+
+@media (min-width:701px) and (min-height:501px){
+  /* Forsíða í tölvu: stór mynd efst, plötuveggur fyrir neðan */
+  #vLib .wrap{max-width:1320px;padding-top:22px}
+  #vLib .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,380px);column-gap:16px;align-items:center}
+  #vLib .wrap>*{grid-column:1/-1}
+  #vLib .chips{grid-column:1;grid-row:3;margin:0 0 18px}#vLib .search{grid-column:2;grid-row:3;margin:0 0 18px;max-width:none}
+  #vLib #jobs{grid-row:1}#vLib .list{grid-row:4}#vLib .folderact{grid-row:5}#vLib .resume{grid-row:2;max-width:none;margin:0 0 24px}
+  #vLib .rsm{min-height:min(40vh,360px);border-radius:24px}
+  #vLib .rsm .th{left:auto;width:64%}
+  #vLib .rsm:not(:has(img)) .th{width:100%}
+  #vLib .rsm::after{background:linear-gradient(90deg,#131211 36%,rgba(19,18,17,.55) 60%,rgba(19,18,17,0) 100%)}
+  #vLib .rsm .st{padding:32px 20px 34px 36px;max-width:62%}
+  #vLib .rsm b{font-size:clamp(36px,4.4vw,60px)}#vLib .rsm .st span{font-size:18px}#vLib .rsm small{font-size:15px}
+  #vLib .rplay{width:84px;height:84px;margin:0 34px 32px auto}#vLib .rplay svg{width:38px;height:38px}
+  #vLib .list{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:26px 18px;margin:0}
+  #vLib .songrow{border:0!important;background:none;overflow:visible}
+  #vLib .rowin{display:block;background:none}
+  #vLib .song{flex-direction:column;align-items:stretch!important;gap:10px!important;padding:0!important}
+  #vLib .song .th{width:100%;height:auto;aspect-ratio:16/10;border-radius:16px}#vLib .song .th b{font-size:56px;font-weight:800;font-stretch:112%}
+  #vLib .song .th img{transition:transform .3s}#vLib .song:hover .th img{transform:scale(1.04)}
+  #vLib .song .st{flex:none}
+  #vLib .star{position:absolute;right:8px;top:8px;width:38px;height:38px;border-radius:50%;background:rgba(19,18,17,.55);color:#fff}#vLib .star[aria-pressed="true"]{color:#ff5a3c;background:rgba(19,18,17,.8)}#vLib .star svg{width:20px;height:20px}
+  #vLib .song .st b{font-size:16px}
+  .wrap{max-width:820px}
+  #vEdit .sfind .shead{font-size:40px!important}
+  /* Spilari í tölvu: staðurinn í laginu er lína undir hausnum, útgáfurnar eru flipar sem sitja á örkinni */
+  #vPlay.dtop>header{order:0;padding-block:8px}
+  #vPlay.dtop>.mini{order:1;border:0;padding:0 18px 6px}
+  #vPlay.dtop>#lyNow{order:2;border:0;font-size:18px;min-height:38px}
+  #vPlay.dtop>#versB{order:3;border:0;padding:4px 14px 0;gap:4px;align-items:flex-end}
+  #vPlay.dtop>#versB button{height:38px;padding:0 16px;border:0;border-radius:12px 12px 0 0;color:var(--muted);font-size:14px}
+  #vPlay.dtop>#versB button:hover{color:var(--fg)}
+  #vPlay.dtop>#versB button[aria-pressed="true"]{background:var(--ark,#fff);color:var(--arkf,#171514)}
+  #vPlay.dtop>#versB .sep{align-self:center;height:18px;margin:0 6px}
+  #vPlay.dtop>#versB button[data-v="up"]{position:static;box-shadow:none;background:none}
+  #vPlay.dtop>#pmid{order:4;padding:0 0 0 14px}
+  #vPlay.dtop>.octbar{order:5}
+  #vPlay.dtop #stage{border-radius:0 16px 0 0}#vPlay.dtop:not(:has(#versB:not([hidden]))) #stage{border-radius:16px 16px 0 0}
+  #vPlay.dtop>header .ttl{flex:1 1 0;max-width:none}#vPlay.dtop>header .ttl b{font-size:19px;font-weight:800;font-stretch:112%}#vPlay.dtop>header .ttl span{font-size:13.5px}
+  #vPlay.dtop>header .dsp{flex:1 1 0}
+  #vPlay.dtop>header .tgroup .play{width:50px;height:50px}#vPlay.dtop>header .tgroup .play svg{width:24px;height:24px}
+  #vPlay.dtop>header .bpm{background:none}
+  #vPlay.docked #side{border:0;width:clamp(290px,23vw,370px);padding:0 4px}
+  #vPlay.docked #side>#vid{border-radius:16px;overflow:hidden!important;margin:0 10px;width:auto!important}
+  #vPlay.docked #side>#jobP{border:0}
+  #vPlay.docked #side>#ctl .band button{height:58px}
+  #stbar{border:0}
+  @media (max-width:1280px){#vPlay.docked #side>#ctl .band{gap:4px}#vPlay.docked #side>#ctl .band button{padding:0}#vPlay.docked #side>#ctl .band button small{font-size:10.5px!important;letter-spacing:-.02em}}
+  .sheetp{max-width:600px;border-radius:24px!important}
+}
+/* Sími upprétt (símaappið): haus, myndband eða valið, tabið, og spilunin neðst */
+@media (max-width:700px) and (orientation:portrait){
+  #stage{padding-top:14px!important}
+  #vPlay>#ctlSum:not([hidden]){border-radius:0!important;box-shadow:none!important;padding-top:2px}
+  #ctlSum .cs{border-radius:14px}#ctlSum .cs span b{font-size:15px}
+  #ctlSum [data-k]:not(.cs){color:var(--fg)!important;border-radius:14px}
+  #ctlSum .cs[aria-expanded="true"]{outline:0;background:var(--fg)!important;color:var(--k)!important}#ctlSum .cs[aria-expanded="true"] small{color:#5b544e!important}
+  .standalone #vPlay>header{padding:4px 8px 4px 6px;gap:2px}
+  .standalone #vPlay>header .ttl b{font-size:18px;font-weight:800;font-stretch:108%}
+  .standalone #vPlay>header .ttl span{font-size:13px}
+  .standalone #vPlay>header :is(#pMode,#pFav,#pEdit){display:none}
+  .standalone #vPlay>#pmid{order:3}.standalone #vPlay>#keys{order:4}
+  .standalone #vPlay>.octbar{order:5!important;border:0;border-radius:18px 18px 0 0;padding-top:12px}
+  .standalone #vPlay.ctlopen>#ctl{order:6;grid-area:auto;max-height:min(56dvh,calc(100dvh - 370px));position:relative;z-index:2;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border-radius:0!important;box-shadow:0 -1px 0 var(--line)!important;flex-wrap:nowrap}
+  .standalone #vPlay.ctlopen>#ctl>*{flex-shrink:0}
+  .standalone #vPlay .ctlx{display:none}
+  .standalone #vPlay>.mini{order:7;border:0;padding:4px 16px 0}
+  .standalone #vPlay>.mini button{display:none}
+  .standalone #vPlay>footer.bar{order:8;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr)) 64px minmax(0,3fr);align-items:center;gap:0;padding:2px 8px max(6px,calc(env(safe-area-inset-bottom,0px) - 14px))}
+  html.short.standalone #vPlay>footer.bar{padding-bottom:4px}
+  .standalone #vPlay>footer .tgroup{display:contents}
+  .standalone #vPlay>footer .tgroup .ib{width:auto!important;height:48px;display:grid!important;order:0}
+  .standalone #vPlay>footer .play{width:60px!important;height:60px!important;order:1;justify-self:center}.standalone #vPlay>footer .play svg{width:30px;height:30px}
+  .standalone #vPlay>footer .bpm{order:2!important;background:none;height:48px!important;margin:0 0 0 4px!important;justify-content:space-between}
+  .standalone #vPlay>footer .bpm button{display:block!important;width:36px;height:48px;font-size:24px;flex:none}
+  .standalone #vPlay>footer .bpm .v{flex:1;width:auto;min-width:0!important;height:48px!important;display:flex!important}
+  .standalone #vPlay>footer .bpm .v b{font-size:20px!important}.standalone #vPlay>footer .bpm .v small{font-size:10.5px;letter-spacing:0;font-weight:500}
+  .standalone #vPlay>footer :is(.vbtn,.prog){display:none!important}
+  .standalone #vPlay>#jobP{border:0}
+  .standalone #vPlay>.hint{bottom:calc(118px + env(safe-area-inset-bottom,0px))!important}
+  .standalone #chPop{bottom:calc(118px + env(safe-area-inset-bottom,0px))}
+  .standalone #vPlay>#lyNow{border:0;font-size:17px;min-height:38px}
+  /* Með litlu myndbandi: myndband vinstra megin, valið og Æfa/Texti/Skipta við hliðina */
+  .standalone #vPlay.vsmall.hasvid{background:#131211;grid-template-columns:clamp(140px,46vw,200px) minmax(0,1fr);grid-template-rows:auto auto auto auto auto minmax(0,1fr) auto auto auto auto auto;grid-template-areas:"h h" "v s" "x x" "j j" "l l" "m m" "k k" "o o" "c c" "n n" "f f"}
+  .standalone #vPlay.vsmall.hasvid>#ctl{grid-area:c}
+  .standalone #vPlay.vsmall.hasvid #vidF{margin:2px 0 10px 12px;border-radius:14px;overflow:hidden;align-self:center}
+  .standalone #vPlay.vsmall.hasvid>#ctlSum{flex-wrap:wrap;align-content:center;gap:6px;padding:2px 12px 10px 8px}
+  .standalone #vPlay.vsmall.hasvid>#ctlSum .cs{flex:1 1 100%}
+  .standalone #vPlay.vsmall.hasvid>#ctlSum [data-k]:not(.cs){flex:1 1 0;width:auto;min-width:0}
+  .standalone #vPlay.vsmall.hasvid .vmax{display:grid;grid-area:v;align-self:end;justify-self:end;z-index:5;margin:0 6px 16px 0;width:32px;height:32px;place-items:center;border-radius:10px;border:0;background:rgba(0,0,0,.72);color:#fff}
+  .standalone #vPlay.vsmall.hasvid #vidMsg{border:0}
+  /* Safnið: takkarnir neðst */
+  .standalone #vLib>header{padding-block:6px}
+  .standalone #vLib>header .brand h1{font-size:20px!important}
+  .standalone #tabbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;flex:none;padding:8px 12px max(8px,calc(env(safe-area-inset-bottom,0px) - 12px))}
+  html.short.standalone #tabbar{padding-bottom:4px}
+  #tabbar .ib{width:auto!important;height:48px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+  #tabbar .ib::after{font:600 12px var(--ui);color:var(--muted)}#tabbar #cxLib::after{content:"Tengja"}#tabbar #libSet::after{content:"Stillingar"}
+  #tabbar .ib.cx i{right:calc(50% - 18px)}
+  #tabbar #newBtn{height:52px;border-radius:26px;padding:0 24px;font-size:16px}
+  .standalone :is(#setBg,#gsetBg){align-items:flex-end;padding-top:0}
+  .standalone :is(#setBg,#gsetBg) .sheetp{border-radius:22px 22px 0 0;max-height:86dvh;padding-top:18px}
+}
+.fetchmsg.ok,.sum.ok{color:#1c7f3f}[data-look="dark"] :is(.fetchmsg.ok,.sum.ok){color:#5fd08a}.syncst.ok::before{background:#1c9a4b}.sum{font-family:var(--ui)}
+@media (max-width:700px) and (orientation:portrait){.standalone .hasvid:not(.vsmall) .vrow{display:none}}
+.vmax{display:none}.vmax svg{width:18px;height:18px}
+@media (max-width:360px){.rsm{min-height:220px}.rsm b{font-size:25px}.th{width:76px;height:52px}.sfind .shead{font-size:24px!important}
+  #ctlSum [data-k]:not(.cs){width:46px!important}.ctl .mxc,.ctl .mxc.on{grid-template-columns:minmax(0,106px) minmax(0,1fr)}.ctl .mxc>button svg{display:none}
+  .standalone #vPlay>footer .bpm button{width:30px}.ctl .band button svg{width:21px!important}}
+/* Sími á hlið: sama skipan og áður, bara litirnir */
+@media (orientation:landscape) and (max-height:500px){#stage{border-radius:0}#topEdge{left:calc(60px + env(safe-area-inset-left,0px))}#vPlay>footer .bpm{background:none!important}#vPlay>footer .bpm .v small{font-size:8.5px!important;letter-spacing:-.02em}.standalone #tabbar{display:none}.ctl .band button{height:50px!important}}
+:root[data-look="dark"]{--ark:#0e0d0d;--arkf:#f4f1ee}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "9f348d0"; window.BASSATAB_BUILT = "22.12. kl. 23:41"; window.BASSATAB_STAMP = 1797982907;</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "f957ad9"; window.BASSATAB_BUILT = "23.12. kl. 15:02"; window.BASSATAB_STAMP = 1798038167;</script>
 </head>
 <body>
 <div id="app">
@@ -929,6 +1138,7 @@ html.vv{height:var(--vvh)}
       <div class="list" id="list"></div>
       <div class="folderact" id="folderAct" hidden></div>
     </div></div>
+    <nav id="tabbar" aria-label="Aðgerðir"></nav>
   </section>
 
   <!-- EDITOR -->
@@ -1022,7 +1232,7 @@ E|------------|-1--1-1-3---|"></textarea>
     <div id="ctlBg" hidden></div>
     <button type="button" id="lyNow" aria-label="Texti lagsins" hidden></button>
     <div id="jobP" hidden></div>
-    <div id="pmid"><div id="vid" hidden><button type="button" class="vmin" id="vidMin2" aria-label="Minnka myndbandið"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>Minnka</button><div id="vidF"></div><div class="vrow"><button type="button" class="vbtn" id="vidMin">Minnka myndbandið</button><button type="button" class="vbtn vswap">Skipta um lag</button></div><p id="vidMsg" role="status" hidden></p></div>
+    <div id="pmid"><div id="vid" hidden><button type="button" class="vmin" id="vidMin2" aria-label="Minnka myndbandið"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>Minnka</button><div id="vidF"></div><button type="button" class="vmax" id="vidMax2" aria-label="Stækka myndbandið"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="vrow"><button type="button" class="vbtn" id="vidMin">Minnka myndbandið</button><button type="button" class="vbtn vswap">Skipta um lag</button></div><p id="vidMsg" role="status" hidden></p></div>
     <main id="stage" class="follow"><div id="sheet" class="sheet follow"></div></main></div>
     <div id="keys" hidden></div>
     <div class="mini" id="mini" role="group" aria-label="Staður í laginu"><button type="button" id="mPlay" aria-label="Spila"><svg class="mp" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="mq" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button><span id="mT">0:00</span><input type="range" id="mSeek" min="0" max="1000" step="1" value="0" aria-label="Spóla í laginu"><span id="mD">0:00</span></div>
@@ -1075,17 +1285,19 @@ E|------------|-1--1-1-3---|"></textarea>
 <!-- Player settings -->
 <div class="sheetbg" id="setBg" hidden>
   <div class="sheetp" role="dialog" aria-label="Stillingar">
-    <h3>Stillingar<small class="appver"></small></h3>
-    <p class="macdl" hidden><a href="Bassatab-Mac.zip" download>⬇ Sækja Bassatab fyrir Mac</a> <small>alvöru app fyrir tölvuna, sömu lög og hljóð</small></p>
-    <label class="row" for="optBass"><span>Bassahljóð<small>Spilar nóturnar í tabinu þegar þú ýtir á play. Í iPhone þarf hljóðrofinn á hliðinni að vera á.</small></span><input type="checkbox" id="optBass" class="sw"></label>
-    <div class="row solo-only-row" id="vidRow"><span>Lag af YouTube<small>Spilast með tabinu. Bassaeyrað hlustar á lagið svo bendillinn fylgi því.</small></span><button class="btn" id="vidPick">Velja</button></div>
+    <div class="setx"><h3>Stillingar</h3><button class="btn" id="setX">Loka</button></div>
+    <div class="qacts"><button class="btn" id="qFav" aria-pressed="false">Uppáhalds</button><button class="btn" id="qEdit">Breyta tabi</button></div>
+    <h4 class="sgrp">Hljóð</h4>
     <label class="row" for="meSel"><span>Hljóðfærið mitt<small>Lagið heyrist án þín, og þínar nótur og grip eru valin</small></span><select id="meSel" class="vsel"><option value="">Ekkert valið</option><option value="bass">Bassi</option><option value="guitar">Gítar</option><option value="piano">Píanó</option><option value="vocals">Söngur</option><option value="drums">Trommur</option></select></label>
+    <div class="row solo-only-row" id="vidRow"><span>Lag af YouTube<small>Spilast með tabinu. Bassaeyrað hlustar á lagið svo bendillinn fylgi því.</small></span><button class="btn" id="vidPick">Velja</button></div>
+    <label class="row" for="optBass"><span>Bassahljóð<small>Spilar nóturnar í tabinu þegar þú ýtir á play. Í iPhone þarf hljóðrofinn á hliðinni að vera á.</small></span><input type="checkbox" id="optBass" class="sw"></label>
     <label class="row" for="voiceSel"><span>Hljóð tabsins<small id="voiceNote">Hljóðið sem spilar tabið</small></span><select id="voiceSel" class="vsel"><option value="fingur">Rafbassi, fingur</option><option value="nogl">Rafbassi, nögl</option><option value="kontra">Kontrabassi</option><option value="synth">Hljóðgervill</option></select></label>
     <label class="row" for="chordSel" id="chordRow"><span>Hljómar<small>Ýttu á hljóm í laginu til að heyra hann</small></span><select id="chordSel" class="vsel"><option value="gitar">Gítar</option><option value="piano">Píanó</option></select></label>
     <label class="row" for="bassVol"><span>Styrkur bassans</span><input type="range" id="bassVol" min="0" max="100" step="5" value="80"></label>
     <label class="row" for="optBx"><span>Bassinn heyrist í símanum<small>Símahátalarinn nær ekki dýpstu tónunum. Yfirtónum er bætt við einangraða bassann svo hann heyrist. Slökktu með heyrnartólum ef þú vilt hreinan bassa.</small></span><input type="checkbox" id="optBx" class="sw"></label>
-    <div class="row"><span>Tab á skjá<small>Fylgja: stórt letur sem fylgir spiluninni. Allt: allt lagið á einum skjá.</small></span><div class="segw" role="group" aria-label="Tab á skjá"><button id="sFollow">Fylgja</button><button id="sFit">Allt</button></div></div>
+    <h4 class="sgrp">Útlit tabsins</h4>
     <div class="row"><span>Útlit<small id="lookNote">Ljóst eins og pappír, eða dökkt allt appið</small></span><div class="segw" role="group" aria-label="Útlit"><button id="lkPaper">Ljóst</button><button id="lkDark">Dökkt</button></div></div>
+    <div class="row"><span>Tab á skjá<small>Fylgja: stórt letur sem fylgir spiluninni. Allt: allt lagið á einum skjá.</small></span><div class="segw" role="group" aria-label="Tab á skjá"><button id="sFollow">Fylgja</button><button id="sFit">Allt</button></div></div>
     <div class="row"><span>Leturstærð<small id="fsNote">Klíptu með tveimur fingrum á skjánum til að stækka eða minnka</small></span><div class="stepper"><button id="fsDn" aria-label="Minna letur">A−</button><b id="fsVal">16</b><button id="fsUp" aria-label="Stærra letur">A+</button></div></div>
     <label class="row" for="optDrawn"><span>Teiknað tab<small>Strengir sem línur, taktstrik og taktnúmer. Slökktu til að sjá tabið sem texta.</small></span><input type="checkbox" id="optDrawn" class="sw"></label>
     <label class="row" for="optLyr"><span>Texti lagsins<small>Birtist undir tabinu og í línu fyrir ofan það, í öllum útgáfum. Ýttu á „Texti“ til að sjá hann allan.</small></span><input type="checkbox" id="optLyr" class="sw"></label>
@@ -1093,16 +1305,20 @@ E|------------|-1--1-1-3---|"></textarea>
     <label class="row" for="gripSel"><span>Grip efst í laginu<small>Hvernig hljómarnir eru teknir</small></span><select id="gripSel" class="vsel"><option value="bass">Bassi</option><option value="guitar">Gítar</option><option value="piano">Píanó</option><option value="off">Fela</option></select></label>
     <label class="row" for="optLabels"><span>Strengjaheiti<small>Setja G D A E fremst á hverja línu</small></span><input type="checkbox" id="optLabels" class="sw"></label>
     <label class="row" for="optCompact"><span>Bara tab og kaflaheiti<small>Felur höfund, netföng og annan aukatexta</small></span><input type="checkbox" id="optCompact" class="sw"></label>
+    <h4 class="sgrp">Æfing og taktur</h4>
     <label class="row" for="spd"><span>Æfingahraði <small id="spdOut">100% af tempói lagsins</small></span><input type="range" id="spd" min="40" max="150" step="5" value="100"></label>
-    <div class="row"><span>Laga áttund<small>Ef nótur í takti eru áttund of hátt eða lágt: veldu taktinn og færðu hann upp eða niður</small></span><button class="btn" id="octOpen">Laga</button></div>
-    <div class="row"><span>Slög á milli |<small>Oftast 4. Breyttu ef bendillinn fer of hratt eða hægt yfir takt.</small></span><div class="stepper"><button id="bpbDn" aria-label="Færri slög">−</button><b id="bpbVal">4</b><button id="bpbUp" aria-label="Fleiri slög">+</button></div></div>
-    <div class="row"><span>Tengja<small>Þetta tæki spilar hljóðið og síminn stýrir (líka táknið efst)</small></span><button class="btn" id="rxOpenS">Tengja</button></div>
-    <div class="row"><span>Bluetooth: mæla seinkun<small id="calNote">Bluetooth-heyrnartól, hátalarar, Apple TV, Sonos og Mac (AirPlay) spila hljóðið seinna. Mældu það einu sinni fyrir hvert tæki og bendillinn fylgir því sem þú heyrir.</small></span><button class="btn" id="calOpen">Mæla</button></div>
-    <div class="row"><span>Fínstilla bendil<small>Er bendillinn á undan hljóðinu, t.d. í þráðlausum heyrnartólum? Ýttu á +. Á eftir því? Ýttu á −. (1000 = 1 sekúnda)</small></span><div class="stepper"><button id="lagDn" aria-label="Bendill fyrr">−</button><b id="lagVal">0</b><button id="lagUp" aria-label="Bendill seinna">+</button></div></div>
     <label class="row" for="optClick"><span>Metrónóm<small>Smellur á hverju slagi</small></span><input type="checkbox" id="optClick" class="sw"></label>
     <label class="row" for="optCount"><span>Talning inn<small>Einn taktur áður en byrjar</small></span><input type="checkbox" id="optCount" class="sw"></label>
     <label class="row" for="optClimb"><span>Auka hraðann smám saman<small>Í lykkju: hraðinn hækkar um 5% í hverri umferð þar til hann nær 100%</small></span><input type="checkbox" id="optClimb" class="sw"></label>
     <div class="row"><span>Slá inn tempó<small>Bankaðu í takt, 4 sinnum eða oftar</small></span><button class="btn" id="tapBtn">Banka</button></div>
+    <div class="row"><span>Slög á milli |<small>Oftast 4. Breyttu ef bendillinn fer of hratt eða hægt yfir takt.</small></span><div class="stepper"><button id="bpbDn" aria-label="Færri slög">−</button><b id="bpbVal">4</b><button id="bpbUp" aria-label="Fleiri slög">+</button></div></div>
+    <div class="row"><span>Laga áttund<small>Ef nótur í takti eru áttund of hátt eða lágt: veldu taktinn og færðu hann upp eða niður</small></span><button class="btn" id="octOpen">Laga</button></div>
+    <h4 class="sgrp">Hátalarar og samstilling</h4>
+    <div class="row"><span>Tengja<small>Þetta tæki spilar hljóðið og síminn stýrir (líka hnappurinn „Tengja“ í safninu)</small></span><button class="btn" id="rxOpenS">Tengja</button></div>
+    <div class="row"><span>Bluetooth: mæla seinkun<small id="calNote">Bluetooth-heyrnartól, hátalarar, Apple TV, Sonos og Mac (AirPlay) spila hljóðið seinna. Mældu það einu sinni fyrir hvert tæki og bendillinn fylgir því sem þú heyrir.</small></span><button class="btn" id="calOpen">Mæla</button></div>
+    <div class="row"><span>Fínstilla bendil<small>Er bendillinn á undan hljóðinu, t.d. í þráðlausum heyrnartólum? Ýttu á +. Á eftir því? Ýttu á −. (1000 = 1 sekúnda)</small></span><div class="stepper"><button id="lagDn" aria-label="Bendill fyrr">−</button><b id="lagVal">0</b><button id="lagUp" aria-label="Bendill seinna">+</button></div></div>
+    <p class="msg appver" style="margin:14px 0 0"></p>
+    <p class="macdl" hidden><a href="Bassatab-Mac.zip" download>⬇ Sækja Bassatab fyrir Mac</a> <small>alvöru app fyrir tölvuna, sömu lög og hljóð</small></p>
     <button class="btn primary wide" id="setClose" style="margin-top:10px">Loka</button>
   </div>
 </div>
@@ -1198,7 +1414,7 @@ E|------------|-1--1-1-3---|"></textarea>
     <div class="row"><span>Senda lögin<small>Vistar öll lögin í eina skrá, bassatab-log.json. Opnaðu hana svo í hinu appinu. Þetta er líka öryggisafrit.</small></span><button class="btn primary" id="xSend">Senda</button></div>
     <div class="row"><span>Taka á móti lögum<small>Veldu skrána, eða límdu lögin. Lög sem eru til uppfærast og ný bætast við.</small></span><button class="btn primary" id="xRecv">Taka á móti</button></div>
     <div class="msg" id="mvMsg"></div>
-    <div class="row"><span>Tengja<small>Þetta tæki (tölva, iPad, sjónvarp) spilar hljóðið og síminn stýrir (líka táknið efst)</small></span><button class="btn" id="rxOpenG">Tengja</button></div>
+    <div class="row"><span>Tengja<small>Þetta tæki (tölva, iPad, sjónvarp) spilar hljóðið og síminn stýrir (líka hnappurinn „Tengja“ í safninu)</small></span><button class="btn" id="rxOpenG">Tengja</button></div>
     <div class="row"><span>Geymsla<small id="syncSt" class="syncst">Tengist…</small></span></div>
     <div class="row solo-only-row"><span>Á heimaskjáinn<small>Í Safari: Deila-táknið → „Bæta á heimaskjá“. Opnaðu Bassatab alltaf þaðan.</small></span></div>
     <p class="msg" id="verInfo" style="margin:6px 0 0"></p>
@@ -1768,9 +1984,9 @@ function applyLook(){
 /* Litur stöðustikunnar á iPhone = litur haussins sem sést. Spilarinn í síma er dökkur efst en stikan var hvít, og iPhone lét hana renna mjúkt yfir í dökkt („fade“). */
 /* iPhone dregur „fade“ efst í lit síðunnar sjálfrar (html/body). Síðan sjálf fær því lit haussins sem sést (dökkt í spilaranum í síma), og hver skjár (.view) málar sinn ljósa bakgrunn sjálfur */
 function topTint(force){
-  const dark = PREFS.look === 'dark', play = !$('vPlay').hidden && matchMedia('(max-width:700px)').matches, c = play ? '#15191e' : dark ? '#161c22' : '#ffffff';
-  /* Símaappið er með allan skjáinn (black-translucent, hvít klukka): iOS leggur dökka slæðu undir klukkuna, svo svæðið þar og allir hausar í síma eru dökkir (#15191e) og slæðan sést ekki */
-  const phone = matchMedia('(max-width:700px)').matches, top = phone ? '#15191e' : dark ? c : '#ffffff'; document.documentElement.style.setProperty('--tint', top);
+  const dark = PREFS.look === 'dark', play = !$('vPlay').hidden && matchMedia('(max-width:700px)').matches, c = play ? '#131211' : dark ? '#171615' : '#ffffff';
+  /* Símaappið er með allan skjáinn (black-translucent, hvít klukka): iOS leggur dökka slæðu undir klukkuna, svo svæðið þar og allir hausar í síma eru dökkir (#131211) og slæðan sést ekki */
+  const phone = matchMedia('(max-width:700px)').matches, land = !$('vPlay').hidden && matchMedia('(orientation:landscape) and (max-height:500px)').matches, top = land ? (dark ? '#0e0d0d' : '#ffffff') : '#131211'; document.documentElement.style.setProperty('--tint', top);
   if (!$('topEdge')){ const e = document.createElement('div'); e.id = 'topEdge'; e.setAttribute('aria-hidden', 'true'); document.body.prepend(e); const b = document.createElement('div'); b.id = 'botEdge'; b.setAttribute('aria-hidden', 'true'); document.body.prepend(b); }
   /* Neðst (bilið fyrir heimastikuna): sami litur og það sem er rétt fyrir ofan, svo ekkert tómt grátt band sést */
   /* iPhone (iOS 26, heimaskjár): síðan er 873 px en skjárinn 932, svo neðstu 59 px eru utan síðunnar og heimastikan er þar. Þá er ekkert bil neðst inni í síðunni
@@ -1785,7 +2001,7 @@ function topTint(force){
 }
 applyLook(); setInterval(() => { mxGuard(); topTint(); $('vPlay').classList.toggle('vsrc', !!(S.yt && !S.yt.dead && ((S.au && S.au.yt) || S.free))); }, 400); addEventListener('resize', () => topTint());
 /* Útgáfa appsins efst í stillingum, svo notandinn sjái að hann sé með nýjustu útgáfuna */
-function appVer(){ return window.BASSATAB_VERSION ? 'Útgáfa ' + (window.BASSATAB_BUILT ? window.BASSATAB_BUILT + ' · ' : '') + window.BASSATAB_VERSION + ' · Bassaeyrað ' + EAR_V : 'Útgáfan í Claude · Bassaeyrað ' + EAR_V; }
+function appVer(){ return window.BASSATAB_VERSION ? 'Bassatab 2.0 · ' + (window.BASSATAB_BUILT ? window.BASSATAB_BUILT + ' · ' : '') + window.BASSATAB_VERSION + ' · Bassaeyrað ' + EAR_V : 'Útgáfan í Claude · Bassaeyrað ' + EAR_V; }
 function savePrefs(){ try { localStorage.setItem('bassatab.prefs', JSON.stringify(PREFS)); } catch(e){} }
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
 function newSong(o){ return Object.assign({ id: uid(), title: '', artist: '', url: '', raw: '', bpm: 80, bpb: 4, font: null, mode: 'follow', speed: 1, click: false, countIn: true, beats: [], under: 'bass', created: Date.now(), updated: Date.now() }, o); }
@@ -2436,7 +2652,7 @@ function fallDraw(){
   const nw = performance.now(); let p = S.pos;
   if (S.playing && S.fp != null && !S.wait){ const pr = S.fp + Math.min(0.1, (nw - S.fpt) / 1000) * S.song.bpm / 60 * S.song.speed, er = S.pos - pr; p = Math.abs(er) > 0.5 ? S.pos : pr + er * 0.2; }
   S.fp = p; S.fpt = nw;
-  const sx = W / (g.n * 10), bpb = S.song.bpb, look = bpb * 2, Y = b => H - (b - p) / look * H, dark = PREFS.look === 'dark';
+  const sx = W / (g.n * 10), bpb = S.song.bpb, look = bpb * 2, Y = b => H - (b - p) / look * H, dark = true;
   x.fillStyle = dark ? 'rgba(255,255,255,.035)' : 'rgba(0,0,0,.035)'; for (const [m, [kx, kw]] of g.x) if (kw === 6) x.fillRect(kx * sx, 0, kw * sx, H);        // brautir svörtu takkanna
   x.strokeStyle = dark ? 'rgba(255,255,255,.18)' : 'rgba(0,0,0,.16)'; x.lineWidth = 1; x.fillStyle = dark ? 'rgba(255,255,255,.45)' : 'rgba(0,0,0,.4)'; x.font = '600 10px ' + FF;
   for (let b = Math.ceil(p / bpb - 1e-9) * bpb; b <= p + look; b += bpb){ const yy = Math.round(Y(b)) + 0.5; x.beginPath(); x.moveTo(0, yy); x.lineTo(W, yy); x.stroke(); x.fillText(String(Math.round(b / bpb) + 1), 3, yy - 3); }
@@ -3261,7 +3477,7 @@ async function wake(on){
 }
 function setPlayingUI(){
   $('icPlay').toggleAttribute('hidden', S.playing); $('icPause').toggleAttribute('hidden', !S.playing);
-  nowPlaying(); const vp = $('vPlay'); vp.classList.toggle('isplay', !!S.playing); if (S.playing) vp.classList.remove('ctlopen'); ctlSum();
+  nowPlaying(); const vp = $('vPlay'); vp.classList.toggle('isplay', !!S.playing); ctlSum();
   $('bPlay').setAttribute('aria-label', S.playing ? 'Gera hlé' : 'Spila'); $('mPlay').setAttribute('aria-label', S.playing ? 'Gera hlé' : 'Spila'); miniShow();
 }
 /* ---------- undirspil: alvöru hljóð lagsins (bassinn, lagið eða lagið án bassa) ----------
@@ -4119,7 +4335,8 @@ function ctlSum(){
   b.hidden = !box.innerHTML; const open = $('vPlay').classList.contains('ctlopen');
   const gear = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>';
   const h = '<button type="button" class="cs" data-k="open" aria-expanded="' + open + '">' + (me ? '<svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + BAND_IC[mk] + '</svg>' : gear)
-    + '<span><b>' + esc(parts[0] || 'Stillingar') + '</b>' + (parts.length > 1 ? '<small>' + esc(parts.slice(1).join(' · ')) + '</small>' : '') + '</span>' + (me ? gear : '') + '</button>' + (box._mh || '').replace(/^<div class="modes"[^>]*>|<\/div>$/g, '').replace(/data-c="/g, 'data-k="').replace('Hætta að æfa', 'Æfa');
+    + '<span><b>' + esc(parts[0] || 'Stillingar') + '</b>' + (parts.length > 1 ? '<small>' + esc(parts.slice(1).join(' · ')) + '</small>' : '') + '</span>' + (me ? gear : '') + '</button>' + (box._mh || '').replace(/^<div class="modes"[^>]*>|<\/div>$/g, '').replace(/data-c="/g, 'data-k="').replace('Hætta að æfa', 'Æfa')
+    + (S.song && STANDALONE && vidOf(S.song) ? '<button type="button" data-k="pick" aria-label="Skipta um lag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></svg>Skipta</button>' : '');
   if (b._h !== h){ b.innerHTML = h; b._h = h; }
 }
 function ctlRender(){
@@ -4133,7 +4350,7 @@ function ctlRender(){
   const P = mxParts(k), G = mxNow(s);
   const one = P.length >= 2 ? '<p class="ch">Hljóðfærin <small>ýttu til að kveikja eða slökkva</small></p><div class="mxr" role="group" aria-label="Hljóðfærin">' + P.map(x => { const on = G[x] > 0, pc = Math.round((on ? G[x] : (s.mxv && s.mxv[x]) || 1) * 100);
     return '<div class="mxc' + (on ? ' on' : '') + '"><button type="button" data-c="mx:' + x + '" aria-pressed="' + on + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (BAND_IC[x] || MX_OTHER_IC) + '</svg><span>' + MX_T[x] + '</span><i aria-hidden="true"></i></button>'
-      + '<span class="mrow"><input type="range" min="0" max="100" step="5" value="' + pc + '" data-mx="' + x + '" aria-label="Styrkur: ' + MX_T[x] + '"' + (on ? '' : ' disabled') + '><button type="button" class="eqb' + (mxEq(s, x).some(v => v) ? ' set' : '') + '" data-c="eq:' + (S.eqOpen === x ? '' : x) + '" aria-pressed="' + (S.eqOpen === x) + '" aria-label="Tónjafnari: ' + MX_T[x] + '">EQ</button></span></div>'; }).join('') + '</div>' + mxEqHTML(s, P) : '';
+      + '<span class="mrow"><input type="range" min="0" max="100" step="5" value="' + pc + '" style="--p:' + pc + '%" data-mx="' + x + '" aria-label="Styrkur: ' + MX_T[x] + '"' + (on ? '' : ' disabled') + '><button type="button" class="eqb' + (mxEq(s, x).some(v => v) ? ' set' : '') + '" data-c="eq:' + (S.eqOpen === x ? '' : x) + '" aria-pressed="' + (S.eqOpen === x) + '" aria-label="Tónjafnari: ' + MX_T[x] + '">EQ</button></span></div>'; }).join('') + '</div>' + mxEqHTML(s, P) : '';
   const hh = STANDALONE && S.bars.length ? '<div class="hear" role="group" aria-label="Hvað heyrist">' + hear.filter(([v, t, ok]) => ok).map(([v, t, ok]) => '<button type="button" data-c="u:' + v + '" aria-pressed="' + (cur === v) + '"' + (ok ? '' : ' disabled') + '>' + t + '</button>').join('') + '</div>'
     + one : '';
   /* Útgáfur af tabinu: allar sjáanlegar í einni línu sem rennur til hliðar */
@@ -4884,6 +5101,7 @@ function miniShow(){
   const d = el ? el.duration : S.total * spb, t = el ? el.currentTime : S.pos * spb;
   $('mini').classList.toggle('on', !!S.playing); $('mini').classList.toggle('none', !S.bars.length && !el);
   if (!S.mDrag && document.activeElement !== r){ const v = d ? Math.round(1000 * Math.min(1, t / d)) : 0; if (+r.value !== v) r.value = v; }
+  const pc = (+r.value / 10) + '%'; if (r._p !== pc){ r._p = pc; r.style.setProperty('--p', pc); }
   const a = mmss(S.mDrag ? +r.value / 1000 * d : t), b = mmss(d); if ($('mT').textContent !== a) $('mT').textContent = a; if ($('mD').textContent !== b) $('mD').textContent = b;
 }
 function miniSeek(f){
@@ -5056,12 +5274,13 @@ function commitFolder(name){
   renderLib();
 }
 /* Hvað er til í laginu: litlir merkimiðar í safninu */
+const INS_IC = { Bassi: BAND_IC.bass, 'Gítar': BAND_IC.guitar, 'Píanó': BAND_IC.piano, Trommur: BAND_IC.drums, Texti: '<path d="M4 6h16M4 11h16M4 16h10"/>' };
 function insHTML(s){
   const v = s.vs || {}, has = k => v[k] && v[k].raw && v[k].raw.trim(), L = [];
   if (s.raw && s.raw.trim() && !s.ver || has('mine') || has('eyra') || has('mix')) L.push('Bassi');
   if (has('gitar')) L.push('Gítar'); if (has('piano')) L.push('Píanó'); if (has('trommur')) L.push('Trommur');
   if ((s.ly && String(s.ly).trim()) || (s.wd || []).length) L.push('Texti');
-  return L.length > 1 ? '<span class="ins">' + L.map(x => '<i>' + x + '</i>').join('') + '</span>' : '';
+  return L.length > 1 ? '<span class="ins">' + L.map(x => '<i role="img" title="' + x + '" aria-label="' + x + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + INS_IC[x] + '</svg></i>').join('') + '</span>' : '';
 }
 function renderLib(){
   renderChips();
@@ -5073,11 +5292,11 @@ function renderLib(){
     .filter(s => f === 'all' || (f === 'fav' ? s.fav : s.folder === f.slice(2)));
   const R = recent(), last = !q && f === 'all' ? S.songs.filter(s => R[s.id]).sort((a, b) => R[b.id] - R[a.id])[0] : null;
   const rs = $('resume'); rs.hidden = !last;
-  rs.innerHTML = last ? '<button class="rsm" data-id="' + esc(last.id) + '">' + thumbHTML(last) + '<span class="st"><small>Halda áfram</small><b>' + esc(last.title || 'Án titils') + '</b><span>' + esc(last.artist || '') + '</span></span><span class="rplay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>' : '';
+  rs.innerHTML = last ? '<button class="rsm" data-id="' + esc(last.id) + '">' + thumbHTML(last, true) + '<span class="st"><small>Halda áfram</small><b>' + esc(last.title || 'Án titils') + '</b><span>' + esc(last.artist || '') + '</span></span><span class="rplay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>' : '';
   $('list').innerHTML = list.length ? list.map(s =>
     '<div class="songrow"><button class="swipedel" data-swdel="' + esc(s.id) + '" tabindex="-1">Eyða</button><div class="rowin"><button class="song" data-id="' + esc(s.id) + '">' + thumbHTML(s) + '<span class="st"><b>' + esc(s.title || 'Án titils') + (s.example ? '<span class="tag">Dæmi</span>' : '') + (s.pending && !s.raw ? '<span class="tag">Sæki tab…</span>' : '') + '</b><span>' + esc(s.artist || '') + (s.folder && !f.startsWith('f:') ? ' · ' + esc(s.folder) : '') + '</span>' + insHTML(s) + '<span class="rj" data-rj="' + esc(s.id) + '" hidden><em></em><i><u></u></i></span></span></button>'
     + '<button class="star" data-star="' + esc(s.id) + '" aria-pressed="' + !!s.fav + '" aria-label="' + (s.fav ? 'Taka úr uppáhalds' : 'Setja í uppáhalds') + '">' + STAR_SVG + '</button></div></div>'
-  ).join('') : '<div class="empty">' + (q ? 'Ekkert lag passar við leitina.' : f === 'fav' ? 'Engin uppáhaldslög ennþá. Ýttu á stjörnuna við lag.' : f.startsWith('f:') ? 'Þessi mappa er tóm. Opnaðu lag, ýttu á blýantinn og veldu möppuna, eða búðu til nýtt tab hér.' : 'Ekkert tab ennþá. Ýttu á „Nýtt tab“ og límdu inn.') + '</div>';
+  ).join('') : '<div class="empty">' + (q ? 'Ekkert lag passar við leitina.' : f === 'fav' ? 'Engin uppáhaldslög ennþá. Ýttu á stjörnuna við lag.' : f.startsWith('f:') ? 'Þessi mappa er tóm. Opnaðu lag, veldu „Breyta tabi“ og settu það í möppuna, eða búðu til nýtt tab hér.' : 'Ekkert tab ennþá. Ýttu á „Nýtt tab“ og límdu inn.') + '</div>';
   const fa = $('folderAct');
   if (f.startsWith('f:')){
     fa.hidden = false;
@@ -5088,10 +5307,10 @@ function renderLib(){
 /* Forsíðan: smámynd úr myndbandinu (annars fyrsti stafurinn), síðast opnað lag efst, og staða Bassaeyrans á laginu sjálfu */
 function recent(){ try { return JSON.parse(localStorage.getItem('bassatab.recent') || '{}') || {}; } catch(e){ return {}; } }
 function recentSet(id){ const r = recent(); r[id] = Date.now(); const k = Object.keys(r).sort((a, b) => r[b] - r[a]).slice(0, 60), o = {}; k.forEach(x => o[x] = r[x]); try { localStorage.setItem('bassatab.recent', JSON.stringify(o)); } catch(e){} }
-function thumbHTML(s){
+function thumbHTML(s, big){
   const v = vidOf(s), ch = String(s.title || '?').trim().charAt(0).toUpperCase() || '?';
   let h = 0; for (const c of String(s.title || '') + (s.artist || '')) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  return '<span class="th" style="--h:' + (h % 360) + '" aria-hidden="true"><b>' + esc(ch) + '</b>' + (/^[\w-]{11}$/.test(v) ? '<img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + v + '/mqdefault.jpg">' : '') + '</span>';
+  return '<span class="th" style="--h:' + (h % 360) + '" aria-hidden="true"><b>' + esc(ch) + '</b>' + (/^[\w-]{11}$/.test(v) ? '<img' + (big ? '' : ' loading="lazy"') + ' alt="" src="https://i.ytimg.com/vi/' + v + '/' + (big ? 'hqdefault' : 'mqdefault') + '.jpg">' : '') + '</span>';
 }
 function rowJobs(){
   const by = {}; JOBS.forEach(j => { if (j.songId && !j.done && (!by[j.songId] || j.err && !by[j.songId].err)) by[j.songId] = j; });
@@ -6844,10 +7063,10 @@ $('ctl').addEventListener('input', e => {
 $('ctl').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; const c = b.dataset.c; if (c === 'close'){ $('vPlay').classList.remove('ctlopen', 'lctl', 'dctl'); const sb = $('srcs').querySelector('[data-u="ctl"]'); if (sb) sb.setAttribute('aria-pressed', 'false'); ctlSum(); return; } if (c.startsWith('me:')){ bandPick(c.slice(3)); return; } if (c.startsWith('mx:')){ mxSet(c.slice(3)); return; } if (c.startsWith('eq:')){ S.eqOpen = c.slice(3); ctlRender(); return; } if (c.startsWith('eqr:')){ mxEqSet(c.slice(4), [0, 0, 0], true); ctlRender(); return; } if (c.startsWith('eqp:')){ const [x, i] = c.slice(4).split('|'); mxEqSet(x, MX_PRE[+i][1].slice(), true); ctlRender(); return; } if (c.startsWith('u:')){ setUnder(c.slice(2)); return; } if (c === 'cast'){ castOpen(); return; } if (c === 'web'){ const s = S.song; if (s){ if (S.playing) pause(); S.swapWeb = s.id; openEditor(s); } return; } if (c === 's' || c === 'v') ctlOpen(c); else { const t = $('versB').querySelector('[data-v="' + c + '"]'); if (t) t.click(); } };
 $('ctlBg').onclick = () => ctlOpen(null);
 document.addEventListener('click', e => { const b = e.target.closest('.gmore'); if (!b) return; e.stopPropagation(); const r = b.closest('.griprow'), a = r.classList.toggle('all'); b.innerHTML = a ? '▲<small>færri</small>' : b.dataset.n + '<small>öll grip</small>'; b.setAttribute('aria-label', a ? 'Færri grip' : 'Sýna öll grip'); }, true);
-$('ctlSum').onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k; if (k === 'open'){ $('vPlay').classList.toggle('ctlopen'); ctlSum(); return; } const x = $('ctl').querySelector('[data-c="' + k + '"]') || $('versB').querySelector('[data-v="' + k + '"]'); if (x) x.click(); };
+$('ctlSum').onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k; if (k === 'open'){ $('vPlay').classList.toggle('ctlopen'); ctlSum(); return; } if (k === 'pick'){ $('vidSwap').click(); return; } const x = $('ctl').querySelector('[data-c="' + k + '"]') || $('versB').querySelector('[data-v="' + k + '"]'); if (x) x.click(); };
 for (const id of ['srcs', 'versB']) $(id).addEventListener('click', e => { if (e.target.closest('button')) setTimeout(() => { ctlOpen(null); ctlRender(); }, 0); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('ctlBg').hidden) ctlOpen(null); });
-$('vidMin').onclick = $('vidMin2').onclick = $('vidMax').onclick = () => vidSize(true);
+$('vidMin').onclick = $('vidMin2').onclick = $('vidMax2').onclick = $('vidMax').onclick = () => vidSize(true);
 $('vidPick').onclick = openVidPick; document.querySelectorAll('.vswap').forEach(b => { b.onclick = openVidPick; }); $('vidOwn').onclick = vidOwn; $('vidGo').onclick = vidFind; $('vidClose').onclick = () => { vidSeq++; $('vidBg').hidden = true; };
 $('vidBg').onclick = e => { if (e.target === $('vidBg')) $('vidClose').click(); };
 $('vidQ').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); vidFind(); } });
@@ -7251,7 +7470,16 @@ function dock(on){
   v.classList.toggle('docked', on);
   if (S.song) try { ctlRender(); } catch(e){}
 }
-deskBar(); addEventListener('resize', deskBar);
+/* Sími upprétt (símaappið): Tengja, Nýtt tab og Stillingar eru neðst í safninu (#tabbar) og tannhjól spilarans í hausnum. Sömu hnappar færðir, svo allt virkar eins. */
+function phoneBar(){
+  const on = STANDALONE && matchMedia('(max-width:700px) and (orientation:portrait)').matches, tb = $('tabbar'); if (!tb || on === !!phoneBar.on) return; phoneBar.on = on;
+  const lh = $('vLib').querySelector(':scope>header'), ph = $('vPlay').querySelector(':scope>header'), ft = $('vPlay').querySelector(':scope>footer.bar');
+  if (on){ tb.append($('cxLib'), $('newBtn'), $('libSet')); ph.append($('bSet')); }
+  else { lh.append($('cxLib'), $('libSet'), $('newBtn')); if (!$('vPlay').classList.contains('dtop')) ft.append($('bSet')); }
+}
+document.addEventListener('input', e => { const r = e.target; if (r.type === 'range' && r.closest('.ctl,.mini')) r.style.setProperty('--p', 100 * (r.value - r.min) / (r.max - r.min) + '%'); });
+/* Fyrst síminn, svo tölvan: hnapparnir verða að vera komnir á sinn stað áður en deskBar færir þá */
+const bars = () => { phoneBar(); deskBar(); }; bars(); addEventListener('resize', bars);
 /* ---- Stöðustikan neðst (tölva og Mac-appið) ---- */
 const ST = { net: null, dl: null, web: '', app: '', pct: -1, msg: '' };
 window.bassatabStatus = o => { if (!o || typeof o !== 'object') return;
@@ -7430,7 +7658,7 @@ function calEnd(){
 $('calOpen').onclick = calOpen; $('castNo').onclick = () => { $('castBg').hidden = true; }; $('castGo').onclick = castPick;
 function cxOpen(btn){
   if (window.BASSATAB_NATIVE === 'mac' && NATIVE()){ nat('route'); return; }      // Mac-appið: listi yfir hljóðtæki Macsins (Bluetooth, AirPlay, heyrnartól)
-  const top = Math.round(btn.getBoundingClientRect().bottom + 6); document.documentElement.style.setProperty('--droptop', top + 'px');
+  const top = phoneBar.on && btn.id === 'cxLib' ? 60 : Math.round(btn.getBoundingClientRect().bottom + 6); document.documentElement.style.setProperty('--droptop', top + 'px');
   if (!$('castBg').hidden || !$('rxBg').hidden){ $('castBg').hidden = true; $('rxBg').hidden = true; return; }      /* ýtt aftur = loka */
   if (RV.on){ $('rxBg').hidden = false; return; }
   const phone = matchMedia('(max-width:700px)').matches && navigator.maxTouchPoints > 0;
@@ -7617,9 +7845,14 @@ let sumT; $('fRaw').oninput = () => {
 
 $('pBack').onclick = () => { lrnClose(); renderLib(); show('vLib'); };
 $('pEdit').onclick = () => openEditor(S.song);
+$('qEdit').onclick = () => { $('setBg').hidden = true; $('pEdit').click(); };
+const qFavShow = () => { const on = !!(S.song && S.song.fav), b = $('qFav'); b.setAttribute('aria-pressed', on); b.textContent = on ? '★ Í uppáhaldi' : '☆ Uppáhalds'; };
+$('qFav').onclick = () => { $('pFav').click(); qFavShow(); };
+$('setX').onclick = () => $('setClose').click();
+$('bSet').addEventListener('click', () => { qFavShow(); $('setBg').querySelector('.sheetp').scrollTop = 0; });
 $('mFollow').onclick = () => { S.mode = S.song.mode = 'follow'; saveSong(); render(); syncPlayerUI(); if (S.els[S.cur]) followTo(S.els[S.cur]); };
 $('mFit').onclick = () => { S.mode = S.song.mode = 'fit'; saveSong(); $('stage').scrollTop = 0; render(); syncPlayerUI(); };
-$('bPlay').onclick = () => S.playing ? pause() : play();
+$('bPlay').onclick = () => { if (S.playing) pause(); else { $('vPlay').classList.remove('ctlopen'); ctlSum(); play(); } };
 $('mPlay').onclick = () => $('bPlay').click();
 { const r = $('mSeek');
   r.addEventListener('pointerdown', () => { S.mDrag = true; });
