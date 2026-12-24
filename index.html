@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EB+pyzTJTGOtSuBDhVb7qJr8FXimTWN+7EZ79XdCpxc=' 'sha256-05zj63Uu/JfoqNgj9jWLDz7VxFs3V7WmG42OThj9gOw=' 'sha256-gkU9kSv+ofZoJbofvKv06Z1+p4A7coFFPR5571Y0dZU=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-jVWPxURP4v4yyvNLAaQ0XMDQeR5DE0qwYDKjpDMtCzA=' 'sha256-43n82PHL0o3B90uSL8f8LdjDKtRLu4pZJPJ130wdTB8=' 'sha256-gkU9kSv+ofZoJbofvKv06Z1+p4A7coFFPR5571Y0dZU=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -492,7 +492,10 @@ svg text{font-family:var(--ui);text-anchor:middle}.gt{font-size:7px;font-weight:
 }
 @media (min-width:701px) and (max-width:899px) and (min-height:501px){.vsmall.hasvid #pmid{flex-direction:row-reverse}.vsmall.hasvid #vidF{height:auto;aspect-ratio:16/9}}
 
-@media (min-width:701px) and (min-height:501px){#repBadge{bottom:calc(92px + env(safe-area-inset-bottom,0px))}}
+@media (max-width:700px) and (orientation:portrait){.standalone #repBadge.wt:not(.wm){bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}}
+#repBadge.wt.wm{bottom:auto;top:46%}
+#repBadge.wt{left:50%;right:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:9px 18px;font-size:16px;white-space:nowrap;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+@media (min-width:701px) and (min-height:501px){#repBadge:not(.wt){bottom:calc(92px + env(safe-area-inset-bottom,0px))}}
 @media (max-height:500px){.hasvid .dochead{display:none}}
 /* Sími á hlið: tabið (eða píanóið) fær allan skjáinn. Spilatakkarnir eru í mjórri stiku vinstra megin; annað er falið (snúa símanum aftur til að sjá það).
    Myndbandið sést aðeins ef það er hljóðið sjálft (.vsrc), þá lítið niðri í horni. */
@@ -1442,7 +1445,7 @@ h1,h2,h3,.disp{font-family:var(--ui);font-stretch:112%;letter-spacing:-.015em}
 @media (max-width:700px){.kacts{flex-wrap:nowrap}.kacts .btn{padding:0 6px;font-size:13px;flex:1 1 auto;min-width:0}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "cd9a078"; window.BASSATAB_BUILT = "24.12. kl. 00:21"; window.BASSATAB_STAMP = 1798071666;</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "0591f93"; window.BASSATAB_BUILT = "24.12. kl. 00:38"; window.BASSATAB_STAMP = 1798072695;</script>
 </head>
 <body>
 <div id="app">
@@ -2438,7 +2441,7 @@ function topTint(force){
 }
 applyLook(); setInterval(() => { mxGuard(); topTint(); $('vPlay').classList.toggle('vsrc', !!(S.yt && !S.yt.dead && ((S.au && S.au.yt) || S.free))); }, 400); addEventListener('resize', () => topTint());
 /* Útgáfa appsins efst í stillingum, svo notandinn sjái að hann sé með nýjustu útgáfuna */
-function appVer(){ return window.BASSATAB_VERSION ? 'Bassatab 4.0 · ' + (window.BASSATAB_BUILT ? window.BASSATAB_BUILT + ' · ' : '') + window.BASSATAB_VERSION + ' · Bassaeyrað ' + EAR_V : 'Útgáfan í Claude · Bassaeyrað ' + EAR_V; }
+function appVer(){ return window.BASSATAB_VERSION ? 'Bassatab 4.1 · ' + (window.BASSATAB_BUILT ? window.BASSATAB_BUILT + ' · ' : '') + window.BASSATAB_VERSION + ' · Bassaeyrað ' + EAR_V : 'Útgáfan í Claude · Bassaeyrað ' + EAR_V; }
 function savePrefs(){ try { localStorage.setItem('bassatab.prefs', JSON.stringify(PREFS)); } catch(e){} }
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
 function newSong(o){ return Object.assign({ id: uid(), title: '', artist: '', url: '', raw: '', bpm: 80, bpb: 4, font: null, mode: 'follow', speed: 1, click: false, countIn: true, beats: [], under: 'bass', created: Date.now(), updated: Date.now() }, o); }
@@ -2893,7 +2896,17 @@ function lySim(a, b){
   for (let i = 1; i <= n; i++){ const q = [i]; for (let j = 1; j <= m; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = q; }
   const r = 1 - p[m] / Math.max(n, m); return r >= 0.6 ? r * 0.8 : 0;
 }
-function lyAlign(L, W){
+/* Hvar í upptökunni er textinn? Línurnar í safninu eiga tíma; hliðrunin (upptaka − safn) er fundin línu fyrir línu (Viterbi): hún helst milli lína nema mörg orð segi annað (önnur útgáfa, lengra sóló).
+   Skilar hliðrun hverrar línu, eða null ef orðin segja ekkert skýrt. */
+function lyOffs(L, A, T){
+  const V = L.map(() => []); let q = {}; A.forEach((a, k) => { const x = L[a.i][0]; q[a.i] = (q[a.i] || 0) + 1; if (T[k] != null && x >= 0 && a.z.length > 1) V[a.i].push(T[k] - x - 0.3 * (q[a.i] - 1)); });
+  const C = []; V.forEach(v => { if (v.length >= 2){ const s = v.slice().sort((a, b) => a - b), m = s[s.length >> 1]; if (!C.some(c => Math.abs(c - m) < 0.25)) C.push(m); } }); if (!C.length || C.length > 400) return null;
+  const sc = (v, c) => { let n = 0; for (const x of v){ const d = Math.abs(x - c); n += d < 1 ? 1 : d < 2 ? 0.5 : 0; } return n; };
+  let D = C.map(c => sc(V[0], c)); const P = [];
+  for (let i = 1; i < L.length; i++){ const p = []; D = C.map((c, j) => { let b = -1e9, w = 0; for (let k = 0; k < C.length; k++){ const v = D[k] - (k === j ? 0 : Math.min(4, 0.3 + Math.abs(C[k] - c))); if (v > b){ b = v; w = k; } } p.push(w); return b + sc(V[i], c); }); P.push(p); }
+  let j = D.indexOf(Math.max(...D)); const tot = V.reduce((a, v) => a + v.length, 0); if (D[j] < Math.max(6, 0.35 * tot)) return null; const O = new Array(L.length); for (let i = L.length - 1; i >= 0; i--){ O[i] = C[j]; if (i) j = P[i - 1][j]; } return O;
+}
+function lyAlign(L, W, off0){
   const A = []; L.forEach((x, i) => { if (x[1]) x[1].split(' ').forEach(w => A.push({ i, w, z: lyNorm(w) })); });
   const B = W.map(x => lyNorm(x[1])), n = A.length, m = B.length; if (n < 4 || m < 4 || n * m > 3e6) return null;
   // Hvert orð má sleppa (smá frádráttur), samsvörun gefur stig. Upphaf og endir upptökunnar eru frjáls.
@@ -2903,15 +2916,16 @@ function lyAlign(L, W){
   for (let i = 1; i <= n; i++){ const z = A[i - 1].z, gj = i === n ? 0 : G;
     for (let j = 1; j <= m; j++){
       let v = S[(i - 1) * M + j] + G, p = 1; const u = S[i * M + j - 1] + gj; if (u > v){ v = u; p = 2; }
-      const q = z && B[j - 1] ? lySim(z, B[j - 1]) : 0; if (q > 0){ const d = S[(i - 1) * M + j - 1] + q; if (d > v){ v = d; p = 3; } }
+      const q = z && B[j - 1] && (!off0 || L[A[i - 1].i][0] < 0 || Math.abs(W[j - 1][0] - L[A[i - 1].i][0] - off0[A[i - 1].i] - 1.5) < 4) ? lySim(z, B[j - 1]) : 0; if (q > 0){ const d = S[(i - 1) * M + j - 1] + q; if (d > v){ v = d; p = 3; } }
       S[i * M + j] = v; P[i * M + j] = p;
     } }
   const T = new Array(n).fill(null), H = new Array(n).fill(null), Z = new Array(n).fill(0); let i = n, j = m, hit = 0;
   while (i > 0 && j > 0){ const p = P[i * M + j]; if (p === 3){ H[i - 1] = T[i - 1] = W[j - 1][0]; Z[i - 1] = W[j - 1][3] || 0; hit++; i--; j--; } else if (p === 1) i--; else j--; }
-  if (hit < Math.max(4, 0.3 * n)) return null;
+  if (hit < Math.max(4, (off0 ? 0.2 : 0.3) * n)) return null;
+  if (!off0){ const O = lyOffs(L, A, T); if (O){ const v = lyAlign(L, W, O); if (v) return v; } }
   // Lína þar sem ekkert orð heyrðist (t.d. misheyrð): tíminn úr textasafninu, með sömu hliðrun og næsta lína á undan sem heyrðist
   const got = L.map(() => 0); A.forEach((a, k) => { if (T[k] != null) got[a.i]++; }); let off = null;
-  A.forEach((a, k) => { if (T[k] != null && (k === 0 || A[k - 1].i !== a.i || T[k - 1] == null) && L[a.i][0] >= 0 && got[a.i] >= 2) off = T[k] - L[a.i][0];
+  A.forEach((a, k) => { if (T[k] != null && (k === 0 || A[k - 1].i !== a.i || T[k - 1] == null) && L[a.i][0] >= 0 && got[a.i] >= 2) off = T[k] - L[a.i][0]; if (off0) off = off0[a.i];
     if (!got[a.i] && L[a.i][0] >= 0 && off != null){ let q = k + 1; while (q < n && T[q] == null) q++; const t = L[a.i][0] + off + 0.3 * A.slice(0, k).filter(x => x.i === a.i).length; if ((k === 0 || T[k - 1] == null || t >= T[k - 1]) && (q >= n || t < T[q])) T[k] = t; } });
   // Orð sem pössuðu ekki fá tíma á milli nágrannanna, eftir lengd orðanna (um 0,06 sek. á staf ef ekkert annað er vitað)
   const pos = []; let c = 0; A.forEach(a => { pos.push(c); c += a.w.length + 1; });
@@ -5540,8 +5554,13 @@ function loopRange(){
   return [S.loopA, S.loopA + n];
 }
 function waitNote(sec){
-  const b = $('repBadge'), on = sec > 1.2; if (on){ b.textContent = 'Næsta lína eftir ' + Math.ceil(sec) + ' sek.'; b.hidden = false; } else if (S.waiting){ b.hidden = true; S.curBar = -1; }
-  S.waiting = on;
+  // Upptakan er byrjuð en hljóðfærið ekki: segja hvenær það byrjar og telja síðasta taktinn á undan
+  const b = $('repBadge'), c = $('countBadge'), on = sec > 0.02; if (!on && !S.waiting) return;
+  const v = S.song.ver || '', w = csOf(S.song) ? 'Hljómarnir byrja' : /^(gitar|gmix|gnet)$/.test(v) ? 'Gítarinn byrjar' : v === 'piano' ? 'Píanóið byrjar' : v === 'trommur' ? 'Trommurnar byrja' : 'Bassinn byrjar';
+  const bpb = S.song.bpb || 4, n = on ? Math.ceil(sec * Math.max(0.25, S.song.speed || 1) / (mapOf(S.song).spb || 0.5) - 1e-6) : 0, x = n > bpb ? w + ' eftir ' + Math.ceil(sec) + ' sek.' : '';
+  if (b.textContent !== x) b.textContent = x; b.hidden = !x; b.classList.toggle('wt', !!x); b.classList.toggle('wm', v === 'piano');
+  const y = on && n <= bpb ? String(bpb - n + 1) : ''; c.hidden = !y; if (y && c.textContent !== y) c.textContent = y;
+  if (!on) S.curBar = -1; S.waiting = on;
 }
 /* Klukka upptökunnar: vafrinn uppfærir currentTime í þrepum, svo bendillinn hikaði. Tíminn er spáður áfram á milli og leiðréttur mjúklega; meira en 80 ms munur = hopp */
 function auClock(el, rate){
