@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yoet6xQ6K37bnvnnFKC7mkF3efccA1RBYXtwS7SPnmg=' 'sha256-rpT09hRnFum/8yV6sYELviQifM4+XymXLgKVc7CXuFU=' 'sha256-gkU9kSv+ofZoJbofvKv06Z1+p4A7coFFPR5571Y0dZU=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZwN1lvGqTRS3HcaP7wi9rwe516I6vx1zXW1xkLoH4rA=' 'sha256-kX2ziN+wcLlLbr2XOdrkpvbxXR7h6jV7lA03RKXV068=' 'sha256-gkU9kSv+ofZoJbofvKv06Z1+p4A7coFFPR5571Y0dZU=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -1445,7 +1445,7 @@ h1,h2,h3,.disp{font-family:var(--ui);font-stretch:112%;letter-spacing:-.015em}
 @media (max-width:700px){.kacts{flex-wrap:nowrap}.kacts .btn{padding:0 6px;font-size:13px;flex:1 1 auto;min-width:0}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "fd48b3b"; window.BASSATAB_BUILT = "28.12. kl. 02:51"; window.BASSATAB_STAMP = 1798426274;</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "6c2545b"; window.BASSATAB_BUILT = "28.12. kl. 02:56"; window.BASSATAB_STAMP = 1798426577;</script>
 </head>
 <body>
 <div id="app">
@@ -2441,7 +2441,7 @@ function topTint(force){
 }
 applyLook(); setInterval(() => { mxGuard(); topTint(); $('vPlay').classList.toggle('vsrc', !!(S.yt && !S.yt.dead && ((S.au && S.au.yt) || S.free))); }, 400); addEventListener('resize', () => topTint());
 /* Útgáfa appsins efst í stillingum, svo notandinn sjái að hann sé með nýjustu útgáfuna */
-function appVer(){ return window.BASSATAB_VERSION ? 'Bassatab 4.6 · ' + (window.BASSATAB_BUILT ? window.BASSATAB_BUILT + ' · ' : '') + window.BASSATAB_VERSION + ' · Bassaeyrað ' + EAR_V : 'Útgáfan í Claude · Bassaeyrað ' + EAR_V; }
+function appVer(){ return window.BASSATAB_VERSION ? 'Bassatab 4.6.1 · ' + (window.BASSATAB_BUILT ? window.BASSATAB_BUILT + ' · ' : '') + window.BASSATAB_VERSION + ' · Bassaeyrað ' + EAR_V : 'Útgáfan í Claude · Bassaeyrað ' + EAR_V; }
 function savePrefs(){ try { localStorage.setItem('bassatab.prefs', JSON.stringify(PREFS)); } catch(e){} }
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
 function newSong(o){ return Object.assign({ id: uid(), title: '', artist: '', url: '', raw: '', bpm: 80, bpb: 4, font: null, mode: 'follow', speed: 1, click: false, countIn: true, beats: [], under: 'bass', created: Date.now(), updated: Date.now() }, o); }
@@ -9841,7 +9841,7 @@ function kTabs(cs, bpm, bpb){
   const chunk = (rows, cell) => { const out = [tempo, '']; for (let b = 0; b < bars; ){ let z = b + 1; while (z < Math.min(bars, b + 4) && !hd.has(z)) z++; if (hd.has(b)) out.push(hd.get(b)); const L = rows.map(r => r + '|'); for (; b < z; b++){ for (let k = 0; k < per; k++){ const c = cell(b * per + k), w = Math.max(1, ...c.map(x => x.length)); c.forEach((x, i) => { L[i] += x.padEnd(w, '-'); }); } L.forEach((_, i) => { L[i] += '|'; }); } out.push(...L, ''); } return out.join('\n'); };
   const G = new Map(), D = new Map(); V.E.forEach(e => { const g = slot(e.b); if (e.ins === 'guitar'){ if (!G.has(g)) G.set(g, []); G.get(g)[5 - e.s] = String(e.midi - GTR[e.s]); } if (e.ins === 'drums'){ if (!D.has(g)) D.set(g, {}); D.get(g)[e.drum] = e.gain < 0.45 && e.drum === 'sd' ? 'g' : e.drum === 'ho' ? 'o' : 'x'; } });
   const gt = chunk(['e', 'B', 'G', 'D', 'A', 'E'], g => { const c = G.get(g) || []; return [0, 1, 2, 3, 4, 5].map(i => (c[i] || '-') + '-'); }), dk = [['CR', 'cr'], ['RD', 'rd'], ['HH', 'hh'], ['T1', 't1'], ['T2', 't2'], ['SD', 'sd'], ['FT', 'ft'], ['BD', 'bd']].filter(x => /^(hh|sd|bd)$/.test(x[1]) || [...D.values()].some(c => c[x[1]])), dr = cs.on.d && D.size ? chunk(dk.map(x => x[0]), g => { const c = D.get(g) || {}; return dk.map(([, k]) => (k === 'hh' ? c.hh || c.ho || '-' : c[k] || '-') + '-'); }) : '';
-  const P = { head: [tempo], groups: [], bars: [] }, pe = V.E.filter(e => e.ins === 'piano'), dv = pe.some(e => Math.abs(e.b * 4 - Math.round(e.b * 4)) < 0.01 && Math.round(e.b * 4) % 2) ? 4 : 2;      /* 16 reitir í takti ef sextándapartar eru í píanóinu */
+  const P = { head: [tempo], groups: [], bars: [] }, pe = V.E.filter(e => e.ins === 'piano'), dv = pe.some(e => Math.abs(e.b * 4 - Math.round(e.b * 4)) < 0.01 && Math.round(e.b * 4) % 2) ? 4 : pe.some(e => Math.abs(e.b * 2 - Math.round(e.b * 2)) > 0.2) && pe.every(e => Math.abs(e.b * 3 - Math.round(e.b * 3)) < 0.05) ? 3 : 2;      /* 16 reitir í takti ef sextándapartar eru í píanóinu */
   for (let b = 0; b < bars; b++){ const Nn = []; for (let k = 0; k < bpb * dv; k++){ const at = pe.filter(e => Math.round(e.b * dv) === (b * bpb * dv) + k), u = hd => [...new Set(at.filter(e => e.hd === hd).map(e => e.midi))].sort((x, y) => y - x), h = u('h'), v = u('v'); h.splice(5); h.forEach((m, i) => Nn.push([k, 3 - h.length + i, m])); if (v.length > 3) v.splice(2, v.length - 3); v.forEach((m, i) => Nn.push([k, 3 + i, m])); } P.bars.push({ g: bpb * dv, N: Nn }); } for (let b = 0; b < bars; b += 2) P.groups.push(Math.min(2, bars - b));
   return { V, bass, gt, dr, pn: pnoWrite(P), bars };
 }
