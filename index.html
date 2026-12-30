@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-JfJkc3PZr8LPMrIBKgVdJYy0/VnSHidCpCUMvnsKoqI=' 'sha256-otnRwxrQEhhnlioaPeaozMtGy7E16hXXcomRFGxedT4=' 'sha256-gkU9kSv+ofZoJbofvKv06Z1+p4A7coFFPR5571Y0dZU=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-xKG2A0vd/JPGspG4zbtYVO0wHY7Ku5ddxOUOP2hCcLc=' 'sha256-ZNRcyzZuZaWTuZ56sgstggpB9mB1LtOHwCoc63vd4Zk=' 'sha256-gkU9kSv+ofZoJbofvKv06Z1+p4A7coFFPR5571Y0dZU=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -1470,9 +1470,51 @@ h1,h2,h3,.disp{font-family:var(--ui);font-stretch:112%;letter-spacing:-.015em}
   #vLib .lhead{grid-row:4;margin:0 0 16px}#vLib .list{grid-row:5}#vLib .folderact{grid-row:6}#vLib .rsm{min-height:min(27vh,240px)}#vLib .rsm b{font-size:clamp(32px,3.6vw,48px)}#vLib .rsm .st{padding-block:22px 24px}#vLib .rplay{width:68px;height:68px;margin-bottom:24px}
   #vPlay.noside>#versB .vins{display:flex;gap:2px;align-self:center;margin-right:10px;background:var(--raise);border-radius:11px;padding:3px}#vPlay.dtop>#versB .vins button{height:32px;width:38px;padding:0;border-radius:9px;display:grid;place-items:center}#vPlay.dtop>#versB .vins button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}#versB .vins svg{width:19px;height:19px}
 }
+/* ================= FEGURÐ 5.1: bjarmi úr mynd lagsins, plötumyndir, litir hljóðfæra, mjúkar hreyfingar ================= */
+/* Lag án myndar: plötumynd með fjórum bassastrengjum í lit lagsins */
+.th{background:radial-gradient(120% 130% at 15% 0,hsl(var(--h) 62% 58%),transparent 62%),linear-gradient(150deg,hsl(var(--h) 48% 42%),hsl(calc(var(--h) + 38) 52% 24%));box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.th:not(:has(img))::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.26),rgba(255,255,255,.26)) 0 20%/100% 1px,linear-gradient(rgba(255,255,255,.26),rgba(255,255,255,.26)) 0 40%/100% 1px,linear-gradient(rgba(255,255,255,.26),rgba(255,255,255,.26)) 0 60%/100% 1.5px,linear-gradient(rgba(255,255,255,.26),rgba(255,255,255,.26)) 0 80%/100% 2px;background-repeat:no-repeat;-webkit-mask:linear-gradient(90deg,#000 0,rgba(0,0,0,.15) 50%,#000);mask:linear-gradient(90deg,#000 0,rgba(0,0,0,.15) 50%,#000)}
+.th b{position:relative;font-weight:800;font-stretch:112%;text-shadow:0 1px 8px rgba(0,0,0,.28)}
+.rsm:not(:has(img)) .th{background:radial-gradient(90% 140% at 85% 0,hsl(var(--h) 62% 52%),transparent 65%),linear-gradient(150deg,hsl(var(--h) 45% 30%),hsl(calc(var(--h) + 38) 50% 14%))}
+/* Bjarmi í spilaranum */
+#vPlay{position:relative;isolation:isolate}
+#amb{position:absolute;z-index:-1;left:0;right:0;top:0;height:min(46%,400px);pointer-events:none;background:radial-gradient(circle at 30% 30%,hsl(var(--h,20) 60% 45%),hsl(calc(var(--h,20) + 40) 50% 25%)) center/cover no-repeat;filter:blur(34px) saturate(1.7);opacity:.62;-webkit-mask:linear-gradient(transparent 12px,#000 110px,#000 55%,transparent);mask:linear-gradient(transparent 12px,#000 110px,#000 55%,transparent);transform:translateZ(0)}
+:root[data-theme="white"] #amb{opacity:.34}
+@media (orientation:landscape) and (max-height:500px){#amb{display:none}}
+@media (max-width:700px) and (orientation:portrait){#vPlay>:is(header,#ctlSum,#insR,#jobP,#lyNow){background:transparent!important}}
+@media (min-width:701px) and (min-height:501px){#vPlay.dtop>:is(header,.mini,#lyNow,#versB){background:transparent!important}#amb{height:300px}}
+/* Aðaltakkar */
+.play,.rplay,#tabbar #newBtn{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 88%,#fff),var(--accent) 60%)!important}
+.play:not(:disabled),.rplay{box-shadow:0 6px 18px -6px var(--accent),inset 0 1px 0 rgba(255,255,255,.22)!important}#tabbar #newBtn{box-shadow:0 5px 14px -5px var(--accent),inset 0 1px 0 rgba(255,255,255,.22)}
+button:active:not(:disabled){transform:scale(.97)}.stave button:active,.mxw:active,.swipedel:active{transform:none!important}button{transition:background-color .16s,color .16s,transform .12s,box-shadow .16s}
+/* Valin útgáfa er svört eins og annað val; rautt er aðeins það sem fer af stað */
+#shV button[aria-pressed="true"]{background:var(--s-fg);color:var(--s-bg)}
+/* Hljóðfærið þitt í sínum lit, eins og í blöndunni */
+.band [data-c="me:bass"],.vins [data-v="me:bass"]{--ch:#ff5a3c}.band [data-c="me:guitar"],.vins [data-v="me:guitar"]{--ch:#ffb52e}.band [data-c="me:piano"],.vins [data-v="me:piano"]{--ch:#5b9dff}.band [data-c="me:vocals"],.vins [data-v="me:vocals"]{--ch:#ff8fc0}.band [data-c="me:drums"],.vins [data-v="me:drums"]{--ch:#3ecfb2}
+#vPlay #ctl.ctl .band button[aria-pressed="true"],#vPlay #versB .vins button[aria-pressed="true"]{background:var(--ch)!important;color:#131211!important}
+/* Einkunnin: mildur litur í stað þungs merkis */
+.vinfo .grade b{padding:4px 11px}.vinfo .ghi b{background:rgba(28,154,75,.16);color:#12692f}.vinfo .gmid b{background:rgba(240,150,0,.2);color:#7a4700}.vinfo .glo b{background:rgba(205,50,50,.15);color:#9c2323}
+[data-look="dark"] .vinfo .ghi b{color:#6fdc98}[data-look="dark"] .vinfo .gmid b{color:#ffc36a}[data-look="dark"] .vinfo .glo b{color:#ff9d9d}
+/* Tabið: hljómar á mjúkum fleti, takturinn núna með ávölum hornum, kaflaheiti stærri */
+#sheet.drawn .k-chord .c:not(.now):not(.nxt):not([class*="l-"]){background:color-mix(in srgb,var(--s-chord) 11%,transparent);box-shadow:0 0 0 .2em color-mix(in srgb,var(--s-chord) 11%,transparent);border-radius:2px}
+.stave .barhl{border-radius:8px}.stave .cur{width:2.5px}
+#sheet.follow .k-header,#sheet.follow .k-annot .h{font-family:var(--ui);font-weight:800;font-stretch:110%;letter-spacing:-.01em}
+#sheet .grip{background:none;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--s-fg) 13%,transparent)}
+/* Valmyndin neðst: virkur skjár fær flöt á bak við táknið */
+#tabbar .nb svg{box-sizing:content-box;padding:3px 13px;border-radius:999px;transition:background-color .2s}#tabbar .nb{gap:1px}#tabbar .nb[aria-current] svg{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+#vPlay #jobP .job{background:transparent}
+/* Eyða-flöturinn skein í gegn sem hálf lína á milli laga: aðeins sýnilegur þegar röðin er dregin */
+#vLib .songrow:not(:has(>[style*="translate"])) .swipedel{visibility:hidden}
+.qacts:has(#qDl[hidden]) #qStage{grid-column:1/-1}
+/* Mjúkar hreyfingar */
+@keyframes inUp{from{opacity:0;transform:translateY(8px)}}@keyframes shUp{from{transform:translateY(28px);opacity:0}}@keyframes bgIn{from{background-color:transparent}}
+.view:not([hidden]):is(#vLib,#vEdit,#vGrip,#vDl,#vStage,#vMake)>.scroll>.wrap{animation:inUp .22s ease-out}
+.sheetbg:not([hidden]):not(.drop){animation:bgIn .2s ease-out}.sheetbg:not([hidden])>.sheetp{animation:shUp .24s cubic-bezier(.2,.8,.3,1)}
+#amb{animation:ambIn .7s ease-out}@keyframes ambIn{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}button:active{transform:none!important}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "2467201"; window.BASSATAB_BUILT = "30.12. kl. 00:04"; window.BASSATAB_STAMP = 1798589086;</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "ea39e49"; window.BASSATAB_BUILT = "30.12. kl. 00:44"; window.BASSATAB_STAMP = 1798591455;</script>
 </head>
 <body>
 <div id="app">
@@ -1569,6 +1611,7 @@ E|------------|-1--1-1-3---|"></textarea>
 
   <!-- PLAYER -->
   <section id="vPlay" class="view" hidden>
+    <div id="amb" aria-hidden="true"></div>
     <div id="repBadge" hidden></div>
     <header class="bar top">
       <button class="ib" id="pBack" aria-label="Til baka í safn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -2473,7 +2516,7 @@ function topTint(force){
 }
 applyLook(); setInterval(() => { mxGuard(); topTint(); $('vPlay').classList.toggle('vsrc', !!(S.yt && !S.yt.dead && ((S.au && S.au.yt) || S.free))); }, 400); addEventListener('resize', () => topTint());
 /* Útgáfa appsins efst í stillingum, svo notandinn sjái að hann sé með nýjustu útgáfuna */
-function appVer(){ return window.BASSATAB_VERSION ? 'Bassatab 5.0 · ' + (window.BASSATAB_BUILT ? window.BASSATAB_BUILT + ' · ' : '') + window.BASSATAB_VERSION + ' · Bassaeyrað ' + EAR_V : 'Útgáfan í Claude · Bassaeyrað ' + EAR_V; }
+function appVer(){ return window.BASSATAB_VERSION ? 'Bassatab 5.1 · ' + (window.BASSATAB_BUILT ? window.BASSATAB_BUILT + ' · ' : '') + window.BASSATAB_VERSION + ' · Bassaeyrað ' + EAR_V : 'Útgáfan í Claude · Bassaeyrað ' + EAR_V; }
 function savePrefs(){ try { localStorage.setItem('bassatab.prefs', JSON.stringify(PREFS)); } catch(e){} }
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
 function newSong(o){ return Object.assign({ id: uid(), title: '', artist: '', url: '', raw: '', bpm: 80, bpb: 4, font: null, mode: 'follow', speed: 1, click: false, countIn: true, beats: [], under: 'bass', created: Date.now(), updated: Date.now() }, o); }
@@ -6432,7 +6475,7 @@ function setBpm(v){
   S.song.bpm = Math.max(20, Math.min(320, Math.round(v)));
   $('bpmVal').textContent = S.song.bpm; saveSong();
 }
-function syncPlayerUI(){
+function syncPlayerUI(){ ambSet(S.song);
   const s = S.song;
   $('bpmVal').textContent = s.bpm;
   const pct = Math.round(s.speed * 100);
@@ -6520,10 +6563,12 @@ function renderLib(){
 /* Forsíðan: smámynd úr myndbandinu (annars fyrsti stafurinn), síðast opnað lag efst, og staða Bassaeyrans á laginu sjálfu */
 function recent(){ try { return JSON.parse(localStorage.getItem('bassatab.recent') || '{}') || {}; } catch(e){ return {}; } }
 function recentSet(id){ const r = recent(); r[id] = Date.now(); const k = Object.keys(r).sort((a, b) => r[b] - r[a]).slice(0, 60), o = {}; k.forEach(x => o[x] = r[x]); try { localStorage.setItem('bassatab.recent', JSON.stringify(o)); } catch(e){} }
+/* Bjarmi í lit lagsins á bak við hausinn í spilaranum: sama smámynd og í safninu, mjög óskýr. Án myndar: litur lagsins */
+const hueOf = s => { let h = 0; for (const c of String(s.title || '') + (s.artist || '')) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % 360; };
+function ambSet(s){ const e = $('amb'), v = s ? vidOf(s) : ''; if (!e || !s) return; const k = /^[\w-]{11}$/.test(v) ? 'linear-gradient(hsl(var(--h) 75% 50% / .38),hsl(calc(var(--h) + 30) 75% 45% / .38)),url("https://i.ytimg.com/vi/' + v + '/default.jpg")' : ''; e.style.setProperty('--h', hueOf(s)); if (e._k !== k){ e._k = k; e.style.backgroundImage = k; } }
 function thumbHTML(s, big){
   const v = vidOf(s), ch = String(s.title || '?').trim().charAt(0).toUpperCase() || '?';
-  let h = 0; for (const c of String(s.title || '') + (s.artist || '')) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  return '<span class="th" style="--h:' + (h % 360) + '" aria-hidden="true"><b>' + esc(ch) + '</b>' + (/^[\w-]{11}$/.test(v) ? '<img' + (big ? '' : ' loading="lazy"') + ' alt="" src="https://i.ytimg.com/vi/' + v + '/' + (big ? 'hqdefault' : 'mqdefault') + '.jpg">' : '') + '</span>';
+  return '<span class="th" style="--h:' + hueOf(s) + '" aria-hidden="true"><b>' + esc(ch) + '</b>' + (/^[\w-]{11}$/.test(v) ? '<img' + (big ? '' : ' loading="lazy"') + ' alt="" src="https://i.ytimg.com/vi/' + v + '/' + (big ? 'hqdefault' : 'mqdefault') + '.jpg">' : '') + '</span>';
 }
 function rowJobs(){
   const by = {}; JOBS.forEach(j => { if (j.songId && !j.done && (!by[j.songId] || j.err && !by[j.songId].err)) by[j.songId] = j; });
@@ -6541,7 +6586,7 @@ function openPlayer(song){
   recentSet(song.id);
   lrnClose(); fixClose(); S.meDone = null; S.earB = null; S.lr = null; S.prOn = false; bladSync(song); meVer(song); S.song = song; S.tuning = tuningOf(song.raw); S.parsed = prepare(song); S.mode = song.mode || 'follow';
   S.pos = 0; S.mt = 0; S.loopT = S.loopA = null; S.loop = null; S.cur = -1; S.auKinds = []; unloadUnder(); refreshUnder();
-  $('pTitle').textContent = song.title || 'Án titils'; $('pArtist').textContent = song.artist || '';
+  ambSet(song); $('pTitle').textContent = song.title || 'Án titils'; $('pArtist').textContent = song.artist || '';
   show('vPlay'); $('stage').scrollTop = 0; $('octBar').hidden = true;
   S.mk = ''; render(); syncPlayerUI(); wake(true); eyraResume(song); lyFetch(song); autoNext(song); ytAuto(song); if (verIns(song.ver) === 'guitar' || PREFS.me === 'guitar') guitAuto(song);
   const h = $('hint'); h.classList.remove('note'); h.textContent = fixCan(song) || pnoCan(song) || mineCan(song) ? 'Ýttu á takt til að byrja þar, eða á nótu til að laga hana' : 'Ýttu á takt til að byrja þar'; h.style.opacity = 1; h.hidden = false; clearTimeout(S.hintT); S.hintT = setTimeout(hideHint, 4000);
