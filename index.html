@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-3GQwTBVTd9Y8Y2zL4a/oprPdmDaLUCh3EfazaHkOeU8=' 'sha256-vYOtwWq9hPs++ZjO99n5LY4wlwwRyF5B9an1dOITn/E=' 'sha256-gkU9kSv+ofZoJbofvKv06Z1+p4A7coFFPR5571Y0dZU=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rj+WVcPJkGtxGtek4sjTYEybrdLKo+/ZRSdnJ5FRHPQ=' 'sha256-yycILgfddrGg5asPooLbkhH4FUWBCO27Z1tHIOty7WE=' 'sha256-gkU9kSv+ofZoJbofvKv06Z1+p4A7coFFPR5571Y0dZU=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' data: blob: https://eythors-mac-mini.tail295d9f.ts.net https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src blob: https://eythors-mac-mini.tail295d9f.ts.net; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bassatab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -1526,7 +1526,7 @@ button:active:not(:disabled){transform:scale(.97)}.stave button:active,.mxw:acti
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}button:active{transform:none!important}}
 </style>
 
-<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "58f2833"; window.BASSATAB_BUILT = "30.12. kl. 01:21"; window.BASSATAB_STAMP = 1798593694;</script>
+<script>window.BASSATAB_STANDALONE = true; window.BASSATAB_VERSION = "d600416"; window.BASSATAB_BUILT = "30.12. kl. 02:36"; window.BASSATAB_STAMP = 1798598202;</script>
 </head>
 <body>
 <div id="app">
@@ -2529,7 +2529,7 @@ function topTint(force){
 }
 applyLook(); setInterval(() => { mxGuard(); topTint(); $('vPlay').classList.toggle('vsrc', !!(S.yt && !S.yt.dead && ((S.au && S.au.yt) || S.free))); }, 400); addEventListener('resize', () => topTint());
 /* Útgáfa appsins efst í stillingum, svo notandinn sjái að hann sé með nýjustu útgáfuna */
-function appVer(){ return window.BASSATAB_VERSION ? 'Bassatab 5.2 · ' + (window.BASSATAB_BUILT ? window.BASSATAB_BUILT + ' · ' : '') + window.BASSATAB_VERSION + ' · Bassaeyrað ' + EAR_V : 'Útgáfan í Claude · Bassaeyrað ' + EAR_V; }
+function appVer(){ return window.BASSATAB_VERSION ? 'Bassatab 5.3 · ' + (window.BASSATAB_BUILT ? window.BASSATAB_BUILT + ' · ' : '') + window.BASSATAB_VERSION + ' · Bassaeyrað ' + EAR_V : 'Útgáfan í Claude · Bassaeyrað ' + EAR_V; }
 function savePrefs(){ try { localStorage.setItem('bassatab.prefs', JSON.stringify(PREFS)); } catch(e){} }
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
 function newSong(o){ return Object.assign({ id: uid(), title: '', artist: '', url: '', raw: '', bpm: 80, bpb: 4, font: null, mode: 'follow', speed: 1, click: false, countIn: true, beats: [], under: 'bass', created: Date.now(), updated: Date.now() }, o); }
@@ -3636,14 +3636,14 @@ function gradeOf(s){
   if (k === 'gitar' || k === 'piano'){
     if (v && v.fast) return { c: 'lo', t: 'Fyrstu drög. Bassaeyrað hlustar betur í bakgrunni og nóturnar lagast sjálfar.' };
     return k === 'piano' ? { c: 'mid', t: 'Í prófum voru um 7 af 10 píanónótum réttar þegar önnur hljóðfæri leika með (orgel og strengir geta bætt við nótum). Athugaðu með „Heyra“: ýttu á nótu þegar ekkert spilast.' }
-      : { c: 'lo', t: 'Gítarinn er erfiðastur: í prófum náðist oft aðeins hluti nótnanna þegar önnur hljóðfæri leika með. Notaðu þetta sem drög og athugaðu með „Heyra“.' }; }
+      : { c: 'mid', t: 'Í prófum heyrðust um 8 af 10 nótum rétt þar sem gítartöb fólks voru sammála, en um fjórða hver nóta var ekki í töbunum. Athugaðu með „Heyra“: ýttu á nótu þegar ekkert spilast.' }; }
   if (k === 'blad') return { c: 'mid', t: 'Appið skrifaði hljómana eftir upptökunni' + (lyT(s) ? '' + (lyT(s).src === 'ear' ? ', og textann eftir söngnum, svo sum orð geta verið misheyrð' : '') : '') + '. Í prófum var réttur hljómur yfir um 7 af 10 orðum, og 9 af 10 í einföldum lögum. Er hljómur rangur? Ýttu á hann þegar lagið er stopp og veldu réttan.' };
   if (k === 'gnet' || k === 'pnet'){ const st = S.song === s ? S.bars.length : 1;
     return { c: 'mid', t: (k === 'pnet' ? 'Hljómar' : 'Gítartab') + ' eftir fólk af Ultimate Guitar.' + (k === 'pnet' && csOf(s) ? (csMapOf(s) ? '' : (s.beats || []).length >= 17 && (s.ch || []).length ? ' Hljómarnir geta ekki fylgt laginu enn: orðin í söngnum vantar eða þau passa ekki við blaðið.' : ' Hljómarnir fylgja laginu þegar Bassaeyrað er búið að hlusta.') : !st ? ' Hljómablöð segja ekki hvenær hver hljómur kemur, svo bendillinn fylgir ekki laginu: ýttu á hljóm til að heyra hann.' : mapOf(s) && (s.al || []).length >= 8 && !(v && v.lin) ? ' Bendillinn fylgir upptökunni.' : ' Bendillinn fylgir taktinum en ekki endilega réttum stað í laginu.') }; }
   if (k === 'trommur') return { c: 'mid', t: 'Bassatromma og sneriltromma eru yfirleitt réttar, hi-hat oftast. Symbalar eru óvissir og tom-tommur ekki skrifaðar.' };
   if (k === 'eyra' || k === 'mix'){
     const T = trustOf(s);
-    if (!T || T.all < 20) return { c: 'mid', t: (s.vs.mine && s.vs.mine.raw.trim() ? 'Tabið eftir fólk passar ekki við upptökuna, svo ekkert er staðfest með því.' : 'Ekkert tab eftir fólk til að staðfesta með.') + ' Bassaeyrað nær um 8–9 af hverjum 10 nótum í prófunum; hlustaðu á það sem þú efast um með „Heyra“.' };
+    if (!T || T.all < 20) return { c: 'mid', t: (s.vs.mine && s.vs.mine.raw.trim() ? 'Tabið eftir fólk passar ekki við upptökuna, svo ekkert er staðfest með því.' : 'Ekkert tab eftir fólk til að staðfesta með.') + ' Í prófum var tónninn réttur í um 19 af 20 nótum, en um tíunda hver í rangri áttund. Hlustaðu á það sem þú efast um með „Heyra“.' };
     return { c: T.pct >= 85 && T.bad.size <= 3 ? 'hi' : T.pct >= 65 ? 'mid' : 'lo', t: T.pct + '% nótna staðfest af tabi eftir fólk. ' + (T.bad.size ? nNot(T.bad.size, 'taktur', 'taktar') + ' merkt' + (T.bad.size % 10 === 1 && T.bad.size % 100 !== 11 ? 'ur' : 'ir') + ' „athuga“.' : 'Ekkert að athuga.') };
   }
   if ((s.al || []).length >= 8 && !(v && v.b)){ const t = tabEventsOf(s.raw, s.bpb), r = mapSong(t.ev, t.total, s.al, s.bpb);
